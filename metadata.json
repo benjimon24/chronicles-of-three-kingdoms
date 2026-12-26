@@ -1,0 +1,6 @@
+{
+  "name": "Chronicles of the Three Kingdoms",
+  "description": "An interactive dark-minimalist historical atlas, synchronized timeline, and faction explorer covering the fall of the Han Dynasty and the Three Kingdoms period (184–280 CE).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
