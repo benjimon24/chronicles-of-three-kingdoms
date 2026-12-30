@@ -176,6 +176,47 @@ export const POLY_XU_LIU_BEI: TerritoryZone = {
   note: 'Liu Bei governs Xu after Tao Qian’s death. The outline is approximate.',
 };
 
+// 195–197. Neighbors share their border points: Cao Cao with Xu, Xu with Yuan Shu along the Huai, and Yuan Shu with Jiangdong along the Yangtze.
+const huaiBorder: Border = [[118.3,33.05],[118.7,32.7],[118.9,32.3],[119.505,32.24]];
+const lowerYangtze: Border = [[117.6,30.8],[118,31.15],[118.33,31.35],[118.426,31.724],[118.774,32.187],[119.505,32.24]];
+export const POLY_CAO_YAN_XU_196: TerritoryZone = {
+  ...caoYan, id: 'cao-yan', name: { en: 'Yan Province and Xu', zh: '兗州與許' },
+  note: 'Cao Cao holds Yan and has moved southwest to Xu, where he brings the emperor. The outline is approximate.',
+  coordinates: closed(yanWestBank, yanRiver, [[115.65,36.22],[116.12,36.58],[116.55,36.7]], yanEast, yanXuBorder, [[116.55,34.95],[116.1,34.85],[115.55,34.75],[115.3,34.35],[115.15,33.9],[114.75,33.55],[114.2,33.4],[113.7,33.5],[113.2,33.8],[112.98,34.15],[113.05,34.5],[113.4,34.85],[113.75,35.08]]),
+};
+export const POLY_XU_LU_BU: TerritoryZone = {
+  ...POLY_XU_TAO_QIAN, id: 'lu:xu', name: { en: 'Xu Province under Lu Bu', zh: '呂布據徐州' }, subFaction: { en: 'Lu Bu', zh: '呂布' },
+  note: 'Lu Bu takes Xu from Liu Bei in 196. The outline is approximate.',
+};
+export const POLY_YUAN_SHU_HUAINAN: TerritoryZone = {
+  id: 'huai:huainan', name: { en: 'Yuan Shu’s Lands', zh: '袁術淮南' }, factionId: 'han', subFaction: { en: 'Yuan Shu', zh: '袁術' }, certainty: 'defined',
+  note: 'Yuan Shu rules the land between the Huai and the Yangtze from Shouchun. The outline is approximate.',
+  coordinates: closed([[115.4,32.4],[116,32.55],[116.5,32.65],[116.8,32.72],[117.3,32.95],[117.64,32.98]], huaiBorder, [...lowerYangtze].reverse().slice(1), [[116.9,30.35],[116.1,29.8],[115.6,30.4],[115.4,31.2],[115.3,31.9]]),
+};
+export const POLY_GENERALS_GUANZHONG: TerritoryZone = {
+  id: 'dong:guanzhong', name: { en: 'Li Jue and Guo Si', zh: '李傕、郭汜' }, factionId: 'han', subFaction: { en: 'Li Jue & Guo Si', zh: '李傕、郭汜' }, certainty: 'defined',
+  note: 'Dong Zhuo’s old generals hold the Wei River plain around Chang’an. The outline is approximate.',
+  coordinates: closed([[107.1,34.35],[107.7,34.05],[108.6,33.98],[109.4,34.15],[110.05,34.42],[110.27,34.62],[110.35,35.1],[109.8,35.35],[108.8,35.15],[107.7,34.8]]),
+};
+const danyangEast: Border = [[119.606,32.197],[119.75,31.85],[119.65,31.3],[119.45,30.8],[119,30.4]];
+const danyangSouth: Border = [[118.3,30.1],[117.6,30.2]];
+export const POLY_LIU_YAO_DANYANG: TerritoryZone = {
+  id: 'liu-yao-danyang', name: { en: 'Liu Yao’s Lands', zh: '劉繇丹楊' }, factionId: 'han', subFaction: { en: 'Liu Yao', zh: '劉繇' }, certainty: 'defined',
+  note: 'Liu Yao, the governor the court sent to Yang Province, holds the south bank from Qu’a. The outline is approximate.',
+  coordinates: closed(lowerYangtze, danyangEast, danyangSouth),
+};
+const sunEast = { factionId: 'wu', id: 'sun-east', name: { en: 'Sun Ce’s Lands', zh: '孫策江東' }, subFaction: { en: 'Sun Ce', zh: '孫策' }, certainty: 'defined' } as const;
+export const POLY_SUN_DANYANG: TerritoryZone = { ...sunEast, note: 'Sun Ce takes the south bank from Liu Yao in 195. The outline is approximate.', coordinates: POLY_LIU_YAO_DANYANG.coordinates };
+const wuCoast: Border = [[119.606,32.197],[120.2,32.06],[121,31.82],[121.9,31.45],[121.9,30.85],[120.95,30.35]];
+export const POLY_SUN_WU: TerritoryZone = {
+  ...sunEast, note: 'Sun Ce adds Wu commandery. The outline is approximate.',
+  coordinates: closed(lowerYangtze, wuCoast, [[120.2,30.2],[119.6,30.1],[119,30.05]], danyangSouth),
+};
+export const POLY_SUN_KUAIJI: TerritoryZone = {
+  ...sunEast, note: 'Sun Ce adds Kuaiji, south of the Qiantang River. The outline is approximate.',
+  coordinates: closed(lowerYangtze, wuCoast, [[121.2,30.25],[121.9,29.95],[121.8,29.2],[121.4,28.5],[120.6,28],[119.6,28.3],[119,28.9],[118.6,29.5]], danyangSouth),
+};
+
 export const POLY_NORTH_YUAN: TerritoryZone = {
   id: 'north-yuan',
   name: { en: 'Yuan Shao’s Four Provinces', zh: '袁紹四州' },

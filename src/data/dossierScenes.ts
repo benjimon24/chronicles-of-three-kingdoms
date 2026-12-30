@@ -47,7 +47,7 @@ export interface SceneText {
 export interface StoryShot {shot:DossierShot;momentId:string;order:number}
 export type StoryDate=[momentId:string,year:number,en:string,zh:string];
 /** Whose colors a force carries, when its faction in the records does not settle it. The emperor's own is 'court'. */
-export type Camp='court'|'dong'|'yuan'|'turban'|'lu'|'tao'|undefined;
+export type Camp='court'|'dong'|'yuan'|'turban'|'lu'|'tao'|'huai'|undefined;
 
 const kinds:Record<ArmyUnitKind,BilingualName>={
   infantry:{en:'Troops',zh:'部眾'},cavalry:{en:'Riders',zh:'騎兵'},navy:{en:'Boats',zh:'船隊'},

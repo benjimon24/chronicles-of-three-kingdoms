@@ -8,7 +8,7 @@ import {getLocationLegendSvg} from './locationIcons';
 export interface Side {key:string;color:string;en:string;zh:string}
 const names:Record<string,[string,string]>={
   court:['Emperor Xian','漢獻帝'],yuan:['Yuan Shao','袁紹'],dong:['Dong Zhuo','董卓'],turban:['Yellow Turbans','黃巾'],
-  biao:['Liu Biao','劉表'],zhang:['Liu Zhang','劉璋'],lu:['Lu Bu','呂布'],tao:['Tao Qian','陶謙'],han:['Other warlords','其他群雄'],jin:['Western Jin','西晉'],
+  biao:['Liu Biao','劉表'],zhang:['Liu Zhang','劉璋'],lu:['Lu Bu','呂布'],tao:['Tao Qian','陶謙'],huai:['Yuan Shu','袁術'],han:['Other warlords','其他群雄'],jin:['Western Jin','西晉'],
 };
 // Each family ruled as warlords before founding a dynasty.
 const rulers:Record<string,[until:number,before:[string,string],after:[string,string]]>={
@@ -25,7 +25,7 @@ export function sidesOnMap(world:WorldSnapshot,secondary:boolean,others=false):S
     const key=style.banner??style.id;
     if(key==='contested'||found.has(key))return;
     const ruler=rulers[key];
-    const told=world.chapter.id==='ch01-yellow-turbans'?(key==='han'?['Han court and its generals','漢廷與官軍']:key==='shu'?['Liu Bei and his brothers','劉備三兄弟']:key==='wu'?['Sun Jian','孫堅']:key==='turban'&&!risen?['Zhang Jue and his followers','張角與信眾']:undefined):world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):world.chapter.id==='ch03-cao-cao-revenge'&&key==='han'?['Others','其他人物']:undefined;
+    const told=world.chapter.id==='ch01-yellow-turbans'?(key==='han'?['Han court and its generals','漢廷與官軍']:key==='shu'?['Liu Bei and his brothers','劉備三兄弟']:key==='wu'?['Sun Jian','孫堅']:key==='turban'&&!risen?['Zhang Jue and his followers','張角與信眾']:undefined):world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):world.chapter.id==='ch04-emperor-and-tigers'&&key==='dong'?['Li Jue and Guo Si','李傕、郭汜']:['ch03-cao-cao-revenge','ch04-emperor-and-tigers'].includes(world.chapter.id)&&key==='han'?['Others','其他人物']:undefined;
     const [en,zh]=told??(ruler?(world.year<ruler[0]?ruler[1]:ruler[2]):names[key]);
     found.set(key,{key,color:style.color,en,zh});
   };

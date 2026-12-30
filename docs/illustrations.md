@@ -1,8 +1,8 @@
-# Paint the Yellow Turban, Dong Zhuo and Cao Cao’s Revenge chapters
+# Paint the first four chapters
 
 **Status:** open. It needs an agent or person who can generate images.
 
-These 24 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other 20 sections keep a plain title card, so the section numbers below skip.
+These 28 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other sections keep a plain title card, so the section numbers below skip.
 
 Eleven more iconic scenes have pictures of their own: three in Dong Zhuo section 5 (at the end of the Dong Zhuo chapter below) and eight in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md). A scene does not need a picture just because little happens on the map.
 
@@ -15,7 +15,7 @@ Every picture already has a place waiting in the app. Until it is ready, the app
 3. Run `npx tsx --test src/data/paintings.test.ts`. It fails if a file is missing, has the wrong shape, or was saved without being switched on.
 4. Play the section and look at the picture on a wide screen and at phone width.
 
-You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then Cao Cao’s Revenge 10, 9, 5 and 3, then the eleven iconic scenes, then the others.
+You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then The Emperor and the Tigers 14, 16, 11 and 9, then Cao Cao’s Revenge 10, 9, 5 and 3, then the eleven iconic scenes, then the others.
 
 ## Rules for every picture
 
@@ -29,7 +29,7 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 
 Start every prompt with this:
 
-> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 195 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
+> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 197 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
 
 Then add the lines for the people in the picture:
 
@@ -51,6 +51,10 @@ Then add the lines for the people in the picture:
 | Hua Xiong | Towering, lean, wild short beard, dark iron helmet |
 | He Jin | Heavy, in his forties, proud, general's robes in deep red |
 | Liu Xie | A boy of nine, upright and serious, imperial yellow |
+| Dian Wei | Huge, in his thirties, thick beard, small fierce eyes, plain dark clothes, twin iron halberds |
+| Taishi Ci | About thirty, tall, fine beard, long arms, a bow, two short halberds on his back |
+| Sun Ce | Twenty, very handsome and laughing, red cloak, silver armor |
+| Ji Ling | About forty, heavy, thick mustache, dark yellow armor, three-pointed blade |
 | Zhang Jue | About fifty, gaunt, long gray hair and beard, burning eyes, yellow robe and headscarf, staff |
 | Huangfu Song | In his fifties, lean, gray beard, steady eyes, plain dark armor |
 | Lu Zhi | In his fifties, very tall, scholar's cap, long beard, white and gray |
@@ -195,3 +199,28 @@ Xu Chu and Dian Wei are not on the portrait sheet. Both are giants. Dian Wei has
 
 > Sunset by a marsh. Two giants on horseback fight: Dian Wei with twin iron halberds, Xu Chu with a broad sword. Both horses are lathered and sinking to their knees. Cao Cao watches from a small rise, fascinated.
 
+## The Emperor and the Tigers, chapter 4
+
+### 9. Brothers Are Like Hands and Feet
+`public/assets/emperor-and-tigers/lm.png`
+
+> An army camp by a river at dusk. Zhang Fei, on his knees and in tears, has drawn his sword to kill himself. Liu Bei has thrown his arms around him and is pulling the sword away. The blade is well clear of both of them. Guan Yu stands behind them, one hand half raised. No wound, no blood.
+
+### 11. Sun Ce Meets Taishi Ci
+`public/assets/emperor-and-tigers/st.png`
+
+> A bare hillside under storm clouds. Two young warriors have dragged each other off their horses and wrestle in torn war robes. Sun Ce holds a short halberd he has just pulled from Taishi Ci’s back. Taishi Ci holds up Sun Ce’s helmet as a shield. Both grin with effort. Two spears lie on the grass, and two loose horses run behind.
+
+### 14. Lu Bu Shoots the Halberd
+`public/assets/emperor-and-tigers/ha.png`
+
+Also fills the screen during the shot. Caption over it: The novel sings: “The bow opens like the autumn moon. The arrow falls like a shooting star.” It strikes the little blade.
+
+> Seen from behind and beside Lu Bu, who stands in front of a tent with his great bow bent into a full circle. Far off, at the camp gate, a single halberd stands upright in the ground, and the arrow is already flying toward the small crescent blade on its side. Liu Bei, palms pressed together, and Ji Ling, mouth open, watch from a low table with wine cups. Soldiers of two armies line both sides, silent.
+
+### 16. Dian Wei Holds the Gate
+`public/assets/emperor-and-tigers/wc.png`
+
+Also fills the screen while he fights. Caption over it: Spears come at him like reeds. He cuts down twenty men until the sword breaks. Then he grabs two soldiers, one in each hand, and swings them.
+
+> Night, a wooden camp gate, tents burning behind. Dian Wei, without armor, fills the gateway. He has lifted two struggling soldiers off the ground, one in each hand, as weapons. A broken sword lies at his feet. A half circle of spearmen shrinks back from him. No blood or wounds.

@@ -1,6 +1,7 @@
 import {plan} from './guanduPlan';
 import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
 import { caoCaoMoments, caoCaoRoutes } from './caoCaoScenes';
+import { emperorTigersMoments, emperorTigersRoutes } from './emperorTigersScenes';
 import { yellowTurbanMoments, yellowTurbanRoutes } from './yellowTurbanScenes';
 import { places, guanduRoutes, guanduSteps, baimaSiege, guanduAttack } from './guanduScenes';
 import type { ChapterData } from '../types/atlas';
@@ -9,8 +10,10 @@ import {
   POLY_CAO_CENTRAL_200,
   POLY_CAO_CENTRAL_200_POST,
   POLY_CAO_DONG_192,
+  POLY_CAO_YAN_195,
   POLY_COALITION_EAST_189,
   POLY_DONG_ZHUO_189,
+  POLY_GENERALS_GUANZHONG,
   POLY_GUANDU_CONTESTED,
   POLY_JIN_280,
   POLY_JING_LIU_BIAO,
@@ -23,6 +26,7 @@ import {
   POLY_WU_208,
   POLY_WU_JIANGDONG_200,
   POLY_WU_TRIPARTITE,
+  POLY_XU_LIU_BEI,
   POLY_XU_TAO_QIAN,
   POLY_TURBAN_DONG,
   POLY_TURBAN_GUANGYANG,
@@ -31,6 +35,7 @@ import {
   POLY_TURBAN_RUNAN,
   POLY_TURBAN_YINGCHUAN,
   POLY_YI_LIU_ZHANG,
+  POLY_YUAN_SHU_HUAINAN,
 } from './historicalTerritories';
 
 export const CHAPTERS: ChapterData[] = [
@@ -174,18 +179,76 @@ export const CHAPTERS: ChapterData[] = [
 
   // === CH. 04 ===
   {
-    id: 'ch03-warlords',
+    id: 'ch04-emperor-and-tigers',
     number: 4,
     eraId: 'warlords',
-    year: 196,
-    endYear: 199,
-    yearLabel: '196–199 CE',
-    title: { en: 'Rise of the Warlords', zh: '群雄割據' },
-    focusRegionLabel: 'Central Plains & Jiangdong',
-    primaryFactions: ['wei', 'wu', 'han'],
-    novelRef: 'Romance Ch. 14–21',
+    year: 195,
+    endYear: 197,
+    yearLabel: '195–197 CE',
+    title: { en: 'The Emperor and the Tigers', zh: '天子與群虎' },
+    focusRegionLabel: 'Luoyang, Xu Province & the Southeast',
+    primaryFactions: ['wei', 'shu', 'wu', 'han'],
+    novelRef: 'Romance Ch. 13–17',
     overview:
-      'Cao Cao brings Emperor Xian to Xuchang (196 CE), Sun Ce carves out Jiangdong, Lu Bu is defeated at Xiapi (198 CE), and Yuan Shao crushes Gongsun Zan to dominate the north.',
+      'The young emperor escapes his captors and crosses half the empire to a city in ruins, where Cao Cao is the first to take him in. Zhang Fei gets drunk and loses his brother a province. Sun Ce trades the imperial seal for an army and wins the southeast. Lu Bu stops a war with one arrow, and Dian Wei holds a gate alone. Then Yuan Shu puts on the emperor’s robes, and everyone turns on him.',
+    focusCenter: [115.2, 33.3],
+    focusZoom: 5.4,
+    focusBounds: [
+      [108.0, 29.6],
+      [121.2, 36.4],
+    ],
+    territories: [POLY_CAO_YAN_195, POLY_XU_LIU_BEI, POLY_YUAN_SHU_HUAINAN, POLY_GENERALS_GUANZHONG],
+    routes: emperorTigersRoutes,
+    diplomacy: [],
+    // Eighteen moments from docs/scenarios/ch04-emperor-and-tigers/dossier.json. Edit the story there.
+    moments: emperorTigersMoments,
+    comparisons: [
+      {
+        id: 'cmp-order-of-196',
+        title: 'Did Cao Cao Set Liu Bei and Lu Bu Against Each Other?',
+        evidence: 'disputed',
+        romanceAccount: 'With the emperor in his hands, Cao Cao sends forged orders that start a war between Liu Bei and Yuan Shu, and Lu Bu takes Xu while Liu Bei is away.',
+        historicalAccount: 'Yuan Shu attacked Liu Bei and bribed Lu Bu to strike from behind in the sixth month of 196. Cao Cao did not reach the emperor until the eighth.',
+        sourceCitation: 'Zizhi Tongjian (資治通鑑), Book 62',
+        chapterId: 'ch04-emperor-and-tigers',
+      },
+      {
+        id: 'cmp-taishi-ci-promise',
+        title: 'Taishi Ci’s Promise',
+        evidence: 'literary',
+        romanceAccount: 'Freed by Sun Ce, Taishi Ci promises to be back by noon the next day, and returns as the shadow of a pole reaches noon.',
+        historicalAccount: 'His biography has a promise of sixty days, on a later mission. Another old account tells of the noon promise, but the historian who quotes it thinks it is a mistake.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Wu, Biography of Taishi Ci, with commentary',
+        chapterId: 'ch04-emperor-and-tigers',
+      },
+      {
+        id: 'cmp-shouchun',
+        title: 'Was There a Siege of Shouchun?',
+        evidence: 'literary',
+        romanceAccount: 'Cao Cao, Liu Bei, Lu Bu and Sun Ce besiege Yuan Shu’s capital, and Cao Cao beheads his grain officer to calm the hungry army.',
+        historicalAccount: 'Yuan Shu fled across the Huai River as soon as Cao Cao came. The generals he left behind were beaten in the field, and no siege is recorded.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Wei, Annals of Emperor Wu',
+        chapterId: 'ch04-emperor-and-tigers',
+      },
+    ],
+    featuredLocationIds: ['luoyang', 'xuchang', 'xiapi', 'xiaopei'],
+    featuredCharacterIds: ['cao-cao', 'liu-bei', 'lu-bu', 'zhang-fei', 'guan-yu', 'zhou-yu', 'sun-quan', 'zhang-liao', 'xiahou-dun'],
+  },
+
+  // === CH. 05 ===
+  {
+    id: 'ch03-warlords',
+    number: 5,
+    eraId: 'warlords',
+    year: 198,
+    endYear: 199,
+    yearLabel: '198–199 CE',
+    title: { en: 'Rise of the Warlords', zh: '群雄割據' },
+    focusRegionLabel: 'Central Plains & the North',
+    primaryFactions: ['wei', 'han'],
+    novelRef: 'Romance Ch. 18–21',
+    overview:
+      'Cao Cao and Liu Bei defeat Lu Bu at Xiapi in 198, and Yuan Shao destroys Gongsun Zan in 199 to dominate the north.',
     focusCenter: [116.3, 33.4],
     focusZoom: 5.2,
     focusBounds: [
@@ -194,19 +257,6 @@ export const CHAPTERS: ChapterData[] = [
     ],
     territories: [POLY_NORTH_YUAN, POLY_CAO_CENTRAL_200, POLY_WU_JIANGDONG_200, POLY_JING_LIU_BIAO],
     routes: [
-      {
-        id: 'sun-ce-jiangdong',
-        label: { en: 'Sun Ce’s Jiangdong Sweep', zh: '孫策平江東' },
-        factionId: 'wu',
-        kind: 'march',
-        waypoints: [
-          [117.3, 32.6],
-          [118.78, 32.06],
-          [120.1, 30.9],
-        ],
-        curvature: 0.16,
-        summary: 'Sun Ce crosses the Yangtze to establish the Wu power base.',
-      },
       {
         id: 'cao-xiapi',
         label: { en: 'Siege of Xiapi (198 CE)', zh: '圍剿下邳' },
@@ -224,54 +274,8 @@ export const CHAPTERS: ChapterData[] = [
     diplomacy: [],
     moments: [
       {
-        id: 'wl-m1',
-        order: 1,
-        dateLabel: '196 CE',
-        year: 196,
-        title: { en: 'Emperor Xian Brought to Xuchang', zh: '挾天子以令諸侯' },
-        focusCenter: [114.01, 33.992],
-        focusZoom: 5.9,
-        evidence: 'documented',
-        summary: 'Cao Cao rescues the wandering emperor and moves the Han court to Xuchang, gaining immense political legitimacy.',
-        keyLocationIds: ['xuchang', 'luoyang'],
-        keyCharacterIds: ['cao-cao'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'wei',
-            headline: 'Legitimacy Secured in the Central Plains',
-            summary: 'Commanding the emperor’s name gave Cao Cao decisive moral and diplomatic leverage.',
-            details: 'Agricultural colonies (tuntian) around Xuchang soon fed the growing northern armies.',
-          },
-        ],
-      },
-      {
-        id: 'wl-m2-jiangdong',
-        order: 2,
-        dateLabel: '195–197 CE',
-        year: 197,
-        title: { en: 'Sun Ce Sweeps Jiangdong', zh: '孫策平定江東' },
-        focusCenter: [118.8, 31.6],
-        focusZoom: 6.0,
-        evidence: 'documented',
-        summary: 'Backed by Zhou Yu, the young Sun Ce crosses the Yangtze and subdues Jiangdong, laying the maritime foundation for Eastern Wu.',
-        keyLocationIds: ['jianye', 'hefei'],
-        keyCharacterIds: ['zhou-yu', 'sun-quan'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'wu',
-            headline: 'Rising Tiger of the Southeast',
-            summary: 'Swift campaigns across the lower Yangtze unite commanderies from Jianye to Wu.',
-            details: 'Upon Sun Ce’s early death in 200 CE, leadership passes to his younger brother Sun Quan.',
-          },
-        ],
-      },
-      {
         id: 'wl-m2',
-        order: 3,
+        order: 1,
         dateLabel: '198 CE',
         year: 198,
         title: { en: 'Fall of Lu Bu at Xiapi', zh: '白門樓殞落' },
@@ -294,7 +298,7 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'wl-m3-north',
-        order: 4,
+        order: 2,
         dateLabel: '199 CE',
         year: 199,
         title: { en: 'Yuan Shao Unifies the North', zh: '袁紹平河北' },
@@ -317,14 +321,14 @@ export const CHAPTERS: ChapterData[] = [
       },
     ],
     comparisons: [],
-    featuredLocationIds: ['xuchang', 'xiapi', 'jianye'],
-    featuredCharacterIds: ['cao-cao', 'lu-bu', 'zhang-liao', 'sun-quan'],
+    featuredLocationIds: ['xuchang', 'xiapi'],
+    featuredCharacterIds: ['cao-cao', 'lu-bu', 'zhang-liao', 'liu-bei', 'yuan-shao'],
   },
 
-  // === CH. 05 — FLAGSHIP VERTICAL SLICE: BATTLE OF GUANDU (200 CE) ===
+  // === CH. 06 — FLAGSHIP VERTICAL SLICE: BATTLE OF GUANDU (200 CE) ===
   {
     id: 'ch04-guandu',
-    number: 5,
+    number: 6,
     eraId: 'warlords',
     year: 200,
     endYear: 200,
@@ -890,10 +894,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-cao', 'yuan-shao', 'guan-yu', 'zhang-liao', 'xiahou-dun', 'liu-bei'],
   },
 
-  // === CH. 06 — RED CLIFFS (208 CE) ===
+  // === CH. 07 — RED CLIFFS (208 CE) ===
   {
     id: 'ch05-chibi',
-    number: 6,
+    number: 7,
     eraId: 'warlords',
     year: 208,
     endYear: 208,
@@ -1133,10 +1137,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhou-yu', 'zhuge-liang', 'lu-su', 'cao-cao', 'sun-quan'],
   },
 
-  // === CH. 07 ===
+  // === CH. 08 ===
   {
     id: 'ch06-yi-province',
-    number: 7,
+    number: 8,
     eraId: 'warlords',
     year: 214,
     endYear: 214,
@@ -1247,10 +1251,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['liu-bei', 'zhuge-liang', 'zhang-fei', 'zhao-yun'],
   },
 
-  // === CH. 08 ===
+  // === CH. 09 ===
   {
     id: 'ch07-hanzhong-jing',
-    number: 8,
+    number: 9,
     eraId: 'warlords',
     year: 219,
     endYear: 219,
@@ -1470,10 +1474,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['guan-yu', 'lu-meng', 'liu-bei', 'cao-cao'],
   },
 
-  // === CH. 09 ===
+  // === CH. 10 ===
   {
     id: 'ch08-three-emperors',
-    number: 9,
+    number: 10,
     eraId: 'three_kingdoms',
     year: 220,
     endYear: 223,
@@ -1613,10 +1617,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-pi', 'liu-bei', 'sun-quan', 'lu-xun', 'zhang-liao'],
   },
 
-  // === CH. 10 ===
+  // === CH. 11 ===
   {
     id: 'ch09-nanzhong',
-    number: 10,
+    number: 11,
     eraId: 'three_kingdoms',
     year: 225,
     endYear: 225,
@@ -1737,10 +1741,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhuge-liang'],
   },
 
-  // === CH. 11 ===
+  // === CH. 12 ===
   {
     id: 'ch10-northern-expeditions',
-    number: 11,
+    number: 12,
     eraId: 'three_kingdoms',
     year: 228,
     endYear: 234,
@@ -1914,10 +1918,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhuge-liang', 'sima-yi', 'jiang-wei'],
   },
 
-  // === CH. 12 ===
+  // === CH. 13 ===
   {
     id: 'ch11-gaoping',
-    number: 12,
+    number: 13,
     eraId: 'three_kingdoms',
     year: 249,
     endYear: 249,
@@ -2036,10 +2040,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['sima-yi'],
   },
 
-  // === CH. 13 ===
+  // === CH. 14 ===
   {
     id: 'ch12-fall-shu',
-    number: 13,
+    number: 14,
     eraId: 'reunification',
     year: 263,
     endYear: 263,
@@ -2164,10 +2168,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['deng-ai', 'zhong-hui', 'jiang-wei'],
   },
 
-  // === CH. 14 ===
+  // === CH. 15 ===
   {
     id: 'ch13-fall-wu',
-    number: 14,
+    number: 15,
     eraId: 'reunification',
     year: 280,
     endYear: 280,

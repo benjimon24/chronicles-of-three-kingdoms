@@ -30,6 +30,8 @@ Build one dossier per chapter at `docs/scenarios/<chapter-id>/dossier.json`. The
 
 Among the records, start with 三國志. Then use 後漢書 for the years before 220, and 資治通鑑 to put events in order. 資治通鑑 was compiled about 800 years later, so treat it as a careful secondary account. Pei Songzhi's commentary on 三國志 quotes many lost works of uneven quality: name the work quoted, such as 曹瞞傳, not just "the commentary".
 
+Search that commentary before writing "only in the novel" in a note. Many famous scenes also stand in one of the works it quotes, such as Taishi Ci's promise to be back by noon, which is in 吳歷. Search in simplified characters too, because some saved texts mix the two.
+
 A record's silence matters too. "The records don't name the killer" and "the records give no route" are findings: write them down, because the story and the map treat those gaps differently.
 
 ## Finding text

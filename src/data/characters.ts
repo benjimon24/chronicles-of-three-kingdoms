@@ -24,7 +24,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
     ],
     milestones: [
       { year: 184, dateLabel: '184 CE', summary: 'Suppresses Yellow Turbans at Yingchuan as Cavalry Commander.', evidence: 'documented', chapterId: 'ch01-yellow-turbans' },
-      { year: 196, dateLabel: '196 CE', summary: 'Welcomes Emperor Xian and relocates the imperial court to Xuchang.', evidence: 'documented', locationId: 'xuchang', chapterId: 'ch03-warlords' },
+      { year: 196, dateLabel: '196 CE', summary: 'Welcomes Emperor Xian and relocates the imperial court to Xuchang.', evidence: 'documented', locationId: 'xuchang', chapterId: 'ch04-emperor-and-tigers' },
       { year: 200, dateLabel: '200 CE', summary: 'Defeats Yuan Shao via the night raid on Wuchao at Guandu.', evidence: 'documented', locationId: 'wuchao', chapterId: 'ch04-guandu' },
       { year: 208, dateLabel: '208 CE', summary: 'Defeated by the Sun-Liu fire attack at Red Cliffs.', evidence: 'documented', locationId: 'chibi', chapterId: 'ch05-chibi' },
       { year: 220, dateLabel: '220 CE', summary: 'Dies at Luoyang; succeeded by his son Cao Pi.', evidence: 'documented', locationId: 'luoyang', chapterId: 'ch08-three-emperors' },

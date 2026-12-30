@@ -40,6 +40,11 @@ export const sectionPaintings:Record<string,Painting>={
   'cc-pb':{alt:'Cao Cao hides his face with his sleeve as Lu Bu reaches out his halberd in a burning street.',ready:false},
   'cc-tq':{alt:'Dying Tao Qian points to his heart while Liu Bei kneels beside his bed.',scenes:['cc-tq-1','cc-tq-2'],ready:false},
   'cc-xc':{alt:'Dian Wei and Xu Chu fight on exhausted horses at sunset.',ready:false},
+  // The Emperor and the Tigers
+  'et-lm':{alt:'Liu Bei holds Zhang Fei tightly and pulls the sword from his hand while Guan Yu looks on.',ready:false},
+  'et-st':{alt:'Sun Ce and Taishi Ci grapple on the ground, one holding a short halberd and the other a helmet.',ready:false},
+  'et-ha':{alt:'Lu Bu draws his bow at a halberd planted in a camp gate while Liu Bei and Ji Ling hold their breath.',scenes:['et-ha-7'],ready:false},
+  'et-wc':{alt:'Dian Wei blocks a burning camp gate alone, swinging a soldier in each hand.',scenes:['et-wc-5'],ready:false},
 };
 /** The few iconic scenes that a section’s picture does not show. The picture covers the map. Each fills the scene it is named after unless `scenes` says more. */
 export const scenePaintings:Record<string,Painting>={
@@ -57,7 +62,7 @@ export const scenePaintings:Record<string,Painting>={
   // Guandu
   'guandu-return-5':{alt:'Guan Yu and Liu Bei grip each other’s arms in tears outside a tent.',ready:false},
 };
-const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge'};
+const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers'};
 export const srcOf=(id:string)=>id.startsWith('guandu-')?'/assets/guandu/'+id+'.png':'/assets/'+folders[id.slice(0,2)]+'/'+id.slice(3)+'.png';
 /** Which picture belongs behind each scene, painted or not. */
 export const pictureOf=new Map([

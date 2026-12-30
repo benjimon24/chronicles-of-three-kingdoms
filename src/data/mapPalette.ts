@@ -14,6 +14,8 @@ export const banners = {
   // Lu Bu on his own, after Dong Zhuo.
   lu: { color: '#B8326E', borderColor: '#F79AC0' },
   tao: { color: '#7F7A25', borderColor: '#DAD37C' },
+  // Yuan Shu, south of the Huai River.
+  huai: { color: '#19A3B8', borderColor: '#9CEAF5' },
 };
 type Banner = keyof typeof banners;
 const ids: Record<string, Banner> = {

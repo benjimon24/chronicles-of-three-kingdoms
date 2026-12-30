@@ -1,5 +1,5 @@
 // Who acts in each shot. The first name leads; the second is the other party.
-export type Figure={name:string;role:string;zh:string;roleZh:string;side:'han'|'wei'|'shu'|'wu'|'court'|'dong'|'turban'|'lu'|'tao'|'lord'};
+export type Figure={name:string;role:string;zh:string;roleZh:string;side:'han'|'wei'|'shu'|'wu'|'court'|'dong'|'turban'|'lu'|'tao'|'huai'|'lord'};
 const figures:Record<string,Omit<Figure,'name'>>={
   "Emperor Xian":{role:"Han emperor",zh:"漢獻帝",roleZh:"漢天子",side:"court"},
   "Yuan Shao":{role:"Warlord of the north",zh:"袁紹",roleZh:"河北之主",side:"han"},

@@ -400,6 +400,7 @@ button[data-force-side] small { color:var(--side); }
 [data-side=turban]{--side:#ffcf58}
 [data-side=lu]{--side:#f79ac0}
 [data-side=tao]{--side:#dad37c}
+[data-side=huai]{--side:#9ceaf5}
 [data-side=lord]{--side:#e0a27e}
 
 

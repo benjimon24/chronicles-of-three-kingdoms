@@ -39,6 +39,7 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 - **Caption and map:** same people, same place, same moment, at the start and at the end.
 - **Movement:** watch the shots in order on the running map. Can you tell where each army came from? Does its line follow a road or valley? Does the camera move only when the story does, and is anything hidden behind the map key or a panel?
 - **Pictures:** does each one show an iconic moment fans know by name, with no second picture of the same moment, and does its prompt match the caption?
+- **Card and story:** the line under each portrait is true at this moment. After someone changes sides, dies or loses a city, look at every later card.
 - **Caption and source:** open the link. The passage must support this claim, not just the same battle.
 - **Quote and source:** compare it character by character. Check the speaker.
 - **Order:** nothing happens before its cause. No one acts on news they haven't received.

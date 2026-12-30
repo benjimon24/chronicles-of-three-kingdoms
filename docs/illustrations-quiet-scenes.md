@@ -28,8 +28,6 @@ Keep each of them the same in every picture, including the section pictures.
 | Li Ru | About forty, lean, thin beard, gray and black robe |
 | Yuan Shu | In his thirties, handsome, haughty, rich yellow robe |
 | Tao Qian | Past sixty, thin, white beard, brown official's robe |
-| Taishi Ci | In his late twenties, tall, long arms, fine beard, two bows |
-| Dian Wei | A giant with a wild beard and two iron halberds |
 | Xu Chu | A giant, broader and heavier, plain round face, sword |
 
 Zhang Liao, Xun Yu and Guo Jia are on the portrait sheet.
@@ -85,7 +83,7 @@ Section 15. Caption over it: Dong Zhuo catches them. He snatches up Lu Bu’s ow
 
 > A garden by day. Dong Zhuo, purple robes flying, has just hurled a long halberd. It hangs in the air at the center of the picture. Lu Bu, running over a small bridge, twists around with one arm up to knock it aside. In the pavilion behind, Diaochan covers her mouth with her sleeve. Lotus leaves, scattered petals.
 
-## Guandu, chapter 5
+## Guandu, chapter 6
 
 ### Guan Yu comes back to Liu Bei
 `public/assets/guandu/guandu-return-5.png`

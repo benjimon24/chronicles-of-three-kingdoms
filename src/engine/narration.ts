@@ -3,6 +3,10 @@ import {translated} from '../data/reader';
 
 // English voices misread pinyin. Spell names by sound so each person is always said the same way.
 const spoken:[RegExp,string][]=[
+  ['Yang Feng','Yahng Fung'],['Xu Huang','Shoo Hwahng'],['Xu Chu','Shoo Choo'],['Dong Cheng','Dong Chung'],['Li Yue','Lee Yweh'],['Han Xian','Hahn Shyen'],['Zhang Ji','Jahng Jee'],['Dong Zhao','Dong Jow'],['Man Chong','Mahn Chong'],
+  ['Yuan Shu','Ywen Shoo'],['Ji Ling','Jee Ling'],['Cao Bao','Tsao Bao'],['Chen Gui','Chun Gway'],['Chen Deng','Chun Dung'],['Qiao Rui','Chyow Ray'],['Wang Hou','Wahng Ho'],['Cao Ang','Tsao Ahng'],['Dian Wei','Dyen Way'],['Zhang Xiu','Jahng Shyo'],['Lady Zou','Lady Dzo'],
+  ['Sun Ce','Swun Tsuh'],['Zhou Yu','Joe Yoo'],['Zhou Tai','Joe Tie'],['Sun Quan','Swun Chwen'],['Liu Yao','Lyo Yow'],['Taishi Ci','Tie-shih Tsuh'],['Yan Baihu','Yen Bye-hoo'],['Wang Lang','Wahng Lahng'],['Hua Tuo','Hwah Twor'],['Xiang Yu','Shyahng Yoo'],['Fan Kuai','Fahn Kwye'],
+  ['Qu’a','Choo-ah'],['Shouchun','Show-chun'],['Kuaiji','Kwye-jee'],['Xiapi','Shyah-pee'],['Xiaopei','Shyow-pay'],['Xuyi','Shoo-ee'],['Niuzhu','Nyo-joo'],['Moling','Mor-ling'],['Xuancheng','Shwen-chung'],
   ['Dong Zhuo','Dong Jwor'],['Lu Bu','Loo Boo'],['He Jin','Huh Jin'],['Zheng Tai','Jung Tie'],['Zhang Rang','Jahng Rahng'],
   ['Liu Bian','Lyo Byen'],['Liu Xie','Lyo Shyeh'],['Ding Yuan','Ding Ywen'],['Li Su','Lee Soo'],['Li Ru','Lee Roo'],
   ['Wang Yun','Wahng Yoon'],['Wang Kuang','Wahng Kwahng'],['Chen Gong','Chun Gong'],['Lü Boshe','Lyoo Bor-shuh'],['Lü Gong','Lyoo Gong'],['Lü','Lyoo'],

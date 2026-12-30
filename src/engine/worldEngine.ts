@@ -376,7 +376,7 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
 /** An advancing army needs its own marker until it reaches the engagement. */
 export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   const clashes = world.moment.clashes;
-  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch03-cao-cao-revenge','ch04-guandu'].includes(world.chapter.id)) return clashes;
+  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch03-cao-cao-revenge','ch04-emperor-and-tigers','ch04-guandu'].includes(world.chapter.id)) return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

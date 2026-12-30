@@ -8,74 +8,12 @@ import type { ArmyUnit } from '../types/atlas';
  */
 export const ARMY_DISPOSITIONS_BY_MOMENT: Record<string, ArmyUnit[]> = {
   // ============================================================================
-  // CHAPTERS 01 AND 02 (184–192 CE): see yellowTurbanScenes.ts and dongZhuoScenes.ts
+  // CHAPTERS 01 TO 04 (184–197 CE): each is told in its own …Scenes.ts file
   // ============================================================================
 
   // ============================================================================
-  // CHAPTER 03 — RISE OF THE WARLORDS (194–199 CE)
+  // CHAPTER 05 — RISE OF THE WARLORDS (198–199 CE)
   // ============================================================================
-  'wl-m1': [
-    {
-      id: 'wl1-cao-cao',
-      name: { en: 'Xuchang Imperial Court', zh: '曹操迎駕許昌' },
-      factionId: 'wei',
-      kind: 'infantry',
-      commanderId: 'cao-cao',
-      commanderLabel: { en: 'Cao Cao', zh: '曹操' },
-      strengthLabel: 'c. 30,000',
-      status: 'holding',
-      position: [114.01, 33.992],
-      labelOffset: [-52, 18],
-      summary: 'Escorts Emperor Xian east to Xuchang, securing imperial legitimacy and agricultural colonies.',
-      evidence: 'documented',
-    },
-    {
-      id: 'wl1-yuan-shao',
-      name: { en: 'Northern Provinces Army', zh: '袁紹河北軍' },
-      factionId: 'han',
-      kind: 'infantry',
-      commanderId: 'yuan-shao',
-      commanderLabel: { en: 'Yuan Shao', zh: '袁紹' },
-      strengthLabel: 'c. 80,000+',
-      status: 'stationed',
-      position: [114.43, 36.32],
-      labelOffset: [-54, -14],
-      summary: 'Consolidates Hebei north of the Yellow River while watching Cao Cao’s rise.',
-      evidence: 'documented',
-    },
-  ],
-  'wl-m2-jiangdong': [
-    {
-      id: 'wl2j-sun-ce',
-      name: { en: 'Sun Ce & Zhou Yu Vanguard', zh: '孫策 / 周瑜渡江' },
-      factionId: 'wu',
-      kind: 'cavalry',
-      commanderId: 'zhou-yu',
-      commanderLabel: { en: 'Sun Ce & Zhou Yu', zh: '孫策 / 周瑜' },
-      strengthLabel: 'c. 20,000',
-      status: 'raiding',
-      position: [118.78, 32.06],
-      routeId: 'sun-ce-jiangdong',
-      routeProgress: 0.72,
-      labelOffset: [58, -14],
-      summary: 'Sweeps across the lower Yangtze to unite Jiangdong and forge Wu’s homeland.',
-      evidence: 'documented',
-    },
-    {
-      id: 'wl2j-sun-quan',
-      name: { en: 'Jiangdong Commandery Base', zh: '孫權鎮守' },
-      factionId: 'wu',
-      kind: 'garrison',
-      commanderId: 'sun-quan',
-      commanderLabel: { en: 'Sun Quan', zh: '孫權' },
-      strengthLabel: 'Garrison',
-      status: 'stationed',
-      position: [119.55, 31.22],
-      labelOffset: [46, 18],
-      summary: 'Young Sun Quan administers local prefectures before inheriting his brother’s realm in 200 CE.',
-      evidence: 'documented',
-    },
-  ],
   'wl-m2': [
     {
       id: 'wl2-cao-cao',
