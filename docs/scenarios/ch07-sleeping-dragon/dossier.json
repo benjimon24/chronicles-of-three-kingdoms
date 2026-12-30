@@ -20998,10 +20998,10 @@
             "zh": "曹操進駐江陵"
           },
           "caption": {
-            "en": "Cao Cao takes Jiangling and its grain without a fight. He counts his men: 830,000. Call it a million, he says. Then he writes to Sun Quan, lord of the lands down the river. Come and hunt with me at Jiangxia.",
-            "zh": "曹操兵不血刃，進駐江陵，得到了荊州的全部錢糧。他清點水陸兵馬，共八十三萬，號稱百萬，沿江連營三百里。隨後送信給江東孫權：請將軍來江夏，與我一同打獵。"
+            "en": "Cao Cao takes Jiangling and its grain without a fight. He counts his men: 830,000. Then he looks down the river, to the southeast. Only its young lord, Sun Quan, is left.",
+            "zh": "曹操兵不血刃，進駐江陵，得到了荊州的全部錢糧。他清點水陸兵馬，共八十三萬，沿江連營三百里。放眼江東，只剩下一個年輕的孫權。"
           },
-          "seconds": 14.5,
+          "seconds": 12.0,
           "eventIds": [
             "jiangling-taken"
           ],

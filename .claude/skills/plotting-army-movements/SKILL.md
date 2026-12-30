@@ -52,6 +52,7 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 **Camera**
 - The camera fits everything in the shot, and neighboring shots in one area share a view. Every change of view should mean the story has gone somewhere.
 - Add points to `map.frame` to hold one view through a campaign, or to show how two places relate. Keep the upper left clear for the map key, and the right side clear in introductions.
+- When several flags stand within a few kilometers, the app pushes them apart, and the push grows with the width of the frame. Keep the frame tight, give people a little space north to south, and look at the result on screen: nobody may end up across the river or on the enemy's side.
 - Avoid wide, close, wide in three shots running unless the story really jumps.
 
 **Status**

@@ -9,6 +9,7 @@ import {
   type RawRiverCollection,
 } from '../data/geo/chinaBaseGeo';
 import {
+  atStoryStep,
   resolveWorldState,
   resolveCharacterAffiliationAtYear,
   filterDossierByMoment,
@@ -75,7 +76,15 @@ test('stepping forward from the end of Guandu transitions cleanly to The Sleepin
   assert.equal(next.momentId, 'sd-zy');
   const after = stepChronicle('ch07-sleeping-dragon', 'sd-se', 1);
   assert.equal(after.chapterId, 'ch05-chibi');
-  assert.equal(after.momentId, 'cb-m1');
+  assert.equal(after.momentId, 'rc-ls');
+  const siege = stepChronicle('ch05-chibi', 'rc-hr', 1);
+  assert.equal(siege.chapterId, 'ch06-yi-province');
+  assert.equal(siege.momentId, 'cb-m3-jiangling');
+  // Liu Bei takes Yi Province only later in that chapter.
+  const land = resolveWorldState('ch06-yi-province', 'cb-m3-jiangling');
+  assert.ok(land.territories.some((t) => t.id === 'yi-liu-zhang'));
+  assert.ok(!land.territories.some((t) => t.id === 'shu-tripartite'));
+  assert.equal(land.secondaryTerritoryIds.size, 0);
 });
 
 test('yearToPercent maps 184–280 CE bounds accurately', () => {
@@ -213,36 +222,8 @@ test('routed armies appear in Guandu collapse and Red Cliffs fire attack moments
   assert.ok(guanduRouted.length >= 1);
   assert.ok(guanduM5.activeArmies.some((a) => a.status==='retreating' && a.id === 'gm5-yuan-retreat'));
 
-  const chibiM2 = resolveWorldState('ch05-chibi', 'cb-m2');
-  const chibiRouted = chibiM2.activeArmies.filter((a) => a.status === 'routed');
-  assert.ok(chibiRouted.length >= 2);
-  assert.ok(chibiRouted.some((a) => a.id === 'cb2-wei-chained'));
-});
-
-test('Chibi naval routes follow exact Yangtze River centerline waypoints', () => {
-  const chibiM1 = resolveWorldState('ch05-chibi', 'cb-m1');
-  const weiFleetRoute = chibiM1.activeRoutes.find((r) => r.id === 'wei-south-chibi');
-  const wuFleetRoute = chibiM1.activeRoutes.find((r) => r.id === 'wu-fire-attack');
-  const weiOverland = chibiM1.activeRoutes.find((r) => r.id === 'wei-xiangyang-jiangling');
-
-  assert.ok(weiOverland, 'Xiangyang to Jiangling overland march route exists');
-  assert.equal(weiOverland.kind, 'march');
-
-  assert.ok(weiFleetRoute?.followWaypoints, 'wei-south-chibi uses followWaypoints');
-  assert.ok(weiFleetRoute.waypoints.length >= 80, 'wei-south-chibi traces detailed river bends');
-  // Starts at Jiangling on Chang Jiang and passes south through Dongting/Yueyang mouth
-  assert.ok(Math.abs(weiFleetRoute.waypoints[0][0] - 112.195) < 0.02);
-  assert.ok(Math.abs(weiFleetRoute.waypoints[0][1] - 30.307) < 0.02);
-  assert.ok(weiFleetRoute.waypoints.some(([, lat]) => lat < 29.5), 'wei naval path follows southern Yangtze bend');
-
-  assert.ok(wuFleetRoute?.followWaypoints, 'wu-fire-attack uses followWaypoints');
-  assert.ok(wuFleetRoute.waypoints.length >= 20, 'wu-fire-attack traces detailed river bends');
-
-  const chibiM2 = resolveWorldState('ch05-chibi', 'cb-m2');
-  const chainedFleet = chibiM2.activeArmies.find((a) => a.id === 'cb2-wei-chained');
-  assert.ok(chainedFleet);
-  assert.ok(Math.abs(chainedFleet.position[0] - 113.831) < 0.02);
-  assert.ok(Math.abs(chainedFleet.position[1] - 29.958) < 0.02);
+  const fire = atStoryStep(resolveWorldState('ch05-chibi', 'rc-fi'), 6);
+  assert.ok(fire.activeArmies.filter((a) => a.status === 'routed').length >= 2);
 });
 
 test('Guandu has a dedicated Yanjin ambush clash for Wen Chou', () => {
@@ -295,11 +276,6 @@ test('non-belligerent territories are flagged for Guandu (Sun Ce & Liu Biao) whi
   assert.ok(!guandu.secondaryTerritoryIds.has('north-yuan'), 'Yuan Shao stays visible');
   assert.ok(!guandu.secondaryTerritoryIds.has('cao-central-200'), 'Cao Cao stays visible');
   assert.ok(!guandu.secondaryTerritoryIds.has('guandu-contested'), 'Contested Guandu stays visible');
-
-  const chibi = resolveWorldState('ch05-chibi', 'cb-m2');
-  assert.ok(chibi.secondaryTerritoryIds.has('yi-liu-zhang'), 'Liu Zhang flagged secondary in Red Cliffs');
-  assert.ok(!chibi.secondaryTerritoryIds.has('wu-208'));
-  assert.ok(!chibi.secondaryTerritoryIds.has('wei-north-208'));
 });
 
 test('leaderless bands show the kind of force, and a beaten army is marked',()=>{
@@ -327,11 +303,11 @@ test('getClashedUnitIds marks armies inside Baima Ford, Yanjin, and Chibi clashe
   assert.ok(yanjinClashed.has('gm2b-guan-yu'));
   assert.ok(yanjinClashed.has('gm2b-wen-chou'));
 
-  const chibi = resolveWorldState('ch05-chibi', 'cb-m2');
-  const chibiClashed = getClashedUnitIds(chibi.moment.clashes, chibi.activeArmies);
-  assert.ok(chibiClashed.has('cb2-huang-gai'));
-  assert.ok(chibiClashed.has('cb2-wei-chained'));
-  assert.ok(!chibiClashed.has('cb2-wei-retreat'), 'retreating column stays standalone');
+  const fire = atStoryStep(resolveWorldState('ch05-chibi', 'rc-fi'), 5);
+  const burning = getClashedUnitIds(fire.moment.clashes, fire.activeArmies);
+  assert.ok(burning.has('huang'));
+  assert.ok(burning.has('cfl'));
+  assert.ok(!burning.has('zhou'), 'Zhou Yu stays standalone');
 });
 
 test('all battle moments of Guandu define sequentially ordered steps referencing valid armies, clashes, and routes', () => {

@@ -345,8 +345,8 @@ export const MAP_LOCATIONS: MapLocation[] = [
   },
   {
     id: 'chibi',
-    name: { en: 'Red Cliffs (Chibi)', zh: '赤壁' },
-    coordinates: [113.84, 29.87],
+    name: { en: 'Red Cliffs', zh: '赤壁' },
+    coordinates: [113.62, 29.87],
     category: 'camp',
     tier: 'regional',
     province: { en: 'Jing', zh: '荊州' },

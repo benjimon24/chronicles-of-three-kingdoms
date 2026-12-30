@@ -27,7 +27,7 @@ test('each moment belongs to one film',()=>{
   assert.equal(filmOf('ch02-dong-zhuo'),film);
   assert.equal(filmWithMoment('dz-ww'),film);
   assert.equal(filmWithMoment('guandu-m2'),guanduFilm);
-  assert.equal(filmOf('ch05-chibi'),undefined);
+  assert.equal(filmOf('ch06-yi-province'),undefined);
 });
 
 test('every scene draws its own armies, routes and duels',()=>{
