@@ -6,7 +6,8 @@ import {useChinese} from '../data/reader';
 import { clashResult, orderLabel, routeMarks } from '../engine/battlefield';
 import { cameraFrame, travel } from '../engine/film';
 import { filmOf } from '../engine/films';
-import { shots } from '../engine/guanduFilm';
+import { shotAt } from '../engine/guanduFilm';
+import { beatOf } from '../data/guanduPlan';
 import { FilmCaption, Introduction, StoryStack } from './FilmCaption';
 import { movementProgress } from '../data/guanduScenes';
 import { siteZoom } from './iconStandards';
@@ -180,6 +181,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
       historicalYellowRiver: { type: 'geojson', data: smoothedHanYellowRiver },
       historicalCanals: { type: 'geojson', data: smoothedCanals },
       lakes: { type: 'geojson', data: '/geo/east_asia_lakes.geojson' },
+      flood: { type: 'geojson', tolerance: 0.08, data: { type: 'FeatureCollection', features: [] } },
       terrainDem: {
         type: 'raster-dem',
         tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -516,6 +518,19 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
           'line-dasharray': [1.6, 2.4],
           'line-opacity': 0.58,
         },
+      },
+      {
+        id: 'flood-fill',
+        type: 'fill',
+        source: 'flood',
+        paint: { 'fill-color': '#2F6F7C', 'fill-opacity': 0.88 },
+      },
+      {
+        id: 'flood-edge',
+        type: 'line',
+        source: 'flood',
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': '#A9E0E2', 'line-width': 1.6, 'line-opacity': 0.8 },
       },
       // High-res Natural Earth 50m Lakes
       {
@@ -1138,7 +1153,7 @@ export function ThreeKingdomsMap({
   const [tracing, setTrace] = useState<{shot: typeof shot; ratio: number}>({shot: undefined, ratio: 1});
   const trace = tracing.shot === shot ? tracing.ratio : .025;
   useEffect(() => {
-    const landChanges = world.territories.some((t) => t.change);
+    const landChanges = !!world.flood?.change || world.territories.some((t) => t.change);
     const someoneFalls = world.activeArmies.some((a) => a.falls);
     if (!shot || !(shot.step.routeId || shot.step.clashId || landChanges || someoneFalls) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTrace({shot, ratio: 1});
@@ -1154,7 +1169,7 @@ export function ThreeKingdomsMap({
     if (!playing) window.clearInterval(timer);
     tick();
     return () => window.clearInterval(timer);
-  }, [shot, playing, speed, playback.revision, world.territories, world.activeArmies]);
+  }, [shot, playing, speed, playback.revision, world.territories, world.flood, world.activeArmies]);
 
   // Fly camera when chapter/moment/full-china target changes
   useEffect(() => {
@@ -1235,6 +1250,12 @@ export function ThreeKingdomsMap({
       territorySrc.setData({ type: 'FeatureCollection', features } as unknown as GeoJSONSourceInput);
     }
 
+    const water = world.flood && outlineAt(world.flood.coordinates, world.flood.change, cinematic ? trace : routeProgress);
+    (map.getSource('flood') as maplibregl.GeoJSONSource | undefined)?.setData({
+      type: 'FeatureCollection',
+      features: water ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: water } }] : [],
+    } as unknown as GeoJSONSourceInput);
+
     const routesSrc = map.getSource('routes') as maplibregl.GeoJSONSource | undefined;
     const arrowsSrc = map.getSource('routeArrows') as maplibregl.GeoJSONSource | undefined;
     if (routesSrc && arrowsSrc) {
@@ -1272,7 +1293,7 @@ export function ThreeKingdomsMap({
         });
 
         const tip = getRouteTipArrow(partial);
-        const marks = world.chapter.id === 'ch04-guandu' && isHighlighted
+        const marks = beatOf(world.moment.id) >= 0 && isHighlighted
           ? routeMarks(partial, p=>map.project(p), route.kind === 'retreat')
           : [];
         if (tip) marks.push(tip);
@@ -1350,7 +1371,8 @@ export function ThreeKingdomsMap({
     layers,
   ]);
 
-  const beat = world.chapter.id === 'ch04-guandu' ? (world.moment.order - 1) * 5 + (activeStepOrder ?? 1) - 1 : -1;
+  /** The number of this battle scene at Guandu, or -1 anywhere else. */
+  const beat = beatOf(world.moment.id, activeStepOrder ?? 1);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
@@ -1490,7 +1512,7 @@ export function ThreeKingdomsMap({
 
     if (named?.has('yellow-river') || everyName && beat >= 0) {
       // Write the river's name along the stretch nearest the middle of the shot.
-      const { center } = shots[beat];
+      const { center } = shotAt(beat)!;
       const course = YELLOW_RIVER_HAN_COURSE_GEOJSON.features.flatMap(f => {
         const line = f.geometry.coordinates as [number, number][];
         return line.slice(1).map((b, i) => ({ a: line[i], b, mid: [(line[i][0] + b[0]) / 2, (line[i][1] + b[1]) / 2] as [number, number] }));
@@ -1523,7 +1545,7 @@ export function ThreeKingdomsMap({
     }
 
     // 2b. Restrained tactical geography labels for Guandu (200 CE river course, canal & rival banks)
-    if ((layers.terrainAndRivers || layers.territories) && world.chapter.id === 'ch04-guandu' && world.moment.order>=4 && zoomLevel >= 6.0) {
+    if ((layers.terrainAndRivers || layers.territories) && beat >= 0 && zoomLevel >= 6.0) {
       const guanduGeoLabels: {
         coord: [number, number];
         html: string;
@@ -1747,7 +1769,7 @@ export function ThreeKingdomsMap({
         setHovered(null);
         const row = ev.target instanceof Element ? ev.target.closest<HTMLElement>('[data-member]') : null;
         const id = row?.dataset.member ?? army.id;
-        if (world.chapter.id === 'ch04-guandu') onForcesRef.current(army.id==='court'?'court':army.factionId==='shu'?'shu':army.factionId==='han'?'han':'wei', id);
+        if (beatOf(world.moment.id) >= 0) onForcesRef.current(army.id==='court'?'court':army.factionId==='shu'?'shu':army.factionId==='han'?'han':'wei', id);
         else onSelectArmyRef.current(id);
       });
 
@@ -1906,7 +1928,7 @@ export function ThreeKingdomsMap({
         unitBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
           setHovered(null);
-          if (world.chapter.id === 'ch04-guandu') onForcesRef.current(unit.id==='court'?'court':unit.factionId==='shu'?'shu':unit.factionId==='han'?'han':'wei',unit.id);
+          if (beatOf(world.moment.id) >= 0) onForcesRef.current(unit.id==='court'?'court':unit.factionId==='shu'?'shu':unit.factionId==='han'?'han':'wei',unit.id);
           else onSelectArmyRef.current(unit.id);
         });
       };
@@ -1919,7 +1941,7 @@ export function ThreeKingdomsMap({
         centerBtn.addEventListener('click', ev => {
           ev.stopPropagation();
           setHovered(null);
-          if (world.chapter.id === 'ch04-guandu') onForcesRef.current('both');
+          if (beatOf(world.moment.id) >= 0) onForcesRef.current('both');
           else onSelectArmyRef.current(clash.attackerId ?? null);
         });
         centerBtn.addEventListener('mouseenter', (ev) => {
@@ -1975,7 +1997,7 @@ export function ThreeKingdomsMap({
     );
     const coords = parentClash
       ? parentClash.position
-      : entry && world.chapter.id !== 'ch04-guandu'
+      : entry && beatOf(world.moment.id) < 0
       ? ([entry.marker.getLngLat().lng, entry.marker.getLngLat().lat] as [number, number])
       : army.position;
 
@@ -2182,7 +2204,7 @@ export function ThreeKingdomsMap({
       {/* MapLibre WebGL Surface */}
       <div ref={containerRef} className="w-full h-full atlas-surface isolate" />
 
-      {mapReady && mapRef.current && world.chapter.id==='ch04-guandu' && world.moment.order>=4 &&
+      {mapReady && mapRef.current && beat>=0 &&
         <CampaignMap map={mapRef.current} beat={beat}
           terrain={layers.terrainAndRivers} routes={layers.campaignRoutes} control={layers.territories} film={cinematic}/>}
       {shot && <FilmPlate playback={playback} />}

@@ -217,6 +217,66 @@ export const POLY_SUN_KUAIJI: TerritoryZone = {
   coordinates: closed(lowerYangtze, wuCoast, [[121.2,30.25],[121.9,29.95],[121.8,29.2],[121.4,28.5],[120.6,28],[119.6,28.3],[119,28.9],[118.6,29.5]], danyangSouth),
 };
 
+// 198–200. Zhang Xiu's Nanyang sits between Cao Cao and Liu Biao, and Gongsun Zan holds only the ground around Yijing.
+const nanyangSouth: Border = [[111.3,32.6],[111.7,32.42],[112.3,32.36],[112.9,32.35],[113.72,32.42]];
+export const POLY_NANYANG_ZHANG_XIU: TerritoryZone = {
+  id: 'zhang-xiu-nanyang', name: { en: 'Zhang Xiu’s Lands', zh: '張繡南陽' }, factionId: 'han', subFaction: { en: 'Zhang Xiu', zh: '張繡' }, certainty: 'defined',
+  note: 'Zhang Xiu holds Rang and the country around it, as Liu Biao’s ally. The outline is approximate.',
+  coordinates: closed(nanyangSouth, [[113.45,32.85],[113.1,33.2],[112.6,33.45],[111.7,33.4],[111.3,33.05]]),
+};
+export const POLY_NANYANG_CAO: TerritoryZone = {
+  ...POLY_NANYANG_ZHANG_XIU, id: 'cao-nanyang', name: { en: 'Nanyang under Cao Cao', zh: '曹操南陽' }, factionId: 'wei', subFaction: { en: 'Cao Cao', zh: '曹操' },
+  note: 'Zhang Xiu surrenders to Cao Cao in the eleventh month of 199. The outline is approximate.',
+};
+export const POLY_JING_198: TerritoryZone = {
+  id: 'jing-liu-biao', name: { en: 'Jing Province (Liu Biao)', zh: '劉表荊州' }, factionId: 'han', subFaction: { en: 'Liu Biao', zh: '劉表' }, certainty: 'defined',
+  note: 'Liu Biao governs Jing Province from Xiangyang. Zhang Xiu guards its northern edge. The outline is approximate.',
+  coordinates: closed([[110.05,32.75],[110.7,32.7]], nanyangSouth, [[115.2,31.8],[115.65,29.85],[115.1,28.1],[115.25,26.2],[114.4,24.9],[111.4,24.9],[109.1,25.4],[108.95,27.6],[109.45,29.05],[110.1,30.15],[110.35,31.02],[110.15,31.8]]),
+};
+export const POLY_XU_CAO: TerritoryZone = {
+  ...POLY_XU_TAO_QIAN, id: 'cao-xu', name: { en: 'Xu Province under Cao Cao', zh: '曹操據徐州' }, factionId: 'wei', subFaction: { en: 'Cao Cao', zh: '曹操' },
+  note: 'Cao Cao takes Xu from Lu Bu when Xiapi falls. The outline is approximate.',
+};
+// The west of Xu, with Pengcheng and Xiaopei, changes hands before Xiapi does. Both parts meet on one line between the two cities.
+const MID_XU=117.42;
+const midXu: Border = [[117.48,35.12],[117.4,34.9],[117.52,34.6],[117.4,34.3],[117.46,34],[117.36,33.7]];
+function partOfXu(west:boolean):[number,number][][] {
+  const ring=POLY_XU_TAO_QIAN.coordinates[0] as Border;
+  const inside=(p:[number,number])=>west?p[0]<=MID_XU:p[0]>=MID_XU;
+  return closed(ring.slice(0,-1).flatMap((a,i):Border=>{
+    const b=ring[i+1], leaving=inside(a)&&!inside(b);
+    if(inside(a)===inside(b))return inside(a)?[a]:[];
+    const at:[number,number]=[MID_XU,a[1]+(b[1]-a[1])*(MID_XU-a[0])/(b[0]-a[0])];
+    // Where the outline leaves this part, follow the inner line to where it comes back.
+    const inner=at[1]>34.5?midXu:[...midXu].reverse();
+    return leaving?[a,at,...inner]:[at];
+  }));
+}
+export const POLY_XU_WEST_CAO: TerritoryZone = {
+  ...POLY_XU_CAO, id: 'cao-xu-west', name: { en: 'Western Xu under Cao Cao', zh: '曹操據徐州西部' }, coordinates: partOfXu(true),
+  note: 'Cao Cao holds Xiaopei and Pengcheng, and Xiapi still stands against him. The dividing line is approximate.',
+};
+export const POLY_XU_EAST_LU_BU: TerritoryZone = { ...POLY_XU_LU_BU, coordinates: partOfXu(false) };
+export const POLY_XU_EAST_LIU_BEI: TerritoryZone = { ...POLY_XU_LIU_BEI, coordinates: partOfXu(false) };
+// The Yuans meet Cao Cao along the Yellow River, so the two outlines share its bank.
+const yijingSouth: Border = [[115.55,38.93],[115.95,38.8],[116.5,38.85]];
+const northYuanCoast: Border = [[117.9,38.6],[118.9,38.1],[119.1,37.4],[120.2,37.75],[120.9,37.75],[122.5,37.3],[122.4,36.85],[120.8,36.4],[119.6,36]];
+const northYuanSouth: Border = [[118.9,36.15],[118.3,36.1],...[...yanEast].reverse(),[116.55,36.7],[116.12,36.58],[115.65,36.22],...[...yanRiver].reverse(),...[...yanWestBank].reverse(),[113.75,35.08],[113.1,35],[112.3,35.2],[111.6,35.4],[111.3,36.3]];
+const northYuan = { factionId: 'han', id: 'north-yuan', subFaction: { en: 'Yuan Shao', zh: '袁紹' }, certainty: 'defined' } as const;
+export const POLY_YUAN_198: TerritoryZone = {
+  ...northYuan, name: { en: 'Yuan Shao’s Lands', zh: '袁紹河北' }, note: 'Yuan Shao holds the country north of the Yellow River, except Yijing and the far north. The outline is approximate.',
+  coordinates: closed([[111.6,38],[113.2,38.4],[114.8,38.7]], yijingSouth, northYuanCoast, northYuanSouth),
+};
+export const POLY_GONGSUN_YIJING: TerritoryZone = {
+  id: 'gongsun-yijing', name: { en: 'Gongsun Zan’s Lands', zh: '公孫瓚易京' }, factionId: 'han', subFaction: { en: 'Gongsun Zan', zh: '公孫瓚' }, certainty: 'defined',
+  note: 'Gongsun Zan’s last ground, around his fortress at Yijing. The outline is approximate.',
+  coordinates: closed(yijingSouth, [[116.6,39.15],[116.3,39.4],[115.8,39.35],[115.5,39.15]]),
+};
+export const POLY_YUAN_199: TerritoryZone = {
+  ...northYuan, name: { en: 'Yuan Shao’s Four Provinces', zh: '袁紹四州' }, note: 'With Gongsun Zan dead in 199, Yuan Shao rules four provinces north of the Yellow River. The outline is approximate.',
+  coordinates: closed([[111.6,38],[112.6,39.6],[114.6,40.4],[117,40.7],[119.6,40.2],[118.6,39.2],[117.7,39]], northYuanCoast, northYuanSouth),
+};
+
 export const POLY_NORTH_YUAN: TerritoryZone = {
   id: 'north-yuan',
   name: { en: 'Yuan Shao’s Four Provinces', zh: '袁紹四州' },

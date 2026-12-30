@@ -8,88 +8,8 @@ import type { ArmyUnit } from '../types/atlas';
  */
 export const ARMY_DISPOSITIONS_BY_MOMENT: Record<string, ArmyUnit[]> = {
   // ============================================================================
-  // CHAPTERS 01 TO 04 (184–197 CE): each is told in its own …Scenes.ts file
+  // CHAPTERS 01 TO 05 (184–200 CE): each is told in its own …Scenes.ts file
   // ============================================================================
-
-  // ============================================================================
-  // CHAPTER 05 — RISE OF THE WARLORDS (198–199 CE)
-  // ============================================================================
-  'wl-m2': [
-    {
-      id: 'wl2-cao-cao',
-      name: { en: 'Cao Cao Siege Host', zh: '曹軍圍下邳' },
-      factionId: 'wei',
-      kind: 'infantry',
-      commanderId: 'cao-cao',
-      commanderLabel: { en: 'Cao Cao & Liu Bei', zh: '曹操 / 劉備' },
-      strengthLabel: 'c. 30,000',
-      status: 'besieging',
-      position: [117.0, 34.25],
-      routeId: 'cao-xiapi',
-      routeProgress: 0.85,
-      labelOffset: [-56, -18],
-      summary: 'Redirects river waters to drown Xiapi’s outer walls, forcing Lu Bu’s lieutenants to turn on him.',
-      evidence: 'documented',
-    },
-    {
-      id: 'wl2-lu-bu',
-      name: { en: 'Lu Bu Garrison (Xiapi)', zh: '呂布守軍' },
-      factionId: 'han',
-      kind: 'garrison',
-      commanderId: 'lu-bu',
-      commanderLabel: { en: 'Lu Bu †', zh: '呂布' },
-      strengthLabel: 'Trapped garrison',
-      status: 'routed',
-      position: [117.887, 34.118],
-      labelOffset: [52, -14],
-      summary: 'Flooded inside Xiapi; betrayed by his own generals and executed at White Gate Tower.',
-      evidence: 'documented',
-    },
-    {
-      id: 'wl2-zhang-liao',
-      name: { en: 'Zhang Liao Surrenders', zh: '張遼降曹' },
-      factionId: 'wei',
-      kind: 'cavalry',
-      commanderId: 'zhang-liao',
-      commanderLabel: { en: 'Zhang Liao', zh: '張遼' },
-      strengthLabel: 'Surrendered corps',
-      status: 'holding',
-      position: [118.25, 34.05],
-      labelOffset: [46, 20],
-      summary: 'Defiant to the end, Zhang Liao wins Cao Cao’s admiration and joins Wei’s elite officers.',
-      evidence: 'documented',
-    },
-  ],
-  'wl-m3-north': [
-    {
-      id: 'wl3-yuan-shao',
-      name: { en: 'Yuan Shao Grand Host', zh: '袁紹主力' },
-      factionId: 'han',
-      kind: 'infantry',
-      commanderId: 'yuan-shao',
-      commanderLabel: { en: 'Yuan Shao', zh: '袁紹' },
-      strengthLabel: 'c. 100,000+',
-      status: 'marching',
-      position: [115.6, 37.3],
-      labelOffset: [0, -28],
-      summary: 'After destroying Gongsun Zan at Yijing, Yuan Shao controls four wealthy northern provinces.',
-      evidence: 'documented',
-    },
-    {
-      id: 'wl3-cao-cao',
-      name: { en: 'Cao Cao Southern Frontier', zh: '曹操防線' },
-      factionId: 'wei',
-      kind: 'garrison',
-      commanderId: 'cao-cao',
-      commanderLabel: { en: 'Cao Cao', zh: '曹操' },
-      strengthLabel: 'c. 30,000',
-      status: 'holding',
-      position: [114.2, 35.15],
-      labelOffset: [-48, 18],
-      summary: 'Fortifies Yellow River crossings ahead of Yuan Shao’s imminent 200 CE invasion.',
-      evidence: 'documented',
-    },
-  ],
 
   // ============================================================================
   // CHAPTER 04 — BATTLE OF GUANDU (200 CE) · Full 5-Moment Tactical Order of Battle

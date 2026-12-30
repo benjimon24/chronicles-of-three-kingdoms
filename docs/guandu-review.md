@@ -1,5 +1,25 @@
 # Guandu review log (Stage F)
 
+## Fourth pass: Guan Yu's ride
+
+The first three sections retold Chapter 5, so they are gone. The chapter now has 19 sections. Two short ones open the war, and four after Yanjin tell Guan Yu's ride: the robe at the bridge, five passes and six generals, the drum at Gucheng, and the reunion. Four more follow what the ride costs others: Yan Liang beats Cao Cao's champions (4), Yuan Shao twice orders Liu Bei beheaded (6 and 8), and Tian Feng dies for being right (19). Those ten come from [the dossier](scenarios/ch06-guandu/dossier.json). The nine battle sections still come from [guandu-stage-a.json](guandu-stage-a.json).
+
+**Shot IDs below and in the battle script are the old ones.** Moments 4 to 12 are the battle. Moments 1 to 3 and shots 7.5 and 12.5 no longer exist, so anything below about them is history. Shots 5.1 and 5.2 now close the first battle section, so that the duels fall between the race to Baima and Guan Yu's charge.
+
+| ID | Shots | Problem | Change |
+| :-- | :-- | :-- | :-- |
+| Q1 | 7.2–7.4 | Guan Yu left Cao Cao at Guandu, but the novel has him leave from Xuchang. | Cao Cao takes him home to Xuchang, and he leaves from there. The note says that the annals keep Cao Cao at Guandu. |
+| Q2 | 5.3–5.5 | Cao Cao pointed out Yan Liang from far behind the men he was talking to. | He stands with Guan Yu and Zhang Liao, and stays to watch. |
+| Q3 | 11.4 | No one was named as Chunyu Qiong's killer. | Yue Jin kills him, as in Yue Jin's biography. The novel has him captured and mutilated, and Yuan Shao beheads him. |
+| Q4 | 12.2 | Ju Shou was shown fleeing north, but he was captured. | He is brought to Cao Cao. |
+| Q5 | 4.1–12.4 | Some captions left out who someone serves or why they act. | Twenty captions are reworded, and some shots are a second or two longer. |
+| Q6 | 5.3, 7.2, 12.4 | Guan Yu's charge had no odds and no proof, his victories put no one in danger, and Tian Feng's story stopped in prison. | Sections 4, 6, 8 and 19. The records have none of the duels or death sentences, and the notes say so. |
+| Q7 | All | Routes and quotes in the ride. | The checker found every passage in the saved texts. The towns are Han county seats. Dongling Pass, Gucheng and Mount Woniu are our guesses, and the notes say so. |
+
+The new sections have no recorded battlefield sound.
+
+## Earlier passes
+
 Updated 2026-12-30 after the third pass. IDs are moment.shot. Shots were captured in Chrome at 1280×760, near the first and last frame, and compared with the English caption, army positions, territories and cited passages. Source text was checked against the Wikisource chapters the app links to.
 
 **Not yet reviewed:** music and battlefield sounds by ear; one uninterrupted watch; an editor's read of the Chinese captions; source editions, translations and usage rights. No shot is signed off until those are done.

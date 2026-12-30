@@ -2,7 +2,7 @@
 
 **Status:** open. It needs an agent or person who can generate images.
 
-A full-screen picture replaces the map while one of these scenes plays. They are the few moments that fans of the novel know by name and that no section picture already shows. There are eleven: eight here, and three in [illustrations-cao-cao-assassination.md](illustrations-cao-cao-assassination.md), which covers Cao Cao’s attempt on Dong Zhuo.
+A full-screen picture replaces the map while one of these scenes plays. They are the few moments that fans of the novel know by name and that no section picture already shows. There are thirteen: ten here, and three in [illustrations-cao-cao-assassination.md](illustrations-cao-cao-assassination.md), which covers Cao Cao’s attempt on Dong Zhuo.
 
 **Which scenes get one:** a scene needs a picture only when it is an iconic moment of the story. A scene where people just talk stays on the map. Each moment gets one picture, so when the section's picture already shows it, use that one.
 
@@ -85,9 +85,25 @@ Section 15. Caption over it: Dong Zhuo catches them. He snatches up Lu Bu’s ow
 
 ## Guandu, chapter 6
 
-### Guan Yu comes back to Liu Bei
-`public/assets/guandu/guandu-return-5.png`
+Guan Yu is about forty here. His horse is Red Hare, a huge horse as red as glowing coals. Zhang Fei is in his mid-thirties, and Liu Bei is about forty.
 
-Caption over it: Guan Yu keeps his promise. In Yuan Shao’s camp, he is back at Liu Bei’s side.
+### Guan Yu lifts the robe on his blade
+`public/assets/guandu/guandu-br-3.png`
 
-> Evening light at the edge of an army camp. Guan Yu has just let go of his horse’s reins. He and Liu Bei grip each other’s arms, both in tears, both beginning to smile. The crescent blade leans on a cart. Soldiers in yellow turn to look.
+Section 10. Caption over it: Then take this robe, says Cao Cao. Guan Yu fears a trick and stays on his horse. He reaches down, lifts the robe on the tip of his blade and throws it over his shoulders. “Thank you for the robe. We will meet again,” says Guan Yu.
+
+> A stone and timber bridge on a road lined with willows, soft morning light. Guan Yu, high on Red Hare in the middle of the bridge, reaches down with his long crescent blade and lifts a folded brocade robe on its tip from the hands of an officer on foot. Cao Cao, now in his mid-forties, sits on his horse at the near end of the bridge with a few unarmed officers and watches with sad admiration. Giant Xu Chu scowls beside him. Behind Guan Yu, far down the road, a small covered carriage rolls away.
+
+### Zhang Fei calls Guan Yu a traitor
+`public/assets/guandu/guandu-gc-5.png`
+
+Section 12. Caption over it: Have you forgotten our oath in the peach garden? asks Guan Yu. “You deserted our brother, went over to Cao Cao and took his titles!” shouts Zhang Fei. Liu Bei’s wives call out from the carriage. He will not listen.
+
+> Dry ground outside the gate of a small old walled town. Zhang Fei on a black horse, eyes round with fury, levels his long serpent spear at Guan Yu’s chest. Guan Yu on Red Hare leans away with both hands empty and open, hurt and pleading. Behind him two women in plain dress lean out of a covered carriage and call to Zhang Fei. A dark bandit chief on foot holds Guan Yu’s crescent blade.
+
+### Guan Yu finds Liu Bei
+`public/assets/guandu/guandu-re-3.png`
+
+Section 13. Caption over it: Guan Yu is waiting at a farm just outside the lines. He runs to the gate. The two brothers take each other’s hands and cannot stop crying. They lost each other in a single night, and Guan Yu has come a thousand miles to be here.
+
+> Evening light at the wooden gate of a farm, with an army’s campfires far off on the plain. Guan Yu and Liu Bei hold each other’s hands, faces wet with tears, both beginning to smile. Guan Yu’s green robe is dusty from the road. His crescent blade leans on the fence, and Red Hare grazes behind him. An old farmer watches from the doorway.

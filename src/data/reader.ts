@@ -1,5 +1,5 @@
 import {createContext, useContext} from 'react';
-import {plan,cues} from './guanduPlan';
+import {plan,cues,ids,beatOf,FIRST_BEAT} from './guanduPlan';
 import {sceneText,storyDatesZh} from './storyScenes';
 
 export const Chinese = createContext(false);
@@ -15,7 +15,7 @@ export function translated(moment:string,order:number) {
   const scene=sceneText(moment,order);
   if(scene)return [scene.label.zh,scene.caption.zh,scene.caption.zh] as const;
   const beat=plan.find(m=>m.id===moment)!.steps[order-1];
-  return [beat.zh.split(/[。，]/)[0],beat.zh,beat.zh] as const;
+  return [beat.labelZh,beat.zh,beat.zh] as const;
 }
 export const sourceNotes = [
   ['渡河與圍城','Baima and the deployment at Liyang','二月，紹遣'],
@@ -28,19 +28,18 @@ export const sourceNotes = [
   ['袁紹敗退','The rout and captured correspondence','公收紹書']
 ];
 /** Passage links for a step, plus any listed Sanguozhi volumes they do not cover. */
-export function citations(moment:number,order:number) {
-  const beat=cues[(moment-1)*5+order-1]+1;
-  const id=moment+'.'+order;
+export function citations(moment:string,order:number) {
+  const at=beatOf(moment,order), beat=cues[at-FIRST_BEAT]+1;
   // The promise links to its own passage in Guan Yu's biography.
-  const promise=id==='7.2';
+  const promise=at===31;
   // The duels appear in both the biography and the novel.
-  const duel=['5.3','5.4','5.5'].includes(id)?'yan':id==='6.5'?'wen':undefined;
-  const passage=moment===7?2:id==='9.1'?5:id==='4.4'?1:Math.floor((beat-1)/4);
+  const duel=[22,23,24].includes(at)?'yan':at===29?'wen':undefined;
+  const passage=moment==='guandu-return'?2:at===40?5:at===18?1:Math.floor((beat-1)/4);
   const annals=sourceNotes[passage];
-  const guanYu=moment===7||beat===10;
+  const guanYu=moment==='guandu-return'||beat===10;
   const zhangHe=[23,25,26,27].includes(beat);
   const linked=[...(annals?['01']:[]),...(duel==='yan'?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[])];
-  const volumes=plan[moment-1].sources.filter(v=>/^\d+$/.test(v)&&!linked.includes(v));
+  const volumes=plan[ids.indexOf(moment)].sources.filter(v=>/^\d+$/.test(v)&&!linked.includes(v));
   return {beat,annals,promise,duel,guanYu,zhangHe,volumes};
 }
 export const fieldChanges:Record<number,[string,string]>={

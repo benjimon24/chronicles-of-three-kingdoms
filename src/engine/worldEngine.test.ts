@@ -1,3 +1,4 @@
+import { beatOf } from '../data/guanduPlan';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -68,8 +69,8 @@ test('spoiler-safe discovery hides future milestones unless full biography is en
   assert.equal(full.visibleMilestones.length, caoCao.milestones.length);
 });
 
-test('stepping forward from Guandu moment 5 transitions cleanly to Red Cliffs', () => {
-  const next = stepChronicle('ch04-guandu', 'guandu-m5', 1);
+test('stepping forward from the end of Guandu transitions cleanly to Red Cliffs', () => {
+  const next = stepChronicle('ch04-guandu', 'guandu-tf', 1);
   assert.equal(next.chapterId, 'ch05-chibi');
   assert.equal(next.momentId, 'cb-m0-changban');
 });
@@ -176,11 +177,9 @@ test('interpolatePointAlongArc computes accurate midpoint and compass bearing', 
 
 test('every chapter has at least 3 key moments and explicit figure-led army dispositions', () => {
   for (const ch of CHAPTERS) {
-    // What is left of this one is a placeholder until The Fall of Lu Bu replaces it.
-    const fewest = ch.id === 'ch03-warlords' ? 2 : 3;
     assert.ok(
-      ch.moments.length >= fewest,
-      `Expected chapter ${ch.id} to have >= ${fewest} moments, found ${ch.moments.length}`
+      ch.moments.length >= 3,
+      `Expected chapter ${ch.id} to have >= 3 moments, found ${ch.moments.length}`
     );
     for (const m of ch.moments) {
       const snap = resolveWorldState(ch.id, m.id);
@@ -243,10 +242,9 @@ test('Chibi naval routes follow exact Yangtze River centerline waypoints', () =>
   assert.ok(Math.abs(chainedFleet.position[1] - 29.958) < 0.02);
 });
 
-test('Guandu has 12 moments with a dedicated Yanjin ambush clash for Wen Chou', () => {
+test('Guandu has a dedicated Yanjin ambush clash for Wen Chou', () => {
   const guandu = CHAPTERS.find((c) => c.id === 'ch04-guandu');
   assert.ok(guandu);
-  assert.equal(guandu.moments.length, 12);
 
   const yanjinSnap = resolveWorldState('ch04-guandu', 'guandu-m2b-yanjin');
   assert.ok(yanjinSnap.moment.clashes && yanjinSnap.moment.clashes.length >= 1);
@@ -333,15 +331,16 @@ test('getClashedUnitIds marks armies inside Baima Ford, Yanjin, and Chibi clashe
   assert.ok(!chibiClashed.has('cb2-wei-retreat'), 'retreating column stays standalone');
 });
 
-test('all 12 Guandu moments define sequentially ordered steps referencing valid armies, clashes, and routes', () => {
+test('all battle moments of Guandu define sequentially ordered steps referencing valid armies, clashes, and routes', () => {
   const guandu = CHAPTERS.find((c) => c.id === 'ch04-guandu');
   assert.ok(guandu);
-  assert.equal(guandu.moments.length, 12);
+  const battle = guandu.moments.filter(m => beatOf(m.id) >= 0);
+  assert.equal(battle.length, 9);
 
-  for (const m of guandu.moments) {
+  for (const m of battle) {
     assert.ok(
-      m.steps && m.steps.length >= 3 && m.steps.length <= 5,
-      `Expected Guandu moment ${m.id} to have 3–5 sequential steps`
+      m.steps && m.steps.length >= 3 && m.steps.length <= 7,
+      `Expected Guandu moment ${m.id} to have 3–7 sequential steps`
     );
     const snap = resolveWorldState('ch04-guandu', m.id);
     const armyIds = new Set(snap.activeArmies.map((a) => a.id));

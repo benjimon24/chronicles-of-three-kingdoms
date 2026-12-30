@@ -1,4 +1,5 @@
 import {introductions} from '../data/guanduStory';
+import {beatOf} from '../data/guanduPlan';
 import {filmOf} from '../engine/films';
 import {SceneNotes} from './SceneNotes';
 import {dateText} from '../data/reader';
@@ -161,7 +162,8 @@ export function ContextPanel({
   }, [world.chapter.id, world.moment.id]);
 
   const zh=useChinese();
-  const guandu = world.chapter.id === 'ch04-guandu';
+  // The battle has its own report. Scenes from the dossier use the notes every other chapter has.
+  const guandu = beatOf(world.moment.id) >= 0;
   const film = !!filmOf(world.chapter.id);
   const jump = (key:string) => {
     const body = bodyScrollRef.current;

@@ -45,6 +45,12 @@ export const sectionPaintings:Record<string,Painting>={
   'et-st':{alt:'Sun Ce and Taishi Ci grapple on the ground, one holding a short halberd and the other a helmet.',ready:false},
   'et-ha':{alt:'Lu Bu draws his bow at a halberd planted in a camp gate while Liu Bei and Ji Ling hold their breath.',scenes:['et-ha-7'],ready:false},
   'et-wc':{alt:'Dian Wei blocks a burning camp gate alone, swinging a soldier in each hand.',scenes:['et-wc-5'],ready:false},
+  // The Fall of Lu Bu
+  'lb-ha':{alt:'Cao Cao cuts off his own hair with his sword beside a trampled wheat field as his army watches.',scenes:['lb-ha-5'],ready:false},
+  'lb-ey':{alt:'Xiahou Dun on horseback holds up the arrow he has pulled from his eye and glares at the enemy line.',scenes:['lb-ey-7'],ready:false},
+  'lb-wg':{alt:'Lu Bu, bound with ropes, looks up at Cao Cao and Liu Bei, who sit side by side in a gate tower.',scenes:['lb-wg-7'],ready:false},
+  'lb-pw':{alt:'Cao Cao points at Liu Bei across a table with green plums and warm wine under a black storm sky.',scenes:['lb-pw-6'],ready:false},
+  'lb-tc':{alt:'Guan Yu stands on a small hill at dawn, ringed by soldiers, as Zhang Liao comes up to him unarmed.',scenes:['lb-tc-4'],ready:false},
 };
 /** The few iconic scenes that a section’s picture does not show. The picture covers the map. Each fills the scene it is named after unless `scenes` says more. */
 export const scenePaintings:Record<string,Painting>={
@@ -60,9 +66,11 @@ export const scenePaintings:Record<string,Painting>={
   'dz-dc-2':{alt:'Old Wang Yun kneels before Diaochan in a moonlit garden.',scenes:['dz-dc-2','dz-dc-3'],ready:false},
   'dz-dc-6':{alt:'Dong Zhuo hurls a halberd at Lu Bu, who runs across a garden bridge.',ready:false},
   // Guandu
-  'guandu-return-5':{alt:'Guan Yu and Liu Bei grip each other’s arms in tears outside a tent.',ready:false},
+  'guandu-br-3':{alt:'On a bridge, Guan Yu sits on Red Hare and lifts a robe on the tip of his blade as Cao Cao watches.',ready:false},
+  'guandu-gc-5':{alt:'Zhang Fei levels his spear at Guan Yu outside a small walled town while two women call out from a carriage.',ready:false},
+  'guandu-re-3':{alt:'Guan Yu and Liu Bei hold each other’s hands in tears at a farm gate.',ready:false},
 };
-const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers'};
+const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu'};
 export const srcOf=(id:string)=>id.startsWith('guandu-')?'/assets/guandu/'+id+'.png':'/assets/'+folders[id.slice(0,2)]+'/'+id.slice(3)+'.png';
 /** Which picture belongs behind each scene, painted or not. */
 export const pictureOf=new Map([

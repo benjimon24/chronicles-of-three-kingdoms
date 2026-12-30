@@ -3,7 +3,7 @@ import type {Duel} from '../data/duels';
 import type {Figure} from '../data/filmCast';
 import type {ChapterData} from '../types/atlas';
 import {scenePainting} from '../data/paintings';
-import {cameraMove,middleOf,openWide,type Shot} from './film';
+import {cameraMove,middleOf,openWide,type Opening,type Shot} from './film';
 
 interface Staging {
   chapter:ChapterData;
@@ -16,8 +16,12 @@ interface Staging {
   /** Where something burns, when that is not where the scene's lead ends up. */
   effectSites?:Record<string,[number,number]>;
 }
+/** A dossier's sections open wide for long enough to find the place, and the scene grows to fit. */
+export const storyOpening:Opening={hold:1.2,zoom:2.8,longer:true};
 /** Film shots for a chapter told from a dossier. */
-export function storyShots({chapter,story,cast,group,duelOf,effects,effectSites={}}:Staging):Shot[] {
+export const storyShots=(staging:Staging):Shot[]=>openWide(stageShots(staging),storyOpening);
+/** The same shots before their wide openings, for a film that mixes them with others. */
+export function stageShots({chapter,story,cast,group,duelOf,effects,effectSites={}}:Staging):Shot[] {
   const shots=story.shots.map((entry,i):Shot=>{
     const {shot,momentId,order}=entry;
     const moment=chapter.moments.find(m=>m.id===momentId)!;
@@ -40,5 +44,5 @@ export function storyShots({chapter,story,cast,group,duelOf,effects,effectSites=
     const {screens,zoom}=cameraMove(shots[i-1],shot);
     shot.settle=Math.min(2.4,.85+screens*.7+zoom*.45);
   });
-  return openWide(shots,{hold:1.2,zoom:2.8,longer:true});
+  return shots;
 }

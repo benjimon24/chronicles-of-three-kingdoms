@@ -2,6 +2,7 @@ import {dateText} from './data/reader';
 import {Chinese,save,saved} from './data/reader';
 import {Library} from './components/Library';
 import type { ForceRequest, ForceSide } from './components/FieldReport';
+import { beatOf } from './data/guanduPlan';
 import { filmOf } from './engine/films';
 import { usePlayback } from './engine/usePlayback';
 import { ChronicleRail } from './components/ChronicleRail';
@@ -291,7 +292,7 @@ export default function App({entry,onLeave}:{entry?:Entry;onLeave:()=>void}) {
           activeStepOrder={currentOrder}
           selectedCharacterId={selectedCharacterId}
           onSelectKeyFigure={id=>{
-            if (chapterId === 'ch04-guandu' && (id === 'yuan-shao' || id === 'cao-cao')) openForces(id === 'yuan-shao' ? 'han' : 'wei');
+            if (beatOf(world.moment.id) >= 0 && (id === 'yuan-shao' || id === 'cao-cao')) openForces(id === 'yuan-shao' ? 'han' : 'wei');
             else handleSelectKeyFigure(id);
           }}
           followedCharacterIds={followedCharacterIds}

@@ -203,7 +203,7 @@ summaryZh['Ju Shou is left behind as Yuan Shao flees.']='袁紹北逃，沮授�
 
 roleZh['Central army']='曹軍主力';
 
-Object.assign(postZh,{'Guan Yu’s quarters':'關羽營帳','Liu Bei’s camp':'劉備營地','Edge of Liu Bei’s camp':'劉備營外'});
+Object.assign(postZh,{'Guan Yu’s quarters':'關羽營帳','Liu Bei’s camp':'劉備營地','Guan Yu’s house':'關羽府第'});
 Object.assign(summaryZh,{
   'Cao Cao rewards Guan Yu after Baima.':'白馬戰後，曹操厚賞關羽。',
   'Liu Bei serves with Yuan Shao’s army.':'劉備在袁紹軍中效力。',
@@ -262,3 +262,11 @@ Object.assign(summaryZh,{
 });
 routeZh['Return to Xu']='返回許都';
 summaryZh['Guan Yu and Zhang Liao are with Cao Cao at Guandu.']='關羽、張遼隨曹操駐於官渡。';
+routeZh['Brought to Cao Cao']='押見曹操';
+Object.assign(summaryZh,{
+  'Cao Cao is home in Xuchang.':'曹操回到許都。',
+  'Guan Yu rides back to Xuchang with Cao Cao.':'關羽隨曹操返回許都。',
+  'Cao Cao points out Yan Liang to Guan Yu.':'曹操指顏良給關羽看。',
+  'Cao Cao and Zhang Liao watch Guan Yu ride out alone.':'曹操、張遼目送關羽單騎出陣。',
+  'Ju Shou is captured and brought before Cao Cao.':'沮授被擒，押到曹操面前。',
+});

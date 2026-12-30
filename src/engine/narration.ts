@@ -3,6 +3,8 @@ import {translated} from '../data/reader';
 
 // English voices misread pinyin. Spell names by sound so each person is always said the same way.
 const spoken:[RegExp,string][]=[
+  ['Gao Shun','Gow Shwun'],['Cao Xing','Tsao Shing'],['Hou Cheng','Ho Chung'],['Song Xian','Song Shyen'],['Wei Xu','Way Shoo'],['Mi Zhu','Mee Joo'],['Che Zhou','Chuh Joe'],['Mi Heng','Mee Hung'],['Ji Ping','Jee Ping'],['Cheng Yu','Chung Yoo'],['Ma Teng','Mah Tung'],['Chen Lin','Chun Lin'],['Huang Zu','Hwahng Dzoo'],
+  ['Xu Gong','Shoo Gong'],['Yu Ji','Yoo Jee'],['Zhang Zhao','Jahng Jow'],['Mangdang','Mahng-dahng'],['Pengcheng','Pung-chung'],['Rang','Rahng'],['Dantu','Dahn-too'],['Xuchang','Shoo-chahng'],
   ['Yang Feng','Yahng Fung'],['Xu Huang','Shoo Hwahng'],['Xu Chu','Shoo Choo'],['Dong Cheng','Dong Chung'],['Li Yue','Lee Yweh'],['Han Xian','Hahn Shyen'],['Zhang Ji','Jahng Jee'],['Dong Zhao','Dong Jow'],['Man Chong','Mahn Chong'],
   ['Yuan Shu','Ywen Shoo'],['Ji Ling','Jee Ling'],['Cao Bao','Tsao Bao'],['Chen Gui','Chun Gway'],['Chen Deng','Chun Dung'],['Qiao Rui','Chyow Ray'],['Wang Hou','Wahng Ho'],['Cao Ang','Tsao Ahng'],['Dian Wei','Dyen Way'],['Zhang Xiu','Jahng Shyo'],['Lady Zou','Lady Dzo'],
   ['Sun Ce','Swun Tsuh'],['Zhou Yu','Joe Yoo'],['Zhou Tai','Joe Tie'],['Sun Quan','Swun Chwen'],['Liu Yao','Lyo Yow'],['Taishi Ci','Tie-shih Tsuh'],['Yan Baihu','Yen Bye-hoo'],['Wang Lang','Wahng Lahng'],['Hua Tuo','Hwah Twor'],['Xiang Yu','Shyahng Yoo'],['Fan Kuai','Fahn Kwye'],

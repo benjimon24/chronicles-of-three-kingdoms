@@ -284,18 +284,6 @@ export const story:Record<string, StoryBeat[]> = {
 };
 
 export const introductions:Record<string,{en:string;zh:string}> = {
-  "guandu-court": {
-    en:"Whoever shelters the emperor can speak in his name. Yuan Shao has the first chance to offer him a home.",
-    zh:"誰迎天子，誰便能以天子之名發號施令。袁紹先得此機。"
-  },
-  "guandu-north": {
-    en:"With his last northern rival cornered, Yuan Shao must decide how to fight the man who holds the court.",
-    zh:"北方勁敵已陷絕境，袁紹得決定如何對付掌握朝廷的曹操。"
-  },
-  "guandu-east": {
-    en:"Cao Cao has prepared for an invasion from the north. Liu Bei has just opened a second front.",
-    zh:"曹操原本防備北方來敵，劉備卻在東面另闢戰場。"
-  },
   "guandu-return": {
     en:"Guan Yu owes Cao Cao a debt and Liu Bei a promise. At Baima he has finally found a way to honor both.",
     zh:"關羽欠曹操一份恩情，也對劉備有過承諾。白馬一戰，終於讓他兩全。"
@@ -305,8 +293,8 @@ export const introductions:Record<string,{en:string;zh:string}> = {
     "zh": "顏良即將渡河，劉延孤守白馬，援軍還在官渡。"
   },
   "guandu-m2": {
-    "en": "Baima is close to breaking. Cao Cao’s best hope of saving it is a general he took prisoner only months ago.",
-    "zh": "白馬危在旦夕。曹操要靠一位剛降的敵將去解圍。"
+    "en": "Baima is close to breaking. Cao Cao’s best hope of saving it is Guan Yu, who has promised to leave him.",
+    "zh": "白馬危在旦夕。曹操能倚仗的，是早已言明終將離去的關羽。"
   },
   "guandu-m2b-yanjin": {
     "en": "Cao Cao has a town to move. Among the horsemen chasing him is Liu Bei, the rival he drove into Yuan Shao’s arms.",

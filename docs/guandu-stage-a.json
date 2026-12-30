@@ -1,180 +1,55 @@
 {
   "language": "en",
-  "runtimeSeconds": 445,
   "moments": [
     {
-      "moment": 1,
-      "title": "The Emperor’s Fate",
-      "date": "196",
-      "sources": [
-        "06",
-        "10",
-        "01"
-      ],
-      "note": "The accounts disagree about which advisers argued for taking in the emperor. The decision was Yuan Shao’s.",
-      "steps": [
-        {
-          "id": "guandu-1-1",
-          "start": 0,
-          "seconds": 7,
-          "caption": "Luoyang lies in ruins. Emperor Xian has come home to a capital that cannot feed or protect him."
-        },
-        {
-          "id": "guandu-1-2",
-          "start": 7,
-          "seconds": 7,
-          "caption": "At Ye, north of the Yellow River, Yuan Shao hears a bold proposal. “Bring the emperor here.”"
-        },
-        {
-          "id": "guandu-1-3",
-          "start": 14,
-          "seconds": 7,
-          "caption": "But the emperor outranks Yuan Shao. If he came to Ye, who would really be in charge?"
-        },
-        {
-          "id": "guandu-1-4",
-          "start": 21,
-          "seconds": 7,
-          "caption": "Yuan Shao hesitates. His old ally Cao Cao does not. He brings the emperor to his own base at Xu."
-        },
-        {
-          "id": "guandu-1-5",
-          "start": 28,
-          "seconds": 8,
-          "caption": "Yuan Shao wants the court moved closer to Ye. Cao Cao refuses. He now speaks in the emperor’s name."
-        }
-      ]
-    },
-    {
-      "moment": 2,
-      "title": "Master of the North",
-      "date": "199",
-      "sources": [
-        "06",
-        "01"
-      ],
-      "note": "Xu was the seat of the Han court. Xu Province, farther east, was a separate territory.",
-      "steps": [
-        {
-          "id": "guandu-2-1",
-          "start": 36,
-          "seconds": 7,
-          "caption": "At Yijing, Yuan Shao finally crushes Gongsun Zan, his rival of many years for the north."
-        },
-        {
-          "id": "guandu-2-2",
-          "start": 43,
-          "seconds": 7,
-          "caption": "Yuan Shao now rules four provinces. Only Cao Cao stands between him and the emperor."
-        },
-        {
-          "id": "guandu-2-3",
-          "start": 50,
-          "seconds": 8,
-          "caption": "Yuan Shao’s adviser Tian Feng urges patience. Keep raiding across the river, and wear Cao Cao down."
-        },
-        {
-          "id": "guandu-2-4",
-          "start": 58,
-          "seconds": 6,
-          "caption": "Yuan Shao wants one great blow instead. He picks 100,000 men to attack Xu."
-        },
-        {
-          "id": "guandu-2-5",
-          "start": 64,
-          "seconds": 7,
-          "caption": "Cao Cao fortifies Guandu, which guards the road to Xu. Then war breaks out in the east."
-        }
-      ]
-    },
-    {
-      "moment": 3,
-      "title": "Cao Cao’s Gamble",
-      "date": "Late 199 to early 200",
-      "sources": [
-        "01",
-        "06",
-        "32"
-      ],
-      "note": "Yuan Shao’s biography gives his son’s illness as the reason he declined Tian Feng’s proposal.",
-      "steps": [
-        {
-          "id": "guandu-3-1",
-          "start": 71,
-          "seconds": 7,
-          "caption": "Liu Bei, until now Cao Cao’s ally, turns on him and seizes Xu Province. Yuan Shao sends Liu Bei cavalry."
-        },
-        {
-          "id": "guandu-3-2",
-          "start": 78,
-          "seconds": 8,
-          "caption": "Cao Cao now has enemies on two sides. If he marches on Liu Bei, Yuan Shao could seize the emperor."
-        },
-        {
-          "id": "guandu-3-3",
-          "start": 86,
-          "seconds": 6,
-          "caption": "Cao Cao gambles and marches east. “Strike now,” Tian Feng urges Yuan Shao."
-        },
-        {
-          "id": "guandu-3-4",
-          "start": 92,
-          "seconds": 7,
-          "caption": "Yuan Shao will not move. His son is ill. While he waits, Cao Cao crushes Liu Bei."
-        },
-        {
-          "id": "guandu-3-5",
-          "start": 99,
-          "seconds": 8,
-          "caption": "Liu Bei flees to Yuan Shao. His closest general, Guan Yu, is captured and now serves Cao Cao."
-        }
-      ]
-    },
-    {
-      "moment": 4,
       "title": "The Siege of Baima",
       "date": "Spring to early summer 200",
       "sources": [
         "01",
         "36",
-        "06"
+        "06",
+        "novel"
       ],
-      "note": "Yuan Shao’s biography records Tian Feng’s warning and imprisonment. The annals distinguish the advance force from the main army and do not identify the crossing point.",
+      "note": "Yuan Shao’s biography records Tian Feng’s warning and imprisonment. The annals distinguish the advance force from the main army and do not identify the crossing point. Ju Shou’s warning about Yan Liang is worded here as in Chapter 25 of the novel. The annals have the siege begin in the second month and end in the fourth.",
       "steps": [
         {
           "id": "guandu-4-1",
-          "start": 107,
-          "seconds": 7,
-          "caption": "Tian Feng begs Yuan Shao not to risk everything on one battle. Yuan Shao puts him in chains and marches."
+          "seconds": 9,
+          "caption": "Cao Cao is back and ready, warns Tian Feng. Do not stake everything on one battle. Yuan Shao puts him in chains and marches."
         },
         {
           "id": "guandu-4-2",
-          "start": 114,
-          "seconds": 7,
-          "caption": "Yuan Shao stops at Liyang and sends his general Yan Liang across the river to attack Baima."
+          "seconds": 8,
+          "caption": "Yuan Shao halts at Liyang and sends Yan Liang to attack Baima. “He is brave but rash,” warns Ju Shou, his adviser."
         },
         {
           "id": "guandu-4-3",
-          "start": 121,
           "seconds": 7,
-          "caption": "Inside Baima, Governor Liu Yan holds out. Every day he lasts gives Cao Cao time to reach him."
+          "caption": "Inside Baima, Governor Liu Yan holds out for two months. Without help from Cao Cao, the town will fall."
         },
         {
           "id": "guandu-4-4",
-          "start": 128,
           "seconds": 7,
           "caption": "Cao Cao is outnumbered. “Pretend to cross at Yanjin,” says Xun You. “Yuan Shao will split his army.”"
         },
         {
           "id": "guandu-4-5",
-          "start": 135,
           "seconds": 7,
           "caption": "Cao Cao marches to Yanjin and pretends to cross. Yuan Shao falls for it and sends troops west."
+        },
+        {
+          "id": "guandu-5-1",
+          "seconds": 7,
+          "caption": "Yuan Shao has split his army. Cao Cao races east to Baima, with Guan Yu and Zhang Liao out in front."
+        },
+        {
+          "id": "guandu-5-2",
+          "seconds": 8,
+          "caption": "Cao Cao is almost at Baima before Yan Liang finds out. Yan Liang breaks off the siege and turns to fight."
         }
       ]
     },
     {
-      "moment": 5,
       "title": "Guan Yu at Baima",
       "date": "Fourth lunar month, 200",
       "sources": [
@@ -185,39 +60,23 @@
       "note": "Guan Yu’s biography says he spotted Yan Liang’s canopy, stabbed him among ten thousand men and rode back with his head, and that none of Yuan Shao’s generals could stop him. The remark about a head for sale, the lone charge and the ranks parting like waves come from Chapter 25 of the novel. Cao Cao’s annals say he was still more than ten li from Baima when Yan Liang, alarmed, came out to meet him.",
       "steps": [
         {
-          "id": "guandu-5-1",
-          "start": 142,
-          "seconds": 7,
-          "caption": "Yuan Shao has split his army. Cao Cao races east to Baima, with Guan Yu and Zhang Liao out in front."
-        },
-        {
-          "id": "guandu-5-2",
-          "start": 149,
-          "seconds": 8,
-          "caption": "Cao Cao is almost at Baima before Yan Liang finds out. Yan Liang breaks off the siege and turns to fight."
-        },
-        {
           "id": "guandu-5-3",
-          "start": 157,
           "seconds": 8,
           "caption": "Cao Cao points out Yan Liang. “He looks like a man with his head for sale,” says Guan Yu."
         },
         {
           "id": "guandu-5-4",
-          "start": 165,
           "seconds": 7,
           "caption": "Guan Yu charges alone into Yan Liang’s army. Ten thousand men split before him like a breaking wave."
         },
         {
           "id": "guandu-5-5",
-          "start": 172,
           "seconds": 8,
           "caption": "Guan Yu strikes down Yan Liang, takes his head and rides out. No one dares stop him. The siege is broken."
         }
       ]
     },
     {
-      "moment": 6,
       "title": "The Pursuit at Yanjin",
       "date": "Summer 200",
       "sources": [
@@ -226,42 +85,36 @@
         "32",
         "novel"
       ],
-      "note": "Guan Yu kills Wen Chou in Chapter 26 of the novel, which the film follows here. Cao Cao’s annals say his cavalry killed Wen Chou and do not name the man. They name Liu Bei and Wen Chou as leaders of the pursuit. The annals put Yuan Shao’s main army at Liyang and say he sent only part of it west to answer the feint at Yanjin. They do not say where the main army crossed.",
+      "note": "Guan Yu kills Wen Chou in Chapter 26 of the novel, which the film follows here. Cao Cao’s annals say his cavalry killed Wen Chou and do not name the man. They name Liu Bei and Wen Chou as leaders of the pursuit. The annals put Yuan Shao’s main army at Liyang and say he sent only part of it west to answer the feint at Yanjin. They do not say where the main army crossed. Xun You’s words about the bait follow the records. The novel puts them slightly differently.",
       "steps": [
         {
           "id": "guandu-6-1",
-          "start": 180,
           "seconds": 8,
           "caption": "Cao Cao leads Baima’s people and carts west along the river. Yuan Shao’s main army crosses from Liyang in pursuit."
         },
         {
           "id": "guandu-6-2",
-          "start": 188,
-          "seconds": 7,
-          "caption": "Wen Chou and Liu Bei race ahead with thousands of riders. Liu Bei now fights for Yuan Shao."
+          "seconds": 8,
+          "caption": "Wen Chou and Liu Bei race ahead with over five thousand riders. Liu Bei is chasing the man who took his home."
         },
         {
           "id": "guandu-6-3",
-          "start": 195,
           "seconds": 8,
           "caption": "South of Yanjin, Cao Cao has fewer than six hundred horsemen. He orders them to unsaddle and let the horses loose."
         },
         {
           "id": "guandu-6-4",
-          "start": 203,
           "seconds": 8,
           "caption": "Cao Cao leaves the Baima carts on the road. His officers want to retreat. “This is the bait,” says Xun You. “Why leave?”"
         },
         {
           "id": "guandu-6-5",
-          "start": 211,
           "seconds": 8,
           "caption": "Wen Chou’s riders scatter to loot. “Now,” says Cao Cao. Guan Yu runs Wen Chou down and cuts him from his horse."
         }
       ]
     },
     {
-      "moment": 7,
       "title": "A Promise Kept",
       "date": "After Yanjin, 200",
       "sources": [
@@ -270,42 +123,31 @@
         "32",
         "novel"
       ],
-      "note": "Guan Yu’s biography tells of his promise to Zhang Liao as something said earlier, without a date. It says Cao Cao knew he would leave once he had killed Yan Liang. Cao Cao’s annals record his return to Guandu and Yuan Shao’s move to Yangwu, then Guan Yu’s return to Liu Bei. Liu Bei’s biography places the reunion during his mission near Xu, while Guan Yu’s says he went to Yuan Shao’s army. In Chapter 26 of the novel, Sun Qian reveals Liu Bei’s whereabouts and Chen Zhen delivers his letter. The novel also credits Guan Yu with killing Wen Chou.",
+      "note": "Guan Yu’s biography tells of his promise to Zhang Liao as something said earlier, without a date. It says Cao Cao knew he would leave once he had killed Yan Liang. Cao Cao’s annals record his return to Guandu and Yuan Shao’s move to Yangwu, then Guan Yu’s return to Liu Bei. In Chapter 26 of the novel, Sun Qian reveals Liu Bei’s whereabouts and Chen Zhen delivers his letter. The novel also credits Guan Yu with killing Wen Chou. The film shows Cao Cao going home to Xuchang with Guan Yu, as the novel does. The annals keep him at Guandu. The sealed gifts and the letter are in Guan Yu’s biography. The hung-up seal, which means giving up his rank, and Liu Bei’s wives are the novel’s.",
       "steps": [
         {
           "id": "guandu-7-1",
-          "start": 219,
           "seconds": 7,
           "caption": "Cao Cao pulls back to Guandu. Yuan Shao has lost two generals, but he follows and camps at Yangwu."
         },
         {
           "id": "guandu-7-2",
-          "start": 226,
-          "seconds": 7,
-          "caption": "“I will repay Cao Cao, then go back to Liu Bei,” Guan Yu once told Zhang Liao. Now the debt is paid."
+          "seconds": 8,
+          "caption": "“I will not stay,” Guan Yu once told Zhang Liao. “I will repay Cao Cao, then go.” With two generals dead, he has."
         },
         {
           "id": "guandu-7-3",
-          "start": 233,
-          "seconds": 6,
-          "caption": "Guan Yu seals up every gift from Cao Cao, leaves him a letter and rides for Liu Bei."
+          "seconds": 9,
+          "caption": "Liu Bei’s letter reaches Guan Yu. He locks up Cao Cao’s gifts, hangs up his seal of rank and rides out with Liu Bei’s wives."
         },
         {
           "id": "guandu-7-4",
-          "start": 239,
           "seconds": 7,
           "caption": "Cao Cao knew this day would come. “Let him go,” he tells his men. “Each man serves his own lord.”"
-        },
-        {
-          "id": "guandu-7-5",
-          "start": 246,
-          "seconds": 7,
-          "caption": "Guan Yu keeps his promise. In Yuan Shao’s camp, he is back at Liu Bei’s side."
         }
       ]
     },
     {
-      "moment": 8,
       "title": "The Deadlock at Guandu",
       "date": "Autumn 200",
       "sources": [
@@ -313,42 +155,36 @@
         "10",
         "01"
       ],
-      "note": "Yuan Shao’s biography places Ju Shou’s advice before the advance. It says Cao Cao fought, fared badly and went back behind his walls. Xun You devised the feint at Yanjin. Xun Yu advised Cao Cao from the imperial court. Xu You, introduced next, served Yuan Shao.",
+      "note": "Yuan Shao’s biography places Ju Shou’s advice before the advance. It says Cao Cao fought, fared badly and went back behind his walls. Xun You devised the feint at Yanjin. Xun Yu advised Cao Cao from the imperial court. Xu You, introduced next, served Yuan Shao. The name “thunder carts” is in Yuan Shao’s biography and in the novel.",
       "steps": [
         {
           "id": "guandu-8-1",
-          "start": 253,
           "seconds": 7,
-          "caption": "“Cao Cao is short of food,” Ju Shou tells Yuan Shao. “Wait, and hunger will beat him.”"
+          "caption": "“Cao Cao is short of food,” his adviser Ju Shou tells Yuan Shao. “Wait, and hunger will beat him.”"
         },
         {
           "id": "guandu-8-2",
-          "start": 260,
           "seconds": 7,
           "caption": "Yuan Shao refuses and moves up to Guandu. Cao Cao comes out to fight, loses and retreats to his camp."
         },
         {
           "id": "guandu-8-3",
-          "start": 267,
-          "seconds": 7,
-          "caption": "Yuan Shao’s archers rain arrows from high towers. Cao Cao’s stone throwers smash them down."
+          "seconds": 8,
+          "caption": "Yuan Shao’s archers shoot down from high towers. Cao Cao’s stone throwers smash them. Men call them thunder carts."
         },
         {
           "id": "guandu-8-4",
-          "start": 274,
           "seconds": 8,
           "caption": "Yuan Shao’s men tunnel toward the camp. Cao Cao’s men dig trenches to block them, but they are running out of food."
         },
         {
           "id": "guandu-8-5",
-          "start": 282,
           "seconds": 8,
-          "caption": "Cao Cao is ready to retreat. From Xu, his adviser Xun Yu writes back. “Hold on. Whoever withdraws first loses.”"
+          "caption": "Cao Cao is ready to retreat. From Xuchang, his adviser Xun Yu writes back. “Hold on. Whoever withdraws first loses.”"
         }
       ]
     },
     {
-      "moment": 9,
       "title": "Xu You Changes Sides",
       "date": "Tenth lunar month, 200",
       "sources": [
@@ -356,42 +192,36 @@
         "06",
         "10"
       ],
-      "note": "Accounts differ on why Xu You left. The barefoot greeting and the changing estimates of grain come from the Cao Man Zhuan, preserved in the commentary.",
+      "note": "Accounts differ on why Xu You left. The barefoot greeting and the changing estimates of grain come from the Cao Man Zhuan, preserved in the commentary. Xun Yu’s biography says Shen Pei arrested Xu You’s family. Cao Cao’s annals blame greed.",
       "steps": [
         {
           "id": "guandu-9-1",
-          "start": 290,
           "seconds": 7,
-          "caption": "Fresh grain arrives for Yuan Shao. Chunyu Qiong halts the wagons at Wuchao, north of the main camp."
+          "caption": "Fresh grain arrives for Yuan Shao. His general Chunyu Qiong guards it at Wuchao, north of the camp."
         },
         {
           "id": "guandu-9-2",
-          "start": 297,
           "seconds": 8,
           "caption": "Ju Shou asks for a second force to shield the wagons from raiders. Once again, Yuan Shao says no."
         },
         {
           "id": "guandu-9-3",
-          "start": 305,
-          "seconds": 9,
-          "caption": "Xu You is one more adviser Yuan Shao has ignored. He slips across the lines to find his old friend Cao Cao."
+          "seconds": 10,
+          "caption": "Yuan Shao ignores Xu You’s plan to seize Xuchang, and Xu You’s family is arrested. Furious, he slips away to his old friend Cao Cao."
         },
         {
           "id": "guandu-9-4",
-          "start": 314,
-          "seconds": 8,
-          "caption": "Cao Cao runs out barefoot to greet Xu You. “How much grain is left?” asks Xu You. “A year’s worth,” says Cao Cao."
+          "seconds": 9,
+          "caption": "“Now I will win!” Cao Cao runs out barefoot to greet Xu You. How much grain is left? “A year’s worth,” says Cao Cao."
         },
         {
           "id": "guandu-9-5",
-          "start": 322,
           "seconds": 9,
-          "caption": "Xu You does not believe it. “One month,” Cao Cao admits. “Then burn Yuan Shao’s grain at Wuchao,” says Xu You."
+          "caption": "“Try again,” says Xu You. “One month,” Cao Cao admits. “Burn the grain at Wuchao, and Yuan Shao is finished,” says Xu You."
         }
       ]
     },
     {
-      "moment": 10,
       "title": "The Night Raid on Wuchao",
       "date": "Tenth lunar month, 200",
       "sources": [
@@ -399,121 +229,99 @@
         "06",
         "10"
       ],
-      "note": "The annals describe the night march and arrival at dawn. The disguised approach comes from the Cao Man Zhuan.",
+      "note": "The annals describe the night march and arrival at dawn. The disguised approach comes from the Cao Man Zhuan. Yuan Shao’s words to his son Yuan Tan are in Cao Cao’s annals.",
       "steps": [
         {
           "id": "guandu-10-1",
-          "start": 331,
           "seconds": 7,
           "caption": "Is Xu You a gift or a trap? Cao Cao’s officers hesitate. Xun You and Jia Xu tell him to go."
         },
         {
           "id": "guandu-10-2",
-          "start": 338,
           "seconds": 7,
           "caption": "Cao Cao will lead the raid himself, with five thousand men. Cao Hong stays to hold Guandu."
         },
         {
           "id": "guandu-10-3",
-          "start": 345,
           "seconds": 8,
           "caption": "Cao Cao’s men march through the night under Yuan Shao’s banners, each carrying a bundle of kindling."
         },
         {
           "id": "guandu-10-4",
-          "start": 353,
           "seconds": 7,
           "caption": "Dawn. Chunyu Qiong sees how few men Cao Cao has and comes out to fight. Cao Cao drives him back inside."
         },
         {
           "id": "guandu-10-5",
-          "start": 360,
-          "seconds": 6,
-          "caption": "Yuan Shao learns that his grain is under attack, and that Cao Cao has left Guandu."
+          "seconds": 8,
+          "caption": "“Let Cao Cao attack Wuchao,” Yuan Shao tells his son. “I will take his camp, and he will have nowhere to go.”"
         }
       ]
     },
     {
-      "moment": 11,
       "title": "Zhang He’s Dilemma",
       "date": "Wuchao and Guandu, the same morning",
       "sources": [
         "17",
         "01"
       ],
-      "note": "Cao Cao’s annals put the surrender before the rout. Zhang He’s biography reverses the order and says he feared an accusation from Guo Tu. Cao Cao’s annals say Chunyu Qiong and his officers were beheaded.",
+      "note": "Cao Cao’s annals put the surrender before the rout. Zhang He’s biography reverses the order and says he feared an accusation from Guo Tu. Cao Cao’s annals say Chunyu Qiong and his officers were beheaded. Yue Jin’s biography credits him with killing Chunyu Qiong. In the Cao Man Zhuan and the novel, Cao Cao has him mutilated first. The novel sends him back to Yuan Shao, who beheads him. Guo Tu’s accusation is in Zhang He’s biography.",
       "steps": [
         {
           "id": "guandu-11-1",
-          "start": 366,
           "seconds": 8,
-          "caption": "“Save the grain,” General Zhang He urges Yuan Shao. The camp at Guandu is too strong to take."
+          "caption": "“Save the grain,” General Zhang He urges Yuan Shao. “Cao Cao’s camp is too strong. We will all be captured.”"
         },
         {
           "id": "guandu-11-2",
-          "start": 374,
           "seconds": 7,
-          "caption": "Guo Tu disagrees. Attack Guandu, he tells Yuan Shao, and Cao Cao will have to turn back."
+          "caption": "Another adviser, Guo Tu, tells Yuan Shao to attack Guandu instead. Cao Cao will have to turn back."
         },
         {
           "id": "guandu-11-3",
-          "start": 381,
           "seconds": 8,
           "caption": "Yuan Shao sends only light cavalry to Wuchao. Zhang He and Gao Lan must attack the camp Zhang He called too strong."
         },
         {
           "id": "guandu-11-4",
-          "start": 389,
-          "seconds": 8,
-          "caption": "Enemy riders close in. “Tell me when they’re at my back!” roars Cao Cao. He kills Chunyu Qiong and burns the grain."
+          "seconds": 9,
+          "caption": "Enemy riders close in. “Tell me when they’re at my back!” roars Cao Cao. Yue Jin kills Chunyu Qiong, and the grain burns."
         },
         {
           "id": "guandu-11-5",
-          "start": 397,
-          "seconds": 8,
-          "caption": "Cao Hong has held Guandu. With the grain burned, Zhang He and Gao Lan stop fighting and surrender to Cao Cao."
+          "seconds": 10,
+          "caption": "The attack fails, and Guo Tu blames Zhang He. Afraid for his life, Zhang He burns his siege gear and joins Cao Cao with Gao Lan."
         }
       ]
     },
     {
-      "moment": 12,
       "title": "The Letters in Yuan Shao’s Camp",
       "date": "Late 200 and aftermath",
       "sources": [
         "01",
         "06"
       ],
-      "note": "The annals record the burning of the letters. The explanation attributed to Cao Cao comes from the Wei Shi Chun Qiu, quoted in the commentary.",
+      "note": "The annals record the burning of the letters. The explanation attributed to Cao Cao comes from the Wei Shi Chun Qiu, quoted in the commentary. Ju Shou’s cry and Cao Cao’s wish to spare him are in Yuan Shao’s biography.",
       "steps": [
         {
           "id": "guandu-12-1",
-          "start": 405,
           "seconds": 8,
           "caption": "Yuan Shao’s army breaks and runs. He and his son Yuan Tan flee across the Yellow River, leaving everything behind."
         },
         {
           "id": "guandu-12-2",
-          "start": 413,
-          "seconds": 8,
-          "caption": "Ju Shou misses the crossing and is captured. He tries to escape back to the Yuan family, and Cao Cao has him killed."
+          "seconds": 9,
+          "caption": "“I do not surrender. I was caught!” shouts Ju Shou. Cao Cao spares him. He tries to get back to the Yuans, and is killed."
         },
         {
           "id": "guandu-12-3",
-          "start": 421,
           "seconds": 7,
           "caption": "In Yuan Shao’s camp, Cao Cao finds letters. Some are from the court. Some are from his own men."
         },
         {
           "id": "guandu-12-4",
-          "start": 428,
           "seconds": 8,
-          "caption": "“Burn them,” says Cao Cao. “When Yuan Shao was strong, even I was not sure I would survive.”"
-        },
-        {
-          "id": "guandu-12-5",
-          "start": 436,
-          "seconds": 9,
-          "caption": "Emperor Xian’s court is safe, but Yuan Shao still rules the north. After he dies in 202, Cao Cao defeats his sons."
+          "caption": "“Burn them,” says Cao Cao. “When Yuan Shao was strong, even I feared for my life. What about everyone else?”"
         }
       ]
     }

@@ -1,10 +1,10 @@
-# Paint the first four chapters
+# Paint the first five chapters
 
 **Status:** open. It needs an agent or person who can generate images.
 
-These 28 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other sections keep a plain title card, so the section numbers below skip.
+These 33 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other sections keep a plain title card, so the section numbers below skip.
 
-Eleven more iconic scenes have pictures of their own: three in Dong Zhuo section 5 (at the end of the Dong Zhuo chapter below) and eight in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md). A scene does not need a picture just because little happens on the map.
+Thirteen more iconic scenes have pictures of their own: three in Dong Zhuo section 5 (at the end of the Dong Zhuo chapter below) and ten in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md). A scene does not need a picture just because little happens on the map.
 
 Every picture already has a place waiting in the app. Until it is ready, the app shows a plain title card or the map.
 
@@ -15,7 +15,7 @@ Every picture already has a place waiting in the app. Until it is ready, the app
 3. Run `npx tsx --test src/data/paintings.test.ts`. It fails if a file is missing, has the wrong shape, or was saved without being switched on.
 4. Play the section and look at the picture on a wide screen and at phone width.
 
-You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then The Emperor and the Tigers 14, 16, 11 and 9, then Cao Cao’s Revenge 10, 9, 5 and 3, then the eleven iconic scenes, then the others.
+You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then The Fall of Lu Bu 14, 9, 3, 21 and 1, then The Emperor and the Tigers 14, 16, 11 and 9, then Cao Cao’s Revenge 10, 9, 5 and 3, then the thirteen iconic scenes, then the others.
 
 ## Rules for every picture
 
@@ -29,7 +29,7 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 
 Start every prompt with this:
 
-> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 197 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
+> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 200 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
 
 Then add the lines for the people in the picture:
 
@@ -55,6 +55,8 @@ Then add the lines for the people in the picture:
 | Taishi Ci | About thirty, tall, fine beard, long arms, a bow, two short halberds on his back |
 | Sun Ce | Twenty, very handsome and laughing, red cloak, silver armor |
 | Ji Ling | About forty, heavy, thick mustache, dark yellow armor, three-pointed blade |
+| Xiahou Dun | About thirty-five, broad, fierce, short thick beard, dark blue armor. One-eyed after The Fall of Lu Bu 3, with a black patch over the left eye |
+| Zhang Liao | About thirty, lean, steady eyes, neat mustache, dark armor |
 | Zhang Jue | About fifty, gaunt, long gray hair and beard, burning eyes, yellow robe and headscarf, staff |
 | Huangfu Song | In his fifties, lean, gray beard, steady eyes, plain dark armor |
 | Lu Zhi | In his fifties, very tall, scholar's cap, long beard, white and gray |
@@ -224,3 +226,42 @@ Also fills the screen during the shot. Caption over it: The novel sings: “The 
 Also fills the screen while he fights. Caption over it: Spears come at him like reeds. He cuts down twenty men until the sword breaks. Then he grabs two soldiers, one in each hand, and swings them.
 
 > Night, a wooden camp gate, tents burning behind. Dian Wei, without armor, fills the gateway. He has lifted two struggling soldiers off the ground, one in each hand, as weapons. A broken sword lies at his feet. A half circle of spearmen shrinks back from him. No blood or wounds.
+
+## The Fall of Lu Bu, chapter 5
+
+In this chapter Cao Cao is in his mid-forties and Liu Bei is in his late thirties. Keep their faces and colors the same, only older. All five pictures also fill the screen during their shot.
+
+### 1. Cao Cao Cuts His Hair
+`public/assets/fall-of-lu-bu/ha.png`
+
+Caption over it: His men grab his arm. Cao Cao cuts off his hair instead: “My hair, for now, in place of my head.”
+
+> Early summer sun over ripe wheat. Cao Cao, on foot, has pulled his long hair loose with one hand and cuts through it with his sword. Beside him lies a wide patch of flattened wheat, and his horse is held by a frightened groom. Officers reach out to stop him. Farmers and ranks of soldiers stare.
+
+### 3. Xiahou Dun Swallows His Eye
+`public/assets/fall-of-lu-bu/ey.png`
+
+Caption over it: “My father’s seed, my mother’s blood! I will not throw it away!” he shouts, and swallows it.
+
+> A battlefield full of dust. Xiahou Dun on a rearing horse, his left hand clamped over his left eye, his right fist holding up a long arrow. He roars at the enemy. Horsemen on both sides pull back in horror. The hand hides the wound completely. Show no eye on the arrow and no blood.
+
+### 9. White Gate Tower
+`public/assets/fall-of-lu-bu/wg.png`
+
+Caption over it: “Have you forgotten Ding Yuan and Dong Zhuo?” says Liu Bei.
+
+> The open upper floor of a city gate tower in winter, with floodwater shining below. Lu Bu kneels, bound tightly with ropes, his plumed crown gone, and looks up with hope. Cao Cao sits on a low couch, thinking, and has turned to Liu Bei beside him. Liu Bei looks calmly at Lu Bu. Guan Yu and Zhang Fei stand behind Liu Bei.
+
+### 14. Plum Wine and Thunder
+`public/assets/fall-of-lu-bu/pw.png`
+
+Caption over it: “There are only two heroes in the world: you and I.”
+
+> A small open pavilion in a garden of green plum trees under black storm clouds. A low table holds a dish of green plums and a steaming wine pot. Cao Cao leans forward and points at Liu Bei, smiling, with his other hand on his own chest. Liu Bei has gone still, chopsticks slipping from his fingers. A first flash of lightning lights the clouds.
+
+### 21. Guan Yu’s Three Conditions
+`public/assets/fall-of-lu-bu/tc.png`
+
+Caption over it: “You saved my life once. How could I not save yours?”
+
+> Dawn on a small bare hill ringed by campfires and soldiers. Guan Yu, tired and upright, stands beside his horse with his crescent blade. Zhang Liao has climbed the slope alone, has thrown his sword on the grass and holds out his empty hands. Smoke rises from a walled city on the plain behind them.

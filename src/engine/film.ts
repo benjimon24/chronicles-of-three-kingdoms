@@ -37,14 +37,14 @@ export interface Film {
   /** Short name on the title cards. */
   name:BilingualName;
   end:{years:string;title:BilingualName;text:BilingualName};
-  /** `score` loops when it is shorter than the film. A film without recorded battle sound has no `battle`. */
-  sound:{score:string;battle?:string;battleStart?:(index:number)=>number};
+  /** `score` loops when it is shorter than the film. A film without recorded battle sound has no `battle`. A scene with none has no start. */
+  sound:{score:string;battle?:string;battleStart?:(index:number)=>number|undefined};
   figure:(name:string,index:number)=>Figure;
 }
 
 // A fire on the map is something to watch, so it is not quiet either.
 // A picture covers the map, and the story panels with it, so those scenes keep the caption bar.
-const quiet=(s:Shot)=>!s.art&&!s.introduction&&!s.pinned&&!s.land&&!s.duel&&!s.step.routeId&&!s.step.clashId;
+const quiet=(s:Shot)=>!s.art&&!s.illustration&&!s.introduction&&!s.pinned&&!s.land&&!s.duel&&!s.step.routeId&&!s.step.clashId;
 
 /** Marks runs of two or more quiet shots within one moment. */
 function markTalk(shots:Shot[]):Shot[] {
@@ -110,12 +110,14 @@ export function cameraMove(from:Shot,to:Shot){
 const LUOYANG:Point=[112.596,34.732];
 /** The widest a section opening gets, close enough to tell the regions apart. */
 const WIDE_ZOOM=5.3;
+export interface Opening {hold:number;zoom:number;longer:boolean}
 /**
  * When a section begins in another part of the map, start wide enough to show the new place, the last one and the capital.
  * The wide view waits behind the title card. `longer` adds the time this takes to the scene.
  */
-export function openWide(shots:Shot[],{hold,zoom,longer}:{hold:number;zoom:number;longer:boolean}):Shot[] {
+export function openWide(shots:Shot[],timing:Opening|((shot:Shot)=>Opening)):Shot[] {
   return shots.map((shot,i)=>{
+    const {hold,zoom,longer}=typeof timing==='function'?timing(shot):timing;
     if(!shot.intro||shot.illustration)return shot;
     const last=shots[i-1], close=cameraFrame(shot,1280,650).zoom;
     // Already wide, or still in the same place.

@@ -24,9 +24,8 @@ test('without a slice the portrait stays whole',()=>{
 
 test('only the great kills between famous generals get the panel, and each is sliced',()=>{
   assert.ok(isSliced(duels[24]!),'Guan Yu slices Yan Liang');
-  assert.ok(!isSliced(duels[5]!),'Gongsun Zan is beaten, not killed');
   const sliced=films.flatMap(f=>f.shots).flatMap(s=>s.duel&&isSliced(s.duel)?[s.duel.loser]:[]);
-  assert.deepEqual(sliced,['Cheng Yuanzhi','Hua Xiong','Dong Zhuo','Yan Liang','Wen Chou']);
+  assert.deepEqual(sliced,['Cheng Yuanzhi','Hua Xiong','Dong Zhuo','Ji Ling','Yan Liang','Wen Chou','Cai Yang']);
   const killed=films.flatMap(f=>f.shots).flatMap(s=>s.duel?.killed?[s.duel.loser]:[]);
   assert.deepEqual(killed,sliced);
 });

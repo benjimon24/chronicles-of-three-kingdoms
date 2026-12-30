@@ -1,3 +1,4 @@
+import {FIRST_BEAT} from './guanduPlan';
 // Who acts in each shot. The first name leads; the second is the other party.
 export type Figure={name:string;role:string;zh:string;roleZh:string;side:'han'|'wei'|'shu'|'wu'|'court'|'dong'|'turban'|'lu'|'tao'|'huai'|'lord'};
 const figures:Record<string,Omit<Figure,'name'>>={
@@ -16,34 +17,28 @@ const figures:Record<string,Omit<Figure,'name'>>={
   "Gao Lan":{role:"General under Yuan Shao",zh:"高覽",roleZh:"袁紹部將",side:"han"},
   "Liu Yan":{role:"Holds Baima for Cao Cao",zh:"劉延",roleZh:"白馬守將",side:"wei"},
   "Xun You":{role:"Adviser to Cao Cao",zh:"荀攸",roleZh:"曹操謀士",side:"wei"},
-  "Xun Yu":{role:"Adviser to Cao Cao, at Xu",zh:"荀彧",roleZh:"曹操謀士，留守許都",side:"wei"},
+  "Xun Yu":{role:"Adviser to Cao Cao, at Xuchang",zh:"荀彧",roleZh:"曹操謀士，留守許都",side:"wei"},
   "Jia Xu":{role:"Adviser to Cao Cao",zh:"賈詡",roleZh:"曹操謀士",side:"wei"},
   "Cao Hong":{role:"Holds Guandu for Cao Cao",zh:"曹洪",roleZh:"留守官渡",side:"wei"},
   "Zhang Liao":{role:"General under Cao Cao",zh:"張遼",roleZh:"曹操部將",side:"wei"},
   "Guan Yu":{role:"Sworn to Liu Bei",zh:"關羽",roleZh:"劉備部將",side:"shu"},
   "Liu Bei":{role:"Yuan Shao’s ally",zh:"劉備",roleZh:"投奔袁紹",side:"shu"},
 };
+// By battle scene number.
 const cast=[
-  "Emperor Xian","Yuan Shao","Yuan Shao,Emperor Xian","Cao Cao,Emperor Xian","Yuan Shao,Cao Cao",
-  "Yuan Shao,Gongsun Zan","Yuan Shao,Cao Cao","Tian Feng,Yuan Shao","Yuan Shao","Cao Cao",
-  "Liu Bei,Yuan Shao","Cao Cao","Cao Cao,Tian Feng","Yuan Shao,Liu Bei","Liu Bei,Guan Yu",
   "Tian Feng,Yuan Shao","Yan Liang,Yuan Shao","Liu Yan","Xun You,Cao Cao","Cao Cao,Yuan Shao",
   "Cao Cao,Guan Yu","Yan Liang,Cao Cao","Guan Yu,Yan Liang","Guan Yu,Yan Liang","Guan Yu,Yan Liang",
   "Cao Cao,Yuan Shao","Wen Chou,Liu Bei","Cao Cao","Xun You,Cao Cao","Guan Yu,Wen Chou",
-  "Cao Cao,Yuan Shao","Guan Yu,Zhang Liao","Guan Yu,Cao Cao","Cao Cao,Guan Yu","Guan Yu,Liu Bei",
+  "Cao Cao,Yuan Shao","Guan Yu,Zhang Liao","Guan Yu,Cao Cao","Cao Cao,Guan Yu","",
   "Ju Shou,Yuan Shao","Yuan Shao,Cao Cao","Yuan Shao,Cao Cao","Yuan Shao,Cao Cao","Cao Cao,Xun Yu",
   "Chunyu Qiong","Ju Shou,Yuan Shao","Xu You","Xu You,Cao Cao","Cao Cao,Xu You",
   "Xun You,Jia Xu","Cao Cao,Cao Hong","Cao Cao","Chunyu Qiong,Cao Cao","Yuan Shao",
   "Zhang He,Yuan Shao","Guo Tu,Yuan Shao","Yuan Shao,Zhang He","Cao Cao,Chunyu Qiong","Zhang He,Gao Lan",
-  "Yuan Shao","Ju Shou,Cao Cao","Cao Cao","Cao Cao","Yuan Shao,Cao Cao",
+  "Yuan Shao","Ju Shou,Cao Cao","Cao Cao","Cao Cao",
 ];
-// Roles that change during the film, from the given shot index onward.
+// Roles that change during the film, from the given battle scene onward.
 const changes:[from:number,name:string,change:Partial<Figure>][]=[
-  [3,'Cao Cao',{role:'Protector of the emperor',roleZh:'奉迎天子'}],
-  [10,'Liu Bei',{role:'Rebel in Xu Province',roleZh:'據徐州反曹'}],
-  [14,'Liu Bei',{role:'Refugee with Yuan Shao',roleZh:'投奔袁紹'}],
-  [14,'Guan Yu',{role:'Cao Cao’s captive',roleZh:'被曹操所擒'}],
-  [20,'Guan Yu',{role:'Captive general in Cao Cao’s army',roleZh:'曹操帳下降將'}],
+  [15,'Guan Yu',{role:'Serves the Han, not Cao Cao',roleZh:'降漢不降曹'}],
   [31,'Guan Yu',{role:'Sworn to Liu Bei',roleZh:'心繫劉備'}],
   [32,'Guan Yu',{role:'Returning to Liu Bei',roleZh:'重返劉備麾下'}],
   [15,'Tian Feng',{role:'Jailed for his advice',roleZh:'因直諫下獄'}],
@@ -51,10 +46,10 @@ const changes:[from:number,name:string,change:Partial<Figure>][]=[
   [54,'Zhang He',{role:'Changing sides',roleZh:'臨陣歸曹'}],
   [54,'Gao Lan',{role:'Changing sides',roleZh:'臨陣歸曹'}],
 ];
-export function castOf(index:number):Figure[] {
-  return cast[index].split(',').map(name=>figureAt(name,index));
+export function castOf(beat:number):Figure[] {
+  return cast[beat-FIRST_BEAT].split(',').map(name=>figureAt(name,beat));
 }
-export function figureAt(name:string,index:number):Figure {
+export function figureAt(name:string,beat:number):Figure {
   return changes.reduce<Figure>(
-    (f,[from,who,change])=>who===name&&index>=from?{...f,...change}:f,{name,...figures[name]});
+    (f,[from,who,change])=>who===name&&beat>=from?{...f,...change}:f,{name,...figures[name]});
 }

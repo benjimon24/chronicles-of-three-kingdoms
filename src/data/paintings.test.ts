@@ -19,7 +19,7 @@ test('every picture belongs to a real section and has a brief',()=>{
   const brief=(file:string)=>readFileSync(`docs/${file}.md`,'utf8');
   const waiting=new Set([...Object.keys(sectionPaintings),...Object.keys(scenePaintings)].map(id=>'public'+srcOf(id)));
   for(const file of ['illustrations','illustrations-quiet-scenes','illustrations-cao-cao-assassination'])
-    for(const [,path] of brief(file).matchAll(/`(public\/assets\/(?:yellow-turbans|dong-zhuo|cao-cao-revenge|emperor-and-tigers)\/[\w-]+\.png)`/g))
+    for(const [,path] of brief(file).matchAll(/`(public\/assets\/(?:yellow-turbans|dong-zhuo|cao-cao-revenge|emperor-and-tigers|fall-of-lu-bu)\/[\w-]+\.png)`/g))
       assert.ok(waiting.has(path),`${file}.md asks for ${path}, which the app never shows`);
   const sections=brief('illustrations'),scenes=sections+brief('illustrations-quiet-scenes');
   for(const id of Object.keys(sectionPaintings))assert.ok(sections.includes('public'+srcOf(id)),id+' has no brief');
@@ -58,4 +58,9 @@ test('a picture marked ready exists, is a wide PNG and is shown',()=>{
     assert.ok(shown,id+' is never shown');
     for(const s of films.flatMap(f=>f.shots))if(s.art)assert.equal(s.talk,undefined,s.step.label+': the picture would hide the caption');
   }
+});
+
+test('a picture never hides its caption',()=>{
+  // Captions of a conversation are drawn on the map, under any picture that fills the screen.
+  for(const s of films.flatMap(f=>f.shots))if(s.illustration)assert.equal(s.talk,undefined,s.moment.id+': '+s.step.label);
 });

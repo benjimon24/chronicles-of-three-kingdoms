@@ -2,14 +2,21 @@ import {plan} from './guanduPlan';
 import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
 import { caoCaoMoments, caoCaoRoutes } from './caoCaoScenes';
 import { emperorTigersMoments, emperorTigersRoutes } from './emperorTigersScenes';
+import { fallOfLuBuMoments, fallOfLuBuRoutes } from './fallOfLuBuScenes';
+import { guanduStory } from './guanduStoryScenes';
 import { yellowTurbanMoments, yellowTurbanRoutes } from './yellowTurbanScenes';
 import { places, guanduRoutes, guanduSteps, baimaSiege, guanduAttack } from './guanduScenes';
-import type { ChapterData } from '../types/atlas';
+import type { ChapterData, StoryMoment } from '../types/atlas';
 import { CHIBI_WEI_YANGTZE_PATH, CHIBI_WU_YANGTZE_PATH } from './riverRoutes';
 import {
   POLY_CAO_CENTRAL_200,
   POLY_CAO_CENTRAL_200_POST,
   POLY_CAO_DONG_192,
+  POLY_CAO_YAN_XU_196,
+  POLY_JING_198,
+  POLY_SUN_KUAIJI,
+  POLY_XU_LU_BU,
+  POLY_YUAN_198,
   POLY_CAO_YAN_195,
   POLY_COALITION_EAST_189,
   POLY_DONG_ZHUO_189,
@@ -237,92 +244,60 @@ export const CHAPTERS: ChapterData[] = [
 
   // === CH. 05 ===
   {
-    id: 'ch03-warlords',
+    id: 'ch05-fall-of-lu-bu',
     number: 5,
     eraId: 'warlords',
     year: 198,
-    endYear: 199,
-    yearLabel: '198–199 CE',
-    title: { en: 'Rise of the Warlords', zh: '群雄割據' },
-    focusRegionLabel: 'Central Plains & the North',
-    primaryFactions: ['wei', 'han'],
-    novelRef: 'Romance Ch. 18–21',
+    endYear: 200,
+    yearLabel: '198–200 CE',
+    title: { en: 'The Fall of Lu Bu', zh: '呂布敗亡' },
+    focusRegionLabel: 'Xu Province & Xuchang',
+    primaryFactions: ['wei', 'shu', 'wu', 'han'],
+    novelRef: 'Romance Ch. 17–25, 29',
     overview:
-      'Cao Cao and Liu Bei defeat Lu Bu at Xiapi in 198, and Yuan Shao destroys Gongsun Zan in 199 to dominate the north.',
-    focusCenter: [116.3, 33.4],
-    focusZoom: 5.2,
+      'Cao Cao drowns Lu Bu’s last city, and Lu Bu’s own men tie him up. At White Gate Tower, one sentence from Liu Bei ends him. Then Cao Cao turns to Liu Bei over plum wine and calls him the only other hero in the world. An order in blood, a poisoned cup and a midnight killing lead to war, and three brothers are torn apart. Guan Yu surrenders on three conditions, and in the southeast Sun Ce leaves everything to his young brother.',
+    focusCenter: [116.0, 33.9],
+    focusZoom: 5.4,
     focusBounds: [
-      [110.5, 28.5],
-      [121.8, 39.2],
+      [111.0, 30.2],
+      [121.2, 39.4],
     ],
-    territories: [POLY_NORTH_YUAN, POLY_CAO_CENTRAL_200, POLY_WU_JIANGDONG_200, POLY_JING_LIU_BIAO],
-    routes: [
-      {
-        id: 'cao-xiapi',
-        label: { en: 'Siege of Xiapi (198 CE)', zh: '圍剿下邳' },
-        factionId: 'wei',
-        kind: 'march',
-        waypoints: [
-          [114.01, 33.992],
-          [117.887, 34.118],
-        ],
-        curvature: -0.15,
-        commanderIds: ['cao-cao'],
-        summary: 'Cao Cao floods Xiapi and captures Lu Bu; Zhang Liao joins Wei.',
-      },
-    ],
+    territories: [POLY_CAO_YAN_XU_196, POLY_XU_LU_BU, POLY_YUAN_198, POLY_YUAN_SHU_HUAINAN, POLY_JING_198, POLY_SUN_KUAIJI],
+    routes: fallOfLuBuRoutes,
     diplomacy: [],
-    moments: [
+    // Twenty-two moments from docs/scenarios/ch05-fall-of-lu-bu/dossier.json. Edit the story there.
+    moments: fallOfLuBuMoments,
+    comparisons: [
       {
-        id: 'wl-m2',
-        order: 1,
-        dateLabel: '198 CE',
-        year: 198,
-        title: { en: 'Fall of Lu Bu at Xiapi', zh: '白門樓殞落' },
-        focusCenter: [117.6, 34.25],
-        focusZoom: 6.3,
-        evidence: 'documented',
-        summary: 'Cao Cao and Liu Bei join forces to flood Xiapi, capturing and executing Lu Bu while sparing Zhang Liao.',
-        keyLocationIds: ['xiapi', 'xuchang'],
-        keyCharacterIds: ['lu-bu', 'cao-cao', 'zhang-liao', 'liu-bei'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'neutral',
-            headline: 'End of the Peerless Warrior',
-            summary: 'With Xu Province secured, Cao Cao clears his eastern flank before facing Yuan Shao.',
-            details: 'Zhang Liao accepts service under Cao Cao and becomes one of Wei’s finest generals.',
-          },
-        ],
+        id: 'cmp-lu-bu-capture',
+        title: 'How Was Lu Bu Taken?',
+        evidence: 'literary',
+        romanceAccount: 'His officers steal his horse and halberd and tie him up while he sleeps above the gate.',
+        historicalAccount: 'Three officers seized Chen Gong and surrendered with their men. Lu Bu held the White Gate Tower until it was hopeless, then came down himself.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Wei, Biography of Lü Bu, with commentary',
+        chapterId: 'ch05-fall-of-lu-bu',
       },
       {
-        id: 'wl-m3-north',
-        order: 2,
-        dateLabel: '199 CE',
-        year: 199,
-        title: { en: 'Yuan Shao Unifies the North', zh: '袁紹平河北' },
-        focusCenter: [115.6, 37.3],
-        focusZoom: 5.9,
-        evidence: 'documented',
-        summary: 'Yuan Shao crushes Gongsun Zan at Yijing, consolidating four wealthy northern provinces ahead of his showdown with Cao Cao at Guandu.',
-        keyLocationIds: ['ye', 'julu'],
-        keyCharacterIds: ['yuan-shao', 'cao-cao'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'han',
-            headline: 'Storm Clouds Gather Above the Yellow River',
-            summary: 'With northern rivals eliminated, China’s largest army prepares to march south.',
-            details: 'The collision between Yuan Shao and Cao Cao at Guandu is now inevitable.',
-          },
-        ],
+        id: 'cmp-belt-edict',
+        title: 'Was There an Edict in the Belt?',
+        evidence: 'disputed',
+        romanceAccount: 'The emperor writes the order in his own blood, and his wife sews it into a belt.',
+        historicalAccount: 'The records say Dong Cheng claimed to have a secret order. They do not say the emperor wrote it. Cao Cao killed him and the others for the plot.',
+        sourceCitation: 'Zizhi Tongjian (資治通鑑), Book 63',
+        chapterId: 'ch05-fall-of-lu-bu',
+      },
+      {
+        id: 'cmp-three-conditions',
+        title: 'Guan Yu’s Three Conditions',
+        evidence: 'literary',
+        romanceAccount: 'Trapped on a hill, Guan Yu surrenders to the Han and not to Cao Cao, and says he will leave when he finds Liu Bei.',
+        historicalAccount: 'Cao Cao captured him and treated him with great honor. Guan Yu later told Zhang Liao that he would leave once he had repaid him.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of Guan Yu',
+        chapterId: 'ch05-fall-of-lu-bu',
       },
     ],
-    comparisons: [],
-    featuredLocationIds: ['xuchang', 'xiapi'],
-    featuredCharacterIds: ['cao-cao', 'lu-bu', 'zhang-liao', 'liu-bei', 'yuan-shao'],
+    featuredLocationIds: ['xuchang', 'xiapi', 'xiaopei', 'ye'],
+    featuredCharacterIds: ['cao-cao', 'liu-bei', 'guan-yu', 'lu-bu', 'zhang-liao', 'zhang-fei', 'xiahou-dun', 'yuan-shao', 'zhou-yu', 'sun-quan'],
   },
 
   // === CH. 06 — FLAGSHIP VERTICAL SLICE: BATTLE OF GUANDU (200 CE) ===
@@ -421,7 +396,7 @@ export const CHAPTERS: ChapterData[] = [
         focusCenter: [114.32, 35.34],
         focusZoom: 7.9,
         evidence: 'documented',
-        summary: 'Cao Cao races to Baima before Yuan Shao can reinforce it. Guan Yu, a general Cao Cao took prisoner, rides alone into the enemy army and kills Yan Liang.',
+        summary: 'Cao Cao races to Baima before Yuan Shao can reinforce it. Guan Yu, who serves Cao Cao only until he finds Liu Bei, rides alone into the enemy army and kills Yan Liang.',
         steps: guanduSteps('guandu-m2'),
         keyLocationIds: ['baima', 'yanjin', 'liyang', 'guandu'],
         keyCharacterIds: ['guan-yu', 'zhang-liao', 'cao-cao', 'yuan-shao', 'liu-bei'],
@@ -2301,26 +2276,28 @@ const legacy=campaign.moments;
 const burn=legacy.flatMap(m=>m.clashes??[]).find(c=>c.id==='clash-wuchao')!;
 const fight={...burn,id:'depot-fight',label:{en:'Attack on Wuchao',zh:'烏巢交戰'},outcome:'Fighting continues',summary:'Chunyu Qiong falls back inside the depot.'};
 const additionalArt:Record<string,string>={
-  'guandu-court':'Emperor Xian and two officials look out over the ruins of Luoyang.',
-  'guandu-north':'Beneath a yellow standard, Yuan Shao surveys the smoking towers of Yijing.',
-  'guandu-east':'Cao Cao leads blue-bannered cavalry across snowy fields toward Liu Bei’s stronghold at Xiaopei.',
   'guandu-return':'Guan Yu rides away from Cao Cao’s camp, leaving a letter and wrapped gifts behind.',
 };
-campaign.moments=plan.map((m,i)=>{
+const battle=plan.map((m):StoryMoment=>{
   const base=legacy.find(b=>b.id===m.id);
   const steps=guanduSteps(m.id);
-  const clashes=i===2?[{id:'xiaopei',label:{en:'Attack on Xiaopei',zh:'進攻小沛'},position:places.Xiaopei,
-    attackerId:'gm1-cao-main',defenderId:'gm-liu',attackerLabel:'Cao Cao',defenderLabel:'Liu Bei',outcome:'Liu Bei retreats',summary:'Cao Cao catches Liu Bei in the east.',evidence:'documented' as const}]:i===9?[fight]:i===10?[fight,burn,guanduAttack]:base?.clashes;
-  return {...base,illustration:base?.illustration??{src:'/assets/guandu/'+m.id+'.png',alt:additionalArt[m.id]},id:m.id,order:i+1,year:i===0?196:i===1?199:200,dateLabel:m.date,
-    title:{en:m.title,zh:m.zh},focusCenter:steps[0].focusCoord!,focusZoom:i<3?5.2:7,
-    summary:m.steps[0].caption,evidence:'documented' as const,steps,clashes,territoryOverrides:undefined,
-    keyLocationIds:base?.keyLocationIds??[['luoyang','ye','xuchang'],['ye','yijing','guandu','xuchang'],['ye','xiaopei','xiapi','guandu','xuchang']][i]??['yanjin','yangwu','guandu'],
-    keyCharacterIds:base?.keyCharacterIds??['yuan-shao','cao-cao',...(i===2||i===6?['liu-bei','guan-yu']:[])],
+  const clashes=m.id==='guandu-m4'?[fight]:m.id==='guandu-m4b-defection'?[fight,burn,guanduAttack]:base?.clashes;
+  return {...base,illustration:base?.illustration??{src:'/assets/guandu/'+m.id+'.png',alt:additionalArt[m.id]},id:m.id,order:0,year:200,dateLabel:m.date,
+    title:{en:m.title,zh:m.zh},focusCenter:steps[0].focusCoord!,focusZoom:7,
+    summary:m.steps[0].caption,evidence:'documented',steps,clashes,territoryOverrides:undefined,
+    keyLocationIds:base?.keyLocationIds??['xuchang','yangwu','guandu'],
+    keyCharacterIds:base?.keyCharacterIds??['yuan-shao','cao-cao','liu-bei','guan-yu'],
     perspectives:base?.perspectives??[]};
 });
-campaign.yearLabel='196–200 CE';
-campaign.overview='The emperor needs a protector. Cao Cao takes him to Xu, and Yuan Shao unites the north. When Yuan Shao marches south, the road to the court runs through Guandu.';
-campaign.featuredLocationIds.push('luoyang','xiapi','xiaopei','yijing');
+// The sections told from the dossier go between the battles they belong to. The armies are face to face at Guandu by the time Guan Yu has found Liu Bei.
+const sections=new Map([...battle,...guanduStory.moments].map(m=>[m.id,m]));
+campaign.moments=[
+  'op','gf','m1','bm','m2','bl','m2b-yanjin','wc','return','br','fp','gc','re','m3','m3b-xuyou','m4','m4b-defection','m5','tf',
+].map((id,i)=>({...sections.get('guandu-'+id)!,order:i+1}));
+campaign.routes=[...guanduRoutes,...guanduStory.routes];
+campaign.novelRef='Romance Ch. 25–31';
+campaign.overview='Yuan Shao marches south with 100,000 men, and the road to the emperor runs through Guandu. Guan Yu kills his two best generals, repays Cao Cao and rides through five passes to find Liu Bei. Then Cao Cao, almost out of food, stakes everything on one night.';
+campaign.featuredLocationIds.push('luoyang');
 export const CHAPTERS_BY_ID: Record<string, ChapterData> = Object.fromEntries(
   CHAPTERS.map((ch) => [ch.id, ch])
 );

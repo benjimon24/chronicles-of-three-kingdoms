@@ -5,13 +5,13 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id:'yijing',name:{en:'Yijing',zh:'易京'},coordinates:[116.04,39.00],category:'fort',tier:'regional',
     province:{en:'You',zh:'幽州'},strategicSignificance:'Gongsun Zan’s last stronghold in the north.',
     ownershipHistory:[{startYear:199,endYear:202,factionId:'han',ruler:{en:'Yuan Shao',zh:'袁紹'}}],
-    keyBattles:[{year:199,title:'Fall of Yijing',chapterId:'ch04-guandu'}],associatedCharacterIds:['yuan-shao'],chapterIds:['ch04-guandu']
+    keyBattles:[{year:199,title:'Fall of Yijing',chapterId:'ch05-fall-of-lu-bu'}],associatedCharacterIds:['yuan-shao'],chapterIds:[]
   },
   {
     id:'xiaopei',name:{en:'Xiaopei',zh:'小沛'},coordinates:[116.94,34.72],category:'fort',tier:'regional',
     province:{en:'Yu',zh:'豫州'},strategicSignificance:'Liu Bei’s western position on the approach to Xiapi.',
     ownershipHistory:[{startYear:200,endYear:219,factionId:'wei',ruler:{en:'Cao Cao',zh:'曹操'}}],
-    keyBattles:[{year:200,title:'Eastern campaign',chapterId:'ch04-guandu'}],associatedCharacterIds:['liu-bei','cao-cao'],chapterIds:['ch04-guandu']
+    keyBattles:[{year:200,title:'Eastern campaign',chapterId:'ch05-fall-of-lu-bu'}],associatedCharacterIds:['liu-bei','cao-cao'],chapterIds:[]
   },
   // National Capitals & Major Centers
   {
@@ -220,7 +220,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
       { startYear: 199, endYear: 264, factionId: 'wei', ruler: { en: 'Cao Cao / Cao Wei', zh: '曹操 / 曹魏' } },
       { startYear: 265, endYear: 280, factionId: 'jin', ruler: { en: 'Western Jin', zh: '西晉' } },
     ],
-    keyBattles: [{ year: 198, title: 'Siege of Xiapi', chapterId: 'ch03-warlords' }],
+    keyBattles: [{ year: 198, title: 'Siege of Xiapi', chapterId: 'ch05-fall-of-lu-bu' }],
     associatedCharacterIds: ['lu-bu', 'cao-cao', 'liu-bei'],
   },
   {

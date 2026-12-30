@@ -4,13 +4,13 @@ import {countySeats,groundBounds,guanduTerrain,inside,marshes} from './geo/guand
 import {places} from './guanduScenes';
 import {duelFrame,duels,DUEL_SECONDS} from './duels';
 import {castOf} from './filmCast';
-import {cameraFrame,shots,travel} from '../engine/guanduFilm';
+import {beats,cameraFrame,shotAt,travel} from '../engine/guanduFilm';
 import {duelEnd} from '../engine/film';
 import {atStoryStep,resolveWorldState} from '../engine/worldEngine';
 import {sidesOnMap} from '../components/MapKey';
 import {orderLabel} from '../engine/battlefield';
 
-const frame=(n:number)=>atStoryStep(resolveWorldState('ch04-guandu',shots[n].moment.id),shots[n].step.order);
+const frame=(n:number)=>atStoryStep(resolveWorldState('ch04-guandu',shotAt(n)!.moment.id),shotAt(n)!.step.order);
 const km=(a:readonly number[],b:readonly number[])=>Math.hypot((a[0]-b[0])*91,(a[1]-b[1])*111);
 
 test('the marshes lie where the Water Classic puts them',()=>{
@@ -36,7 +36,8 @@ test('siege works appear only while they stand, and nothing is scattered for dec
 });
 test('the painted ground covers every close view',()=>{
   const [[west,north],,[east,south]]=groundBounds;
-  shots.forEach((s,i)=>{
+  beats.forEach(i=>{
+    const s=shotAt(i)!;
     const f=cameraFrame(s,1280,650);
     if(s.illustration||f.zoom<9)return;
     const [x,y]=f.center as [number,number],w=1280*360/(512*2**f.zoom)/2,h=w*650/1280*.82;
@@ -45,7 +46,7 @@ test('the painted ground covers every close view',()=>{
 });
 test('each victory panel names people in the shot and follows the blow',()=>{
   for(const [key,duel] of Object.entries(duels)){
-    const shot=shots[+key],world=frame(+key);
+    const shot=shotAt(+key)!,world=frame(+key);
     assert.equal(shot.duel,duel);
     assert.ok(shot.caption.includes(duel!.winner)&&shot.caption.includes(duel!.loser),shot.caption);
     assert.ok(castOf(+key).some(f=>f.name===duel!.winner||f.name===duel!.loser));
@@ -60,22 +61,19 @@ test('each victory panel names people in the shot and follows the blow',()=>{
   }
 });
 test('Guan Yu’s promise is told after both duels, just before he leaves',()=>{
-  const told=shots.findIndex(s=>/go back to Liu Bei/.test(s.caption));
+  const told=beats.find(n=>/I will repay Cao Cao/.test(shotAt(n)!.caption));
   assert.equal(told,31);
-  for(let n=20;n<=29;n++)assert.doesNotMatch(shots[n].caption,/repay|promise|go back/);
+  for(let n=20;n<=29;n++)assert.doesNotMatch(shotAt(n)!.caption,/repay|promise|go back/);
 });
 test('the map key gives every side its own color, and the emperor is not an army',()=>{
-  for(const n of shots.keys()){
+  for(const n of beats){
     const sides=sidesOnMap(frame(n),true);
     assert.equal(new Set(sides.map(s=>s.color)).size,sides.length);
     assert.ok(sides.every(s=>s.en&&s.zh));
   }
-  assert.deepEqual(sidesOnMap(frame(3),false).map(s=>s.en),['Emperor Xian','Yuan Shao','Cao Cao']);
-  assert.deepEqual(sidesOnMap(frame(10),false).map(s=>s.en),['Emperor Xian','Yuan Shao','Cao Cao','Liu Bei']);
-  for(const n of [0,3,6,11,59]){
-    const emperor=frame(n).activeArmies.find(a=>a.id==='court')!;
-    assert.equal(orderLabel(emperor),'Court');
-  }
+  assert.deepEqual(sidesOnMap(frame(39),false).map(s=>s.en),['Yuan Shao','Cao Cao']);
+  const fort=atStoryStep(resolveWorldState('ch04-guandu','guandu-op'),2);
+  assert.equal(orderLabel(fort.activeArmies.find(a=>a.id==='court')!),'Court');
 });
 test('the Baima carts leave with Cao Cao and never pass through the pursuit',()=>{
   const at=(n:number,id:string)=>frame(n).activeArmies.find(a=>a.id===id);

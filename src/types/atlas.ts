@@ -137,6 +137,9 @@ export interface TerritoryZone {
   change?: { kind: 'spreads' | 'falls'; at: [number, number]; from: number; to: number };
 }
 
+/** Water let loose over dry ground, spreading from where the bank was cut. */
+export type Flood = Pick<TerritoryZone, 'coordinates' | 'change'>;
+
 export type RouteKind = 'march' | 'raid' | 'naval' | 'retreat' | 'flank';
 
 export interface CampaignRoute {

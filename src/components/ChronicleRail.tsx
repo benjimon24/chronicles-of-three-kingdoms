@@ -30,7 +30,7 @@ export function ChronicleRail({ playback, chapter, moment, order, onChapter, onM
     return <button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={title} aria-label={title} onClick={()=>open(m.id)}>
       {m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b></button>;
   })}</div>;
-  const time = (s: number) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const time = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const scrub=useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {

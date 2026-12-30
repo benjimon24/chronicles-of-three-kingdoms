@@ -39,11 +39,13 @@ export function FilmSound({playback}:{playback:Playback}){
     }
     let active=true;
     // Guandu’s mixes span the whole film. A shorter score starts again when it ends.
-    const sync=(start:boolean)=>{
+    const sync=(begin:boolean)=>{
       for(const channel of sources){
         const track=refs.current[channel];
         if(!track)continue;
-        const t=(channel==='battle'&&film.sound.battleStart?film.sound.battleStart(index):film.shotStart[index])+playback.elapsed();
+        const start=channel==='battle'&&film.sound.battleStart?film.sound.battleStart(index):film.shotStart[index];
+        if(start===undefined){track.pause();continue}
+        const t=start+playback.elapsed();
         const at=track.duration>0&&t>track.duration?t%track.duration:t;
         if(!playing||!enabled[channel]){
           if(!track.paused)track.pause();
@@ -59,7 +61,7 @@ export function FilmSound({playback}:{playback:Playback}){
           // Before its length is known, a long film's position can't be mapped onto the loop.
           if(placed.current!==jump&&track.duration>0){placed.current=jump;track.currentTime=at}
         }else if(!track.seeking && Math.abs(track.currentTime-at)>.14)track.currentTime=at;
-        if(start && track.paused)track.play().catch(e=>{
+        if(begin && track.paused)track.play().catch(e=>{
           if(active && e.name!=='AbortError')setError(true);
         });
       }

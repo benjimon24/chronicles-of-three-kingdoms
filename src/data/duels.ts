@@ -1,5 +1,5 @@
 // The panel for a famous general's victory over another. Ordinary deaths are left to the caption and the map.
-// Keyed by shot index, from zero.
+// Keyed by the number of the battle scene.
 export interface Duel {
   winner:string; loser:string;
   /** Said of the winner, so the panel reads as a sentence. */
@@ -13,8 +13,6 @@ export interface Duel {
 }
 export const DUEL_SECONDS=3;
 export const duels:Record<number,Duel|undefined>={
-  5:{winner:'Yuan Shao',loser:'Gongsun Zan',verb:'crushes',verbZh:'擊敗',killed:false},
-  13:{winner:'Cao Cao',loser:'Liu Bei',verb:'crushes',verbZh:'擊敗',killed:false,first:true},
   24:{winner:'Guan Yu',loser:'Yan Liang',verb:'kills',verbZh:'斬',killed:true},
   29:{winner:'Guan Yu',loser:'Wen Chou',verb:'kills',verbZh:'斬',killed:true},
   36:{winner:'Yuan Shao',loser:'Cao Cao',verb:'beats',verbZh:'擊敗',killed:false},

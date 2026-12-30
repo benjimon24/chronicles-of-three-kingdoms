@@ -113,7 +113,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 223, endYear: 280, factionId: 'wei', title: 'Marquis Gang (Deceased)', status: 'deceased' },
     ],
     milestones: [
-      { year: 198, dateLabel: '198 CE', summary: 'Surrenders to Cao Cao after the fall of Xiapi.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch03-warlords' },
+      { year: 198, dateLabel: '198 CE', summary: 'Surrenders to Cao Cao after the fall of Xiapi.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch05-fall-of-lu-bu' },
       { year: 207, dateLabel: '207 CE', summary: 'Leads the decisive charge at White Wolf Mountain against the Wuhuan.', evidence: 'documented' },
       { year: 215, dateLabel: '215 CE', summary: 'Routs Sun Quan’s vanguard at Hefei with 800 horsemen.', evidence: 'documented', locationId: 'hefei', chapterId: 'ch08-three-emperors' },
     ],
@@ -140,7 +140,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 221, endYear: 280, factionId: 'wei', title: 'Deceased', status: 'deceased' },
     ],
     milestones: [
-      { year: 198, dateLabel: '198 CE', summary: 'Loses his left eye fighting Lu Bu’s forces.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch03-warlords' },
+      { year: 198, dateLabel: '198 CE', summary: 'Loses his left eye fighting Lu Bu’s forces.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch05-fall-of-lu-bu' },
       { year: 200, dateLabel: '200 CE', summary: 'Guards Cao Cao’s rear supply flank during Guandu.', evidence: 'documented', locationId: 'xuchang', chapterId: 'ch04-guandu' },
     ],
     relationships: [
@@ -389,7 +389,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 253, endYear: 280, factionId: 'wu', title: 'Deceased', status: 'deceased' },
     ],
     milestones: [
-      { year: 200, dateLabel: '200 CE', summary: 'Succeeds his assassinated brother Sun Ce as lord of Jiangdong.', evidence: 'documented', locationId: 'jianye', chapterId: 'ch03-warlords' },
+      { year: 200, dateLabel: '200 CE', summary: 'Succeeds his assassinated brother Sun Ce as lord of Jiangdong.', evidence: 'documented', locationId: 'jianye', chapterId: 'ch05-fall-of-lu-bu' },
       { year: 208, dateLabel: '208 CE', summary: 'Commits Wu’s fleet to the Red Cliffs alliance against Cao Cao.', evidence: 'documented', locationId: 'chibi', chapterId: 'ch05-chibi' },
       { year: 229, dateLabel: '229 CE', summary: 'Formally ascends the imperial throne of Eastern Wu at Wuchang.', evidence: 'documented', locationId: 'jianye', chapterId: 'ch08-three-emperors' },
     ],
@@ -579,7 +579,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
     ],
     milestones: [
       { year: 190, dateLabel: '190 CE', summary: 'Fights the Coalition vanguard before Hulao Pass.', evidence: 'literary', locationId: 'hulao-pass', chapterId: 'ch02-dong-zhuo' },
-      { year: 198, dateLabel: '198 CE', summary: 'Defeated and executed by Cao Cao at Xiapi.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch03-warlords' },
+      { year: 198, dateLabel: '198 CE', summary: 'Defeated and executed by Cao Cao at Xiapi.', evidence: 'documented', locationId: 'xiapi', chapterId: 'ch05-fall-of-lu-bu' },
     ],
     relationships: [
       { targetId: 'dong-zhuo', type: 'betrayal', label: 'Assassinated his adoptive father', startYear: 189, endYear: 192 },
@@ -603,7 +603,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
     ],
     milestones: [
       { year: 190, dateLabel: '190 CE', summary: 'Commands the Anti-Dong Zhuo Coalition.', evidence: 'documented', locationId: 'hulao-pass', chapterId: 'ch02-dong-zhuo' },
-      { year: 199, dateLabel: '199 CE', summary: 'Absorbs Gongsun Zan to dominate all lands north of the Yellow River.', evidence: 'documented', locationId: 'ye', chapterId: 'ch03-warlords' },
+      { year: 199, dateLabel: '199 CE', summary: 'Absorbs Gongsun Zan to dominate all lands north of the Yellow River.', evidence: 'documented', locationId: 'ye', chapterId: 'ch05-fall-of-lu-bu' },
       { year: 200, dateLabel: '200 CE', summary: 'Suffers decisive defeat at Guandu after Wuchao is burned.', evidence: 'documented', locationId: 'guandu', chapterId: 'ch04-guandu' },
     ],
     relationships: [

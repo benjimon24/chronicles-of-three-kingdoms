@@ -1,7 +1,6 @@
 import type {
   ArmyUnit,ArmyUnitKind,ArmyUnitStatus,BattleClash,BilingualName,CampaignRoute,EvidenceType,FactionId,
-  MomentStep,OwnershipSpan,RouteKind,StoryMoment,TerritoryZone,
-} from '../types/atlas';
+  MomentStep,OwnershipSpan,RouteKind,StoryMoment,TerritoryZone,Flood} from '../types/atlas';
 import {sectionPainting} from './paintings';
 import {cameraFrame,middleOf} from '../engine/film';
 import {CHARACTERS_BY_ID} from './characters';
@@ -35,7 +34,7 @@ interface Dossier {
 
 export interface Scene {
   armies:ArmyUnit[];routes:CampaignRoute[];clashes:BattleClash[];step:MomentStep;
-  territories:TerritoryZone[];owners:Record<string,OwnershipSpan>;
+  territories:TerritoryZone[];owners:Record<string,OwnershipSpan>;flood?:Flood;
   /** Everything the camera keeps in view, shared by neighboring scenes. */
   points:Point[];places:Place[];
 }
@@ -98,7 +97,7 @@ export interface StoryPlan {
   /** Put before each moment's ID, so moments from different chapters never clash. */
   prefix:string;
   campOf:(force:Pick<Force,'commanders'|'factionId'>,i:number)=>Camp;
-  control:(i:number)=>Pick<Scene,'territories'|'owners'>;
+  control:(i:number)=>Pick<Scene,'territories'|'owners'|'flood'>;
   dates:StoryDate[];
   /** Places on the main map that matter in each moment. */
   sites:Record<string,string[]>;

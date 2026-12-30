@@ -1,6 +1,6 @@
 # Remaining stages
 
-**Next up is Stage F, a complete Guandu review.** The current build covers 12 moments, 60 shots and 7 minutes 25 seconds of playback. Watch once without interruption, then inspect each moment in the atlas.
+**Next up is Stage F, a complete Guandu review.** The current build covers 19 moments, 96 shots and about 19 minutes of playback. Watch once without interruption, then inspect each moment in the atlas.
 
 Stages A through E covered story, map reconstruction, illustrations, cinematic playback and audio. The stages below are proposed work packages based on milestones M4 through M7 in [section 8 of the design plan](design-plan-v1.md). The stage letters are local shorthand. No release date or chapter order has been agreed.
 

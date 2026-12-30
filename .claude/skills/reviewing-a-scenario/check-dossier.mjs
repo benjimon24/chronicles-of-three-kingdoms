@@ -29,7 +29,8 @@ export function speakerIsClear(caption,name){
 const plain=t=>t.replace(/\{\{ProperNoun\|([^{}|]*)\}\}/g,'$1').replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]/g,'$1');
 // A trimmed quote may skip words but not reorder or add any.
 const trimmed=(said,full)=>{let i=0;for(const w of full)if(w===said[i])i++;return i===said.length};
-const han=t=>plain(t).replace(/\P{Script=Han}/gu,'');
+// The saved novel often misprints Red Hare (赤兔) as 赤免.
+const han=t=>plain(t).replace(/\P{Script=Han}/gu,'').replaceAll('赤免','赤兔');
 
 export function distanceKm(points){
   const rad=d=>d*Math.PI/180;

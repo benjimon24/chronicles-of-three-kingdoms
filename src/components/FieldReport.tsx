@@ -1,4 +1,4 @@
-import {plan} from '../data/guanduPlan';
+import {ids,plan} from '../data/guanduPlan';
 import {postZh,summaryZh,detailZh} from '../data/fieldZh';
 import {Portrait} from './Library';
 import {contextZh,fieldChanges,translated,citations,useChinese} from '../data/reader';
@@ -60,15 +60,15 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
   const step = world.moment.steps![order-1];
   const zh=useChinese();
   const leaders=zh?{han:'袁紹',wei:'曹操',shu:'劉備',court:'漢廷'}:leadersEn;
-  const chapter=plan[world.moment.order-1];
-  const {beat,annals:source,promise,duel,guanYu,zhangHe,volumes}=citations(world.moment.order,order);
+  const chapter=plan[ids.indexOf(world.moment.id)];
+  const {beat,annals:source,promise,duel,guanYu,zhangHe,volumes}=citations(world.moment.id,order);
   const bySide = (side:Command) => world.activeArmies.filter(a=>(a.id==='court'?'court':a.factionId)===side);
   const sides = (['han','wei','shu','court'] as const).filter(s=>bySide(s).length||request?.side===s);
 
   const campaign = (side:Command) => {
     const records = new Map<string,Set<number>>();
     for(const moment of guandu.moments) {
-      for(const scene of guanduScenes[moment.id]) for(const a of scene.armies) {
+      for(const scene of guanduScenes[moment.id]??[]) for(const a of scene.armies) {
         if ((a.id==='court'?'court':a.factionId) !== side) continue;
         const name = zh?a.commanderLabel.zh:a.commanderLabel.en;
         if (!records.has(name)) records.set(name,new Set());
@@ -124,7 +124,7 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
               </button>
             })}
             <details className="campaign-roll">
-              <summary>{zh?'全十二幕':'All twelve moments'} · {leaders[side]}</summary>
+              <summary>{zh?'全章':'Every section'} · {leaders[side]}</summary>
               <p>{zh?'依出場幕次列出將領和部隊。部分將領曾先後效力兩軍。':'Commanders and detachments by moment of appearance. Some served on both sides.'}</p>
               {campaign(side).map(([name,moments])=><div key={name}><span>{name}</span><span>{[...moments].join(' · ')}</span></div>)}
             </details>
