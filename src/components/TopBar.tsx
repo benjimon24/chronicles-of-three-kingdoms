@@ -29,7 +29,8 @@ export function TopBar({
     <header className="atlas-masthead h-14 shrink-0 px-4 lg:px-6 flex items-center justify-between gap-4 border-b border-[var(--color-atlas-border)] bg-[#0B0F14]/98 backdrop-blur-md z-40">
       {/* Masthead wordmark */}
       <a
-        href="#atlas"
+        href="/"
+        aria-label={zh?'回到首頁':'Three Kingdoms Atlas, start page'}
         onClick={(e) => {
           e.preventDefault();
           onGoHome();

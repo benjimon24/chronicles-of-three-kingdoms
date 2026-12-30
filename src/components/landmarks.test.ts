@@ -2,7 +2,7 @@ import { arrangeMap } from './arrangeMap';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAP_LOCATIONS } from '../data/locations';
-import { leaderOf, renderArmyIcon } from './armyIcons';
+import { companyOf, leaderOf, renderArmyIcon } from './armyIcons';
 
 test('Guandu landmarks keep their symbols',()=>{
   assert.equal(MAP_LOCATIONS.find(loc => loc.id === 'wuchao')?.category, 'depot');
@@ -21,6 +21,18 @@ test('an army shows its leader’s face, his name seal, or an emblem when it has
   assert.notEqual(yellow('retreating'),yellow('marching'));
   assert.deepEqual(leaderOf({en:'Cao Ren (Wei)',zh:'曹仁'}),{en:'Cao Ren',zh:'曹仁'});
   assert.deepEqual(leaderOf({en:'Lu Bu †',zh:'呂布'}),{en:'Lu Bu',zh:'呂布'});
+});
+
+test('leaders who travel together share one frame, three faces at most',()=>{
+  const names=(en:string,zh:string)=>companyOf({en,zh}).map(p=>p.zh);
+  assert.deepEqual(names('Liu Bei, Guan Yu & Zhang Fei','劉備、關羽、張飛'),['劉備','關羽','張飛']);
+  assert.deepEqual(names('Lu Bu, Chen Gong, Gao Shun & Zhang Liao','呂布、陳宮、高順、張遼'),['呂布','陳宮','高順']);
+  assert.deepEqual(names('Taishi Ci & Taishi Ci’s mother','太史慈、太史慈之母'),['太史慈']);
+  const icon=(en:string,zh:string)=>renderArmyIcon({leader:leaderOf({en,zh}),company:companyOf({en,zh}),kind:'infantry',color:'#2361B2',borderColor:'#60A5FA',status:'marching'});
+  const three=icon('Liu Bei, Guan Yu & Zhang Fei','劉備、關羽、張飛');
+  assert.match(three,/data-faces="3"/);
+  assert.equal(three.match(/army-portrait|army-seal/g)!.length,3);
+  assert.doesNotMatch(icon('Liu Bei','劉備'),/data-faces/);
 });
 
 test('a location never pushes an army off its coordinate and its name clears the troop marker',()=>{

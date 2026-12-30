@@ -58,6 +58,7 @@ import {
   formatCompactStrength,
   leaderOf,
   renderArmyIcon,
+  companyOf,
   renderEmperorSvg,
 } from './armyIcons';
 import { MapControlsOverlay } from './MapControlsOverlay';
@@ -1670,7 +1671,7 @@ export function ThreeKingdomsMap({
       wrapper.style.zIndex = isSelected ? '30' : isAlert ? '24' : isRouted ? '22' : '18';
 
       const counterSvg = isEmperor ? renderEmperorSvg(undefined, isSelected) : renderArmyIcon({
-        leader: leaderOf(army.commanderLabel), kind: army.kind, color: fDef.color, borderColor: fDef.borderColor,
+        leader: leaderOf(army.commanderLabel), company: companyOf(army.commanderLabel), kind: army.kind, color: fDef.color, borderColor: fDef.borderColor,
         status: army.status, selected: isSelected,
       });
 
@@ -1815,7 +1816,7 @@ export function ThreeKingdomsMap({
       const icon = (unit: ArmyUnit | undefined, selected: boolean, facesLeft = false) => {
         if (!unit) return '';
         const { color, borderColor } = mapFaction(unit.factionId, unit.id, unit.commanderId);
-        return renderArmyIcon({ leader: leaderOf(unit.commanderLabel), kind: unit.kind, color, borderColor, status: unit.status, selected, facesLeft });
+        return renderArmyIcon({ leader: leaderOf(unit.commanderLabel), company: companyOf(unit.commanderLabel), kind: unit.kind, color, borderColor, status: unit.status, selected, facesLeft });
       };
       const attackerSvg = icon(attackerUnit, atkSelected);
       const defenderSvg = icon(defenderUnit, defSelected, true);
@@ -2153,7 +2154,6 @@ export function ThreeKingdomsMap({
 
   const handleZoomIn = () => mapRef.current?.zoomIn({ duration: 250 });
   const handleZoomOut = () => mapRef.current?.zoomOut({ duration: 250 });
-  const handleResetNorth = () => mapRef.current?.resetNorth({ duration: 300 });
 
   if (webglError) {
     return (
@@ -2221,7 +2221,6 @@ export function ThreeKingdomsMap({
         onZoomOut={handleZoomOut}
         onFocusChapter={onRequestFocusChapter}
         onFocusFullChina={onRequestFullChina}
-        onResetNorth={handleResetNorth}
         isFullChinaView={viewTarget.mode === 'full'}
         chapterLabel={`Ch. ${String(world.chapter.number).padStart(2, '0')} · ${world.chapter.title.en}`}
         zoomLevel={zoomLevel}

@@ -18,6 +18,20 @@ function Speaker({figure,zh}:{figure:Figure;zh:boolean}) {
   </figure>;
 }
 
+/** One face, or several people side by side when they share the scene. */
+function Side({people,zh}:{people:Figure[];zh:boolean}) {
+  const faces=people.map(f=><Speaker key={f.name} figure={f} zh={zh}/>);
+  return people.length>1?<div className="film-group" data-many={people.length>3||undefined}>{faces}</div>:<>{faces}</>;
+}
+
+/** Who stands on each side of the caption. */
+function sidesOf({cast:[lead,other],group}:Shot):[Figure[],Figure[]] {
+  if(!group)return [[lead],other?[other]:[]];
+  const joined=(f:Figure)=>group.some(g=>g.name===f.name);
+  if(!joined(lead))return [[lead],group];
+  return [group,other&&!joined(other)?[other]:[]];
+}
+
 /** Earlier panels still on screen above the newest one. */
 const KEPT=2;
 
@@ -44,15 +58,15 @@ export function StoryStack({film,index}:{film:Film;index:number}) {
 
 export function FilmCaption({film,shot}:{film:Film;shot:Shot}) {
   const zh=useChinese();
-  const [lead,other]=shot.cast;
+  const [left,right]=sidesOf(shot);
   const [title,caption]=translated(shot.moment.id,shot.step.order);
   return <div className={'film-caption'+(shot.introduction?' introducing':'')} data-map-obstacle="">
-    {!shot.introduction&&<Speaker figure={lead} zh={zh}/>}
+    {!shot.introduction&&<Side people={left} zh={zh}/>}
     <div className="film-line">
       <div className="film-head">{zh?title:shot.step.label}<span>{shot.moment.order} / {film.chapter.moments.length} · {shot.step.order} / {shot.moment.steps!.length}</span></div>
       <p>{zh?caption:shot.caption}</p>
     </div>
-    {!shot.introduction&&other&&<Speaker figure={other} zh={zh}/>}
+    {!shot.introduction&&<Side people={right} zh={zh}/>}
   </div>;
 }
 

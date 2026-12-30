@@ -107,4 +107,11 @@ const pairs:Record<string,string>={
   'wl-1':'lu-bu chen-gong',
   'wl-6':'liu-bei lu-bu',
 };
-export const {figure:caoCaoFigure,cast:caoCaoCast}=buildCast(caoCaoShots,{personName,shotIndex,campOf,roles,changes,houses,pairs});
+// Everyone standing together in the scene, shown side by side.
+const together:Record<string,string>={
+  'bh-7':'liu-bei guan-yu zhang-fei',
+  'dt-3':'dian-wei xiahou-dun xu-chu',
+  'dt-7':'cao-cao xiahou-dun xu-chu dian-wei',
+  'wl-4':'liu-bei guan-yu zhang-fei',
+};
+export const {figure:caoCaoFigure,cast:caoCaoCast,group:caoCaoGroup}=buildCast(caoCaoShots,{personName,shotIndex,campOf,roles,changes,houses,pairs,together});

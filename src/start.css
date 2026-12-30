@@ -1,0 +1,77 @@
+/* The start page: the map fills the window, and the words sit over its quiet western side. */
+.start-page {
+  --silk:#fff0cf; --bronze:#dab77a;
+  position:relative; isolation:isolate; height:100dvh; overflow:hidden auto;
+  display:grid; align-items:center; background:#0a1a1e; color:var(--silk);
+}
+/* Clips the map, so its hidden edges never make the page scroll. */
+.start-backdrop {position:fixed; inset:0; z-index:-1; overflow:hidden}
+/* The map keeps its shape, so names placed by percentage stay on their kingdoms. */
+.start-map {position:absolute; aspect-ratio:2253/1552; width:max(100vw,145.2dvh); right:min(0px,(100vw - 145.2dvh)*.25); top:50%; translate:0 -47%}
+.start-map img {position:absolute; inset:0; width:100%; height:100%}
+.start-backdrop::after {content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0b1212 0,#0b1212e0 24%,#0b121200 52%)}
+.start-text {width:min(500px,41vw); margin-left:clamp(24px,5.5vw,104px); padding-block:72px}
+.start-text h1 {margin:0 0 26px; font:600 clamp(44px,5.4vw,84px)/.98 var(--font-display); letter-spacing:-.015em; text-wrap:balance}
+:lang(zh-Hant) .start-text h1 {font:700 clamp(84px,10vw,152px)/1 var(--font-tc); letter-spacing:.04em}
+.start-text p {max-width:44ch; margin:0 0 14px; font:clamp(17px,1.3vw,20px)/1.55 Georgia,var(--font-tc),serif; color:#ece0c6; text-wrap:pretty}
+.start-actions {display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:32px}
+.start-page button {font-family:var(--font-sans); cursor:pointer}
+.start-page :focus-visible {outline:2px solid var(--silk); outline-offset:3px}
+/* Vermilion, like the seal pressed on a finished scroll. */
+.start-play {padding:15px 28px; border:1px solid #d9805e; border-radius:3px; background:#a33e2a; box-shadow:inset 0 0 0 2px #7d2a1b; color:#fff3d8; font-size:18px; font-weight:600; transition:background .15s}
+.start-play:hover {background:#bb4a33}
+.start-browse {padding:12px 2px; border:0; background:none; color:var(--silk); font-size:16px; text-decoration:underline; text-decoration-color:#dab77a99; text-underline-offset:5px}
+.start-browse:hover {text-decoration-color:var(--silk)}
+.start-language {position:absolute; top:18px; right:22px; padding:8px 12px; border:1px solid #cda56566; border-radius:3px; background:#0b1212b8; color:var(--silk); font-size:14px}
+.start-language:hover {border-color:var(--bronze)}
+.start-credit {position:absolute; right:22px; bottom:14px; margin:0; font:12px/1.4 var(--font-sans); color:#a9b5ae}
+.start-credit a {color:inherit; text-underline-offset:2px}
+
+.start-han, .start-realm {position:absolute; translate:-50% -50%; margin:0; display:grid; justify-items:center; gap:3px; text-align:center; text-shadow:0 1px 8px #0009; font:600 clamp(14px,1.2vw,18px)/1.2 var(--font-sans)}
+.start-han {left:69%; top:50%}
+.start-han b {font:700 clamp(54px,6.4vw,104px)/1 var(--font-tc)}
+.start-realm b {font:700 clamp(38px,4.2vw,68px)/1 var(--font-tc)}
+.start-realm strong {font:600 clamp(18px,1.7vw,26px)/1 var(--font-display)}
+.start-realm span {font-weight:500; font-size:clamp(12px,1vw,15px); color:#fff4dcd9}
+.start-realm[data-realm=wei] {left:69%; top:36%}
+.start-realm[data-realm=shu] {left:52.4%; top:59%}
+.start-realm[data-realm=wu] {left:73.5%; top:69%}
+
+/* The one piece of motion: the empire holds for a moment, then breaks into three. */
+@media (prefers-reduced-motion:no-preference) {
+  .start-realms {animation:start-in 1.8s 2.2s ease-in-out both}
+  .start-han {animation:start-out .9s 2.1s ease-in both}
+  .start-realm {animation:start-in .9s 3.1s ease-out both}
+  .start-realm[data-realm=shu] {animation-delay:3.4s}
+  .start-realm[data-realm=wu] {animation-delay:3.7s}
+}
+@media (prefers-reduced-motion:reduce) {.start-han {display:none}}
+@keyframes start-in {from {opacity:0}}
+@keyframes start-out {to {opacity:0; visibility:hidden}}
+
+/* Narrow or upright windows: the map on top, the words under it. */
+@media (max-width:820px), (max-aspect-ratio:1/1) {
+  /* China's own part of the map fills the space above the title. */
+  .start-page {--top:clamp(36dvh,100dvh - 490px,92vw); align-content:start}
+  .start-map {--w:max(104vw,min(172vw,var(--top)*1.87)); width:var(--w); right:auto; left:max(calc(50vw - var(--w)*.67),calc(100vw - var(--w))); top:0; translate:0 -7%}
+  .start-backdrop::after {background:linear-gradient(180deg,#0b121200 calc(var(--top)*.8),#0b1212e6 calc(var(--top)*1.06),#0b1212 calc(var(--top)*1.3))}
+  .start-text {width:auto; max-width:620px; margin:0; padding:var(--top) 22px 20px}
+  .start-text h1 {margin-bottom:16px; font-size:clamp(38px,11vw,68px)}
+  .start-text p {margin-bottom:10px; font-size:clamp(16px,2.2vw,20px); line-height:1.48}
+  .start-actions {margin-top:20px; gap:8px 20px}
+  .start-play {padding:14px 24px}
+  .start-credit {position:static; padding:0 22px 14px}
+  .start-realm b {font-size:34px}
+}
+/* Short, wide windows, such as a phone on its side. */
+@media (max-height:520px) and (min-aspect-ratio:1/1) {
+  .start-page {align-content:center}
+  .start-map {--w:max(100vw,145.2dvh); width:var(--w); left:auto; right:0; top:50%; translate:0 -47%}
+  .start-backdrop::after {background:linear-gradient(90deg,#0b1212 0,#0b1212e0 34%,#0b121200 62%)}
+  .start-text {width:42vw; margin-left:24px; padding:20px 0}
+  .start-text h1 {font-size:34px; margin-bottom:10px}
+  .start-text p {font-size:14px; line-height:1.4; margin-bottom:6px}
+  .start-actions {margin-top:12px}
+  .start-play {padding:10px 20px; font-size:16px}
+  .start-credit {position:absolute; padding:0; right:22px; bottom:6px}
+}

@@ -58,4 +58,14 @@ const pairs:Record<string,string>={
   'wc-1':'cao-cao lady-zou','wc-3':'zhang-xiu dian-wei','wc-6':'dian-wei','wc-7':'cao-ang cao-cao','wc-8':'yu-jin','wc-9':'cao-cao',
   'ys-1':'yuan-shu','ys-2':'sun-ce yuan-shu','ys-4':'chen-deng yang-feng','ys-5':'lu-bu yang-feng','ys-7':'guan-yu yuan-shu','sh-1':'cao-cao yuan-shu','sh-6':'cao-cao','sh-7':'cao-cao liu-bei',
 };
-export const {figure:emperorTigersFigure,cast:emperorTigersCast}=buildCast(emperorTigersShots,{personName,shotIndex,campOf,roles,changes,houses,pairs});
+// Everyone standing together in the scene, shown side by side.
+const together:Record<string,string>={
+  'lm-3':'liu-bei guan-yu zhang-fei',
+  'lm-5':'liu-bei guan-yu zhang-fei',
+  'br-6':'liu-bei guan-yu zhang-fei',
+  'ha-3':'lu-bu liu-bei ji-ling',
+  'ha-4':'lu-bu liu-bei ji-ling',
+  'ha-6':'lu-bu liu-bei ji-ling',
+  'sh-7':'cao-cao liu-bei lu-bu',
+};
+export const {figure:emperorTigersFigure,cast:emperorTigersCast,group:emperorTigersGroup}=buildCast(emperorTigersShots,{personName,shotIndex,campOf,roles,changes,houses,pairs,together});

@@ -73,26 +73,6 @@
 .transport .play { border:1px solid var(--bronze); }
 .transport button:hover { color:var(--silk); background:#d3ae7026; }
 .transport button:disabled { opacity:.3; cursor:default; }
-.chapter-track { position:relative; display:flex; overflow-x:auto; flex:1; scrollbar-width:none; }
-.chapter-track button {
-  flex:1 0 54px; position:relative; height:56px; cursor:pointer; padding-bottom:17px;
-  font: 500 13px var(--font-mono); color:#b5b3a4;
-}
-.chapter-track button::after {
-  content:""; position:absolute; left:0; right:0; bottom:13px; height:1px; background:#655943;
-}
-.chapter-track button:first-child::after { left:50%; }
-.chapter-track button:last-child::after { right:50%; }
-.chapter-track button.past::after { background: var(--bronze); }
-.chapter-track button[aria-current]::after { background:linear-gradient(90deg,var(--bronze) 50%,#655943 50%); }
-.chapter-track i {
-  width:7px; height:7px; background:var(--ink); border:1px solid #958162;
-  position:absolute; bottom:10px; left:50%; translate:-50%; rotate:45deg; z-index:1;
-}
-.chapter-track .past i { background: var(--bronze); }
-.chapter-track button:hover, .chapter-track button[aria-current] { color: #ffdc99; }
-.chapter-track button[aria-current] i { background:#ffda92; border-color:#ffda92; box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--bronze),0 0 13px #ffb55799; }
-.chapter-track button:focus-visible { outline-offset:-3px; }
 @media (min-width: 1024px) {
   .reader { width:clamp(358px,29vw,452px); }
 }
@@ -102,7 +82,6 @@
   .atlas-masthead button { padding:7px 8px; gap:3px; }
   .chronicle-rail { flex-basis:58px; padding:0 0 0 6px; gap:4px; }
   .transport { padding-right:6px; gap:0; }
-  .chapter-track button { flex-basis:49px; font-size:12px; }
 }
 @media (max-width: 365px) {
   .atlas-wordmark { font-size:16px; }
@@ -153,7 +132,7 @@
   .film-caption p { font-size:14px; }
   .film-controls { gap:5px; padding-right:6px; }
   .film-time { display:none; }
-  .film-controls select, .film-controls button { font-size:12px; padding:6px; }
+  .film-controls select, .film-controls button { font-size:12px; padding-block:6px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .film-caption { animation:caption-in .35s ease-out; }
@@ -309,13 +288,14 @@ button[data-force-side] small { color:var(--side); }
 .film-strip.idle button {height:38px;border:1px solid var(--rule);border-radius:3px;cursor:pointer;background:#1b2523;color:var(--silk)}
 .film-strip.idle button:not(:has(img)) b {inset:0;display:grid;place-items:center;background:none;font-size:13px}
 .film-strip.idle button[aria-current] {background:#3a301f;color:#ffdc99}
-.rail-switch {flex:none;border:1px solid var(--rule);border-radius:3px;padding:6px 10px;font-size:12px;color:var(--bronze);cursor:pointer}
-.rail-switch:hover {color:var(--silk)}
+/* The browser's own arrow sits hard against the edge. */
+.film-controls select {appearance:none;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23dbb97b' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}
+/* The open sound menu rises over the map, so it must sit above the map key. */
+.chronicle-rail:has(.film-sound[open]) {position:relative;z-index:45}
 .rail-section {flex:0 1 190px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--silk)}
 @media(max-width:1023px){.rail-section{display:none}}
 .film-strip b {position:absolute;left:0;bottom:0;background:#101917ca;padding:0 4px;font-size:10px}
 .film-strip input {display:block;width:100%;height:18px}
-.chronicle-shell:has([data-wide]) .atlas-masthead,.chronicle-shell:has([data-wide]) main>.hidden:has(.reader):not(:has(.force-list)) {display:none}
 
 .chronicle-shell:has([data-cinema]) main>.hidden:has(.reader):not(:has(.force-list)){display:none}
 .film-plate {position:absolute;inset:0;z-index:29;pointer-events:none;background:#0a1112;color:#fff0d0;display:grid;place-items:center;overflow:hidden}
@@ -358,7 +338,7 @@ button[data-force-side] small { color:var(--side); }
  .atlas-wordmark>span:nth-child(2){display:none}
  .atlas-masthead .seal{display:inline-block}
  .film-controls {gap:4px}
- .film-controls button,.film-controls select {padding:5px}
+ .film-controls button {padding:5px}.film-controls select {padding:5px 24px 5px 6px}
  .film-strip>div {gap:1px}
  .film-strip button {padding:0}
  .film-strip b {display:none}
@@ -449,6 +429,21 @@ button[data-force-side] small { color:var(--side); }
 .film-figure figcaption {position:absolute;inset:auto 0 0;padding:18px 7px 6px;background:linear-gradient(transparent,#0a1110e8 45%);font:11px/1.25 system-ui;color:#d9d3c4}
 .film-figure figcaption strong {display:block;font-size:13px;color:var(--side)}
 .film-figure figcaption span {display:block}
+/* People who share a scene stand shoulder to shoulder. */
+.film-group {display:flex;flex:none;gap:2px}
+.film-group .film-figure {width:104px;border-inline:0;border-top:3px solid var(--side)}
+.film-group[data-many] .film-figure {width:84px}
+/* Four names leave no room for what each one does. */
+.film-group[data-many] figcaption span {display:none}
+.film-group .film-figure:last-child .portrait {transform:none}
+.film-group + .film-line:last-child {padding-right:22px}
+@media(max-width:767px) {
+  .film-caption:has(.film-group) {flex-wrap:wrap;row-gap:0}
+  .film-caption:has(.film-group) .film-line {flex:1 1 0;padding-inline:12px}
+  .film-caption .film-group {order:-1;flex:1 0 100%;height:84px}
+  .film-group .film-figure,.film-group[data-many] .film-figure {width:auto;flex:1}
+}
+@media(max-height:500px) and (min-width:768px) {.film-group .film-figure,.film-group[data-many] .film-figure {width:62px}}
 .figure-seal {position:absolute;inset:10px 0 auto;margin:auto;width:max-content;padding:6px 5px;writing-mode:vertical-rl;border:1px solid var(--side);color:var(--side);font:600 17px/1 'Noto Serif TC',serif;letter-spacing:.08em}
 @media(max-width:767px) {
   .film-caption {gap:10px;min-height:96px}
@@ -567,6 +562,14 @@ button[data-force-side] small { color:var(--side); }
 .army-seal[data-letters="1"] {font-size:calc(var(--army-size,42px)*.52)}
 .army-seal[data-letters="3"] {font-size:calc(var(--army-size,42px)*.265)}
 .army-seal[data-letters="4"] {font-size:calc(var(--army-size,42px)*.3);height:2.3em;margin:auto}
+/* Several leaders share one frame, side by side. */
+.army-icon[data-faces="2"] {width:calc(var(--army-size,42px)*1.62)}
+.army-icon[data-faces="3"] {width:calc(var(--army-size,42px)*2.32)}
+.army-company {display:flex;gap:1.5px;background:var(--rim)}
+.army-company > span {position:relative;flex:1;min-width:0;overflow:hidden;background:var(--army)}
+.army-company .army-portrait {position:absolute;inset:-2% auto auto 50%;width:auto;height:122%;aspect-ratio:1;translate:-50%}
+.army-company .army-seal {position:absolute;inset:0;margin:auto;box-shadow:none}
+.army-icon[data-status=retreating] .army-company > span,.army-icon[data-status=routed] .army-company > span {background:#2b1d12}
 .army-icon[data-status=retreating] {border-style:dashed;background:#2b1d12}
 .army-icon[data-status=routed] {border:3px dashed #f87171;outline-color:#7f1d1d;background:#3b2326}
 .army-icon[data-status=routed] .army-portrait {filter:grayscale(.85) brightness(.62) sepia(.35)}

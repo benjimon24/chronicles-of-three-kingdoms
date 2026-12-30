@@ -49,9 +49,22 @@ export function leaderOf(label: BilingualName): BilingualName | undefined {
   return isPerson(en) ? { en, zh: label.zh.split(/、| \/ /)[0] } : undefined;
 }
 
+/** Most faces one frame shows. The label under it still names everyone. */
+const FACES = 3;
+/** The people who travel with an army, its leader first, when the label names more than one. */
+export function companyOf(label: BilingualName): BilingualName[] {
+  const zh = label.zh.split(/、| \/ /);
+  return label.en.split(/, | & | \/ /).flatMap((en, i) => {
+    const person = leaderOf({ en, zh: zh[i] ?? '' });
+    return person?.zh ? [person] : [];
+  }).slice(0, FACES);
+}
+
 interface ArmyIcon {
   /** Whose army it is. Without a named leader the icon shows the kind of force. */
   leader?: BilingualName;
+  /** Everyone to show side by side in one frame, leader first. One person or none leaves the plain icon. */
+  company?: BilingualName[];
   kind: ArmyUnitKind;
   color: string;
   borderColor: string;
@@ -63,24 +76,32 @@ interface ArmyIcon {
 }
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** A painted face, or a name seal for someone nobody has painted yet. */
+function likeness({ en, zh }: BilingualName): string {
+  const face = portraitStyle(en);
+  return face
+    ? `<span class="army-portrait" style="background-image:${face.backgroundImage};background-size:${face.backgroundSize};background-position:${face.backgroundPosition}"></span>`
+    : `<span class="army-seal" lang="zh-Hant" data-letters="${Math.min(4, [...zh].length)}">${escape(zh)}</span>`;
+}
+
 /**
  * Every army is this square frame in its side's color, alone or in battle. Inside is its leader's face,
  * a name seal for a leader nobody has painted yet, or an emblem for a band with no named leader.
  * A dashed rim means the army is pulling back. A dark, cracked frame means it is beaten.
  */
-export function renderArmyIcon({ leader, kind, color, borderColor, status, selected, facesLeft, size }: ArmyIcon): string {
-  const face = leader && portraitStyle(leader.en);
+export function renderArmyIcon({ leader, company = [], kind, color, borderColor, status, selected, facesLeft, size }: ArmyIcon): string {
   const ink = status === 'routed' ? '#FCA5A5' : status !== 'retreating' && ['#F0C326', '#F6EBD3'].includes(color) ? INK : IVORY;
   const flip = facesLeft && kind === 'cavalry' ? ' transform="translate(24 0) scale(-1 1)"' : '';
-  const inside = face
-    ? `<span class="army-portrait" style="background-image:${face.backgroundImage};background-size:${face.backgroundSize};background-position:${face.backgroundPosition}"></span>`
+  const together = company.length > 1;
+  const inside = together
+    ? `<span class="army-company">${company.map((p) => `<span>${likeness(p)}</span>`).join('')}</span>`
     : leader
-      ? `<span class="army-seal" lang="zh-Hant" data-letters="${Math.min(4, [...leader.zh].length)}">${escape(leader.zh)}</span>`
+      ? likeness(leader)
       : `<svg viewBox="0 0 24 24"><path${flip} d="${glyphs[emblems[kind]]}" fill="${ink}"/></svg>`;
   const crack = status === 'routed'
     ? `<svg class="army-crack" viewBox="0 0 40 40"><path d="M22 0L28 12L19 22L26 40" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/></svg>` : '';
   const vars = `--army:${color};--rim:${selected ? '#FDE68A' : borderColor};--ink:${ink}${size ? `;--army-size:${size}px` : ''}`;
-  return `<span class="army-icon" data-status="${status}" aria-hidden="true" style="${vars}">${inside}${crack}</span>`;
+  return `<span class="army-icon"${together ? ` data-faces="${company.length}"` : ''} data-status="${status}" aria-hidden="true" style="${vars}">${inside}${crack}</span>`;
 }
 
 /** The same emblem on its own, for lists in the side panel. */

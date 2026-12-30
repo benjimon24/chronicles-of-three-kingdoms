@@ -3,7 +3,6 @@ import { LineKey, SideKey, SymbolKey } from './MapKey';
 import type { WorldSnapshot } from '../engine/worldEngine';
 import { useState } from 'react';
 import {
-  Compass,
   Filter,
   Layers,
   Maximize2,
@@ -27,7 +26,6 @@ interface MapControlsOverlayProps {
   onZoomOut: () => void;
   onFocusChapter: () => void;
   onFocusFullChina: () => void;
-  onResetNorth: () => void;
   isFullChinaView: boolean;
   chapterLabel: string;
   zoomLevel: number;
@@ -75,7 +73,6 @@ export function MapControlsOverlay({
   onZoomOut,
   onFocusChapter,
   onFocusFullChina,
-  onResetNorth,
   isFullChinaView,
   chapterLabel,
   zoomLevel,
@@ -346,15 +343,6 @@ export function MapControlsOverlay({
           className="w-8 h-8 flex items-center justify-center rounded-md text-[#EAE6DD] hover:bg-white/10 transition-colors cursor-pointer"
         >
           <Minus className="w-4 h-4" />
-        </button>
-        <span className="h-px bg-[var(--color-atlas-border)] mx-1" aria-hidden="true" />
-        <button
-          type="button"
-          onClick={onResetNorth}
-          aria-label="Reset map bearing to North"
-          className="w-8 h-8 flex items-center justify-center rounded-md text-[#9B988F] hover:text-[#EAE6DD] hover:bg-white/10 transition-colors cursor-pointer"
-        >
-          <Compass className="w-4 h-4" />
         </button>
       </div>
 

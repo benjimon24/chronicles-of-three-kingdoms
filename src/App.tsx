@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CHAPTERS } from './data/chapters';
 import { atStoryStep, resolveWorldState, stepChronicle } from './engine/worldEngine';
 import type { ContextTab, FactionFamilyId, IndexSection, LayerVisibility, MomentStep } from './types/atlas';
+import type { Entry } from './components/StartPage';
 import { TopBar } from './components/TopBar';
 import { ThreeKingdomsMap } from './components/ThreeKingdomsMap';
 import { ContextPanel } from './components/ContextPanel';
@@ -27,11 +28,11 @@ const INITIAL_LAYERS: LayerVisibility = {
   placeNames: false,
 };
 
-export default function App() {
-  // Default launch: Flagship vertical slice — Chapter 04: Battle of Guandu (200 CE)
+/** `entry` says how the reader came in: to watch from the first chapter, or to pick one. */
+export default function App({entry,onLeave}:{entry?:Entry;onLeave:()=>void}) {
   const [zh,setZh]=useState(()=>saved("zh",false));
-  const [chapterId, setChapterId] = useState<string>('ch04-guandu');
-  const [momentId, setMomentId] = useState<string>('guandu-court');
+  const [chapterId, setChapterId] = useState<string>(CHAPTERS[0].id);
+  const [momentId, setMomentId] = useState<string>(CHAPTERS[0].moments[0].id);
   const [layers, setLayers] = useState<LayerVisibility>(()=>({...INITIAL_LAYERS,...saved("layers",{})}));
   const [factionFilter, setFactionFilter] = useState<FactionFamilyId | 'all'>('all');
   const [forceRequest,setForceRequest] = useState<ForceRequest|null>(null);
@@ -56,7 +57,7 @@ export default function App() {
   const [activeStepOrder, setActiveStepOrder] = useState<number | null>(null);
   const [focusCoordTarget, setFocusCoordTarget] = useState<{ coord: [number, number]; seq: number } | null>(null);
   const [mobilePanelOpen, setMobilePanelOpen] = useState<boolean>(false);
-  const [isTimelineOpen, setIsTimelineOpen] = useState<boolean>(false);
+  const [isTimelineOpen, setIsTimelineOpen] = useState<boolean>(entry==='browse');
   const [viewTarget, setViewTarget] = useState<{ mode: 'chapter' | 'moment' | 'full'; seq: number }>({
     mode: 'moment',
     seq: 0,
@@ -116,6 +117,7 @@ export default function App() {
   );
 
   const playback = usePlayback(momentId, handleSelectMoment, handleStep, activeStepOrder);
+  useEffect(()=>{if(entry==='play')playback.seek(0,true)},[]);
   const shot = playback.shot;
   const currentOrder = shot?.step.order ?? activeStepOrder ?? (filmOf(chapterId) ? 1 : null);
   const world = useMemo(() => currentOrder ? atStoryStep(overview,currentOrder) : overview, [overview,currentOrder]);
@@ -251,11 +253,7 @@ export default function App() {
         dateLabel={dateText(world.moment.dateLabel,zh)}
         isTimelineOpen={isTimelineOpen}
         onToggleTimeline={() => { setMobilePanelOpen(false); setIsTimelineOpen(v => !v); }}
-        onGoHome={() => {
-          setIsTimelineOpen(false);
-          setActiveTab('story');
-          setMobilePanelOpen(true);
-        }}
+        onGoHome={onLeave}
         onTogglePanelMobile={() => { setIsTimelineOpen(false); setMobilePanelOpen(v => !v); }}
         isPanelOpen={mobilePanelOpen}
       >
@@ -380,7 +378,7 @@ export default function App() {
           </div>
         )}
       </main>
-      <ChronicleRail playback={playback} chapter={world.chapter} moment={world.moment} onStep={handleStep} onMoment={handleSelectMoment}
+      <ChronicleRail playback={playback} chapter={world.chapter} moment={world.moment} order={currentOrder} onStep={handleStep} onMoment={handleSelectMoment}
         onChapter={id => { handleSelectChapter(id); setActiveTab('story'); }} />
     </div></Chinese.Provider>
   );

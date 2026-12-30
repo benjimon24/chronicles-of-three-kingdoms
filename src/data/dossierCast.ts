@@ -14,9 +14,11 @@ interface CastPlan {
   houses:Record<string,'wei'|'shu'|'wu'>;
   /** Shots whose pair is not simply the acting person and the first other name in the caption. */
   pairs:Record<string,string>;
+  /** Shots where several people stand together, so all their faces show side by side. */
+  together?:Record<string,string>;
 }
 /** Works out who is on screen in each shot of a dossier, and what to call them. */
-export function buildCast(shots:StoryShot[],{personName,shotIndex,campOf,roles,changes,houses,pairs}:CastPlan) {
+export function buildCast(shots:StoryShot[],{personName,shotIndex,campOf,roles,changes,houses,pairs,together={}}:CastPlan) {
   const idOf=new Map(Object.keys(roles).map(id=>[personName(id).en,id]));
   function figure(name:string,index:number):Figure {
     const id=idOf.get(name);
@@ -35,5 +37,8 @@ export function buildCast(shots:StoryShot[],{personName,shotIndex,campOf,roles,c
     const ids=shot.introduces??pairs[shot.id]?.split(' ')??(other?[shot.focus,other]:[shot.focus]);
     return ids.map(id=>figure(personName(id).en,index));
   }
-  return {figure,cast};
+  function group(index:number):Figure[]|undefined {
+    return together[shots[index].shot.id]?.split(' ').map(id=>figure(personName(id).en,index));
+  }
+  return {figure,cast,group};
 }

@@ -79,4 +79,11 @@ const pairs:Record<string,string>={
   'dc-3':'diaochan wang-yun','dc-5':'diaochan lu-bu','kd-1':'dong-zhuo diaochan','kd-4':'li-su dong-zhuo','kd-8':'wang-yun li-jue',
   'wy-4':'li-jue lu-bu','wy-6':'wang-yun lu-bu','wy-7':'lu-bu wang-yun','wy-8':'li-jue liu-xie','wy-9':'wang-yun liu-xie','wy-10':'wang-yun li-jue','wy-11':'zhao-jian wang-yun',
 };
-export const {figure:dongZhuoFigure,cast:dongZhuoCast}=buildCast(dongZhuoShots,{personName,shotIndex,campOf,roles,changes,houses,pairs});
+// Everyone standing together in the scene, shown side by side.
+const together:Record<string,string>={
+  'px-1':'zhang-rang liu-bian liu-xie',
+  'hl-4':'guan-yu zhang-fei',
+  'hl-5':'liu-bei guan-yu zhang-fei',
+  'hl-6':'liu-bei guan-yu zhang-fei',
+};
+export const {figure:dongZhuoFigure,cast:dongZhuoCast,group:dongZhuoGroup}=buildCast(dongZhuoShots,{personName,shotIndex,campOf,roles,changes,houses,pairs,together});

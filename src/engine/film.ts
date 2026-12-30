@@ -13,6 +13,8 @@ export interface Shot {
   duel?:Duel;
   /** Who is on screen. The first leads, the second is the other party. */
   cast:Figure[];
+  /** Several people together in one place, shown side by side. It takes the lead's side of the caption, or the other side if the lead faces them. */
+  group?:Figure[];
   /** The shot introduces its cast, so their faces fill the screen instead of flanking the caption. */
   introduction?:boolean;
   /** Weather and battle effect drawn over the map, and where it sits when it follows no route. */
@@ -85,7 +87,9 @@ export function cameraFrame(shot:Pick<Shot,'center'|'points'|'zoom'|'talk'>,widt
   const yRoom=Math.max(45,(height-bottom)/2-72);
   const zoom=Math.max(3.4,Math.min(shot.zoom,Math.log2(Math.min(xRoom/dx,yRoom/dy)/512)));
   // Stacked captions need more room, so lift the scene as far as its points allow.
-  const lift=shot.talk===undefined?0:Math.max(0,Math.min(height*.2,yRoom-dy*512*2**zoom));
+  // On a phone the map key fills the top corner, so stop below it.
+  const key=width<620?52:0;
+  const lift=shot.talk===undefined?0:Math.max(0,Math.min(height*.2,yRoom-key-dy*512*2**zoom));
   return {center:shot.center,zoom,offset:[0,-bottom/2-lift] as Point};
 }
 

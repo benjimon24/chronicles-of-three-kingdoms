@@ -19,6 +19,8 @@ export function FilmSound({playback}:{playback:Playback}){
   const [retry,setRetry]=useState(0);
   const labels=zh?['音樂','戰場音效','旁白']:['Music','Battlefield sounds','Narration'];
 
+  /** The last jump the music was lined up with. */
+  const placed=useRef('');
   useEffect(()=>{
     save('score',enabled.score);
     save('battle',enabled.battle);
@@ -48,9 +50,15 @@ export function FilmSound({playback}:{playback:Playback}){
           continue;
         }
         track.volume=channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
-        track.playbackRate=speed;
+        // Music keeps its own tempo at every film speed, so it drifts from the film clock. Line it up only after a jump.
+        const music=channel==='score';
+        track.playbackRate=music?1:speed;
         track.preservesPitch=true;
-        if(!track.seeking && Math.abs(track.currentTime-at)>.14)track.currentTime=at;
+        const jump=film.chapter.id+revision;
+        if(music){
+          // Before its length is known, a long film's position can't be mapped onto the loop.
+          if(placed.current!==jump&&track.duration>0){placed.current=jump;track.currentTime=at}
+        }else if(!track.seeking && Math.abs(track.currentTime-at)>.14)track.currentTime=at;
         if(start && track.paused)track.play().catch(e=>{
           if(active && e.name!=='AbortError')setError(true);
         });

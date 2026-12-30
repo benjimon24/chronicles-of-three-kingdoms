@@ -1,5 +1,5 @@
 import {CHAPTERS} from '../data/chapters';
-import {emperorTigersCast,emperorTigersFigure} from '../data/emperorTigersCast';
+import {emperorTigersCast,emperorTigersGroup,emperorTigersFigure} from '../data/emperorTigersCast';
 import {emperorTigersStory} from '../data/emperorTigersScenes';
 import {storyShots} from './dossierFilm';
 import {makeFilm} from './film';
@@ -21,7 +21,7 @@ const effectSites:Record<string,[number,number]>={
 };
 
 export const emperorTigersFilm=makeFilm({
-  chapter,shots:storyShots({chapter,story:emperorTigersStory,cast:emperorTigersCast,duelOf,effects,effectSites}),
+  chapter,shots:storyShots({chapter,story:emperorTigersStory,cast:emperorTigersCast,group:emperorTigersGroup,duelOf,effects,effectSites}),
   name:{en:'THE EMPEROR AND THE TIGERS',zh:'天子與群虎'},figure:emperorTigersFigure,
   end:{years:'197 CE',title:{en:'The pit is dug. The tiger is Lu Bu.',zh:'陷阱已成，只待猛虎'},
     text:{en:'Cao Cao has the emperor. Liu Bei is back beside the man who robbed him. Next they will close in on Lu Bu.',zh:'曹操手握天子，劉備又回到奪走他徐州的人身旁。下一個，就輪到呂布了。'}},

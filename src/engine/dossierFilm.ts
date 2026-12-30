@@ -9,6 +9,7 @@ interface Staging {
   chapter:ChapterData;
   story:ReturnType<typeof buildStory>;
   cast:(index:number)=>Figure[];
+  group?:(index:number)=>Figure[]|undefined;
   duelOf:(entry:StoryShot)=>Duel|undefined;
   /** Fire, smoke and darkness by shot ID. Other shots take their effect from what moves on the map. */
   effects:Record<string,string>;
@@ -16,7 +17,7 @@ interface Staging {
   effectSites?:Record<string,[number,number]>;
 }
 /** Film shots for a chapter told from a dossier. */
-export function storyShots({chapter,story,cast,duelOf,effects,effectSites={}}:Staging):Shot[] {
+export function storyShots({chapter,story,cast,group,duelOf,effects,effectSites={}}:Staging):Shot[] {
   const shots=story.shots.map((entry,i):Shot=>{
     const {shot,momentId,order}=entry;
     const moment=chapter.moments.find(m=>m.id===momentId)!;
@@ -26,7 +27,7 @@ export function storyShots({chapter,story,cast,duelOf,effects,effectSites={}}:St
     return {
       moment,step,center:middleOf(scene.points),points:scene.points,zoom:CLOSE_ZOOM,places:scene.places,
       seconds:shot.seconds,caption:shot.caption.en,intro:order===1?2.25:0,illustration:!!art,art,
-      duel:duelOf(entry),cast:cast(i),introduction:!!shot.introduces,
+      duel:duelOf(entry),cast:cast(i),group:group?.(i),introduction:!!shot.introduces,
       effect:effects[shot.id]??(scene.clashes.length?'clash':scene.routes.length?'dust':''),
       land:scene.territories.some(t=>t.change),
       pinned:['fire','smoke'].includes(effects[shot.id]),

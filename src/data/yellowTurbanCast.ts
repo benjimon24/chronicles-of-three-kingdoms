@@ -71,4 +71,20 @@ const pairs:Record<string,string>={
   'in-1':'liu-bei','in-4':'zhang-fei inspector','in-5':'zhang-fei inspector','in-7':'liu-bei inspector','su-5':'empress-dowager-dong empress-he',
   'su-6':'he-jin dong-chong',
 };
-export const {figure:yellowTurbanFigure,cast:yellowTurbanCast}=buildCast(yellowTurbanShots,{personName,shotIndex,campOf,roles,changes,houses,pairs});
+// Everyone standing together in the scene, shown side by side.
+const together:Record<string,string>={
+  'pl-2':'zhang-jue zhang-bao zhang-liang',
+  'ri-5':'lu-zhi huangfu-song zhu-jun',
+  'pg-three':'liu-bei guan-yu zhang-fei',
+  'pg-offer':'liu-bei guan-yu zhang-fei',
+  'pg-2':'liu-bei guan-yu zhang-fei',
+  'pg-3':'liu-bei guan-yu zhang-fei',
+  'pg-4':'liu-bei guan-yu zhang-fei',
+  'dz-2':'liu-bei guan-yu zhang-fei',
+  'dz-3':'liu-bei guan-yu zhang-fei',
+  'dz-6':'liu-bei guan-yu zhang-fei',
+  'dz-7':'liu-bei guan-yu zhang-fei',
+  'in-7':'liu-bei guan-yu zhang-fei',
+  'cs-6':'cao-cao huangfu-song zhu-jun',
+};
+export const {figure:yellowTurbanFigure,cast:yellowTurbanCast,group:yellowTurbanGroup}=buildCast(yellowTurbanShots,{personName,shotIndex,campOf,roles,changes,houses,pairs,together});

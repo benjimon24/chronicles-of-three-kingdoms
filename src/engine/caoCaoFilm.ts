@@ -1,4 +1,4 @@
-import {caoCaoCast,caoCaoFigure} from '../data/caoCaoCast';
+import {caoCaoCast,caoCaoGroup,caoCaoFigure} from '../data/caoCaoCast';
 import {caoCaoStory} from '../data/caoCaoScenes';
 import {CHAPTERS} from '../data/chapters';
 import {storyShots} from './dossierFilm';
@@ -20,7 +20,7 @@ const effectSites:Record<string,[number,number]>={
 };
 
 export const caoCaoFilm=makeFilm({
-  chapter,shots:storyShots({chapter,story:caoCaoStory,cast:caoCaoCast,duelOf,effects,effectSites}),
+  chapter,shots:storyShots({chapter,story:caoCaoStory,cast:caoCaoCast,group:caoCaoGroup,duelOf,effects,effectSites}),
   name:{en:'CAO CAO’S REVENGE',zh:'曹操復仇'},figure:caoCaoFigure,
   end:{years:'195 CE',title:{en:'Cao Cao has his home back. Liu Bei has a guest.',zh:'曹操重得兗州，劉備引狼入室'},
     text:{en:'Lu Bu sleeps one town away from Liu Bei. In the west, the emperor is about to run from his captors, with no one to protect him.',zh:'呂布就住在劉備身旁的小沛。而在西方，天子正要逃出虎口，身邊卻無人護駕。'}},

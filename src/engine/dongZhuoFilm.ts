@@ -1,6 +1,6 @@
 import {CHAPTERS} from '../data/chapters';
 import type {Duel} from '../data/duels';
-import {dongZhuoCast,dongZhuoFigure} from '../data/dongZhuoCast';
+import {dongZhuoCast,dongZhuoGroup,dongZhuoFigure} from '../data/dongZhuoCast';
 import {dongZhuoStory,personName} from '../data/dongZhuoScenes';
 import type {StoryShot} from '../data/dossierScenes';
 import {storyShots} from './dossierFilm';
@@ -25,7 +25,7 @@ const effects:Record<string,string>={
 };
 // Luoyang burns while Lu Bu is away at the tombs.
 const effectSites:Record<string,[number,number]>={'bl-4':[112.596,34.732]};
-const shots=storyShots({chapter,story:dongZhuoStory,cast:dongZhuoCast,duelOf,effects,effectSites});
+const shots=storyShots({chapter,story:dongZhuoStory,cast:dongZhuoCast,group:dongZhuoGroup,duelOf,effects,effectSites});
 
 export const dongZhuoFilm=makeFilm({
   chapter,shots,name:{en:'DONG ZHUO',zh:'董卓之亂'},figure:dongZhuoFigure,
