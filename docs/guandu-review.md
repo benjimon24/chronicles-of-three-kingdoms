@@ -2,7 +2,7 @@
 
 ## Fourth pass: Guan Yu's ride
 
-The first three sections retold Chapter 5, so they are gone. The chapter now has 19 sections. Two short ones open the war, and four after Yanjin tell Guan Yu's ride: the robe at the bridge, five passes and six generals, the drum at Gucheng, and the reunion. Four more follow what the ride costs others: Yan Liang beats Cao Cao's champions (4), Yuan Shao twice orders Liu Bei beheaded (6 and 8), and Tian Feng dies for being right (19). Those ten come from [the dossier](scenarios/ch06-guandu/dossier.json). The nine battle sections still come from [guandu-stage-a.json](guandu-stage-a.json).
+The first three sections retold Chapter 5, so they are gone. The chapter now has 24 sections. Two short ones open the war, and four after Yanjin tell Guan Yu's ride: the robe at the bridge, five passes and six generals, the drum at Gucheng, and the reunion. Four more follow what the ride costs others: Yan Liang beats Cao Cao's champions (4), Yuan Shao twice orders Liu Bei beheaded (6 and 8), and Tian Feng dies for being right (19). Those ten come from [the dossier](scenarios/ch06-guandu/dossier.json). The nine battle sections still come from [guandu-stage-a.json](guandu-stage-a.json).
 
 **Shot IDs below and in the battle script are the old ones.** Moments 4 to 12 are the battle. Moments 1 to 3 and shots 7.5 and 12.5 no longer exist, so anything below about them is history. Shots 5.1 and 5.2 now close the first battle section, so that the duels fall between the race to Baima and Guan Yu's charge.
 
@@ -17,6 +17,8 @@ The first three sections retold Chapter 5, so they are gone. The chapter now has
 | Q7 | All | Routes and quotes in the ride. | The checker found every passage in the saved texts. The towns are Han county seats. Dongling Pass, Gucheng and Mount Woniu are our guesses, and the notes say so. |
 
 The new sections have no recorded battlefield sound.
+
+Sections 20 to 24 follow the Yuans to their end, 201 to 207: Cangting, the brothers' war, Shen Pei at Ye, Xu You, and Guo Jia's last letter. They come from chapters 31 to 33 of the novel, with dates and movements from the records.
 
 ## Earlier passes
 

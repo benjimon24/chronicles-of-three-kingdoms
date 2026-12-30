@@ -15,7 +15,8 @@ test('the film tells every scene once, with Guan Yu’s ride between the river b
   assert.equal(at('guandu-op'),0);
   // The duels come between the race to Baima and Guan Yu's charge. Each of his victories puts Liu Bei in danger.
   assert.deepEqual(['m1','bm','m2','bl','m2b-yanjin','wc','return'].map(id=>at('guandu-'+id)),[2,3,4,5,6,7,8]);
-  assert.equal(at('guandu-tf'),guandu.moments.length-1);
+  // The battle is followed by the end of the Yuans.
+  assert.deepEqual(guandu.moments.slice(at('guandu-m5')).map(m=>m.id),['m5','tf','ca','ys','sp','xy','gj'].map(id=>'guandu-'+id));
   assert.equal(at('guandu-br'),at('guandu-return')+1);
   assert.equal(at('guandu-m3'),at('guandu-re')+1);
   assert.deepEqual(shots.map(s=>s.step), guandu.moments.flatMap(m=>m.steps));

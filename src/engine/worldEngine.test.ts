@@ -69,10 +69,13 @@ test('spoiler-safe discovery hides future milestones unless full biography is en
   assert.equal(full.visibleMilestones.length, caoCao.milestones.length);
 });
 
-test('stepping forward from the end of Guandu transitions cleanly to Red Cliffs', () => {
-  const next = stepChronicle('ch04-guandu', 'guandu-tf', 1);
-  assert.equal(next.chapterId, 'ch05-chibi');
-  assert.equal(next.momentId, 'cb-m0-changban');
+test('stepping forward from the end of Guandu transitions cleanly to The Sleeping Dragon, and from there to Red Cliffs', () => {
+  const next = stepChronicle('ch04-guandu', 'guandu-gj', 1);
+  assert.equal(next.chapterId, 'ch07-sleeping-dragon');
+  assert.equal(next.momentId, 'sd-zy');
+  const after = stepChronicle('ch07-sleeping-dragon', 'sd-se', 1);
+  assert.equal(after.chapterId, 'ch05-chibi');
+  assert.equal(after.momentId, 'cb-m1');
 });
 
 test('yearToPercent maps 184–280 CE bounds accurately', () => {

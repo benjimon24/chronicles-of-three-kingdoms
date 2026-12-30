@@ -51,6 +51,12 @@ export const sectionPaintings:Record<string,Painting>={
   'lb-wg':{alt:'Lu Bu, bound with ropes, looks up at Cao Cao and Liu Bei, who sit side by side in a gate tower.',scenes:['lb-wg-7'],ready:false},
   'lb-pw':{alt:'Cao Cao points at Liu Bei across a table with green plums and warm wine under a black storm sky.',scenes:['lb-pw-6'],ready:false},
   'lb-tc':{alt:'Guan Yu stands on a small hill at dawn, ringed by soldiers, as Zhang Liao comes up to him unarmed.',scenes:['lb-tc-4'],ready:false},
+  // The Sleeping Dragon
+  'sd-ts':{alt:'Liu Bei’s horse leaps out of a rushing stream toward the far bank while riders pull up behind him.',scenes:['sd-ts-5'],ready:false},
+  'sd-sn':{alt:'Liu Bei bows in falling snow to an old man who rides over a small bridge on a donkey.',scenes:['sd-sn-4'],ready:false},
+  'sd-lz':{alt:'Liu Bei stands at the foot of the steps while Zhuge Liang sleeps in a thatched house.',scenes:['sd-lz-1'],ready:false},
+  'sd-rd':{alt:'Zhao Yun gallops through Cao Cao’s soldiers with a baby held against his chest under his armor.',scenes:['sd-rd-4'],ready:false},
+  'sd-br':{alt:'Zhang Fei sits alone on his horse on a wooden bridge and roars at an army across the river.',scenes:['sd-br-2'],ready:false},
 };
 /** The few iconic scenes that a section’s picture does not show. The picture covers the map. Each fills the scene it is named after unless `scenes` says more. */
 export const scenePaintings:Record<string,Painting>={
@@ -70,7 +76,7 @@ export const scenePaintings:Record<string,Painting>={
   'guandu-gc-5':{alt:'Zhang Fei levels his spear at Guan Yu outside a small walled town while two women call out from a carriage.',ready:false},
   'guandu-re-3':{alt:'Guan Yu and Liu Bei hold each other’s hands in tears at a farm gate.',ready:false},
 };
-const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu'};
+const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu',sd:'sleeping-dragon'};
 export const srcOf=(id:string)=>id.startsWith('guandu-')?'/assets/guandu/'+id+'.png':'/assets/'+folders[id.slice(0,2)]+'/'+id.slice(3)+'.png';
 /** Which picture belongs behind each scene, painted or not. */
 export const pictureOf=new Map([

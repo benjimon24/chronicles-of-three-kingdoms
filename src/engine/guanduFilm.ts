@@ -69,7 +69,7 @@ export const shotAt=(beat:number)=>battleShots.get(beat);
 // The drum at Gucheng is the one killing on the ride that gets the panel. The men at the passes are nobody the viewer knows.
 const toldShots=stageShots({chapter:guandu,story:guanduStory,cast:guanduStoryCast,group:guanduStoryGroup,
   duelOf:({shot})=>shot.id==='gc-7'?{winner:'Guan Yu',loser:'Cai Yang',verb:'kills',verbZh:'斬',killed:true}:undefined,
-  effects:{'tf-1':'dusk','tf-2':'dusk','wc-4':'dusk','fp-7':'dusk','fp-8':'fire'},effectSites:{'fp-8':[113.534,34.874]}});
+  effects:{'ca-4':'clash','ca-6':'dusk','ys-1':'dusk','sp-1':'stones','sp-2':'water','sp-6':'dusk','xy-4':'dusk','gj-3':'dust','gj-6':'clash','gj-7':'dusk','tf-1':'dusk','tf-2':'dusk','wc-4':'dusk','fp-7':'dusk','fp-8':'fire'},effectSites:{'fp-8':[113.534,34.874]}});
 const beatOfShot=(s:Shot)=>beatOf(s.moment.id,s.step.order);
 export const shots:Shot[]=openWide(
   guandu.moments.flatMap(m=>[...battleShots.values(),...toldShots].filter(s=>s.moment===m)),
@@ -91,8 +91,8 @@ function figure(name:string,index:number) {
 
 export const guanduFilm=makeFilm({
   chapter:guandu,shots,name:{en:'GUANDU',zh:'官渡之戰'},figure,
-  end:{years:'200 CE',title:{en:'The siege is broken',zh:'北軍敗退'},
-    text:{en:'Yuan Shao still holds the north. The struggle for his lands will outlive him.',zh:'袁紹仍據河北，爭奪北方的戰事尚未結束。'}},
+  end:{years:'207 CE',title:{en:'The north has one master',zh:'北方歸一'},
+    text:{en:'Yuan Shao and his sons are dead, and so is Guo Jia. In the south, Liu Biao is old, and Liu Bei is waiting.',zh:'袁紹父子已亡，郭嘉也不在了。南方，劉表年老多病，劉備正在等待時機。'}},
   sound:{score:'/audio/guandu-score.mp3',battle:'/audio/guandu-battle.mp3',battleStart},
 });
 export const {shotStart,runtime}=guanduFilm;

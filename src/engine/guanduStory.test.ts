@@ -15,7 +15,7 @@ const frame=(id:string)=>{
   return atStoryStep(resolveWorldState(guandu.id,s.moment.id),s.step.order);
 };
 
-test('the film plays every scene of the opening and of Guan Yu’s ride',()=>{
+test('the film plays every scene of the opening, Guan Yu’s ride and the end of the Yuans',()=>{
   const ids=new Set(told.map(t=>t.momentId));
   assert.deepEqual(shots.filter(s=>ids.has(s.moment.id)).map(s=>s.moment.id+'-'+s.step.order),told.map(t=>t.momentId+'-'+t.order));
 });
@@ -64,4 +64,17 @@ test('land follows the battle: Yangwu is Yuan Shao’s only while his army camps
   const owner=(id:string,place:string)=>frame(id).locationOwners[place]?.ruler?.en;
   assert.deepEqual(['wc-4','re-2','tf-5'].map(id=>owner(id,'yangwu')),['Cao Cao','Yuan Shao','Cao Cao']);
   assert.equal(owner('tf-5','ye'),'Yuan Shao');
+});
+
+test('Cao Cao takes the north piece by piece: Liyang, then Ye, then everything',()=>{
+  const owner=(id:string,place:string)=>frame(id).locationOwners[place]?.ruler?.en;
+  assert.deepEqual(['ys-3','ys-4'].map(id=>owner(id,'liyang')),['Yuan Shang','Cao Cao']);
+  assert.deepEqual(['sp-4','sp-5'].map(id=>owner(id,'ye')),['Yuan Shang','Cao Cao']);
+  const yuans=(id:string)=>frame(id).territories.some(z=>z.id==='north-yuan');
+  assert.deepEqual(['ca-1','gj-1','gj-2'].map(yuans),[true,true,false]);
+});
+
+test('Yuan Shao and all his sons are seen alive until the shot that ends them',()=>{
+  const last=(id:string)=>told.filter(t=>t.shot.map.forces.some(f=>f.commanders.includes(id))).at(-1)!.shot.id;
+  assert.deepEqual(['yuan-shao','yuan-tan','yuan-shang','yuan-xi','shen-pei','xu-you'].map(last),['ys-1','gj-1','gj-8','gj-8','sp-6','xy-5']);
 });

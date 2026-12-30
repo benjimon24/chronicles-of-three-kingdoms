@@ -2227,7 +2227,7 @@ export function ThreeKingdomsMap({
       {shot && !playback.finished && <DuelPanel playback={playback} />}
       {cinematic && !playback.finished && (
         <aside className="map-key film-key" data-map-obstacle="">
-          <SideKey world={world} secondary={zoomLevel < 5.8} others={others} />
+          <SideKey world={world} secondary={layers.showSecondaryTerritories} others={others} />
           <SymbolKey only={placesInView} emperor={world.activeArmies.some(a => a.id === 'court')} />
         </aside>
       )}

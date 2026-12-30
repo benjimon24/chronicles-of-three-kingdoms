@@ -217,7 +217,8 @@ export function resolveWorldState(
   const year = moment.year;
 
   const territories = moment.territoryOverrides ?? chapter.territories;
-  const secondaryList = SECONDARY_TERRITORIES_BY_CHAPTER[chapter.id] ?? [];
+  // Guandu ends with Cao Cao looking south, so the lords there come into view.
+  const secondaryList = moment.id === 'guandu-gj' ? [] : SECONDARY_TERRITORIES_BY_CHAPTER[chapter.id] ?? [];
   const secondaryTerritoryIds = new Set<string>(
     territories.filter((t) => secondaryList.includes(t.id)).map((t) => t.id)
   );
@@ -244,7 +245,7 @@ export function resolveWorldState(
   for (const ch of CHARACTERS) {
     const aff = resolveCharacterAffiliationAtYear(ch, year);
     // The annual record cannot distinguish service at Baima from the later reunion.
-    if (chapter.id === 'ch04-guandu' && afterRide && (ch.id === 'guan-yu' || ch.id === 'liu-bei')) {
+    if (chapter.id === 'ch04-guandu' && afterRide && year <= 201 && (ch.id === 'guan-yu' || ch.id === 'liu-bei')) {
       aff.factionId = 'shu';
       aff.subFactionLabel = 'With Liu Bei in Runan / 隨劉備在汝南';
       aff.title = ch.id === 'liu-bei' ? 'Commander in Runan' : 'General under Liu Bei';
@@ -377,7 +378,7 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
 /** An advancing army needs its own marker until it reaches the engagement. */
 export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   const clashes = world.moment.clashes;
-  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch03-cao-cao-revenge','ch04-emperor-and-tigers','ch05-fall-of-lu-bu','ch04-guandu'].includes(world.chapter.id)) return clashes;
+  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch03-cao-cao-revenge','ch04-emperor-and-tigers','ch05-fall-of-lu-bu','ch04-guandu','ch07-sleeping-dragon'].includes(world.chapter.id)) return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

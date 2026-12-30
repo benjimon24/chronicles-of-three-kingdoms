@@ -251,7 +251,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 235, endYear: 280, factionId: 'shu', title: 'Marquis Zhongwu (Deceased)', status: 'deceased' },
     ],
     milestones: [
-      { year: 207, dateLabel: '207 CE', summary: 'Presents the Longzhong Plan to Liu Bei.', evidence: 'documented' },
+      { year: 207, dateLabel: '207 CE', summary: 'Presents the Longzhong Plan to Liu Bei.', evidence: 'documented', chapterId: 'ch07-sleeping-dragon' },
       { year: 208, dateLabel: '208 CE', summary: 'Travels east to negotiate the Sun-Liu alliance with Lu Su and Sun Quan.', evidence: 'documented', locationId: 'wuchang', chapterId: 'ch05-chibi' },
       { year: 214, dateLabel: '214 CE', summary: 'Leads reinforcements up the Yangtze to capture Chengdu.', evidence: 'documented', locationId: 'chengdu', chapterId: 'ch06-yi-province' },
       { year: 225, dateLabel: '225 CE', summary: 'Pacifies the Nanzhong tribes in the Southern Campaign.', evidence: 'documented', locationId: 'dian', chapterId: 'ch09-nanzhong' },
@@ -312,7 +312,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 222, endYear: 280, factionId: 'shu', title: 'Deceased', status: 'deceased' },
     ],
     milestones: [
-      { year: 208, dateLabel: '208 CE', summary: 'Covers Liu Bei’s retreat at Changban Bridge.', evidence: 'documented', chapterId: 'ch05-chibi' },
+      { year: 208, dateLabel: '208 CE', summary: 'Covers Liu Bei’s retreat at Changban Bridge.', evidence: 'documented', chapterId: 'ch07-sleeping-dragon' },
       { year: 214, dateLabel: '214 CE', summary: 'Clears the river route into Sichuan for Chengdu’s siege.', evidence: 'documented', locationId: 'chengdu', chapterId: 'ch06-yi-province' },
     ],
     relationships: [
@@ -337,7 +337,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 230, endYear: 280, factionId: 'shu', title: 'Deceased', status: 'deceased' },
     ],
     milestones: [
-      { year: 208, dateLabel: '208 CE', summary: 'Rescues Liu Bei’s infant son Liu Shan during the retreat at Changban.', evidence: 'documented', chapterId: 'ch05-chibi' },
+      { year: 208, dateLabel: '208 CE', summary: 'Rescues Liu Bei’s infant son Liu Shan during the retreat at Changban.', evidence: 'documented', chapterId: 'ch07-sleeping-dragon' },
       { year: 219, dateLabel: '219 CE', summary: 'Holds the Han River camp with an empty-gate bluff against Cao Cao.', evidence: 'documented', locationId: 'hanzhong', chapterId: 'ch07-hanzhong-jing' },
     ],
     relationships: [

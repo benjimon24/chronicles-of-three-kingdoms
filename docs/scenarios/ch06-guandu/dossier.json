@@ -74,6 +74,69 @@
       "kind": "records",
       "locator": "卷六十三",
       "url": "https://zh.wikisource.org/wiki/資治通鑑_(維基文庫點校本)/卷063"
+    },
+    {
+      "id": "novel-32",
+      "work": "三國演義",
+      "kind": "novel",
+      "locator": "第三十二回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第032回"
+    },
+    {
+      "id": "novel-33",
+      "work": "三國演義",
+      "kind": "novel",
+      "locator": "第三十三回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第033回"
+    },
+    {
+      "id": "sgz-05",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷五 文昭甄皇后傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷05"
+    },
+    {
+      "id": "sgz-09",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷九 韓浩史渙傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷09"
+    },
+    {
+      "id": "sgz-11",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷十一 田疇王脩傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷11"
+    },
+    {
+      "id": "sgz-12",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷十二 崔琰傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷12"
+    },
+    {
+      "id": "sgz-14",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷十四 郭嘉傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷14"
+    },
+    {
+      "id": "sgz-17",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷十七 張遼傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷17"
+    },
+    {
+      "id": "sgz-21",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷二十一 陳琳傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷21"
     }
   ],
   "people": [
@@ -313,6 +376,139 @@
       "name": {
         "en": "Yuan Tan",
         "zh": "袁譚"
+      }
+    },
+    {
+      "id": "yuan-shang",
+      "name": {
+        "en": "Yuan Shang",
+        "zh": "袁尚"
+      }
+    },
+    {
+      "id": "yuan-xi",
+      "name": {
+        "en": "Yuan Xi",
+        "zh": "袁熙"
+      }
+    },
+    {
+      "id": "gao-gan",
+      "name": {
+        "en": "Gao Gan",
+        "zh": "高幹"
+      }
+    },
+    {
+      "id": "shi-huan",
+      "name": {
+        "en": "Shi Huan",
+        "zh": "史渙"
+      }
+    },
+    {
+      "id": "lady-liu",
+      "name": {
+        "en": "Lady Liu",
+        "zh": "劉夫人"
+      }
+    },
+    {
+      "id": "shen-pei",
+      "name": {
+        "en": "Shen Pei",
+        "zh": "審配"
+      }
+    },
+    {
+      "id": "guo-tu",
+      "name": {
+        "en": "Guo Tu",
+        "zh": "郭圖"
+      }
+    },
+    {
+      "id": "wang-xiu",
+      "name": {
+        "en": "Wang Xiu",
+        "zh": "王修"
+      }
+    },
+    {
+      "id": "guo-jia",
+      "name": {
+        "en": "Guo Jia",
+        "zh": "郭嘉"
+      }
+    },
+    {
+      "id": "xin-pi",
+      "name": {
+        "en": "Xin Pi",
+        "zh": "辛毗"
+      }
+    },
+    {
+      "id": "shen-rong",
+      "name": {
+        "en": "Shen Rong",
+        "zh": "審榮"
+      }
+    },
+    {
+      "id": "cao-pi",
+      "name": {
+        "en": "Cao Pi",
+        "zh": "曹丕"
+      }
+    },
+    {
+      "id": "lady-zhen",
+      "name": {
+        "en": "Lady Zhen",
+        "zh": "甄氏"
+      }
+    },
+    {
+      "id": "chen-lin",
+      "name": {
+        "en": "Chen Lin",
+        "zh": "陳琳"
+      }
+    },
+    {
+      "id": "xu-you",
+      "name": {
+        "en": "Xu You",
+        "zh": "許攸"
+      }
+    },
+    {
+      "id": "cao-hong",
+      "name": {
+        "en": "Cao Hong",
+        "zh": "曹洪"
+      }
+    },
+    {
+      "id": "tian-chou",
+      "name": {
+        "en": "Tian Chou",
+        "zh": "田疇"
+      }
+    },
+    {
+      "id": "tadun",
+      "name": {
+        "en": "Tadun",
+        "zh": "蹋頓"
+      }
+    },
+    {
+      "id": "gongsun-kang",
+      "name": {
+        "en": "Gongsun Kang",
+        "zh": "公孫康"
       }
     }
   ],
@@ -1346,6 +1542,835 @@
           "checked": true
         }
       ]
+    },
+    {
+      "id": "four-provinces",
+      "order": 35,
+      "date": {
+        "label": "建安六年四月",
+        "western": "201, fourth month",
+        "certainty": "exact"
+      },
+      "place": "Cangting",
+      "peopleIds": [
+        "yuan-shao",
+        "yuan-tan",
+        "yuan-xi",
+        "yuan-shang",
+        "gao-gan"
+      ],
+      "summary": "Yuan Shao gathers his sons and nephew and camps at Cangting.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "揚兵河上，擊紹倉亭軍，破之",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-31",
+          "passage": "人報袁紹聚四州之兵，得二三十萬，前至倉亭下寨",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "shang-shoots",
+      "order": 36,
+      "date": {
+        "label": "建安六年四月",
+        "western": "201, fourth month",
+        "certainty": "approximate"
+      },
+      "place": "Cangting",
+      "peopleIds": [
+        "yuan-shang",
+        "shi-huan"
+      ],
+      "summary": "Yuan Shang shoots Shi Huan to impress his father.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-31",
+          "passage": "拈弓搭箭，翻身背射，正中史渙左目，墜馬而死",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-09",
+          "passage": "渙至中領軍",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "ten-ambushes",
+      "order": 37,
+      "date": {
+        "label": "建安六年四月",
+        "western": "201, fourth month",
+        "certainty": "approximate"
+      },
+      "place": "Cangting",
+      "peopleIds": [
+        "cao-cao",
+        "cheng-yu",
+        "xu-chu",
+        "yuan-shao"
+      ],
+      "summary": "Cao Cao puts the river at his back, then breaks Yuan Shao with ten ambushes.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-31",
+          "passage": "程昱獻「十面埋伏」之計",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-31",
+          "passage": "前無去路，諸軍何不死戰",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-31",
+          "passage": "紹抱三子痛哭一場，不覺昏倒",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "shao-dies",
+      "order": 38,
+      "date": {
+        "label": "建安七年五月",
+        "western": "202, fifth month",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "yuan-shao",
+        "lady-liu",
+        "shen-pei",
+        "yuan-shang"
+      ],
+      "summary": "Yuan Shao dies. His wife and Shen Pei make the youngest son his heir.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "紹自軍破後，發病歐血，夏五月死",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "紹點頭。審配便就榻前寫了遺囑",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "feng-ji-killed",
+      "order": 39,
+      "date": {
+        "label": "建安七年",
+        "western": "202",
+        "certainty": "approximate"
+      },
+      "place": "Liyang",
+      "peopleIds": [
+        "yuan-tan",
+        "feng-ji",
+        "yuan-shang"
+      ],
+      "summary": "Yuan Tan asks his brother for troops, gets almost none, and kills Feng Ji.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "譚求益兵，配等議不與。譚怒，殺紀",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "譚大怒，立斬逢紀",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "liyang-falls",
+      "order": 40,
+      "date": {
+        "label": "建安八年三月",
+        "western": "203, third month",
+        "certainty": "exact"
+      },
+      "place": "Liyang",
+      "peopleIds": [
+        "cao-cao",
+        "yuan-tan",
+        "yuan-shang"
+      ],
+      "summary": "The brothers fight side by side at Liyang. Cao Cao beats them and follows them to Ye.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "譚、尚夜遁。夏四月，進軍鄴",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "棄黎陽而走",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "let-them-fight",
+      "order": 41,
+      "date": {
+        "label": "建安八年",
+        "western": "203",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "guo-jia",
+        "cao-cao"
+      ],
+      "summary": "Guo Jia says to march away and let the brothers fight each other.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-14",
+          "passage": "急之則相持，緩之而後爭心生",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "急之則相救，緩之則相爭",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "brothers-fight",
+      "order": 42,
+      "date": {
+        "label": "建安八年",
+        "western": "203",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "yuan-tan",
+        "yuan-shang",
+        "wang-xiu"
+      ],
+      "summary": "Yuan Tan ignores Wang Xiu, attacks his brother and loses.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-11",
+          "passage": "夫兄弟者，左右手也",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "二人親自交鋒，袁譚大敗",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "tan-begs",
+      "order": 43,
+      "date": {
+        "label": "建安八年",
+        "western": "203",
+        "certainty": "exact"
+      },
+      "place": "Pingyuan",
+      "peopleIds": [
+        "yuan-tan",
+        "yuan-shang",
+        "xin-pi",
+        "cao-cao"
+      ],
+      "summary": "Shut up in Pingyuan, Yuan Tan sends Xin Pi to ask Cao Cao for help.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "尚攻之急，譚遣辛毗詣太祖請救",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "愚意可遣人投降曹操",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "ye-tunnel",
+      "order": 44,
+      "date": {
+        "label": "建安九年",
+        "western": "204",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "cao-cao",
+        "shen-pei"
+      ],
+      "summary": "A traitor lets 300 of Cao Cao’s men into Ye. Shen Pei crushes them with stones.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "配覺之，從城上以大石擊突中柵門，柵門閉，入者皆沒",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "馮禮及三百壯士，皆死於土內",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "ye-flooded",
+      "order": 45,
+      "date": {
+        "label": "建安九年五月至八月",
+        "western": "204, fifth to eighth month",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "cao-cao",
+        "shen-pei"
+      ],
+      "summary": "Cao Cao digs a shallow ditch, then deepens it in one night and floods Ye.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "配望而笑之，不出爭利。太祖一夜掘之，廣深二丈，決漳水以灌之",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "配暗笑曰",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "shang-flees",
+      "order": 46,
+      "date": {
+        "label": "建安九年七月",
+        "western": "204, seventh month",
+        "certainty": "exact"
+      },
+      "place": "Near Ye",
+      "peopleIds": [
+        "yuan-shang",
+        "cao-cao"
+      ],
+      "summary": "Yuan Shang comes back to save Ye, is beaten and flees to Zhongshan.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "衆大潰，尚走中山",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "尚盡棄印綬節鉞，衣甲輜重，望中山而逃",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "gate-opened",
+      "order": 47,
+      "date": {
+        "label": "建安九年八月",
+        "western": "204, eighth month",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "shen-rong",
+        "shen-pei",
+        "cao-cao",
+        "xin-pi"
+      ],
+      "summary": "Shen Pei’s nephew opens a gate to Cao Cao at night.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "審配兄子榮夜開所守城東門內兵",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "將辛毗家屬老小八十餘口，就於城上斬之",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "shen-pei-dies",
+      "order": 48,
+      "date": {
+        "label": "建安九年八月",
+        "western": "204, eighth month",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "shen-pei",
+        "cao-cao",
+        "xin-pi"
+      ],
+      "summary": "Shen Pei refuses to serve Cao Cao and dies facing north.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "我君在北",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "乃向北跪，引頸就刃",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "lady-zhen",
+      "order": 49,
+      "date": {
+        "label": "建安九年八月",
+        "western": "204, eighth month",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "cao-pi",
+        "lady-zhen",
+        "lady-liu"
+      ],
+      "summary": "Cao Pi finds Yuan Xi’s wife in the Yuan house and marries her.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-05",
+          "passage": "及冀州平，文帝納后於鄴",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "見甄氏玉肌花貌，有傾國之色",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "xu-you-boasts",
+      "order": 50,
+      "date": {
+        "label": "建安九年",
+        "western": "204",
+        "certainty": "approximate"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "xu-you",
+        "cao-cao"
+      ],
+      "summary": "Xu You uses Cao Cao’s childhood name and says he won the city for him.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-12",
+          "passage": "卿不得我，不得冀州也",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "汝不得我，安得入此門",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "chen-lin-spared",
+      "order": 51,
+      "date": {
+        "label": "建安九年",
+        "western": "204",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "chen-lin",
+        "cao-cao"
+      ],
+      "summary": "Cao Cao forgives the man who wrote the attack on him and his ancestors.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-21",
+          "passage": "太祖愛其才而不咎",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-32",
+          "passage": "操憐其才，乃赦之",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "weeps-at-tomb",
+      "order": 52,
+      "date": {
+        "label": "建安九年",
+        "western": "204",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "cao-cao"
+      ],
+      "summary": "Cao Cao weeps at Yuan Shao’s grave.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "公臨祀紹墓，哭之流涕",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "再拜而哭甚哀",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "xu-you-killed",
+      "order": 53,
+      "date": {
+        "label": "建安九年",
+        "western": "204",
+        "certainty": "approximate"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "xu-chu",
+        "xu-you",
+        "cao-cao"
+      ],
+      "summary": "Xu You insults Xu Chu, who kills him.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-33",
+          "passage": "褚大怒，拔劍殺攸",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-12",
+          "passage": "人有白者，遂見收之",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "nanpi",
+      "order": 54,
+      "date": {
+        "label": "建安十年正月",
+        "western": "205, first month",
+        "certainty": "exact"
+      },
+      "place": "Nanpi",
+      "peopleIds": [
+        "cao-cao",
+        "yuan-tan",
+        "cao-hong"
+      ],
+      "summary": "Cao Cao kills Yuan Tan at Nanpi. His brothers flee to the Wuhuan.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "攻譚，破之，斬譚",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-01",
+          "passage": "熙、尚奔三郡烏丸",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-01",
+          "passage": "公乃自執桴鼓",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "譚竟被曹洪殺於陣中",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "go-north",
+      "order": 55,
+      "date": {
+        "label": "建安十二年",
+        "western": "207",
+        "certainty": "exact"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "guo-jia",
+        "cao-cao"
+      ],
+      "summary": "Guo Jia says that Liu Biao will not attack, and to march beyond the wall.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-14",
+          "passage": "雖虛國遠征，公無憂矣",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "劉表坐談之客耳",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "order": 56,
+      "date": {
+        "label": "建安十二年",
+        "western": "207",
+        "certainty": "exact"
+      },
+      "place": "Yi",
+      "peopleIds": [
+        "guo-jia",
+        "cao-cao"
+      ],
+      "summary": "Guo Jia, ill, tells Cao Cao to leave the wagons and ride fast.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-14",
+          "passage": "兵貴神速。今千里襲人",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "遂留郭嘉於易州養病",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "lulong",
+      "order": 57,
+      "date": {
+        "label": "建安十二年七月",
+        "western": "207, seventh month",
+        "certainty": "exact"
+      },
+      "place": "Lulong Pass",
+      "peopleIds": [
+        "cao-cao",
+        "tian-chou"
+      ],
+      "summary": "Tian Chou guides Cao Cao over a lost road through the mountains.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "乃壍山堙谷五百餘里，經白檀，歷平岡",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "作鄉導官，為前驅",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "white-wolf",
+      "order": 58,
+      "date": {
+        "label": "建安十二年八月",
+        "western": "207, eighth month",
+        "certainty": "exact"
+      },
+      "place": "White Wolf Mountain",
+      "peopleIds": [
+        "cao-cao",
+        "zhang-liao",
+        "tadun",
+        "yuan-shang",
+        "yuan-xi"
+      ],
+      "summary": "Zhang Liao charges down White Wolf Mountain and kills Tadun.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "登白狼山，卒與虜遇，衆甚盛",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-17",
+          "passage": "自以所持麾授",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "遼拍馬斬冒頓於馬下",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "guo-jia-dies",
+      "order": 59,
+      "date": {
+        "label": "建安十二年",
+        "western": "207",
+        "certainty": "approximate"
+      },
+      "place": "Yi",
+      "peopleIds": [
+        "guo-jia",
+        "cao-cao"
+      ],
+      "summary": "Guo Jia dies at thirty-eight. Cao Cao weeps.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-14",
+          "passage": "諸君年皆孤輩也，唯奉孝最少",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "奉孝死，乃天喪吾也",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "two-heads",
+      "order": 60,
+      "date": {
+        "label": "建安十二年九月",
+        "western": "207, ninth month",
+        "certainty": "exact"
+      },
+      "place": "Xiangping",
+      "peopleIds": [
+        "gongsun-kang",
+        "yuan-shang",
+        "yuan-xi",
+        "cao-cao"
+      ],
+      "summary": "Gongsun Kang kills the last two Yuan brothers and sends Cao Cao their heads.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "康即斬尚、熙及速僕丸等，傳其首",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-06",
+          "passage": "頭顱方行萬里，何席之爲",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "送到易州，來見曹操",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "looks-south",
+      "order": 61,
+      "date": {
+        "label": "建安十二年冬至十三年春",
+        "western": "Winter 207 to spring 208",
+        "certainty": "approximate"
+      },
+      "place": "Ye",
+      "peopleIds": [
+        "cao-cao"
+      ],
+      "summary": "Back at Ye, Cao Cao turns to the south.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-01",
+          "passage": "公還鄴，作玄武池以肄舟師",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-33",
+          "passage": "可早建下江南之策",
+          "checked": true
+        }
+      ]
     }
   ],
   "conflicts": [
@@ -1440,6 +2465,59 @@
       "records": "Yuan Shao has him killed. How is not recorded.",
       "uses": "novel",
       "reason": "Both agree on who gave the order and why."
+    },
+    {
+      "id": "cangting",
+      "eventIds": [
+        "ten-ambushes",
+        "shang-shoots"
+      ],
+      "novel": "A great battle with ten ambushes. Yuan Shang kills Shi Huan.",
+      "records": "One line: Cao Cao beats Yuan Shao’s force at Cangting. Shi Huan lives on and becomes a senior commander.",
+      "uses": "novel",
+      "reason": "The battle is real. Its shape is the novel’s."
+    },
+    {
+      "id": "shao-death-date",
+      "eventIds": [
+        "shao-dies"
+      ],
+      "novel": "He dies in 203, after Yuan Shang loses to Zhang Liao.",
+      "records": "He dies in the fifth month of 202.",
+      "uses": "records",
+      "reason": "Dates follow the records."
+    },
+    {
+      "id": "letter",
+      "eventIds": [
+        "two-heads",
+        "speed",
+        "guo-jia-dies"
+      ],
+      "novel": "Guo Jia foresees it all in a letter opened after his death. He dies while Cao Cao is away.",
+      "records": "Cao Cao works it out himself. Guo Jia falls ill on the way back from Liucheng and dies.",
+      "uses": "novel",
+      "reason": "The letter is Guo Jia’s most famous stroke. The note gives Cao Cao the credit."
+    },
+    {
+      "id": "xu-you-death",
+      "eventIds": [
+        "xu-you-killed"
+      ],
+      "novel": "Xu Chu kills him in a rage.",
+      "records": "Someone reports his boasting, and Cao Cao has him arrested and put to death.",
+      "uses": "novel",
+      "reason": "The novel names a killer."
+    },
+    {
+      "id": "yuan-tan-death",
+      "eventIds": [
+        "nanpi"
+      ],
+      "novel": "Cao Hong kills him.",
+      "records": "He is beheaded in the fight. The horsemen of Cao Chun, another cousin, take his head.",
+      "uses": "novel",
+      "reason": "The novel names the killer."
     }
   ],
   "quotes": [
@@ -1930,6 +3008,202 @@
       "citation": {
         "sourceId": "novel-28",
         "passage": "今日君臣重聚義，正如龍虎會風雲",
+        "checked": true
+      }
+    },
+    {
+      "id": "fight-to-death",
+      "zh": "前無去路，諸軍何不死戰",
+      "en": "There is nowhere left to run. Why not fight to the death?",
+      "speaker": "cao-cao",
+      "listener": "his army",
+      "occasion": "The river is behind them",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-31",
+        "passage": "前無去路，諸軍何不死戰",
+        "checked": true
+      }
+    },
+    {
+      "id": "heaven-ends-me",
+      "zh": "吾自歷戰數十場，不意今日狼狽至此",
+      "en": "I have fought dozens of battles, and never thought I would come to this.",
+      "speaker": "yuan-shao",
+      "listener": "his sons",
+      "occasion": "After Cangting",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-31",
+        "passage": "吾自歷戰數十場，不意今日狼狽至此",
+        "checked": true
+      }
+    },
+    {
+      "id": "wait-and-watch",
+      "zh": "急之則相救，緩之則相爭",
+      "en": "Press them, and they will help each other. Leave them, and they will fight each other.",
+      "speaker": "guo-jia",
+      "listener": "cao-cao",
+      "occasion": "The Yuan brothers hold Ye together",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-32",
+        "passage": "急之則相救，緩之則相爭",
+        "checked": true
+      }
+    },
+    {
+      "id": "two-hands",
+      "zh": "兄弟者，左右手也",
+      "en": "Brothers are your left hand and your right.",
+      "speaker": "wang-xiu",
+      "listener": "yuan-tan",
+      "occasion": "Yuan Tan plans to murder his brother",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-32",
+        "passage": "兄弟者，左右手也",
+        "checked": true
+      }
+    },
+    {
+      "id": "too-few",
+      "zh": "恨少！恨少！",
+      "en": "Too few! Too few!",
+      "speaker": "shen-pei",
+      "listener": "cao-cao",
+      "occasion": "Cao Cao asks why there were so many arrows",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-32",
+        "passage": "恨少！恨少！",
+        "checked": true
+      }
+    },
+    {
+      "id": "face-north",
+      "zh": "吾主在北，不可使我面南而死",
+      "en": "My lord is in the north. Do not make me die facing south!",
+      "speaker": "shen-pei",
+      "listener": "the executioner",
+      "occasion": "He is about to die",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-32",
+        "passage": "吾主在北，不可使我面南而死",
+        "checked": true
+      }
+    },
+    {
+      "id": "arrow-on-string",
+      "zh": "箭在弦上，不得不發耳",
+      "en": "The arrow was on the string. It had to fly.",
+      "speaker": "chen-lin",
+      "listener": "cao-cao",
+      "occasion": "Cao Cao asks why he insulted his ancestors",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-32",
+        "passage": "箭在弦上，不得不發耳",
+        "checked": true
+      }
+    },
+    {
+      "id": "ah-man",
+      "zh": "阿瞞，汝不得我，安得入此門",
+      "en": "Ah Man, without me, would you be going through this gate?",
+      "speaker": "xu-you",
+      "listener": "cao-cao",
+      "occasion": "Cao Cao rides into Ye",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "阿瞞，汝不得我，安得入此門",
+        "checked": true
+      }
+    },
+    {
+      "id": "just-brutes",
+      "zh": "汝等皆匹夫耳，何足道哉",
+      "en": "You are only brutes. Who cares about you?",
+      "speaker": "xu-you",
+      "listener": "xu-chu",
+      "occasion": "They meet at the east gate",
+      "famous": false,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "汝等皆匹夫耳，何足道哉",
+        "checked": true
+      }
+    },
+    {
+      "id": "all-the-wise",
+      "zh": "吾任天下之智力，以道御之，無所不可",
+      "en": "I will use the wisest and strongest men in the world. With them, any place will do.",
+      "speaker": "cao-cao",
+      "listener": "yuan-shao",
+      "occasion": "Remembering what he said when they first took up arms",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "吾任天下之智力，以道御之，無所不可",
+        "checked": true
+      }
+    },
+    {
+      "id": "armchair",
+      "zh": "劉表坐談之客耳",
+      "en": "Liu Biao is a man who sits and talks.",
+      "speaker": "guo-jia",
+      "listener": "cao-cao",
+      "occasion": "The officers fear an attack from the south",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "劉表坐談之客耳",
+        "checked": true
+      }
+    },
+    {
+      "id": "speed-is-all",
+      "zh": "兵貴神速",
+      "en": "In war, speed is everything.",
+      "speaker": "guo-jia",
+      "listener": "cao-cao",
+      "occasion": "Cao Cao wants to turn back",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "兵貴神速",
+        "checked": true
+      }
+    },
+    {
+      "id": "heaven-takes",
+      "zh": "奉孝死，乃天喪吾也",
+      "en": "Guo Jia is dead. Heaven has destroyed me!",
+      "speaker": "cao-cao",
+      "listener": "his officers",
+      "occasion": "At Guo Jia’s coffin",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "奉孝死，乃天喪吾也",
+        "checked": true
+      }
+    },
+    {
+      "id": "ten-thousand-li",
+      "zh": "汝二人之頭，將行萬里！何席之有",
+      "en": "Your two heads are about to travel a thousand miles. What do they need with a mat?",
+      "speaker": "gongsun-kang",
+      "listener": "yuan-shang",
+      "occasion": "Yuan Shang asks for a mat to sit on",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-33",
+        "passage": "汝二人之頭，將行萬里！何席之有",
         "checked": true
       }
     }
@@ -9183,15 +10457,15 @@
             "zh": "袁紹仍據河北"
           },
           "caption": {
-            "en": "Emperor Xian’s court is safe, and Cao Cao has won the center of the empire. Yuan Shao still rules the north, but he never recovers. He dies in 202, and Cao Cao goes on to defeat his sons.",
-            "zh": "許都轉危為安，中原歸曹操所有。袁紹仍據河北，卻從此一病不起，兩年後憂憤而死。此後，曹操將陸續擊敗他的兒子們。"
+            "en": "Emperor Xian’s court is safe, and Cao Cao has won the center of the empire. But Yuan Shao still rules four provinces, and he has sons. As soon as he can ride, he starts to gather another army.",
+            "zh": "許都轉危為安，中原歸曹操所有。但袁紹仍據有河北四州，膝下還有三個兒子。他剛緩過氣來，便又開始召集兵馬。"
           },
           "seconds": 13.5,
           "eventIds": [
             "after-guandu"
           ],
           "evidence": "documented",
-          "note": "From the records. They say that he fell ill after the defeat and died of grief.",
+          "note": "From the records. He put down the cities that had rebelled after his defeat.",
           "map": {
             "forces": [
               {
@@ -9307,6 +10581,5225 @@
             "newView": true,
             "leaves": [
               "tian-feng"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ca",
+      "order": 11,
+      "title": {
+        "en": "Cao Cao’s Ten Ambushes",
+        "zh": "十面埋伏"
+      },
+      "turn": {
+        "decider": "cao-cao",
+        "choice": "He backs his own men against the river so that they have to win.",
+        "cost": "Yuan Shao loses the last great army he will ever lead.",
+        "costShotId": "ca-6"
+      },
+      "cast": [
+        {
+          "personId": "cao-cao",
+          "wants": "To finish Yuan Shao before he recovers.",
+          "fears": "A long war he cannot feed.",
+          "knows": "Men with no way out fight hardest.",
+          "doesNotKnow": "How many men Yuan Shao has left."
+        },
+        {
+          "personId": "yuan-shao",
+          "wants": "To win back his name.",
+          "fears": "Dying beaten.",
+          "knows": "He still has four provinces.",
+          "doesNotKnow": "That Cao Cao wants to be chased."
+        },
+        {
+          "personId": "yuan-shang",
+          "wants": "To be his father’s heir.",
+          "fears": "His older brother.",
+          "knows": "His father is watching.",
+          "doesNotKnow": "What his place will cost the family."
+        }
+      ],
+      "shots": [
+        {
+          "id": "ca-1",
+          "focus": "yuan-shao",
+          "label": {
+            "en": "Yuan Shao comes back with his sons",
+            "zh": "袁紹再聚四州兵"
+          },
+          "caption": {
+            "en": "Spring, 201. Yuan Shao is not finished. His sons Yuan Tan, Yuan Xi and Yuan Shang and his nephew Gao Gan bring him the armies of four provinces. He camps at Cangting, on the Yellow River.",
+            "zh": "建安六年春，袁紹捲土重來。長子袁譚、次子袁熙、三子袁尚與外甥高幹，各帶兵馬前來助戰。四州之兵再度會合，在黃河邊的倉亭紮下營寨。"
+          },
+          "seconds": 13.0,
+          "eventIds": [
+            "four-provinces"
+          ],
+          "evidence": "documented",
+          "note": "The records say only that Cao Cao beat Yuan Shao’s force at Cangting in the fourth month of 201. That the sons and nephew came is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-tan",
+                  "yuan-xi",
+                  "yuan-shang",
+                  "gao-gan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    115.12,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has gathered a new army at Ye.",
+                "routeId": "r-yuan-shao"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "cheng-yu",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    115.45,
+                    35.98
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has marched down the river from Guandu.",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.12,
+                    36.32
+                  ],
+                  [
+                    115.42,
+                    36.17
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.45,
+                    35.98
+                  ],
+                  [
+                    115.47,
+                    36.115
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.0,
+                35.95
+              ],
+              [
+                115.8,
+                36.45
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "liu-xie"
+            ]
+          }
+        },
+        {
+          "id": "ca-2",
+          "focus": "yuan-shang",
+          "label": {
+            "en": "Yuan Shang shoots Shi Huan",
+            "zh": "袁尚射殺史渙"
+          },
+          "caption": {
+            "en": "The youngest, Yuan Shang, wants his father to see him fight. He rides out, pretends to run, then turns in the saddle and shoots. Cao Cao’s officer Shi Huan falls with an arrow in his eye. Yuan Shao is delighted.",
+            "zh": "袁尚想在父親面前逞能，舞雙刀出陣。曹將史渙挺槍來迎，袁尚撥馬詐敗，忽然翻身一箭，正中史渙左眼，史渙落馬而死。袁紹大喜。"
+          },
+          "seconds": 14.5,
+          "eventIds": [
+            "shang-shoots"
+          ],
+          "evidence": "literary",
+          "kills": [
+            {
+              "killer": "yuan-shang",
+              "victim": "shi-huan",
+              "basis": "novel"
+            }
+          ],
+          "note": "From the novel. In the records Shi Huan lives on and becomes a senior commander.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Between the camps",
+                  "coordinates": [
+                    115.445,
+                    36.15
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "routeId": "r-yuan-shang"
+              },
+              {
+                "id": "shi-huan",
+                "commanders": [
+                  "shi-huan"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Between the camps",
+                  "coordinates": [
+                    115.465,
+                    36.12
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Between the camps",
+                  "coordinates": [
+                    115.452,
+                    36.14
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "literary",
+                "routeId": "r-shi-huan"
+              },
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-tan",
+                  "yuan-xi",
+                  "gao-gan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "cheng-yu",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shang",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    115.42,
+                    36.17
+                  ],
+                  [
+                    115.445,
+                    36.15
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-shi-huan",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    115.465,
+                    36.12
+                  ],
+                  [
+                    115.452,
+                    36.14
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "yuan-shang",
+                "defenderId": "shi-huan",
+                "place": "Between the camps"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.0,
+                35.95
+              ],
+              [
+                115.8,
+                36.45
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ca-3",
+          "focus": "cheng-yu",
+          "label": {
+            "en": "Cheng Yu plans ten ambushes",
+            "zh": "程昱獻計"
+          },
+          "caption": {
+            "en": "Retreat to the river, says Cao Cao’s adviser Cheng Yu, and let him chase you. With water behind them, your men will have to fight. On his way home, hide ten forces, five on each side of the road.",
+            "zh": "謀士程昱獻上十面埋伏之計。大軍退到河邊，引袁紹來追。我軍背後是水，沒有退路，必定拚死一戰。再在歸途兩側各伏五隊人馬，等他敗退時截殺。"
+          },
+          "seconds": 13.5,
+          "eventIds": [
+            "ten-ambushes"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. The records do not describe the battle.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-tan",
+                  "yuan-xi",
+                  "yuan-shang",
+                  "gao-gan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "cheng-yu",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.0,
+                35.95
+              ],
+              [
+                115.8,
+                36.45
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ca-4",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao turns at the river",
+            "zh": "曹操背水死戰"
+          },
+          "caption": {
+            "en": "At dawn Yuan Shao drives them to the water’s edge. “There is nowhere left to run. Why not fight to the death?” shouts Cao Cao. His men turn round. Xu Chu, the captain of his guard, leads the charge and cuts down a dozen officers.",
+            "zh": "天亮時，袁軍把曹軍追到河邊。曹操大呼：「前無去路，諸軍何不死戰？」眾軍回身，奮力向前。親衛猛將許褚飛馬當先，連斬十數將，袁軍大亂。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "ten-ambushes"
+          ],
+          "evidence": "literary",
+          "quoteId": "fight-to-death",
+          "note": "From the novel.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-chu",
+                  "cheng-yu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.47,
+                    36.115
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.466,
+                    36.098
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-tan",
+                  "yuan-xi",
+                  "yuan-shang",
+                  "gao-gan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.452,
+                    36.112
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "routeId": "r-yuan-shao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.47,
+                    36.115
+                  ],
+                  [
+                    115.466,
+                    36.098
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-yuan-shao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.42,
+                    36.17
+                  ],
+                  [
+                    115.452,
+                    36.112
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-cao",
+                "defenderId": "yuan-shao",
+                "place": "Riverbank at Cangting"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.0,
+                35.95
+              ],
+              [
+                115.8,
+                36.45
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ca-5",
+          "focus": "yuan-shao",
+          "label": {
+            "en": "Yuan Shao runs through ten ambushes",
+            "zh": "袁紹連遭截殺"
+          },
+          "caption": {
+            "en": "Yuan Shao runs for home. A drum beats, and men burst out on both sides. He breaks through. A few miles on, it happens again. And again. Each time, fewer of his soldiers come out the other side.",
+            "zh": "袁紹急忙退兵。一聲鼓響，左右伏兵齊出；拚命殺出重圍，走不了幾里，又是一陣鼓響。一路五次截殺，屍橫遍野，跟在他身邊的人越來越少。"
+          },
+          "seconds": 13.5,
+          "eventIds": [
+            "ten-ambushes"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. The ten generals include Xiahou Dun, Zhang Liao, and Zhang He, who served Yuan Shao until Guandu.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-tan",
+                  "yuan-xi",
+                  "yuan-shang",
+                  "gao-gan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.452,
+                    36.112
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    114.98,
+                    36.28
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "literary",
+                "routeId": "r-yuan-shao"
+              },
+              {
+                "id": "xiahou-dun",
+                "commanders": [
+                  "xiahou-dun"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    115.27,
+                    36.33
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.27,
+                    36.25
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He has been waiting in ambush.",
+                "routeId": "r-xiahou-dun"
+              },
+              {
+                "id": "zhang-liao",
+                "commanders": [
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    115.13,
+                    36.16
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.13,
+                    36.24
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He has been waiting in ambush.",
+                "routeId": "r-zhang-liao"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-chu",
+                  "cheng-yu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Riverbank at Cangting",
+                  "coordinates": [
+                    115.466,
+                    36.098
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shao",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    115.452,
+                    36.112
+                  ],
+                  [
+                    115.42,
+                    36.17
+                  ],
+                  [
+                    115.2,
+                    36.24
+                  ],
+                  [
+                    114.98,
+                    36.28
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-xiahou-dun",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    115.27,
+                    36.33
+                  ],
+                  [
+                    115.27,
+                    36.25
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-zhang-liao",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    115.13,
+                    36.16
+                  ],
+                  [
+                    115.13,
+                    36.24
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.466,
+                    36.098
+                  ],
+                  [
+                    115.42,
+                    36.17
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "xiahou-dun",
+                "defenderId": "yuan-shao",
+                "place": "Road to Ye"
+              },
+              {
+                "attackerId": "zhang-liao",
+                "defenderId": "yuan-shao",
+                "place": "Road to Ye"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.3,
+                35.9
+              ],
+              [
+                115.7,
+                36.6
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "ca-6",
+          "focus": "yuan-shao",
+          "label": {
+            "en": "Yuan Shao holds his sons and weeps",
+            "zh": "袁紹抱三子痛哭"
+          },
+          "caption": {
+            "en": "He throws his arms round his three sons, weeps, and faints. When he wakes, he is coughing blood. “I have fought dozens of battles, and never thought I would come to this,” says Yuan Shao. He goes home to Ye, too ill to command.",
+            "zh": "袁紹抱住三個兒子痛哭一場，昏倒在地。醒來時，口吐鮮血不止：「吾自歷戰數十場，不意今日狼狽至此！」他回到鄴城養病，再也無力領兵。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "ten-ambushes"
+          ],
+          "evidence": "literary",
+          "quoteId": "heaven-ends-me",
+          "note": "The scene is the novel’s. The records say he fell ill and coughed blood after his defeats.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-shang",
+                  "yuan-tan",
+                  "yuan-xi"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    114.98,
+                    36.28
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-shao"
+              },
+              {
+                "id": "xiahou-dun",
+                "commanders": [
+                  "xiahou-dun"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.27,
+                    36.25
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.27,
+                    36.25
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "zhang-liao",
+                "commanders": [
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.13,
+                    36.24
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Road to Ye",
+                  "coordinates": [
+                    115.13,
+                    36.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-chu",
+                  "cheng-yu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.42,
+                    36.17
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shao",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    114.98,
+                    36.28
+                  ],
+                  [
+                    114.7,
+                    36.3
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Cangting",
+                  "zh": "倉亭"
+                },
+                "coordinates": [
+                  115.42,
+                  36.17
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.3,
+                35.9
+              ],
+              [
+                115.7,
+                36.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ys",
+      "order": 12,
+      "title": {
+        "en": "Yuan Shao’s Sons Turn on Each Other",
+        "zh": "袁氏兄弟相爭"
+      },
+      "turn": {
+        "decider": "yuan-tan",
+        "choice": "He would rather fight his brother than Cao Cao.",
+        "cost": "To beat his brother, he has to beg his father’s enemy for help.",
+        "costShotId": "ys-7"
+      },
+      "cast": [
+        {
+          "personId": "yuan-tan",
+          "wants": "The place that should be his.",
+          "fears": "Living under his younger brother.",
+          "knows": "He is the eldest.",
+          "doesNotKnow": "That Cao Cao is waiting for exactly this."
+        },
+        {
+          "personId": "yuan-shang",
+          "wants": "To keep what his father gave him.",
+          "fears": "Yuan Tan with an army.",
+          "knows": "His brother hates him.",
+          "doesNotKnow": "That the two of them together could still hold Cao Cao."
+        },
+        {
+          "personId": "guo-jia",
+          "wants": "The north without a siege.",
+          "fears": "Uniting the brothers by attacking them.",
+          "knows": "The brothers only stand together when they are afraid.",
+          "doesNotKnow": "How soon they will break."
+        }
+      ],
+      "shots": [
+        {
+          "id": "ys-1",
+          "focus": "lady-liu",
+          "label": {
+            "en": "Lady Liu makes her son the heir",
+            "zh": "劉夫人立袁尚"
+          },
+          "caption": {
+            "en": "Ye, summer, 202. Yuan Shao is dying and cannot speak. Shall it be Yuan Shang? asks his wife, Lady Liu. Yuan Shang is the youngest, and her own son. Yuan Shao nods. His adviser Shen Pei writes it down, and Yuan Shao dies.",
+            "zh": "建安七年夏，鄴城。袁紹病危，已不能言語。妻子劉夫人問：可否立袁尚為後嗣？袁尚是幼子，也是她的親生兒子。袁紹點了點頭。謀士審配當場寫下遺囑，袁紹隨即吐血而死。"
+          },
+          "seconds": 15.5,
+          "eventIds": [
+            "shao-dies"
+          ],
+          "evidence": "documented",
+          "note": "The records date his death to the fifth month of 202, and say Shen Pei and Feng Ji chose Yuan Shang because his father had loved him best. The deathbed is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "lady-liu",
+                  "yuan-shao",
+                  "yuan-shang",
+                  "shen-pei",
+                  "feng-ji"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "His officers are with him at Ye."
+              },
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Pingyuan",
+                  "coordinates": [
+                    116.437,
+                    37.02
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Road from Pingyuan",
+                  "coordinates": [
+                    116.0,
+                    36.72
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He governs Qing Province in the east.",
+                "routeId": "r-yuan-tan"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-tan",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    116.437,
+                    37.02
+                  ],
+                  [
+                    116.0,
+                    36.72
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Pingyuan",
+                  "zh": "平原"
+                },
+                "coordinates": [
+                  116.437,
+                  37.02
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.0,
+                35.4
+              ],
+              [
+                116.7,
+                37.3
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "cao-cao",
+              "xiahou-dun",
+              "zhang-liao",
+              "yuan-xi",
+              "xu-chu",
+              "cheng-yu"
+            ]
+          }
+        },
+        {
+          "id": "ys-2",
+          "focus": "yuan-tan",
+          "label": {
+            "en": "Yuan Tan kills Feng Ji",
+            "zh": "袁譚斬逢紀"
+          },
+          "caption": {
+            "en": "Yuan Tan, the eldest, comes home too late. His brother rules. He is sent to hold Liyang against Cao Cao, with hardly any men, and Feng Ji to watch him. In a rage, Yuan Tan kills Feng Ji, the man whose lie killed Tian Feng.",
+            "zh": "長子袁譚趕回奔喪，弟弟已經做了主公，還派他去黎陽抵擋曹操，兵卻不肯多給，只讓逢紀跟著他。袁譚大怒，立斬逢紀。當年進讒言害死田豐的，正是此人。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "feng-ji-killed"
+          ],
+          "evidence": "documented",
+          "kills": [
+            {
+              "killer": "yuan-tan",
+              "victim": "feng-ji",
+              "basis": "novel"
+            }
+          ],
+          "note": "From the records and the novel.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road from Pingyuan",
+                  "coordinates": [
+                    116.0,
+                    36.72
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Liyang",
+                  "coordinates": [
+                    114.6,
+                    35.685
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-tan"
+              },
+              {
+                "id": "feng-ji",
+                "commanders": [
+                  "feng-ji"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Liyang",
+                  "coordinates": [
+                    114.585,
+                    35.7
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "routeId": "r-feng-ji"
+              },
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang",
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He came home with his father."
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-tan",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    116.0,
+                    36.72
+                  ],
+                  [
+                    115.5,
+                    36.5
+                  ],
+                  [
+                    115.15,
+                    36.25
+                  ],
+                  [
+                    114.85,
+                    35.95
+                  ],
+                  [
+                    114.6,
+                    35.685
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-feng-ji",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.43,
+                    36.32
+                  ],
+                  [
+                    114.5,
+                    36.1
+                  ],
+                  [
+                    114.55,
+                    35.88
+                  ],
+                  [
+                    114.585,
+                    35.7
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Pingyuan",
+                  "zh": "平原"
+                },
+                "coordinates": [
+                  116.437,
+                  37.02
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.0,
+                35.4
+              ],
+              [
+                116.7,
+                37.3
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ys-3",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao beats both brothers",
+            "zh": "曹操破黎陽"
+          },
+          "caption": {
+            "en": "Then Cao Cao crosses the river, and fear does what love could not. Yuan Shang brings his army to save his brother. For half a year they hold out side by side. In spring, 203, Cao Cao breaks them, and they run back to Ye.",
+            "zh": "曹操渡河來攻。大敵當前，兄弟倆反倒齊心了。袁尚親自領兵來救，兩人並肩堅守半年。建安八年春，曹操大破黎陽，兩人連夜逃回鄴城。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "liyang-falls"
+          ],
+          "evidence": "documented",
+          "note": "The records and the novel agree. The siege lasted from the ninth month of 202 to the third of 203.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "guo-jia"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    114.69,
+                    35.54
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Liyang",
+                  "coordinates": [
+                    114.6,
+                    35.7
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has marched north again.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "yuan-shang",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Liyang",
+                  "coordinates": [
+                    114.6,
+                    35.685
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.45,
+                    36.3
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "Yuan Shang has come south from Ye to help his brother.",
+                "routeId": "r-yuan-tan"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.69,
+                    35.54
+                  ],
+                  [
+                    114.645,
+                    35.62
+                  ],
+                  [
+                    114.6,
+                    35.7
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-yuan-tan",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    114.6,
+                    35.685
+                  ],
+                  [
+                    114.5,
+                    35.95
+                  ],
+                  [
+                    114.45,
+                    36.3
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-cao",
+                "defenderId": "yuan-tan",
+                "place": "Liyang"
+              }
+            ],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.0,
+                35.45
+              ],
+              [
+                115.1,
+                36.65
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "ys-4",
+          "focus": "guo-jia",
+          "label": {
+            "en": "Guo Jia says: leave them alone",
+            "zh": "郭嘉勸緩攻"
+          },
+          "caption": {
+            "en": "Everyone wants to storm Ye. “Press them, and they will help each other. Leave them, and they will fight each other,” says Guo Jia, Cao Cao’s young adviser. Cao Cao pretends to go after Liu Biao in the south, and marches away.",
+            "zh": "眾將都要一鼓作氣攻下鄴城，年輕的謀士郭嘉卻說：「急之則相救，緩之則相爭。」不如假裝南征劉表，等他們兄弟生變。曹操依計退兵。"
+          },
+          "seconds": 15.5,
+          "eventIds": [
+            "let-them-fight"
+          ],
+          "evidence": "documented",
+          "quoteId": "wait-and-watch",
+          "note": "The records and the novel both have his advice.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "guo-jia"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    114.47,
+                    36.2
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Road south",
+                  "coordinates": [
+                    114.35,
+                    35.62
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He followed the brothers to Ye.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "yuan-shang",
+                  "guo-tu",
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.45,
+                    36.3
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-tan"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.47,
+                    36.2
+                  ],
+                  [
+                    114.52,
+                    35.95
+                  ],
+                  [
+                    114.35,
+                    35.62
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-yuan-tan",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.45,
+                    36.3
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.0,
+                35.45
+              ],
+              [
+                115.1,
+                36.65
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ys-5",
+          "focus": "wang-xiu",
+          "label": {
+            "en": "Wang Xiu begs him to stop",
+            "zh": "王修諫袁譚"
+          },
+          "caption": {
+            "en": "The moment Cao Cao is gone, Yuan Tan plans to invite his brother to dinner and murder him. “Brothers are your left hand and your right,” says his officer Wang Xiu. Would you cut one off before a fight? Yuan Tan throws him out.",
+            "zh": "曹操一走，袁譚就想請弟弟赴宴，席間殺掉他。部下王修苦勸：「兄弟者，左右手也。」將要與人搏鬥，卻先砍斷自己的右手，還說我必勝，行嗎？袁譚怒而斥退了他。"
+          },
+          "seconds": 15.5,
+          "eventIds": [
+            "brothers-fight"
+          ],
+          "evidence": "documented",
+          "quoteId": "two-hands",
+          "note": "His words are in the records and the novel. The dinner is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu",
+                  "wang-xiu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.52,
+                    36.36
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.52,
+                    36.36
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has camped outside the city."
+              },
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang",
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He is inside the city."
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.1,
+                36.1
+              ],
+              [
+                114.9,
+                36.6
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "cao-cao",
+              "guo-jia"
+            ]
+          }
+        },
+        {
+          "id": "ys-6",
+          "focus": "yuan-shang",
+          "label": {
+            "en": "Yuan Shang beats his brother",
+            "zh": "袁尚大敗袁譚"
+          },
+          "caption": {
+            "en": "You poisoned Father and stole his place, shouts Yuan Tan. The two brothers fight each other, sword to sword, outside their father’s city. Yuan Tan loses and flees east to Pingyuan. Yuan Shang comes after him.",
+            "zh": "袁譚在陣前大罵：你藥死父親，篡奪爵位，如今又來殺兄！兄弟二人在父親的城下親自交鋒。袁譚大敗，向東逃往平原。袁尚緊追不捨。"
+          },
+          "seconds": 14.5,
+          "eventIds": [
+            "brothers-fight"
+          ],
+          "evidence": "documented",
+          "note": "The fight is in the records. The insults and the duel are the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Outside Pingyuan",
+                  "coordinates": [
+                    116.36,
+                    36.98
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-shang"
+              },
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.52,
+                    36.36
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Pingyuan",
+                  "coordinates": [
+                    116.437,
+                    37.02
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-tan"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shang",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    114.43,
+                    36.32
+                  ],
+                  [
+                    114.52,
+                    36.36
+                  ],
+                  [
+                    115.0,
+                    36.45
+                  ],
+                  [
+                    115.45,
+                    36.62
+                  ],
+                  [
+                    115.95,
+                    36.82
+                  ],
+                  [
+                    116.36,
+                    36.98
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-yuan-tan",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    114.52,
+                    36.36
+                  ],
+                  [
+                    115.0,
+                    36.45
+                  ],
+                  [
+                    115.45,
+                    36.62
+                  ],
+                  [
+                    115.95,
+                    36.82
+                  ],
+                  [
+                    116.437,
+                    37.02
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "yuan-shang",
+                "defenderId": "yuan-tan",
+                "place": "Outside Ye",
+                "sameFactionReason": "Neither side belongs to one of the three houses yet."
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Pingyuan",
+                  "zh": "平原"
+                },
+                "coordinates": [
+                  116.437,
+                  37.02
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.0,
+                35.4
+              ],
+              [
+                116.7,
+                37.3
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "wang-xiu"
+            ]
+          }
+        },
+        {
+          "id": "ys-7",
+          "focus": "yuan-tan",
+          "label": {
+            "en": "Yuan Tan begs Cao Cao for help",
+            "zh": "袁譚向曹操求救"
+          },
+          "caption": {
+            "en": "Trapped and running out of food, Yuan Tan sends an envoy, Xin Pi, to the man who ruined his father. Save me from my brother. Cao Cao, waiting in the south just as Guo Jia advised, turns his army round.",
+            "zh": "袁譚困守平原，糧食將盡，竟派使者辛毗去向殺父仇人求救：請丞相救我，擊退我弟弟。曹操正在南邊等著這一天，郭嘉全料中了。他掉轉大軍，再度北上。"
+          },
+          "seconds": 14.0,
+          "eventIds": [
+            "tan-begs"
+          ],
+          "evidence": "documented",
+          "note": "From the records and the novel. Cao Cao was at Xiping, in Runan, pretending to march on Liu Biao.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Pingyuan",
+                  "coordinates": [
+                    116.437,
+                    37.02
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Pingyuan",
+                  "coordinates": [
+                    116.437,
+                    37.02
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Outside Pingyuan",
+                  "coordinates": [
+                    116.36,
+                    36.98
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Outside Pingyuan",
+                  "coordinates": [
+                    116.36,
+                    36.98
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "guo-jia",
+                  "xin-pi"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    114.15,
+                    34.9
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Liyang",
+                  "coordinates": [
+                    114.6,
+                    35.7
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He had marched as far south as Xiping.",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.15,
+                    34.9
+                  ],
+                  [
+                    114.4,
+                    35.25
+                  ],
+                  [
+                    114.69,
+                    35.54
+                  ],
+                  [
+                    114.6,
+                    35.7
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Pingyuan",
+                  "zh": "平原"
+                },
+                "coordinates": [
+                  116.437,
+                  37.02
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.1,
+                34.9
+              ],
+              [
+                116.6,
+                37.1
+              ]
+            ],
+            "newView": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp",
+      "order": 13,
+      "title": {
+        "en": "Shen Pei Dies Facing North",
+        "zh": "審配死節"
+      },
+      "turn": {
+        "decider": "shen-pei",
+        "choice": "He holds a starving city for a lord who has fled, and refuses to live by changing sides.",
+        "cost": "He pays with his city, his family’s name and his life.",
+        "costShotId": "sp-6"
+      },
+      "cast": [
+        {
+          "personId": "shen-pei",
+          "wants": "To keep Ye for the Yuans.",
+          "fears": "Betrayal from inside.",
+          "knows": "The walls are strong.",
+          "doesNotKnow": "What Cao Cao’s shallow ditch is for."
+        },
+        {
+          "personId": "cao-cao",
+          "wants": "Ye, and men like Shen Pei.",
+          "fears": "Yuan Shang coming back in time.",
+          "knows": "The city is hungry.",
+          "doesNotKnow": "That Shen Pei can’t be bought."
+        }
+      ],
+      "shots": [
+        {
+          "id": "sp-1",
+          "focus": "shen-pei",
+          "label": {
+            "en": "Shen Pei crushes the tunnelers",
+            "zh": "審配殺三百壯士"
+          },
+          "caption": {
+            "en": "Spring, 204. Yuan Shang is away fighting his brother, so Cao Cao attacks Ye. Shen Pei holds it. An officer turns traitor and leads three hundred men in through a tunnel. Shen Pei drops the stones on them. No one comes out.",
+            "zh": "建安九年春，袁尚正在攻打哥哥，曹操乘虛圍攻鄴城。守城的是審配。守將馮禮叛變，引三百壯士從地道入城。審配察覺，下令以大石封門，三百人全都死在裡面。"
+          },
+          "seconds": 15.5,
+          "eventIds": [
+            "ye-tunnel"
+          ],
+          "evidence": "documented",
+          "note": "From the records and the novel.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    114.55,
+                    35.9
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.46,
+                    36.26
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has come up from Liyang.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu",
+                  "shen-rong"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.55,
+                    35.9
+                  ],
+                  [
+                    114.46,
+                    36.26
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-cao",
+                "defenderId": "shen-pei",
+                "place": "Outside Ye"
+              }
+            ],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.05,
+                36.1
+              ],
+              [
+                114.85,
+                36.6
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "sp-2",
+          "focus": "shen-pei",
+          "label": {
+            "en": "Shen Pei laughs at a ditch",
+            "zh": "審配笑淺壕"
+          },
+          "caption": {
+            "en": "Cao Cao’s men dig a ditch round the whole city, so shallow that anyone could step across. Shen Pei laughs and lets them dig. That night, ten times as many men dig until dawn. In the morning, the Zhang River comes in.",
+            "zh": "曹操命人繞城挖一道四十里的壕溝，淺得一步就能跨過。審配在城上看了直笑，沒有理會。當夜，十倍的士兵一齊開挖，天亮時已深達兩丈，漳河水滾滾灌入城中。"
+          },
+          "seconds": 15.0,
+          "eventIds": [
+            "ye-flooded"
+          ],
+          "evidence": "documented",
+          "note": "The records tell the same story, even the laugh. More than half the people in the city starved.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.46,
+                    36.26
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.46,
+                    36.26
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu",
+                  "shen-rong"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.28,
+                36.2
+              ],
+              [
+                114.6,
+                36.42
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "sp-3",
+          "focus": "yuan-shang",
+          "label": {
+            "en": "Yuan Shang fails to save Ye",
+            "zh": "袁尚救鄴兵敗"
+          },
+          "caption": {
+            "en": "Yuan Shang hurries back and lights fires to tell the city he is near. Shen Pei lights fires in answer. Cao Cao beats them both. Yuan Shang throws away his seals, even his armor, and runs north to Zhongshan.",
+            "zh": "袁尚急忙回救，在城外舉火為號，城中也舉火響應。曹操兩面迎擊，把他們都打了回去。袁尚丟下印綬、節鉞、衣甲，向北逃往中山。"
+          },
+          "seconds": 14.5,
+          "eventIds": [
+            "shang-flees"
+          ],
+          "evidence": "documented",
+          "note": "From the records and the novel. He camped at Yangping, about seven kilometers from the city.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    114.33,
+                    36.38
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road to Zhongshan",
+                  "coordinates": [
+                    114.52,
+                    37.2
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has come back from Pingyuan through the western hills.",
+                "routeId": "r-yuan-shang"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Outside Ye",
+                  "coordinates": [
+                    114.46,
+                    36.26
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "West of Ye",
+                  "coordinates": [
+                    114.37,
+                    36.36
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei",
+                  "lady-liu",
+                  "shen-rong"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shang",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    114.33,
+                    36.38
+                  ],
+                  [
+                    114.42,
+                    36.75
+                  ],
+                  [
+                    114.52,
+                    37.2
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-cao-cao",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    114.46,
+                    36.26
+                  ],
+                  [
+                    114.37,
+                    36.36
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-cao",
+                "defenderId": "yuan-shang",
+                "place": "West of Ye"
+              }
+            ],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                113.9,
+                36.1
+              ],
+              [
+                115.0,
+                37.25
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "sp-4",
+          "focus": "shen-rong",
+          "label": {
+            "en": "Shen Pei’s nephew opens the gate",
+            "zh": "審榮獻門"
+          },
+          "caption": {
+            "en": "Xin Pi, now Cao Cao’s man, waves Yuan Shang’s seals at the walls. Shen Pei has his family, eighty people, beheaded and thrown down to him. Shen Pei’s own nephew, Shen Rong, is Xin Pi’s friend. He opens the west gate.",
+            "zh": "已歸順曹操的辛毗挑起袁尚的印綬，在城下招降。審配大怒，把辛毗一家八十餘口斬於城上，將人頭擲下。審配的姪子審榮與辛毗是好友，含恨射書出城，天亮時打開了西門。"
+          },
+          "seconds": 15.0,
+          "eventIds": [
+            "gate-opened"
+          ],
+          "evidence": "documented",
+          "note": "The records have the nephew open the east gate at night. They say Shen Pei killed the family of Xin Pi’s brother, as the city fell.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-huang",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.36,
+                    36.33
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.42,
+                    36.317
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has brought up the whole army.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "shen-rong",
+                "commanders": [
+                  "shen-rong"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.45,
+                    36.31
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "routeId": "r-shen-pei"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    114.36,
+                    36.33
+                  ],
+                  [
+                    114.42,
+                    36.317
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-shen-pei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.43,
+                    36.32
+                  ],
+                  [
+                    114.45,
+                    36.31
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-cao",
+                "defenderId": "shen-pei",
+                "place": "Ye"
+              }
+            ],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.05,
+                36.1
+              ],
+              [
+                114.85,
+                36.6
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "yuan-shang"
+            ]
+          }
+        },
+        {
+          "id": "sp-5",
+          "focus": "shen-pei",
+          "label": {
+            "en": "“Too few! Too few!”",
+            "zh": "恨少！恨少！"
+          },
+          "caption": {
+            "en": "Xu Huang takes Shen Pei alive. Yesterday one of his arrows had pierced Cao Cao’s helmet. Why did you shoot so many at me? asks Cao Cao. “Too few! Too few!” says Shen Pei. Cao Cao admires him, and asks him to serve.",
+            "zh": "徐晃生擒審配。前一天，城上的箭射穿了曹操的頭盔。曹操問：昨日我到城下，箭怎麼那麼多？審配答：「恨少！恨少！」曹操敬他忠烈，勸他歸降。"
+          },
+          "seconds": 15.0,
+          "eventIds": [
+            "shen-pei-dies"
+          ],
+          "evidence": "documented",
+          "quoteId": "too-few",
+          "note": "The records have the same answer. The helmet, and that Xu Huang took him, are the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.45,
+                    36.31
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.445,
+                    36.315
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "routeId": "r-shen-pei"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-huang",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.42,
+                    36.317
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-shen-pei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.45,
+                    36.31
+                  ],
+                  [
+                    114.445,
+                    36.315
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.42,
+                    36.317
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.05,
+                36.1
+              ],
+              [
+                114.85,
+                36.6
+              ]
+            ],
+            "leaves": [
+              "shen-rong"
+            ]
+          }
+        },
+        {
+          "id": "sp-6",
+          "focus": "shen-pei",
+          "label": {
+            "en": "Shen Pei dies facing north",
+            "zh": "審配北面就義"
+          },
+          "caption": {
+            "en": "No, says Shen Pei. I lived for the Yuans and I will die for them. The executioner turns his face to the south. “My lord is in the north. Do not make me die facing south!” shouts Shen Pei. He kneels toward Yuan Shang, and holds out his neck.",
+            "zh": "不降！審配說：生為袁氏臣，死為袁氏鬼。臨刑時，他喝斥劊子手：「吾主在北，不可使我面南而死！」說罷向北跪下，引頸就刃。曹操命人把他葬在城北。"
+          },
+          "seconds": 17.0,
+          "eventIds": [
+            "shen-pei-dies"
+          ],
+          "evidence": "documented",
+          "quoteId": "face-north",
+          "note": "The records have him turn north too, and say: My lord is in the north.",
+          "map": {
+            "forces": [
+              {
+                "id": "shen-pei",
+                "commanders": [
+                  "shen-pei"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.445,
+                    36.315
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.445,
+                    36.315
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xin-pi",
+                  "xu-huang",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.05,
+                36.1
+              ],
+              [
+                114.85,
+                36.6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "xy",
+      "order": 14,
+      "title": {
+        "en": "Xu You Says It Once Too Often",
+        "zh": "許攸之死"
+      },
+      "turn": {
+        "decider": "xu-you",
+        "choice": "He keeps telling everyone that Cao Cao owes him the city.",
+        "cost": "The man Cao Cao once ran barefoot to greet dies in the street.",
+        "costShotId": "xy-5"
+      },
+      "cast": [
+        {
+          "personId": "xu-you",
+          "wants": "Thanks.",
+          "fears": "Being forgotten.",
+          "knows": "Without him, Cao Cao would have lost at Guandu.",
+          "doesNotKnow": "That everyone else has stopped laughing."
+        },
+        {
+          "personId": "cao-cao",
+          "wants": "To be loved in the north.",
+          "fears": "Ruling over people who hate him.",
+          "knows": "He needs the Yuans’ men.",
+          "doesNotKnow": "What his guard will do to his old friend."
+        }
+      ],
+      "shots": [
+        {
+          "id": "xy-1",
+          "focus": "cao-pi",
+          "label": {
+            "en": "Cao Pi finds Lady Zhen",
+            "zh": "曹丕納甄氏"
+          },
+          "caption": {
+            "en": "Cao Cao has forbidden anyone to enter Yuan Shao’s house. His son Cao Pi, eighteen, walks in with a drawn sword. A woman is hiding, her face black with dirt. He wipes it with his sleeve: Lady Zhen, the wife of Yuan Xi. He marries her.",
+            "zh": "曹操下令，任何人不得進入袁府。十八歲的曹丕卻提劍闖了進去，見一婦人披髮垢面，躲在劉夫人身邊。他用衣袖為她拭面，竟有傾國之色。她是袁熙之妻甄氏。曹丕娶了她。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "lady-zhen"
+          ],
+          "evidence": "documented",
+          "note": "The records and the novel both tell it. She will be the mother of an emperor.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.4,
+                    36.33
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He came with his father’s army.",
+                "routeId": "r-cao-pi"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-you",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.47,
+                    36.3
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.47,
+                    36.3
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He is still outside the east gate."
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-pi",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.4,
+                    36.33
+                  ],
+                  [
+                    114.425,
+                    36.325
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "xu-huang",
+              "xin-pi"
+            ]
+          }
+        },
+        {
+          "id": "xy-2",
+          "focus": "xu-you",
+          "label": {
+            "en": "Xu You claims the city",
+            "zh": "許攸誇功"
+          },
+          "caption": {
+            "en": "Cao Cao rides up to the gate. “Ah Man, without me, would you be going through this gate?” shouts his old friend Xu You, pointing with his whip. Ah Man is a child’s name. Cao Cao laughs. His generals do not.",
+            "zh": "曹操將入城門，老友許攸縱馬上前，用鞭子指著城門大喊：「阿瞞，汝不得我，安得入此門？」阿瞞是曹操的小名。曹操大笑，眾將臉色卻都變了。"
+          },
+          "seconds": 14.5,
+          "eventIds": [
+            "xu-you-boasts"
+          ],
+          "evidence": "documented",
+          "quoteId": "ah-man",
+          "note": "The records have almost the same words, said at a feast. Xu You told Cao Cao where Yuan Shao kept his grain at Guandu.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-you",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.47,
+                    36.3
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.445,
+                    36.312
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.47,
+                    36.3
+                  ],
+                  [
+                    114.445,
+                    36.312
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ]
+          }
+        },
+        {
+          "id": "xy-3",
+          "focus": "chen-lin",
+          "label": {
+            "en": "Chen Lin explains himself",
+            "zh": "陳琳獲赦"
+          },
+          "caption": {
+            "en": "Soldiers drag in Chen Lin, who wrote Yuan Shao’s attack on Cao Cao. Why insult my father and grandfather? asks Cao Cao. “The arrow was on the string. It had to fly,” says Chen Lin. Cao Cao likes a good writer. He lets him live.",
+            "zh": "士兵押來陳琳，當年為袁紹寫檄文、罵遍曹家三代的就是他。曹操問：罵我也就罷了，何必辱及我父祖？陳琳答：「箭在弦上，不得不發耳。」曹操愛其才，赦免了他。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "chen-lin-spared"
+          ],
+          "evidence": "documented",
+          "quoteId": "arrow-on-string",
+          "note": "The records have the question and the pardon. The famous answer is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "chen-lin",
+                  "xu-you"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.445,
+                    36.312
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.445,
+                    36.312
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ],
+            "leaves": [
+              "xu-chu"
+            ]
+          }
+        },
+        {
+          "id": "xy-4",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao weeps for Yuan Shao",
+            "zh": "曹操哭袁紹"
+          },
+          "caption": {
+            "en": "Then Cao Cao goes to Yuan Shao’s grave and weeps. They were friends once. If we fail, what ground will you hold? Yuan Shao had asked him. “I will use the wisest and strongest men in the world. With them, any place will do,” Cao Cao answered.",
+            "zh": "曹操親往袁紹墓前祭奠，再拜痛哭。兩人本是少年故交。當年起兵時袁紹曾問：若事不成，你打算據守何方？曹操答：「吾任天下之智力，以道御之，無所不可。」"
+          },
+          "seconds": 17.0,
+          "eventIds": [
+            "weeps-at-tomb"
+          ],
+          "evidence": "documented",
+          "quoteId": "all-the-wise",
+          "note": "The records say he wept at the grave and gave the family back its goods. The old conversation is in both.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Yuan Shao’s grave",
+                  "coordinates": [
+                    114.37,
+                    36.4
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.43,
+                    36.32
+                  ],
+                  [
+                    114.37,
+                    36.4
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ],
+            "leaves": [
+              "chen-lin",
+              "xu-you"
+            ]
+          }
+        },
+        {
+          "id": "xy-5",
+          "focus": "xu-chu",
+          "label": {
+            "en": "Xu Chu kills Xu You",
+            "zh": "許褚斬許攸"
+          },
+          "caption": {
+            "en": "Xu You meets Xu Chu at the east gate and says it again: none of you would be here without me. We bled for this city, says Xu Chu. “You are only brutes. Who cares about you?” says Xu You. Xu Chu draws his sword and takes his head.",
+            "zh": "許攸在東門遇見許褚，又說：你們沒有我，能出入此門嗎？許褚怒道：我們千生萬死，才奪得城池！許攸罵道：「汝等皆匹夫耳，何足道哉！」許褚大怒，拔劍砍下了他的頭。"
+          },
+          "seconds": 17.0,
+          "eventIds": [
+            "xu-you-killed"
+          ],
+          "evidence": "literary",
+          "quoteId": "just-brutes",
+          "kills": [
+            {
+              "killer": "xu-chu",
+              "victim": "xu-you",
+              "basis": "novel"
+            }
+          ],
+          "note": "From the novel. In the records someone reports his boasting, and Cao Cao has him put to death.",
+          "map": {
+            "forces": [
+              {
+                "id": "xu-chu",
+                "commanders": [
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.48,
+                    36.305
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.452,
+                    36.312
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He is riding in at the east gate.",
+                "routeId": "r-xu-chu"
+              },
+              {
+                "id": "xu-you",
+                "commanders": [
+                  "xu-you"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.435,
+                    36.317
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "East gate of Ye",
+                  "coordinates": [
+                    114.448,
+                    36.312
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "literary",
+                "routeId": "r-xu-you"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Yuan Shao’s grave",
+                  "coordinates": [
+                    114.37,
+                    36.4
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Yuan Shao’s grave",
+                  "coordinates": [
+                    114.37,
+                    36.4
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-xu-chu",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.48,
+                    36.305
+                  ],
+                  [
+                    114.452,
+                    36.312
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-xu-you",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.435,
+                    36.317
+                  ],
+                  [
+                    114.448,
+                    36.312
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "xu-chu",
+                "defenderId": "xu-you",
+                "place": "East gate of Ye",
+                "sameFactionReason": "Neither side belongs to one of the three houses yet."
+              }
+            ],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ]
+          }
+        },
+        {
+          "id": "xy-6",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao buries his old friend",
+            "zh": "曹操厚葬許攸"
+          },
+          "caption": {
+            "en": "He was only joking with me. Why did you kill him? says Cao Cao. He scolds Xu Chu and gives Xu You a fine funeral. Four years ago, he ran out barefoot to welcome this man. No one is punished.",
+            "zh": "曹操責備許褚：子遠是我舊交，不過說笑罷了，何必殺他？下令厚葬許攸。四年前官渡危急之時，他曾光著腳跑出來迎接這個人。如今許攸死了，卻沒有人因此受罰。"
+          },
+          "seconds": 14.0,
+          "eventIds": [
+            "xu-you-killed"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. The barefoot welcome was the night before the raid on Wuchao.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "xu-chu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Yuan Shao’s grave",
+                  "coordinates": [
+                    114.37,
+                    36.4
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He has come back from the grave.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "cao-pi",
+                "commanders": [
+                  "cao-pi",
+                  "lady-zhen",
+                  "lady-liu"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.425,
+                    36.325
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.37,
+                    36.4
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                114.15,
+                36.12
+              ],
+              [
+                114.75,
+                36.52
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gj",
+      "order": 15,
+      "title": {
+        "en": "Guo Jia’s Last Letter",
+        "zh": "郭嘉遺計定遼東"
+      },
+      "turn": {
+        "decider": "cao-cao",
+        "choice": "He gambles his whole army on the word of a dying man.",
+        "cost": "He wins the north, and loses the one adviser he meant to trust with everything.",
+        "costShotId": "gj-7"
+      },
+      "cast": [
+        {
+          "personId": "cao-cao",
+          "wants": "The last two Yuan brothers.",
+          "fears": "Liu Bei behind his back.",
+          "knows": "Guo Jia has never been wrong.",
+          "doesNotKnow": "That Guo Jia will not live to see it."
+        },
+        {
+          "personId": "guo-jia",
+          "wants": "To see it finished.",
+          "fears": "Cao Cao turning back.",
+          "knows": "Liu Biao will do nothing.",
+          "doesNotKnow": "How long he has."
+        },
+        {
+          "personId": "yuan-shang",
+          "wants": "A new army.",
+          "fears": "Cao Cao following him.",
+          "knows": "The Wuhuan loved his father.",
+          "doesNotKnow": "That no one wants to die for a Yuan."
+        }
+      ],
+      "shots": [
+        {
+          "id": "gj-1",
+          "focus": "cao-hong",
+          "label": {
+            "en": "Cao Hong kills Yuan Tan",
+            "zh": "曹洪斬袁譚"
+          },
+          "caption": {
+            "en": "Yuan Tan has broken his word to Cao Cao, and Cao Cao comes for him. In early 205, at Nanpi, Yuan Tan fights from dawn to noon. Cao Cao beats the war drum himself. His cousin Cao Hong cuts Yuan Tan down in the crush.",
+            "zh": "袁譚反覆無常，曹操率軍來討。建安十年正月，南皮城下，雙方從清晨殺到正午，難分勝負。曹操親自擂鼓助戰，族弟曹洪殺入陣中，在亂軍裡斬了袁譚。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "nanpi"
+          ],
+          "evidence": "documented",
+          "kills": [
+            {
+              "killer": "cao-hong",
+              "victim": "yuan-tan",
+              "basis": "novel"
+            }
+          ],
+          "note": "The killer is the novel’s. In the records the riders of another cousin, Cao Chun, take his head. The drum is in the records’ commentary.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-hong",
+                "commanders": [
+                  "cao-hong",
+                  "cao-cao",
+                  "guo-jia"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    116.55,
+                    37.6
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Nanpi",
+                  "coordinates": [
+                    116.7,
+                    38.03
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has marched from Pingyuan.",
+                "routeId": "r-cao-hong"
+              },
+              {
+                "id": "yuan-tan",
+                "commanders": [
+                  "yuan-tan",
+                  "guo-tu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Nanpi",
+                  "coordinates": [
+                    116.697,
+                    38.038
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Nanpi",
+                  "coordinates": [
+                    116.697,
+                    38.038
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has fled from Pingyuan."
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-hong",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    116.55,
+                    37.6
+                  ],
+                  [
+                    116.7,
+                    38.03
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "cao-hong",
+                "defenderId": "yuan-tan",
+                "place": "Nanpi"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Nanpi",
+                  "zh": "南皮"
+                },
+                "coordinates": [
+                  116.697,
+                  38.038
+                ]
+              },
+              {
+                "name": {
+                  "en": "Pingyuan",
+                  "zh": "平原"
+                },
+                "coordinates": [
+                  116.437,
+                  37.02
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.9,
+                37.3
+              ],
+              [
+                117.5,
+                38.4
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "cao-pi",
+              "xu-chu"
+            ]
+          }
+        },
+        {
+          "id": "gj-1b",
+          "focus": "yuan-shang",
+          "label": {
+            "en": "Yuan Shang and Yuan Xi flee beyond the wall",
+            "zh": "二袁投奔烏桓"
+          },
+          "caption": {
+            "en": "Yuan Shang runs to his brother Yuan Xi in the far north, and Yuan Xi’s own officers turn on them both. The brothers ride beyond the Great Wall, to the Wuhuan. These horsemen loved their father, and will fight for his sons.",
+            "zh": "袁尚逃到幽州，投奔二哥袁熙。不料袁熙的部將也倒戈相向。兄弟二人只得出塞，投奔烏桓。烏桓騎兵受過袁紹厚待，願意為他的兒子出戰。"
+          },
+          "seconds": 15.5,
+          "eventIds": [
+            "nanpi"
+          ],
+          "evidence": "documented",
+          "note": "From the records. The two officers were Jiao Chu and Zhang Nan.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang",
+                  "yuan-xi"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    116.35,
+                    39.75
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Road beyond the wall",
+                  "coordinates": [
+                    117.9,
+                    40.15
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has fled from Zhongshan to his brother.",
+                "routeId": "r-yuan-shang"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shang",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    116.35,
+                    39.75
+                  ],
+                  [
+                    116.75,
+                    39.85
+                  ],
+                  [
+                    117.2,
+                    39.95
+                  ],
+                  [
+                    117.6,
+                    40.0
+                  ],
+                  [
+                    117.9,
+                    40.15
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Wuzhong",
+                  "zh": "無終"
+                },
+                "coordinates": [
+                  117.4,
+                  39.9
+                ]
+              },
+              {
+                "name": {
+                  "en": "Lulong Pass",
+                  "zh": "盧龍塞"
+                },
+                "coordinates": [
+                  118.3,
+                  40.38
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.8,
+                39.2
+              ],
+              [
+                118.7,
+                40.7
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "cao-hong",
+              "cao-cao",
+              "guo-jia"
+            ]
+          }
+        },
+        {
+          "id": "gj-2",
+          "focus": "guo-jia",
+          "label": {
+            "en": "Guo Jia dares Cao Cao to go",
+            "zh": "郭嘉勸遠征"
+          },
+          "caption": {
+            "en": "By 207, Cao Cao wants to follow them. If we march beyond the wall, Liu Bei will talk Liu Biao into taking Xuchang, say his officers. “Liu Biao is a man who sits and talks,” says Guo Jia. He is afraid of Liu Bei, and will not use him. Go.",
+            "zh": "建安十二年，曹操打算出塞追擊。眾將擔心：大軍遠征，劉備必會勸劉表偷襲許都。郭嘉說：「劉表坐談之客耳。」他自知駕馭不了劉備，不敢重用。丞相儘管去，不必擔憂。"
+          },
+          "seconds": 17.5,
+          "eventIds": [
+            "go-north"
+          ],
+          "evidence": "documented",
+          "quoteId": "armchair",
+          "note": "The records and the novel agree. Liu Bei did urge Liu Biao to attack, and Liu Biao did nothing.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "guo-jia",
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has come home."
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "places": [],
+            "frame": [
+              [
+                113.4,
+                33.6
+              ],
+              [
+                115.2,
+                36.6
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "yuan-shang",
+              "yuan-xi"
+            ]
+          }
+        },
+        {
+          "id": "gj-3",
+          "focus": "guo-jia",
+          "label": {
+            "en": "“In war, speed is everything”",
+            "zh": "兵貴神速"
+          },
+          "caption": {
+            "en": "The desert is all sand and wind, and Guo Jia falls ill in his cart. Cao Cao weeps to see him, and wants to turn back. “In war, speed is everything,” says Guo Jia. Leave the wagons. Leave me. Ride.",
+            "zh": "塞外黃沙漠漠，狂風四起。郭嘉水土不服，病臥車中。曹操流淚，想要退兵。郭嘉說：「兵貴神速。」丟下輜重，輕騎兼程，攻其不備。他自己留在易州養病。"
+          },
+          "seconds": 14.0,
+          "eventIds": [
+            "speed"
+          ],
+          "evidence": "documented",
+          "quoteId": "speed-is-all",
+          "note": "The advice is in the records and the novel. In the records he falls ill later, on the way home.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "guo-jia",
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.43,
+                    36.32
+                  ],
+                  [
+                    114.42,
+                    36.75
+                  ],
+                  [
+                    114.5,
+                    37.15
+                  ],
+                  [
+                    114.55,
+                    37.55
+                  ],
+                  [
+                    114.6,
+                    38.0
+                  ],
+                  [
+                    114.975,
+                    38.52
+                  ],
+                  [
+                    115.3,
+                    38.7
+                  ],
+                  [
+                    115.55,
+                    39.05
+                  ],
+                  [
+                    115.49,
+                    39.35
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Yi",
+                  "zh": "易州"
+                },
+                "coordinates": [
+                  115.49,
+                  39.35
+                ]
+              }
+            ],
+            "frame": [
+              [
+                113.9,
+                36.1
+              ],
+              [
+                117.5,
+                40.2
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "gj-4",
+          "focus": "tian-chou",
+          "label": {
+            "en": "Tian Chou finds the lost road",
+            "zh": "田疇引路出盧龍"
+          },
+          "caption": {
+            "en": "Floods close the coast road. Tian Chou, a local man who once served the Yuans, knows another way: over the mountains, on a road no one has used for two hundred years. They cut through hills and fill in valleys for five hundred li.",
+            "zh": "濱海道路被大水阻斷。袁紹舊部田疇熟悉當地，獻上一條廢棄近二百年的古道：出盧龍塞，越過群山。大軍劈山填谷，走了五百多里。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "lulong"
+          ],
+          "evidence": "documented",
+          "note": "From the records. In them, Tian Chou had refused every offer from Yuan Shao. The novel makes him one of Yuan Shao’s old officers.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "tian-chou",
+                  "cao-cao",
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Pinggang",
+                  "coordinates": [
+                    118.749,
+                    41.215
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "guo-jia",
+                "commanders": [
+                  "guo-jia"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.49,
+                    39.35
+                  ],
+                  [
+                    115.9,
+                    39.6
+                  ],
+                  [
+                    116.4,
+                    39.78
+                  ],
+                  [
+                    116.9,
+                    39.88
+                  ],
+                  [
+                    117.4,
+                    39.9
+                  ],
+                  [
+                    117.8,
+                    40.05
+                  ],
+                  [
+                    118.1,
+                    40.2
+                  ],
+                  [
+                    118.3,
+                    40.38
+                  ],
+                  [
+                    118.4,
+                    40.6
+                  ],
+                  [
+                    118.6,
+                    40.9
+                  ],
+                  [
+                    118.749,
+                    41.215
+                  ]
+                ],
+                "basis": "documented",
+                "overMountains": "The records say the army cut a way through the mountains here."
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Yi",
+                  "zh": "易州"
+                },
+                "coordinates": [
+                  115.49,
+                  39.35
+                ]
+              },
+              {
+                "name": {
+                  "en": "Wuzhong",
+                  "zh": "無終"
+                },
+                "coordinates": [
+                  117.4,
+                  39.9
+                ]
+              },
+              {
+                "name": {
+                  "en": "Lulong Pass",
+                  "zh": "盧龍塞"
+                },
+                "coordinates": [
+                  118.3,
+                  40.38
+                ]
+              },
+              {
+                "name": {
+                  "en": "Pinggang",
+                  "zh": "平岡"
+                },
+                "coordinates": [
+                  118.749,
+                  41.215
+                ]
+              },
+              {
+                "name": {
+                  "en": "Liucheng",
+                  "zh": "柳城"
+                },
+                "coordinates": [
+                  120.45,
+                  41.58
+                ]
+              }
+            ],
+            "frame": [
+              [
+                115.0,
+                39.0
+              ],
+              [
+                121.0,
+                41.9
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "gj-5",
+          "focus": "zhang-liao",
+          "label": {
+            "en": "Zhang Liao charges down White Wolf Mountain",
+            "zh": "張遼白狼山破敵"
+          },
+          "caption": {
+            "en": "On White Wolf Mountain, Cao Cao walks straight into tens of thousands of Wuhuan horsemen. Most of his men have no armor on. He looks down: the enemy are in no order. He hands Zhang Liao his own flag. Now!",
+            "zh": "白狼山上，曹操猝然撞上數萬烏桓騎兵。輜重還在後面，披甲的士兵很少，左右都怕了。曹操登高一望，見敵陣不整，便把自己的令旗交給張遼：就是現在！"
+          },
+          "seconds": 14.0,
+          "eventIds": [
+            "white-wolf"
+          ],
+          "evidence": "documented",
+          "note": "From the records and the novel.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "tian-chou"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Pinggang",
+                  "coordinates": [
+                    118.749,
+                    41.215
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "White Wolf Mountain",
+                  "coordinates": [
+                    119.72,
+                    41.18
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "zhang-liao",
+                "commanders": [
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "White Wolf Mountain",
+                  "coordinates": [
+                    119.72,
+                    41.18
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.76,
+                    41.21
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He rode over the pass with Cao Cao.",
+                "routeId": "r-zhang-liao"
+              },
+              {
+                "id": "tadun",
+                "commanders": [
+                  "tadun",
+                  "yuan-shang",
+                  "yuan-xi"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    120.2,
+                    41.45
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.8,
+                    41.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has ridden out from Liucheng.",
+                "routeId": "r-tadun"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    118.749,
+                    41.215
+                  ],
+                  [
+                    119.05,
+                    41.28
+                  ],
+                  [
+                    119.4,
+                    41.25
+                  ],
+                  [
+                    119.72,
+                    41.18
+                  ]
+                ],
+                "basis": "reconstructed",
+                "overMountains": "White Wolf Mountain is where the armies met."
+              },
+              {
+                "id": "r-zhang-liao",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    119.72,
+                    41.18
+                  ],
+                  [
+                    119.76,
+                    41.21
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-tadun",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    120.2,
+                    41.45
+                  ],
+                  [
+                    119.8,
+                    41.24
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "zhang-liao",
+                "defenderId": "tadun",
+                "place": "Below White Wolf Mountain"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Pinggang",
+                  "zh": "平岡"
+                },
+                "coordinates": [
+                  118.749,
+                  41.215
+                ]
+              },
+              {
+                "name": {
+                  "en": "White Wolf Mountain",
+                  "zh": "白狼山"
+                },
+                "coordinates": [
+                  119.72,
+                  41.18
+                ]
+              },
+              {
+                "name": {
+                  "en": "Liucheng",
+                  "zh": "柳城"
+                },
+                "coordinates": [
+                  120.45,
+                  41.58
+                ]
+              }
+            ],
+            "frame": [
+              [
+                118.6,
+                40.8
+              ],
+              [
+                120.9,
+                41.9
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "gj-6",
+          "focus": "zhang-liao",
+          "label": {
+            "en": "Zhang Liao kills Tadun",
+            "zh": "張遼斬蹋頓"
+          },
+          "caption": {
+            "en": "Zhang Liao rides downhill into them and kills their chief, Tadun. Two hundred thousand people surrender. Yuan Shang and Yuan Xi get away with a few thousand horsemen, east to Liaodong and its lord, Gongsun Kang.",
+            "zh": "張遼縱馬衝下山去，斬了烏桓首領蹋頓，敵軍崩潰，胡漢降者二十多萬。袁尚、袁熙帶著數千騎，繼續向東，逃往遼東太守公孫康那裡。"
+          },
+          "seconds": 14.5,
+          "eventIds": [
+            "white-wolf"
+          ],
+          "evidence": "documented",
+          "kills": [
+            {
+              "killer": "zhang-liao",
+              "victim": "tadun",
+              "basis": "novel"
+            }
+          ],
+          "note": "The records and the novel agree. The novel calls him Modun, the name of a much older chief.",
+          "map": {
+            "forces": [
+              {
+                "id": "zhang-liao",
+                "commanders": [
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.76,
+                    41.21
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.81,
+                    41.235
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "routeId": "r-zhang-liao"
+              },
+              {
+                "id": "tadun",
+                "commanders": [
+                  "tadun"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.8,
+                    41.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Below White Wolf Mountain",
+                  "coordinates": [
+                    119.82,
+                    41.245
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "routeId": "r-tadun"
+              },
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang",
+                  "yuan-xi"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    119.8,
+                    41.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road to Liaodong",
+                  "coordinates": [
+                    120.62,
+                    41.62
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "routeId": "r-yuan-shang"
+              },
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "tian-chou"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "White Wolf Mountain",
+                  "coordinates": [
+                    119.72,
+                    41.18
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "White Wolf Mountain",
+                  "coordinates": [
+                    119.72,
+                    41.18
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-zhang-liao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    119.76,
+                    41.21
+                  ],
+                  [
+                    119.81,
+                    41.235
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-tadun",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    119.8,
+                    41.24
+                  ],
+                  [
+                    119.82,
+                    41.245
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-yuan-shang",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    119.8,
+                    41.24
+                  ],
+                  [
+                    120.15,
+                    41.45
+                  ],
+                  [
+                    120.45,
+                    41.58
+                  ],
+                  [
+                    120.62,
+                    41.62
+                  ]
+                ],
+                "basis": "reconstructed",
+                "overMountains": "They fled east through the hills beyond Liucheng."
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "zhang-liao",
+                "defenderId": "tadun",
+                "place": "Below White Wolf Mountain"
+              },
+              {
+                "attackerId": "zhang-liao",
+                "defenderId": "yuan-shang",
+                "place": "Below White Wolf Mountain"
+              }
+            ],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "White Wolf Mountain",
+                  "zh": "白狼山"
+                },
+                "coordinates": [
+                  119.72,
+                  41.18
+                ]
+              },
+              {
+                "name": {
+                  "en": "Liucheng",
+                  "zh": "柳城"
+                },
+                "coordinates": [
+                  120.45,
+                  41.58
+                ]
+              }
+            ],
+            "frame": [
+              [
+                119.4,
+                40.95
+              ],
+              [
+                120.75,
+                41.8
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
+          "id": "gj-7",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao comes back too late",
+            "zh": "曹操哭郭嘉"
+          },
+          "caption": {
+            "en": "Cao Cao comes back to Yi. Guo Jia has been dead for days. He was thirty-eight. “Guo Jia is dead. Heaven has destroyed me!” All of you are my age, he tells his officers. He was the young one. I meant to leave everything to him.",
+            "zh": "曹操回到易州，郭嘉已死數日，年僅三十八歲。曹操大哭：「奉孝死，乃天喪吾也！」他對眾人說：諸君都與我同輩，唯有奉孝最年輕，我本想把後事託付給他啊。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "guo-jia-dies"
+          ],
+          "evidence": "documented",
+          "quoteId": "heaven-takes",
+          "note": "His words about Guo Jia’s youth are in the records. The cry is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    115.9,
+                    39.6
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He has marched back through the pass.",
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "guo-jia",
+                "commanders": [
+                  "guo-jia"
+                ],
+                "factionId": "wei",
+                "kind": "garrison",
+                "start": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.9,
+                    39.6
+                  ],
+                  [
+                    115.49,
+                    39.35
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Yi",
+                  "zh": "易州"
+                },
+                "coordinates": [
+                  115.49,
+                  39.35
+                ]
+              }
+            ],
+            "frame": [
+              [
+                114.8,
+                38.9
+              ],
+              [
+                116.6,
+                40.0
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "tian-chou"
+            ]
+          }
+        },
+        {
+          "id": "gj-8",
+          "focus": "gongsun-kang",
+          "label": {
+            "en": "Gongsun Kang needs no mat",
+            "zh": "公孫康斬二袁"
+          },
+          "caption": {
+            "en": "Do not chase the brothers, says Guo Jia’s last letter. Leave them to Gongsun Kang. In Liaodong, Yuan Shang is cold and asks for a mat. “Your two heads are about to travel a thousand miles. What do they need with a mat?” says Gongsun Kang.",
+            "zh": "郭嘉留下一封遺書：切勿追擊，公孫康自會動手。遼東天寒，袁尚入座，請求鋪個席子。公孫康瞪眼道：「汝二人之頭，將行萬里！何席之有？」刀斧手一擁而出。"
+          },
+          "seconds": 16.5,
+          "eventIds": [
+            "two-heads"
+          ],
+          "evidence": "literary",
+          "quoteId": "ten-thousand-li",
+          "kills": [
+            {
+              "killer": "gongsun-kang",
+              "victim": "yuan-shang",
+              "basis": "novel"
+            },
+            {
+              "killer": "gongsun-kang",
+              "victim": "yuan-xi",
+              "basis": "novel"
+            }
+          ],
+          "note": "In the records Cao Cao foresees this himself, and it is Yuan Xi who jokes about the mat. The letter is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "gongsun-kang",
+                "commanders": [
+                  "gongsun-kang"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Xiangping",
+                  "coordinates": [
+                    123.17,
+                    41.27
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Xiangping",
+                  "coordinates": [
+                    123.17,
+                    41.27
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "yuan-shang",
+                "commanders": [
+                  "yuan-shang",
+                  "yuan-xi"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road",
+                  "coordinates": [
+                    122.6,
+                    41.42
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Xiangping",
+                  "coordinates": [
+                    123.15,
+                    41.28
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He has fled east across the Liao River.",
+                "routeId": "r-yuan-shang"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-yuan-shang",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    122.6,
+                    41.42
+                  ],
+                  [
+                    123.15,
+                    41.28
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Liucheng",
+                  "zh": "柳城"
+                },
+                "coordinates": [
+                  120.45,
+                  41.58
+                ]
+              }
+            ],
+            "frame": [
+              [
+                121.9,
+                40.7
+              ],
+              [
+                123.9,
+                41.9
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "cao-cao",
+              "zhang-liao",
+              "guo-jia"
+            ]
+          }
+        },
+        {
+          "id": "gj-9",
+          "focus": "cao-cao",
+          "label": {
+            "en": "Cao Cao turns south",
+            "zh": "曹操望南"
+          },
+          "caption": {
+            "en": "The two heads arrive, just as Guo Jia said. Seven years after Guandu, everything Yuan Shao had belongs to Cao Cao. Back in Ye, he digs a lake and trains sailors on it. No one in the north is left to fight. He is looking south.",
+            "zh": "二袁首級果然送到，一如郭嘉所料。官渡之戰七年後，袁紹的一切都歸了曹操。他回到鄴城，掘地引水，造玄武池操練水軍。北方已無人與他為敵。他望著的，是南方。"
+          },
+          "seconds": 16.0,
+          "eventIds": [
+            "two-heads",
+            "looks-south"
+          ],
+          "evidence": "documented",
+          "note": "From the records. The lake was dug in the first month of 208.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao",
+                  "zhang-liao"
+                ],
+                "factionId": "wei",
+                "kind": "infantry",
+                "start": {
+                  "place": "Yi",
+                  "coordinates": [
+                    115.49,
+                    39.35
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.43,
+                    36.32
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-cao-cao"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.49,
+                    39.35
+                  ],
+                  [
+                    115.55,
+                    39.05
+                  ],
+                  [
+                    115.3,
+                    38.7
+                  ],
+                  [
+                    114.975,
+                    38.52
+                  ],
+                  [
+                    114.6,
+                    38.0
+                  ],
+                  [
+                    114.55,
+                    37.55
+                  ],
+                  [
+                    114.5,
+                    37.15
+                  ],
+                  [
+                    114.42,
+                    36.75
+                  ],
+                  [
+                    114.43,
+                    36.32
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Yi",
+                  "zh": "易州"
+                },
+                "coordinates": [
+                  115.49,
+                  39.35
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.2,
+                32.0
+              ],
+              [
+                116.6,
+                40.0
+              ]
+            ],
+            "newView": true,
+            "leaves": [
+              "gongsun-kang"
             ]
           }
         }

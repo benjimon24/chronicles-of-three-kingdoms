@@ -3,6 +3,7 @@ import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
 import { caoCaoMoments, caoCaoRoutes } from './caoCaoScenes';
 import { emperorTigersMoments, emperorTigersRoutes } from './emperorTigersScenes';
 import { fallOfLuBuMoments, fallOfLuBuRoutes } from './fallOfLuBuScenes';
+import {sleepingDragonMoments,sleepingDragonRoutes} from './sleepingDragonScenes';
 import { guanduStory } from './guanduStoryScenes';
 import { yellowTurbanMoments, yellowTurbanRoutes } from './yellowTurbanScenes';
 import { places, guanduRoutes, guanduSteps, baimaSiege, guanduAttack } from './guanduScenes';
@@ -22,6 +23,7 @@ import {
   POLY_DONG_ZHUO_189,
   POLY_GENERALS_GUANZHONG,
   POLY_GUANDU_CONTESTED,
+  POLY_CAO_205,
   POLY_JIN_280,
   POLY_JING_LIU_BIAO,
   POLY_LIU_BEI_208,
@@ -306,8 +308,8 @@ export const CHAPTERS: ChapterData[] = [
     number: 6,
     eraId: 'warlords',
     year: 200,
-    endYear: 200,
-    yearLabel: '200 CE',
+    endYear: 207,
+    yearLabel: '200–207 CE',
     title: { en: 'Battle of Guandu', zh: '官渡之戰' },
     focusRegionLabel: 'Yellow River Front',
     primaryFactions: ['wei', 'han'],
@@ -869,10 +871,68 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-cao', 'yuan-shao', 'guan-yu', 'zhang-liao', 'xiahou-dun', 'liu-bei'],
   },
 
-  // === CH. 07 — RED CLIFFS (208 CE) ===
+  // === CH. 07 ===
+  {
+    id: 'ch07-sleeping-dragon',
+    number: 7,
+    eraId: 'warlords',
+    year: 201,
+    endYear: 208,
+    yearLabel: '201–208 CE',
+    title: { en: 'The Sleeping Dragon', zh: '臥龍出山' },
+    focusRegionLabel: 'Jing Province',
+    primaryFactions: ['shu', 'wei', 'han'],
+    novelRef: 'Romance Ch. 31, 34–42',
+    overview:
+      'Liu Bei has great generals and nowhere to live. He knocks three times at a farmhouse door, and finds the one man who can see how to win. Then Cao Cao comes south with everything he has. Jing Province surrenders without a fight, and a hundred thousand people follow Liu Bei down the road. At Changban, Zhao Yun rides through an army with a baby in his armor, and Zhang Fei holds a bridge alone.',
+    focusCenter: [112.9, 31.8],
+    focusZoom: 6.3,
+    focusBounds: [
+      [111.2, 29.2],
+      [116.3, 34.3],
+    ],
+    territories: [POLY_CAO_205, POLY_JING_LIU_BIAO, POLY_WU_JIANGDONG_200],
+    routes: sleepingDragonRoutes,
+    diplomacy: [],
+    // Twenty-three moments from docs/scenarios/ch07-sleeping-dragon/dossier.json. Edit the story there.
+    moments: sleepingDragonMoments,
+    comparisons: [
+      {
+        id: 'cmp-three-visits',
+        title: 'Did Liu Bei Really Visit Three Times?',
+        evidence: 'documented',
+        romanceAccount: 'The first time no one is home. He comes back through the snow and finds only a brother and a father-in-law. The third time he waits at the steps while Zhuge Liang sleeps.',
+        historicalAccount: 'Zhuge Liang himself wrote that Liu Bei came to his thatched hut three times. The snow, the wrong men and the nap are the novel’s.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of Zhuge Liang',
+        chapterId: 'ch07-sleeping-dragon',
+      },
+      {
+        id: 'cmp-bowang',
+        title: 'Who Burned Bowang?',
+        evidence: 'disputed',
+        romanceAccount: 'Zhuge Liang’s first battle. He burns Xiahou Dun’s army in the reeds, and Guan Yu and Zhang Fei kneel to him.',
+        historicalAccount: 'Liu Bei did it himself, years before he met Zhuge Liang. He burned his own camp, pretended to run, and ambushed Xiahou Dun.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of Liu Bei',
+        chapterId: 'ch07-sleeping-dragon',
+      },
+      {
+        id: 'cmp-changban',
+        title: 'What Happened at Changban?',
+        evidence: 'documented',
+        romanceAccount: 'Zhao Yun kills more than fifty officers with the baby in his armor. Zhang Fei’s roar kills a man and turns back an army.',
+        historicalAccount: 'Zhao Yun carried the baby out and protected Lady Gan. Zhang Fei cut the bridge and held the bank with twenty riders, and no one dared come near.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biographies of Zhang Fei and Zhao Yun',
+        chapterId: 'ch07-sleeping-dragon',
+      },
+    ],
+    featuredLocationIds: ['xiangyang', 'jiangling', 'wuchang', 'xuchang'],
+    featuredCharacterIds: ['liu-bei', 'zhuge-liang', 'zhao-yun', 'zhang-fei', 'guan-yu', 'cao-cao', 'sun-quan', 'lu-su'],
+  },
+
+  // === CH. 08 — RED CLIFFS (208 CE) ===
   {
     id: 'ch05-chibi',
-    number: 7,
+    number: 8,
     eraId: 'warlords',
     year: 208,
     endYear: 208,
@@ -954,48 +1014,8 @@ export const CHAPTERS: ChapterData[] = [
     ],
     moments: [
       {
-        id: 'cb-m0-changban',
-        order: 1,
-        dateLabel: 'Early Autumn 208 CE',
-        year: 208,
-        title: { en: 'Changban Bridge & Fall of Jiangling', zh: '長阪坡與江陵易手' },
-        novelRef: 'Romance Ch. 41–42',
-        focusCenter: [112.15, 30.88],
-        focusZoom: 6.8,
-        evidence: 'documented',
-        summary:
-          'After Jing Province governor Liu Biao dies and his son Liu Cong surrenders without a fight, Cao Cao sends 5,000 elite Tiger-Leopard Cavalry racing south overnight to seize Jiangling’s priceless river fleet before Liu Bei can reach it. Encumbered by over a hundred thousand fleeing civilians who refuse to leave him behind, Liu Bei’s column is overtaken along the marshy road at Changban.\n\nIn the desperate rearguard clash, Zhao Yun rides back through surging Wei pickets to locate and carry out Liu Bei’s infant son Liu Shan and Lady Gan. Farther east, Zhang Fei tears down the wooden bridge at Changban and stands glaring alone with twenty horsemen behind a cloud of dust—bluffing Cao Cao’s cautious pursuers long enough for Liu Bei to link up with Guan Yu’s riverboats and escape toward Xiakou.',
-        keyLocationIds: ['xiangyang', 'jiangling'],
-        keyCharacterIds: ['cao-cao', 'liu-bei', 'zhao-yun', 'zhang-fei'],
-        clashes: [
-          {
-            id: 'clash-changban',
-            label: { en: 'Cao Cao pursues Zhao Yun & Zhang Fei', zh: '長阪坡之戰' },
-            position: [111.98, 30.86],
-            attackerId: 'cb0-cao-cavalry',
-            defenderId: 'cb0-zhang-fei',
-            attackerLabel: 'Cao Cao Tiger-Leopard Cavalry (5,000)',
-            defenderLabel: 'Zhao Yun Rescue & Zhang Fei Bridge Stand',
-            outcome: 'Liu Bei escapes east; Cao Cao seizes Jiangling intact',
-            summary: 'Cao Cao overtakes Liu Bei’s refugee column, but Zhao Yun rescues the heir and Zhang Fei demolishes the bridge to stall Wei long enough for escape.',
-            evidence: 'documented',
-            labelOffset: [0, -24],
-          },
-        ],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'neutral',
-            headline: 'Rearguard Heroes Buy Time to Escape',
-            summary: 'Liu Bei abandons slow refugee columns and links up with Guan Yu’s river boats toward Xiakou.',
-            details: 'Even though Liu Bei escaped, Cao Cao seized Jiangling’s vast storehouses and river fleet intact—giving him the ships needed to push down the Yangtze.',
-          },
-        ],
-      },
-      {
         id: 'cb-m1',
-        order: 2,
+        order: 1,
         dateLabel: 'Autumn 208 CE',
         year: 208,
         title: { en: 'Sun-Liu Alliance Forged', zh: '孫劉聯盟' },
@@ -1019,7 +1039,7 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'cb-m2',
-        order: 3,
+        order: 2,
         dateLabel: 'Winter 208 CE',
         year: 208,
         title: { en: 'Fire Attack at Red Cliffs', zh: '火燒連營' },
@@ -1059,7 +1079,7 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'cb-m3-jiangling',
-        order: 4,
+        order: 3,
         dateLabel: '209 CE',
         year: 209,
         title: { en: 'Pursuit & Siege of Jiangling', zh: '周瑜奪南郡' },
@@ -1115,7 +1135,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 08 ===
   {
     id: 'ch06-yi-province',
-    number: 8,
+    number: 9,
     eraId: 'warlords',
     year: 214,
     endYear: 214,
@@ -1229,7 +1249,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 09 ===
   {
     id: 'ch07-hanzhong-jing',
-    number: 9,
+    number: 10,
     eraId: 'warlords',
     year: 219,
     endYear: 219,
@@ -1452,7 +1472,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 10 ===
   {
     id: 'ch08-three-emperors',
-    number: 10,
+    number: 11,
     eraId: 'three_kingdoms',
     year: 220,
     endYear: 223,
@@ -1595,7 +1615,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 11 ===
   {
     id: 'ch09-nanzhong',
-    number: 11,
+    number: 12,
     eraId: 'three_kingdoms',
     year: 225,
     endYear: 225,
@@ -1719,7 +1739,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 12 ===
   {
     id: 'ch10-northern-expeditions',
-    number: 12,
+    number: 13,
     eraId: 'three_kingdoms',
     year: 228,
     endYear: 234,
@@ -1896,7 +1916,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 13 ===
   {
     id: 'ch11-gaoping',
-    number: 13,
+    number: 14,
     eraId: 'three_kingdoms',
     year: 249,
     endYear: 249,
@@ -2018,7 +2038,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 14 ===
   {
     id: 'ch12-fall-shu',
-    number: 14,
+    number: 15,
     eraId: 'reunification',
     year: 263,
     endYear: 263,
@@ -2146,7 +2166,7 @@ export const CHAPTERS: ChapterData[] = [
   // === CH. 15 ===
   {
     id: 'ch13-fall-wu',
-    number: 15,
+    number: 16,
     eraId: 'reunification',
     year: 280,
     endYear: 280,
@@ -2292,12 +2312,12 @@ const battle=plan.map((m):StoryMoment=>{
 // The sections told from the dossier go between the battles they belong to. The armies are face to face at Guandu by the time Guan Yu has found Liu Bei.
 const sections=new Map([...battle,...guanduStory.moments].map(m=>[m.id,m]));
 campaign.moments=[
-  'op','gf','m1','bm','m2','bl','m2b-yanjin','wc','return','br','fp','gc','re','m3','m3b-xuyou','m4','m4b-defection','m5','tf',
+  'op','gf','m1','bm','m2','bl','m2b-yanjin','wc','return','br','fp','gc','re','m3','m3b-xuyou','m4','m4b-defection','m5','tf','ca','ys','sp','xy','gj',
 ].map((id,i)=>({...sections.get('guandu-'+id)!,order:i+1}));
 campaign.routes=[...guanduRoutes,...guanduStory.routes];
-campaign.novelRef='Romance Ch. 25–31';
-campaign.overview='Yuan Shao marches south with 100,000 men, and the road to the emperor runs through Guandu. Guan Yu kills his two best generals, repays Cao Cao and rides through five passes to find Liu Bei. Then Cao Cao, almost out of food, stakes everything on one night.';
-campaign.featuredLocationIds.push('luoyang');
+campaign.novelRef='Romance Ch. 25–33';
+campaign.overview='Yuan Shao marches south with 100,000 men, and the road to the emperor runs through Guandu. Guan Yu kills his two best generals, repays Cao Cao and rides through five passes to find Liu Bei. Then Cao Cao, almost out of food, stakes everything on one night. Seven years later, he has taken the whole north from Yuan Shao’s sons.';
+campaign.featuredLocationIds.push('luoyang','xiangping');
 export const CHAPTERS_BY_ID: Record<string, ChapterData> = Object.fromEntries(
   CHAPTERS.map((ch) => [ch.id, ch])
 );

@@ -1,6 +1,8 @@
 # Remaining stages
 
-**Next up is Stage F, a complete Guandu review.** The current build covers 19 moments, 96 shots and about 19 minutes of playback. Watch once without interruption, then inspect each moment in the atlas.
+**Next up is Stage F, a complete Guandu review.** The current build covers 24 moments, 131 shots and about 28 minutes of playback. Watch once without interruption, then inspect each moment in the atlas.
+
+**The Sleeping Dragon is chapter 7** (201 to 208, 23 sections, 110 shots, about 31 minutes). Its story is in [dossier.json](scenarios/ch07-sleeping-dragon/dossier.json). It tells Changban, so the Red Cliffs chapter, now chapter 8, opens after it. Its five pictures are waiting to be painted ([illustrations.md](illustrations.md)), and Zhao Yun, Zhang Fei and Zhuge Liang still need portraits.
 
 Stages A through E covered story, map reconstruction, illustrations, cinematic playback and audio. The stages below are proposed work packages based on milestones M4 through M7 in [section 8 of the design plan](design-plan-v1.md). The stage letters are local shorthand. No release date or chapter order has been agreed.
 

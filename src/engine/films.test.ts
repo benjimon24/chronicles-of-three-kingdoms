@@ -6,6 +6,7 @@ import {emperorTigersFilm} from './emperorTigersFilm';
 import {fallOfLuBuFilm} from './fallOfLuBuFilm';
 import {cameraFrame,cameraMove,travel} from './film';
 import {guanduFilm} from './guanduFilm';
+import {sleepingDragonFilm} from './sleepingDragonFilm';
 import {atStoryStep,resolveWorldState} from './worldEngine';
 import {yellowTurbanFilm} from './yellowTurbanFilm';
 
@@ -14,7 +15,7 @@ const width=1280,height=650,key={right:225,bottom:160},card={left:915,bottom:490
 
 test('no flag is hidden behind the map key, an introduction card or the story panels',()=>{
   const y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
-  for(const film of [yellowTurbanFilm,dongZhuoFilm,caoCaoFilm,emperorTigersFilm,fallOfLuBuFilm])film.shots.forEach((s,i)=>{
+  for(const film of [yellowTurbanFilm,dongZhuoFilm,caoCaoFilm,emperorTigersFilm,fallOfLuBuFilm,sleepingDragonFilm])film.shots.forEach((s,i)=>{
     const f=cameraFrame(s,width,height),scale=512*2**f.zoom;
     // Up to two older panels stay above the newest one.
     const stacked=s.talk===undefined?1:Math.min(3,i-s.talk+1);
@@ -30,7 +31,7 @@ test('no flag is hidden behind the map key, an introduction card or the story pa
 });
 
 test('a section that begins somewhere new starts wide and zooms in before anyone moves',()=>{
-  for(const film of [yellowTurbanFilm,dongZhuoFilm,guanduFilm,caoCaoFilm,emperorTigersFilm,fallOfLuBuFilm]){
+  for(const film of [yellowTurbanFilm,dongZhuoFilm,guanduFilm,caoCaoFilm,emperorTigersFilm,fallOfLuBuFilm,sleepingDragonFilm]){
     film.shots.forEach((s,i)=>{
       if(!s.intro||s.illustration)return;
       const close=cameraFrame(s,width,height).zoom, name=s.moment.title.en;

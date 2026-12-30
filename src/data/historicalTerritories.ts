@@ -413,3 +413,44 @@ export const POLY_JIN_280: TerritoryZone = {
   note: 'Successor to Cao Wei and conqueror of Shu (263 CE), poised across the Yangtze to reunite China.',
   coordinates: [[[94.8,40.4],[95.4,39.2],[97.4,38.6],[99.6,37.9],[101.6,37],[102.8,35.8],[102.8,34.6],[103.1,33.4],[102.2,32],[101.5,30.2],[101.4,28.4],[102.4,27.2],[100,27.6],[99.3,26],[99.6,23.8],[101.8,21.8],[104.6,22],[105.2,23.2],[106.05,24.45],[107.25,25.45],[108.25,26.5],[108.95,27.6],[109.45,29.05],[110.1,30.15],[110.35,31.02],[110.15,31.8],[110.05,32.75],[110.45,32.05],[111.15,31.6],[111.95,31.42],[112.55,31.18],[113.3,31.28],[114.25,31.32],[115.35,31.35],[116.4,31.28],[117,31.45],[117.7,31.58],[118.36,31.52],[118.426,31.724],[118.774,32.187],[119.505,32.24],[119.606,32.197],[120.2,32.06],[121,31.82],[122.2,31.48],[122,32.1],[121,33.4],[121.4,34.9],[122.8,36.2],[123,37.55],[120.5,38],[119.5,38.6],[121.6,38.6],[123.5,39.3],[124.45,40.1],[124.2,41.1],[122.4,41.6],[120.2,41.1],[117.6,41.1],[114.8,41.1],[112.2,41],[109.6,40.9],[107.4,40.6],[105.6,39.3],[103.8,38.5],[101.8,38.8],[99.8,39.5],[97.4,40.1],[94.8,40.4]]],
 };
+
+// How Yuan Shao's lands pass to Cao Cao after Guandu. The outlines are approximate.
+export const POLY_YUAN_SONS_202: TerritoryZone = {
+  ...POLY_NORTH_YUAN, name: { en: 'The Yuan Brothers’ Lands', zh: '袁氏兄弟' }, subFaction: { en: 'The Yuan brothers', zh: '袁氏兄弟' },
+  note: 'Yuan Shao dies in 202. Yuan Shang rules at Ye, and Yuan Tan holds Qing Province in the east. The outline is approximate.',
+};
+export const POLY_YUAN_SONS_204: TerritoryZone = {
+  ...POLY_YUAN_SONS_202, note: 'After Ye falls in 204, the Yuan brothers keep You Province, Zhongshan and the east until early 205. The outline is approximate.',
+  coordinates: [[[114,40.7],[114.2,39.4],[114.3,38.6],[114.5,37.9],[115.3,37.7],[116,37.2],[115.9,36.6],[115.65,36.22],[116.2,35.5],[117.6,35.35],[119.4,35.4],[122.8,36.2],[123,37.55],[120.5,38],[119.5,38.6],[121,39.2],[120.2,40.8],[117.6,41],[114.6,40.8],[114,40.7]]],
+};
+export const POLY_CAO_204: TerritoryZone = {
+  ...POLY_CAO_CENTRAL_200_POST, note: 'Cao Cao takes Ye in the eighth month of 204, and Gao Gan surrenders Bing Province. The outline is approximate.',
+  coordinates: [[[110.27,34.64],[110.35,36.8],[110.8,38.8],[111.8,40.4],[114,40.7],[114.2,39.4],[114.3,38.6],[114.5,37.9],[115.3,37.7],[116,37.2],[115.9,36.6],[115.65,36.22],[116.2,35.5],[117.6,35.35],[119.4,35.4],[121.4,34.9],[121,33.4],[122,32.1],[122.2,31.48],[121,31.82],[120.2,32.06],[119.606,32.197],[119.505,32.24],[118.774,32.187],[118.426,31.724],[118.36,31.52],[117.45,31.55],[116.5,31.3],[115.6,31.38],[115.2,31.8],[113.72,32.42],[112.9,32.65],[111.55,33.35],[110.27,34.64],[110.27,34.637],[110.27,34.64]]],
+};
+export const POLY_CAO_205: TerritoryZone = {
+  ...POLY_CAO_CENTRAL_200_POST, note: 'With Yuan Tan dead in 205, all four of Yuan Shao’s provinces are Cao Cao’s. The outline is approximate.',
+  coordinates: [[[110.27,34.64],[110.35,36.8],[110.8,38.8],[111.8,40.4],[114.6,40.8],[117.6,41],[120.2,40.8],[121,39.2],[119.5,38.6],[120.5,38],[123,37.55],[122.8,36.2],[119.4,35.4],[121.4,34.9],[121,33.4],[122,32.1],[122.2,31.48],[121,31.82],[120.2,32.06],[119.606,32.197],[119.505,32.24],[118.774,32.187],[118.426,31.724],[118.36,31.52],[117.45,31.55],[116.5,31.3],[115.6,31.38],[115.2,31.8],[113.72,32.42],[112.9,32.65],[111.55,33.35],[110.27,34.64],[110.27,34.637],[110.27,34.64]]],
+};
+// Jing Province comes apart in the autumn of 208. The parts share their inner borders, which are approximate.
+const jingNorthEdge: Border = [[113.2,31.4],[112.6,31.25],[111.8,31.35],[111,31.2],[110.35,31.02]];
+const jiangxiaWest: Border = [[114.3,29.3],[113.6,29.75],[113.45,30.3],[113.2,30.9],[113.2,31.4]];
+const jingSouth = closed([...jiangxiaWest], jingNorthEdge.slice(1), [[110.1,30.15],[109.45,29.05],[108.95,27.6],[109.1,25.4],[111.4,24.9],[114.4,24.9],[115.25,26.2],[115.1,28.1],[115.35,28.9]]);
+const caoJing = { factionId: 'wei', subFaction: { en: 'Cao Cao', zh: '曹操' }, certainty: 'defined' } as const;
+export const POLY_JING_NORTH_CAO: TerritoryZone = {
+  ...caoJing, id: 'cao-jing-north', name: { en: 'Northern Jing under Cao Cao', zh: '曹操據荊州北部' },
+  note: 'Liu Cong surrenders in the ninth month of 208, and Cao Cao enters Xiangyang. The outline is approximate.',
+  coordinates: closed([[110.05,32.75],[111.55,33.35],[112.9,32.65],[113.72,32.42],[113.5,31.9]], jingNorthEdge, [[110.15,31.8]]),
+};
+export const POLY_JING_SOUTH_LIU_CONG: TerritoryZone = {
+  ...POLY_JING_LIU_BIAO, id: 'biao:jing-south', name: { en: 'Southern Jing', zh: '荊州南部' }, subFaction: { en: 'Liu Cong', zh: '劉琮' }, coordinates: jingSouth,
+  note: 'Liu Cong has given it away, and Cao Cao has not reached it yet. The outline is approximate.',
+};
+export const POLY_JING_SOUTH_CAO: TerritoryZone = {
+  ...caoJing, id: 'cao-jing-south', name: { en: 'Southern Jing under Cao Cao', zh: '曹操據荊州南部' }, coordinates: jingSouth,
+  note: 'Cao Cao takes Jiangling, and the commanderies south of the Yangtze submit. The outline is approximate.',
+};
+export const POLY_JIANGXIA_LIU_QI: TerritoryZone = {
+  ...POLY_JING_LIU_BIAO, id: 'biao:jiangxia', name: { en: 'Jiangxia (Liu Qi)', zh: '劉琦江夏' }, subFaction: { en: 'Liu Qi', zh: '劉琦' },
+  note: 'Liu Biao’s elder son Liu Qi keeps Jiangxia, with Xiakou, and shelters Liu Bei there. The outline is approximate.',
+  coordinates: closed([[113.72,32.42],[115.2,31.8],[115.65,29.85],[115.35,28.9]], jiangxiaWest, [[113.5,31.9]]),
+};

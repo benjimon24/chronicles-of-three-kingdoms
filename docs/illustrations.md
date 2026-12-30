@@ -1,8 +1,8 @@
-# Paint the first five chapters
+# Paint the story chapters
 
 **Status:** open. It needs an agent or person who can generate images.
 
-These 33 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other sections keep a plain title card, so the section numbers below skip.
+These 38 wide pictures each show an iconic moment of the story, like the ones the Guandu chapter already has. The app shows each one on its section's title card, in the bar at the bottom and in the overview panel. Some also fill the screen while that moment plays, such as the oath in the peach garden. The other sections keep a plain title card, so the section numbers below skip.
 
 Thirteen more iconic scenes have pictures of their own: three in Dong Zhuo section 5 (at the end of the Dong Zhuo chapter below) and ten in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md). A scene does not need a picture just because little happens on the map.
 
@@ -15,7 +15,7 @@ Every picture already has a place waiting in the app. Until it is ready, the app
 3. Run `npx tsx --test src/data/paintings.test.ts`. It fails if a file is missing, has the wrong shape, or was saved without being switched on.
 4. Play the section and look at the picture on a wide screen and at phone width.
 
-You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then The Fall of Lu Bu 14, 9, 3, 21 and 1, then The Emperor and the Tigers 14, 16, 11 and 9, then Cao Cao’s Revenge 10, 9, 5 and 3, then the thirteen iconic scenes, then the others.
+You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then The Sleeping Dragon 21, 20, 9, 3 and 8, then The Fall of Lu Bu 14, 9, 3, 21 and 1, then The Emperor and the Tigers 14, 16, 11 and 9, then Cao Cao’s Revenge 10, 9, 5 and 3, then the thirteen iconic scenes, then the others.
 
 ## Rules for every picture
 
@@ -29,7 +29,7 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 
 Start every prompt with this:
 
-> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 200 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
+> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 208 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
 
 Then add the lines for the people in the picture:
 
@@ -57,6 +57,8 @@ Then add the lines for the people in the picture:
 | Ji Ling | About forty, heavy, thick mustache, dark yellow armor, three-pointed blade |
 | Xiahou Dun | About thirty-five, broad, fierce, short thick beard, dark blue armor. One-eyed after The Fall of Lu Bu 3, with a black patch over the left eye |
 | Zhang Liao | About thirty, lean, steady eyes, neat mustache, dark armor |
+| Zhao Yun | About thirty-five, handsome, broad-shouldered, clean face, silver-white armor, long spear |
+| Zhuge Liang | Twenty-seven, very tall, fine pale face, light robe, silk headband, feather fan |
 | Zhang Jue | About fifty, gaunt, long gray hair and beard, burning eyes, yellow robe and headscarf, staff |
 | Huangfu Song | In his fifties, lean, gray beard, steady eyes, plain dark armor |
 | Lu Zhi | In his fifties, very tall, scholar's cap, long beard, white and gray |
@@ -265,3 +267,42 @@ Caption over it: “There are only two heroes in the world: you and I.”
 Caption over it: “You saved my life once. How could I not save yours?”
 
 > Dawn on a small bare hill ringed by campfires and soldiers. Guan Yu, tired and upright, stands beside his horse with his crescent blade. Zhang Liao has climbed the slope alone, has thrown his sword on the grass and holds out his empty hands. Smoke rises from a walled city on the plain behind them.
+
+## The Sleeping Dragon, chapter 7
+
+In this chapter Liu Bei is in his late forties, Guan Yu and Zhang Fei are in their forties, and Cao Cao is in his early fifties. Keep their faces and colors the same, only older. All five pictures also fill the screen during their shot.
+
+### 3. The Horse Leaps the Tan Stream
+`public/assets/sleeping-dragon/ts.png`
+
+Caption over it: “Dilu, Dilu! Today you have killed me!” The horse rises out of the water and leaps to the far bank.
+
+> A wide, fast stream below a city wall in winter. A white horse with dark marks like tears under its eyes bursts out of the water in a huge leap, water streaming from its legs. Liu Bei clings to its neck, his green robe soaked. On the bank behind, a dozen riders with bows pull up and stare.
+
+### 8. Two Visits in the Snow
+`public/assets/sleeping-dragon/sn.png`
+
+Caption over it: An old man rides over the bridge on a donkey, singing of the snow. Liu Bei jumps down and bows. It is Zhuge Liang’s father-in-law.
+
+> Heavy snow over low hills, bamboo and one thatched house. An old man in a warm hood and fox-fur coat rides a donkey over a small wooden bridge, and a boy walks behind him with a gourd of wine. Liu Bei, in a snow-covered cloak, has got off his horse and bows deeply to him. Guan Yu and Zhang Fei wait behind with the horses, cold and impatient.
+
+### 9. The Plan at Longzhong
+`public/assets/sleeping-dragon/lz.png`
+
+Caption over it: Zhuge Liang is at home, and asleep. Do not wake him, says Liu Bei, and stands at the foot of the steps.
+
+> Early spring light on a simple thatched house with its front open. Inside, Zhuge Liang sleeps on a mat with his back half turned, a feather fan beside him and scrolls around him. At the foot of the steps Liu Bei stands perfectly still with folded hands. At the gate behind him Zhang Fei is furious, and Guan Yu holds his arm.
+
+### 20. Zhao Yun Rides Through an Army
+`public/assets/sleeping-dragon/rd.png`
+
+Caption over it: “A tiger! I want him alive.”
+
+> A dusty plain full of soldiers and fallen banners. Zhao Yun on a white horse gallops straight toward us, a long spear in one hand and a bright sword in the other. A sleeping baby’s face shows at the open top of his silver breastplate. Spearmen on both sides fall back from him. Far behind, on a hill, a small figure in dark blue watches under a parasol.
+
+### 21. Zhang Fei Holds the Bridge
+`public/assets/sleeping-dragon/br.png`
+
+Caption over it: “I am Zhang Fei of Yan! Who dares fight me to the death?”
+
+> A plain wooden bridge over a narrow river. Zhang Fei, alone on a black horse in the middle of it, roars with his whiskers bristling and his serpent spear level. Behind him a great cloud of dust rises from a wood. On the near bank the front rank of a cavalry army shies back, horses rearing, men covering their ears.

@@ -25,8 +25,8 @@ export function sidesOnMap(world:WorldSnapshot,secondary:boolean,others=false):S
     const key=style.banner??style.id;
     if(key==='contested'||found.has(key))return;
     const ruler=rulers[key];
-    const told=world.chapter.id==='ch01-yellow-turbans'?(key==='han'?['Han court and its generals','漢廷與官軍']:key==='shu'?['Liu Bei and his brothers','劉備三兄弟']:key==='wu'?['Sun Jian','孫堅']:key==='turban'&&!risen?['Zhang Jue and his followers','張角與信眾']:undefined):world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):world.chapter.id==='ch04-emperor-and-tigers'&&key==='dong'?['Li Jue and Guo Si','李傕、郭汜']:['ch03-cao-cao-revenge','ch04-emperor-and-tigers','ch05-fall-of-lu-bu'].includes(world.chapter.id)&&key==='han'?['Others','其他人物']:undefined;
-    const [en,zh]=told??(ruler?(world.year<ruler[0]?ruler[1]:ruler[2]):names[key]);
+    const told=world.chapter.id==='ch01-yellow-turbans'?(key==='han'?['Han court and its generals','漢廷與官軍']:key==='shu'?['Liu Bei and his brothers','劉備三兄弟']:key==='wu'?['Sun Jian','孫堅']:key==='turban'&&!risen?['Zhang Jue and his followers','張角與信眾']:undefined):world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):world.chapter.id==='ch04-emperor-and-tigers'&&key==='dong'?['Li Jue and Guo Si','李傕、郭汜']:['ch03-cao-cao-revenge','ch04-emperor-and-tigers','ch05-fall-of-lu-bu','ch07-sleeping-dragon'].includes(world.chapter.id)&&key==='han'?['Others','其他人物']:world.chapter.id==='ch07-sleeping-dragon'&&key==='biao'&&world.moment.order>13?(world.moment.id==='sd-se'?['Liu Qi','劉琦']:['Liu Biao’s family','劉表一家']):undefined;
+    const [en,zh]=told??(key==='yuan'&&world.year>=202?['The Yuan family','袁氏']:ruler?(world.year<ruler[0]?ruler[1]:ruler[2]):names[key]);
     found.set(key,{key,color:style.color,en,zh});
   };
   // Two emperors reign in each of the first two chapters, so the key names the one on the map.
