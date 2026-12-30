@@ -1,0 +1,108 @@
+---
+name: writing-dramatic-moments
+description: Use when writing or rewriting scenario story content - moments, shots, labels, English or Chinese captions, quotes, or when text feels flat, passive, or like a list of events. Turns a researched dossier into character-driven drama.
+---
+
+# Writing Dramatic Moments
+
+A viewer remembers people making hard choices. They forget lists of battles. Every shot is a person doing something to get what they want, while someone or something stands in the way.
+
+**Needs:** a dossier with `events`, `conflicts` and `quotes` (from `researching-a-campaign`). If those are missing, research first. Drama built on unchecked events has to be thrown away.
+
+**Writes:** `moments`, including `cast`, `turn` and `shots`. Format: [dossier-format.md](../researching-a-campaign/dossier-format.md).
+
+## Story basis
+
+The Romance leads. It decides which scenes, dialogue and duels appear. Dates, places and army movements follow the records, unless the scene itself exists only in the novel. The caption tells the story cleanly. The shot's `note` tells the viewer what comes from where.
+
+## Workflow
+
+1. **Find the turn.** Name the one decision the moment hangs on: who decides, what they choose, what it costs. Point `turn.costShotId` at the later shot where the cost lands, in this moment or a later one. If it lands outside this dossier, describe it in `turn.costLater`. A moment without a decision is background: fold it into a neighbor.
+2. **Fill in the cast.** For each main figure: `wants`, `fears`, `knows`, `doesNotKnow`. People act only on what they know at that point. The gap between what the viewer knows and what the character knows is your best source of tension.
+3. **Choose the quote.** Look for a famous line in every moment (see below).
+4. **Break it into shots.** Usually five: want, obstacle, choice, clash, cost. End the shot before a big event on a question or a threat, so the viewer needs the next one.
+5. **Write the English, then the Chinese.** Write each Chinese caption as Chinese prose for that shot, not as a translation of the English.
+6. **Read all the captions aloud in order**, without the map. Someone new to the period should be able to follow who wants what and who did what to whom.
+7. **Run the checker** and fix what it reports:
+   `node .claude/skills/reviewing-a-scenario/check-dossier.mjs docs/scenarios/<chapter-id>/dossier.json`
+
+## Set-piece duels
+
+A famous duel often looks as if no one decides anything. The decision belongs to whoever steps forward when they could have stayed back, so tell it from their side. At Hulao Pass, the great lords' champions have failed, and Zhang Fei, who serves a man of no rank, rides at Lu Bu anyway. The risk he takes is the cost, and it lands in the shots where he can't win alone and his brothers must join him.
+
+Keep the turn inside the scene. Bringing in a later event, such as the burning of a capital, just to supply a cost crowds the ending and claims a cause the sources may not give.
+
+## Active language
+
+Name who acts, what they do, and whom they do it to. This covers **labels, captions, titles and Chinese text**.
+
+| Hides the actor | Shows the actor |
+|---|---|
+| Wen Chou falls | Guan Yu kills Wen Chou |
+| Yijing falls | Yuan Shao storms Yijing |
+| Wuchao burns | Cao Cao burns the grain at Wuchao |
+| The surrender | Zhang He goes over to Cao Cao |
+| 文醜戰死 | 關羽斬文醜 |
+
+Use a strong physical verb: *storms, slips across, cuts down, seals up, begs*. Give the subject to the person whose choice it is, not to an army, a place or "the situation".
+
+## Crediting a kill
+
+A death lands harder when a named rival deals it. Credit one general with another general's death wherever possible:
+
+1. The novel names the killer: use that name, even if the records differ.
+2. Only the records name the killer: use that name.
+3. Neither does: credit a general who was in that fight. Prefer the one with the strongest link to the victim, such as a rival or someone with a debt to repay.
+
+This rule is for generals the viewer knows by name. A minor champion who appears only to lose can stay unnamed ("spears a champion") and needs no `kills` entry.
+
+Record it in the shot's `kills` with `basis` set to `novel`, `records` or `dramatized`, and explain it in `note`. For `dramatized`, the note says the credit is ours. The credited general must be alive, on the right side, and shown on the map in that shot. Who died, when and where still follow the records unless the scene comes from the novel.
+
+## Character
+
+- **Show feeling through action.** "Cao Cao runs out barefoot to greet Xu You" beats "Cao Cao is delighted."
+- **Introduce people by their stake.** "Zhang Liao fears this could get Guan Yu killed" tells us more than "Zhang Liao, a general under Cao Cao". Add the role only when the viewer needs it to follow.
+- **Let opponents be right.** Give the losing side its best argument. Ju Shou's good advice makes Yuan Shao's refusal hurt.
+- **Carry debts forward.** A favor, insult or warning in one moment should be paid off in a later one.
+- **Keep to one or two people per shot.** Use full names, since many names look alike to newcomers. Leave out the names of minor champions who appear only to lose.
+- **Turn a run of duels into a story.** A list of fights won is not drama. Pick the fight where someone risks something they care about, and use the others to show what they are up against.
+
+## Famous quotes
+
+Fans wait for these lines. Put one in every moment that has one, and build the shot so it lands: the shot before sets up the pressure, the quote shot contains little else.
+
+- Take the line from the dossier's `quotes`, where its Chinese has been checked against the text. If you remember a line that isn't there, look it up and add it before using it.
+- The Chinese caption uses the original wording. Trim it if needed, and keep the words that make it famous.
+- The English is our own translation: short, speakable, and true to the meaning.
+- Say who speaks and to whom. Popular sayings and the novel's own verse count as famous lines too, such as 人中呂布，馬中赤兔. Give them the speaker `saying` or `narrator`, and put them in both languages.
+- When the novel and the records word a line differently, use the novel's and give the other in the note.
+- If a moment truly has no quotable line, set `noQuoteReason`. Reported speech ("Ju Shou tells him to wait") is fine there. Quotation marks are only for lines in `quotes`.
+
+## Fit
+
+Captions are read aloud. Aim for 10 to 22 English words in 6 to 9 seconds. Short sentences and plain words. One idea per shot.
+
+## Example
+
+The records say Cao Cao's men killed Wen Chou and name no one. The novel gives the kill to Guan Yu.
+
+**Flat:** "South of Yanjin, a battle is fought over the baggage. Wen Chou falls."
+
+**Dramatic:**
+> *Label:* Guan Yu kills Wen Chou
+> *Caption:* Wen Chou's riders scatter to loot the carts. Guan Yu runs Wen Chou down and cuts him from his horse.
+> *中文:* 文醜部下爭搶輜重，陣腳大亂。關羽縱馬趕上文醜，腦後一刀，將他斬於馬下。
+> *Kill:* guan-yu, wen-chou, `novel`
+> *Cost, in the next shot:* Yuan Shao blames Liu Bei and orders him beheaded.
+> *Note:* The novel credits Guan Yu. The records say Cao Cao's cavalry killed Wen Chou and don't name the man.
+
+The full version is in [example-dossier.json](../researching-a-campaign/example-dossier.json).
+
+## Before handing over
+
+- Does every label name a person or force doing something?
+- Does each moment turn on a choice, and does its cost appear on screen?
+- Is every line in quotation marks in `quotes`, with its source checked?
+- Does every scene from the novel, and every dramatized kill, have a note?
+
+Next: `plotting-army-movements`.

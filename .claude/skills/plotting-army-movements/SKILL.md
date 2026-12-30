@@ -1,0 +1,70 @@
+---
+name: plotting-army-movements
+description: Use when placing or moving armies, commanders, routes, clashes or territory on the scenario map, or when a unit jumps, arrives too early, is routed before contact, or disagrees with the caption.
+---
+
+# Plotting Army Movements
+
+The map is evidence. Viewers trust an arrow more than a sentence, so show only what the sources support, and mark what we worked out ourselves.
+
+**Needs:** `events` and `shots` in the dossier. **Writes:** each shot's `map`. Format: [dossier-format.md](../researching-a-campaign/dossier-format.md).
+
+## Workflow
+
+1. **Make a position table first.** One row per commander, one column per event: where they are, whose side they are on, and the passage that says so. Fill gaps with "unknown", not a guess. This catches most errors before anything is drawn.
+2. **Place each shot's forces.** Give every force a start and an end. The start matches where the last shot left it.
+3. **Draw routes** for forces that move.
+4. **Set statuses and clashes** in the order they happen on screen.
+5. **Change territory** only in the shot whose event changes it.
+6. **Compare the map with the caption.** Everyone the caption shows acting in the field is on the map, in that place.
+7. **Run the checker:** `node .claude/skills/reviewing-a-scenario/check-dossier.mjs <dossier>`
+
+## Rules
+
+**Positions**
+- For a Han city or county, use its seat in the CHGIS gazetteer (`https://chgis.hudci.org/tgaz/`). Compare it with the marker in `src/data/locations.ts`. If they are more than a few kilometers apart, the app may be using the modern city: use the historical spot and tell the user, so the marker can be fixed too.
+- For anything else, use the app's marker or a stated reconstruction.
+- The sources rarely place camps and fords exactly. Mark those `reconstructed`.
+- Separate the advance force from the main army, and a commander from a detachment sent under someone else.
+
+- Show only the forces in view or needed to understand the shot. A distant camp doesn't have to be repeated in every shot.
+- If a force moves between shots with no route shown, say why in its `movedOffscreen`.
+
+**Routes**
+- The basis is `documented` when a source gives the path or its stops, and `reconstructed` when it gives only the two ends.
+- If the source gives no journey, move the person between shots without an arrow, and say so in the note.
+- Follow river valleys, passes and known fords. The lower Yellow River ran a different course then, so use the app's Han-era river, not the modern one.
+
+**Status**
+- A force becomes `routed` or `retreating` at the end of the shot in which it is beaten, never at the start.
+- A dead or captured commander leaves the map after that shot. Their troops continue under someone else or scatter.
+- When someone changes sides, their faction changes in the shot that shows it.
+
+**Territory**
+- Control changes with a cited event, not with an army passing through. Use `contested` until the sources settle it.
+
+**Scenes from the novel**
+- Put them where the novel puts them and mark the force `literary`. Keep the other armies where the records have them. If the novel gathers people whom the records place apart, show only those who act in the scene. If a figure's documented position conflicts with it, add a conflict entry so the note can explain it.
+
+## Is the march possible?
+
+Add `days` to a route when the dates allow it. No reliable marching rate for Han armies has been found, so these are rough guides from other pre-modern armies:
+
+| Force | Look again above |
+|---|---|
+| Infantry with baggage | about 17 km a day |
+| Cavalry, boats, forced marches | no reliable figure: find a source for the journey |
+
+A fast march is a question, not an error. Forced marches happened, and the sources usually remark on them. Check the dates and the distance, then cite the passage that explains the speed or mark the timing `disputed`.
+
+## Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Commander leaves before the event the annals put first | Check the position table against event `order` |
+| Caption names one leader, the map another | Put the person acting in the caption first in `commanders` |
+| Credited killer missing from the map | Add them with their own force or in the attacking force |
+| Loser already `routed` as the shot opens | Start `holding`, end `routed` |
+| Territory changes at the start of the campaign | Tie it to its event |
+
+Next: `reviewing-a-scenario`.

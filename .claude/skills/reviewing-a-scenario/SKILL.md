@@ -1,0 +1,42 @@
+---
+name: reviewing-a-scenario
+description: Use when a scenario, moment or shot is drafted or changed and needs checking before it goes into the app - compares captions, map, sources and quotes shot by shot, and judges whether the drama works.
+---
+
+# Reviewing a Scenario
+
+Most defects are disagreements: the caption says one thing, and the map or source says another. Each part looks fine alone, so review them side by side, one shot at a time.
+
+**Needs:** a dossier with shots and map states. **Writes:** `findings`.
+
+## Workflow
+
+1. **Run the checker in final mode** and fix every error:
+   `node .claude/skills/reviewing-a-scenario/check-dossier.mjs <dossier> --final --texts <folder>`
+   The folder holds the saved source texts, one `<source id>.txt` each, and lets it confirm that every Chinese passage is real. If the texts are gone, download them again (see `researching-a-campaign`).
+   Look at each warning, then fix it or record why it stands.
+2. **Get fresh eyes.** Whoever wrote a scene sees what they meant to write. Give the review to a new agent with this skill and the dossier path, and none of your reasoning. If you can't, say in your report that the author did the review.
+3. **Review the drama**, reading only the captions in order.
+4. **Review each shot** against its map and its sources.
+5. **Record findings** by shot ID with the problem and a suggested fix. Fix them, then review the changed shots again.
+
+## Drama, captions only
+
+- After each moment, say in one sentence who wanted what, what they chose and what it cost. If you can't, the moment fails.
+- Does each label and caption say who did what to whom? Check deaths, surrenders and captures of cities first.
+- Is a named general credited with each general's death?
+- Does each quote land, with pressure before it and room around it? Is a famous line missing?
+- Does the Chinese read as Chinese, and does it say the same thing as the English?
+- Could a newcomer tell the people apart?
+
+## Each shot, side by side
+
+- **Caption and map:** same people, same place, same moment, at the start and at the end.
+- **Caption and source:** open the link. The passage must support this claim, not just the same battle.
+- **Quote and source:** compare it character by character. Check the speaker.
+- **Order:** nothing happens before its cause. No one acts on news they haven't received.
+- **Notes:** a viewer can tell what comes from the novel, what the records say, and which kill credits are ours.
+
+## Reporting
+
+Give the user the counts, the open problems and anything you could not check, such as a passage that wouldn't load. A shot passes only when its passages were opened. "No errors from the checker" means the links and order are consistent. It says nothing about whether the history is right or the scene is any good.

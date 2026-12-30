@@ -1,0 +1,672 @@
+{
+ "chapterId": "example-yanjin",
+ "title": {
+  "en": "The Pursuit at Yanjin",
+  "zh": "延津追擊"
+ },
+ "sources": [
+  {
+   "id": "sgz-01",
+   "work": "三國志",
+   "kind": "records",
+   "locator": "卷一 武帝紀",
+   "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷01"
+  },
+  {
+   "id": "novel-26",
+   "work": "三國演義",
+   "kind": "novel",
+   "locator": "第二十六回",
+   "url": "https://zh.wikisource.org/wiki/三國演義/第026回"
+  }
+ ],
+ "people": [
+  {
+   "id": "cao-cao",
+   "name": {
+    "en": "Cao Cao",
+    "zh": "曹操"
+   }
+  },
+  {
+   "id": "xun-you",
+   "name": {
+    "en": "Xun You",
+    "zh": "荀攸"
+   }
+  },
+  {
+   "id": "guan-yu",
+   "name": {
+    "en": "Guan Yu",
+    "zh": "關羽"
+   }
+  },
+  {
+   "id": "liu-bei",
+   "name": {
+    "en": "Liu Bei",
+    "zh": "劉備"
+   }
+  },
+  {
+   "id": "wen-chou",
+   "name": {
+    "en": "Wen Chou",
+    "zh": "文醜"
+   }
+  },
+  {
+   "id": "yuan-shao",
+   "name": {
+    "en": "Yuan Shao",
+    "zh": "袁紹"
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "unsaddle",
+   "order": 1,
+   "date": {
+    "label": "建安五年，延津之戰",
+    "western": "200",
+    "certainty": "approximate"
+   },
+   "place": "South of Yanjin",
+   "people": [
+    "cao-cao",
+    "xun-you",
+    "wen-chou",
+    "liu-bei"
+   ],
+   "summary": "With fewer than 600 horsemen, Cao Cao has his men unsaddle while Wen Chou and Liu Bei bring up 5,000 to 6,000.",
+   "basis": "records",
+   "evidence": "documented",
+   "citations": [
+    {
+     "sourceId": "sgz-01",
+     "passage": "乃令騎解鞍放馬",
+     "checked": true
+    },
+    {
+     "sourceId": "sgz-01",
+     "passage": "紹騎將文醜與劉備將五六千騎前後至",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "id": "wen-chou-killed",
+   "order": 2,
+   "date": {
+    "label": "建安五年，延津之戰",
+    "western": "200",
+    "certainty": "approximate"
+   },
+   "place": "South of Yanjin",
+   "people": [
+    "guan-yu",
+    "wen-chou"
+   ],
+   "summary": "Guan Yu chases Wen Chou down and kills him.",
+   "basis": "novel",
+   "evidence": "literary",
+   "citations": [
+    {
+     "sourceId": "novel-26",
+     "passage": "關公馬快，趕上文醜，腦後一刀，將文醜斬下馬來",
+     "checked": true
+    },
+    {
+     "sourceId": "sgz-01",
+     "passage": "遂縱兵擊，大破之，斬醜",
+     "checked": true
+    }
+   ]
+  },
+  {
+   "id": "liu-bei-blamed",
+   "order": 3,
+   "date": {
+    "label": "文醜死後",
+    "western": "200",
+    "certainty": "unknown"
+   },
+   "place": "Yuan Shao's camp",
+   "people": [
+    "yuan-shao",
+    "liu-bei"
+   ],
+   "summary": "Yuan Shao orders Liu Bei's execution for Guan Yu's act. Liu Bei talks him out of it.",
+   "basis": "novel",
+   "evidence": "literary",
+   "citations": [
+    {
+     "sourceId": "novel-26",
+     "passage": "少頃，玄德至，紹令推出斬之",
+     "checked": true
+    }
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "who-killed-wen-chou",
+   "eventIds": [
+    "wen-chou-killed"
+   ],
+   "novel": "Guan Yu kills him in single combat.",
+   "records": "Cao Cao's cavalry kill him. No one is named.",
+   "uses": "novel",
+   "reason": "The novel decides who strikes the blow. The records settle the place and the outcome."
+  }
+ ],
+ "quotes": [
+  {
+   "id": "bait",
+   "zh": "此所以餌敵，如何去之！",
+   "en": "This is the bait. Why would we leave?",
+   "speaker": "xun-you",
+   "listener": "Cao Cao's officers",
+   "occasion": "The officers want to pull back to camp.",
+   "famous": false,
+   "citation": {
+    "sourceId": "sgz-01",
+    "passage": "此所以餌敵，如何去之！",
+    "checked": true
+   }
+  },
+  {
+   "id": "big-ears",
+   "zh": "大耳賊焉敢如此！",
+   "en": "How dare that big-eared bandit!",
+   "speaker": "yuan-shao",
+   "listener": "his advisers",
+   "occasion": "Guo Tu and Shen Pei report that Guan Yu has killed Wen Chou.",
+   "famous": true,
+   "citation": {
+    "sourceId": "novel-26",
+    "passage": "大耳賊焉敢如此！",
+    "checked": true
+   }
+  }
+ ],
+ "moments": [
+  {
+   "id": "yanjin",
+   "order": 1,
+   "title": {
+    "en": "Guan Yu Kills Wen Chou",
+    "zh": "關羽斬文醜"
+   },
+   "turn": {
+    "decider": "guan-yu",
+    "choice": "He kills Wen Chou for Cao Cao.",
+    "cost": "Yuan Shao orders Liu Bei, the man Guan Yu most wants to protect, to be executed.",
+    "costShotId": "yanjin-4"
+   },
+   "cast": [
+    {
+     "personId": "guan-yu",
+     "wants": "To repay Cao Cao, then go back to Liu Bei.",
+     "fears": "Owing Cao Cao forever.",
+     "knows": "Wen Chou is one of Yuan Shao's best generals.",
+     "doesNotKnow": "Liu Bei is riding with Wen Chou's side."
+    },
+    {
+     "personId": "cao-cao",
+     "wants": "To break the pursuit before the main army arrives.",
+     "fears": "His officers will bolt too early.",
+     "knows": "The carts will tempt the riders.",
+     "doesNotKnow": "Whether they will take the bait in time."
+    },
+    {
+     "personId": "liu-bei",
+     "wants": "To survive under Yuan Shao and find Guan Yu.",
+     "fears": "Yuan Shao's suspicion.",
+     "knows": "Yuan Shao's goodwill is all that protects him.",
+     "doesNotKnow": "Whether the red-faced general is really his brother."
+    }
+   ],
+   "shots": [
+    {
+     "id": "yanjin-1",
+     "focus": "cao-cao",
+     "label": {
+      "en": "Cao Cao unsaddles",
+      "zh": "曹操下令解鞍"
+     },
+     "caption": {
+      "en": "Six thousand riders are coming. Cao Cao has six hundred. He tells his men to unsaddle and let the horses loose.",
+      "zh": "六千追騎將至，曹操身邊不足六百騎，卻下令解鞍放馬。"
+     },
+     "seconds": 8,
+     "eventIds": [
+      "unsaddle"
+     ],
+     "evidence": "documented",
+     "map": {
+      "forces": [
+       {
+        "id": "cao-riders",
+        "commanders": [
+         "cao-cao",
+         "xun-you"
+        ],
+        "factionId": "wei",
+        "kind": "cavalry",
+        "start": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "end": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "wen-riders",
+        "commanders": [
+         "wen-chou"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "Road from Baima",
+         "coordinates": [
+          114.39,
+          35.25
+         ],
+         "status": "marching"
+        },
+        "end": {
+         "place": "Road from Baima",
+         "coordinates": [
+          114.33,
+          35.19
+         ],
+         "status": "marching"
+        },
+        "routeId": "wen-chase",
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "liu-bei",
+        "commanders": [
+         "liu-bei"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "end": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "evidence": "reconstructed"
+       }
+      ],
+      "routes": [
+       {
+        "id": "wen-chase",
+        "kind": "march",
+        "waypoints": [
+         [
+          114.39,
+          35.25
+         ],
+         [
+          114.33,
+          35.19
+         ]
+        ],
+        "basis": "reconstructed"
+       }
+      ]
+     }
+    },
+    {
+     "id": "yanjin-2",
+     "focus": "xun-you",
+     "label": {
+      "en": "Xun You sets the bait",
+      "zh": "荀攸留下誘餌"
+     },
+     "caption": {
+      "en": "Cao Cao's officers beg him to pull back. Xun You points at the supply carts. “This is the bait. Why would we leave?”",
+      "zh": "諸將勸曹操退兵，荀攸指着輜重說：「此所以餌敵，如何去之！」"
+     },
+     "seconds": 8,
+     "eventIds": [
+      "unsaddle"
+     ],
+     "quoteId": "bait",
+     "evidence": "documented",
+     "map": {
+      "forces": [
+       {
+        "id": "cao-riders",
+        "commanders": [
+         "cao-cao",
+         "xun-you"
+        ],
+        "factionId": "wei",
+        "kind": "cavalry",
+        "start": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "end": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "wen-riders",
+        "commanders": [
+         "wen-chou"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "Road from Baima",
+         "coordinates": [
+          114.33,
+          35.19
+         ],
+         "status": "marching"
+        },
+        "end": {
+         "place": "The carts",
+         "coordinates": [
+          114.25,
+          35.12
+         ],
+         "status": "raiding"
+        },
+        "routeId": "wen-loot",
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "liu-bei",
+        "commanders": [
+         "liu-bei"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "end": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "evidence": "reconstructed"
+       }
+      ],
+      "routes": [
+       {
+        "id": "wen-loot",
+        "kind": "raid",
+        "waypoints": [
+         [
+          114.33,
+          35.19
+         ],
+         [
+          114.25,
+          35.12
+         ]
+        ],
+        "basis": "reconstructed"
+       }
+      ]
+     }
+    },
+    {
+     "id": "yanjin-3",
+     "focus": "guan-yu",
+     "label": {
+      "en": "Guan Yu kills Wen Chou",
+      "zh": "關羽斬文醜"
+     },
+     "caption": {
+      "en": "Wen Chou's men scatter to loot the carts. Guan Yu runs Wen Chou down and cuts him from his horse.",
+      "zh": "文醜部下爭搶輜重，陣腳大亂。關羽縱馬趕上文醜，腦後一刀，將他斬於馬下。"
+     },
+     "seconds": 8,
+     "eventIds": [
+      "wen-chou-killed"
+     ],
+     "kills": [
+      {
+       "killer": "guan-yu",
+       "victim": "wen-chou",
+       "basis": "novel"
+      }
+     ],
+     "evidence": "literary",
+     "note": "The novel gives this kill to Guan Yu. The records say Cao Cao's cavalry killed Wen Chou and don't name the man. The exact positions are reconstructed.",
+     "map": {
+      "forces": [
+       {
+        "id": "cao-riders",
+        "commanders": [
+         "cao-cao",
+         "xun-you"
+        ],
+        "factionId": "wei",
+        "kind": "cavalry",
+        "start": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "end": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "guan-riders",
+        "commanders": [
+         "guan-yu"
+        ],
+        "factionId": "wei",
+        "kind": "cavalry",
+        "start": {
+         "place": "Southern slope",
+         "coordinates": [
+          114.21,
+          35.06
+         ],
+         "status": "holding"
+        },
+        "end": {
+         "place": "The carts",
+         "coordinates": [
+          114.25,
+          35.12
+         ],
+         "status": "raiding"
+        },
+        "routeId": "guan-charge",
+        "evidence": "literary"
+       },
+       {
+        "id": "wen-riders",
+        "commanders": [
+         "wen-chou"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "The carts",
+         "coordinates": [
+          114.25,
+          35.12
+         ],
+         "status": "raiding"
+        },
+        "end": {
+         "place": "The carts",
+         "coordinates": [
+          114.25,
+          35.12
+         ],
+         "status": "routed"
+        },
+        "evidence": "reconstructed"
+       },
+       {
+        "id": "liu-bei",
+        "commanders": [
+         "liu-bei"
+        ],
+        "factionId": "han",
+        "kind": "cavalry",
+        "start": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "end": {
+         "place": "Behind Wen Chou",
+         "coordinates": [
+          114.36,
+          35.22
+         ],
+         "status": "marching"
+        },
+        "evidence": "reconstructed"
+       }
+      ],
+      "routes": [
+       {
+        "id": "guan-charge",
+        "kind": "raid",
+        "waypoints": [
+         [
+          114.21,
+          35.06
+         ],
+         [
+          114.25,
+          35.12
+         ]
+        ],
+        "basis": "literary"
+       }
+      ],
+      "clashes": [
+       {
+        "attackerId": "guan-riders",
+        "defenderId": "wen-riders",
+        "place": "South of Yanjin"
+       }
+      ]
+     }
+    },
+    {
+     "id": "yanjin-4",
+     "focus": "yuan-shao",
+     "label": {
+      "en": "Yuan Shao condemns Liu Bei",
+      "zh": "袁紹要斬劉備"
+     },
+     "caption": {
+      "en": "“How dare that big-eared bandit!” Yuan Shao blames Liu Bei for Guan Yu's kill and orders him beheaded.",
+      "zh": "袁紹得知關羽斬了文醜，大罵劉備：「大耳賊焉敢如此！」下令將劉備推出斬首。"
+     },
+     "seconds": 8,
+     "eventIds": [
+      "liu-bei-blamed"
+     ],
+     "quoteId": "big-ears",
+     "evidence": "literary",
+     "note": "This scene comes from the novel. Its location in Yuan Shao's camp is reconstructed.",
+     "map": {
+      "forces": [
+       {
+        "id": "yuan-main",
+        "commanders": [
+         "yuan-shao",
+         "liu-bei"
+        ],
+        "factionId": "han",
+        "kind": "infantry",
+        "start": {
+         "place": "Yuan Shao's camp",
+         "coordinates": [
+          114.39,
+          35.25
+         ],
+         "status": "stationed"
+        },
+        "end": {
+         "place": "Yuan Shao's camp",
+         "coordinates": [
+          114.39,
+          35.25
+         ],
+         "status": "stationed"
+        },
+        "evidence": "literary"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "findings": []
+}

@@ -1,0 +1,63 @@
+# Dossier format
+
+One JSON file per chapter: `docs/scenarios/<chapter-id>/dossier.json`. [example-dossier.json](example-dossier.json) is a small one that passes the checker: copy its shape.
+
+IDs are short, stable and unique within their section. Reuse the app's IDs for chapters, characters and places. Coordinates are `[longitude, latitude]`.
+
+`evidence` is one of the app's labels: `documented`, `disputed`, `reconstructed`, `literary` (from the novel, or our own dramatization), `unknown`.
+
+## Research
+
+| Section | Fields |
+|---|---|
+| `chapterId`, `title` | `title` is `{en, zh}` |
+| `sources[]` | `id`, `work`, `kind` (`records`, `commentary`, `novel`, `scholarship`), `locator`, `url` |
+| `people[]` | `id`, `name {en, zh}` |
+| `events[]` | `id`, `order` (number), `date {label, western, certainty}` (certainty is `exact`, `approximate`, `disputed` or `unknown`), `place`, `people[]`, `summary`, `basis` (`records` or `novel`), `evidence`, `citations[]` |
+| `conflicts[]` | `id`, `eventIds[]`, `novel`, `records`, `uses` (`novel` or `records`), `reason` |
+| `quotes[]` | `id`, `zh`, `en`, `speaker`, `listener`, `occasion`, `famous`, `citation` |
+
+A citation is `{sourceId, passage, checked}`. `passage` is the Chinese text that supports the claim. `checked` is true only after opening it. Use `…` to join separate parts of one passage. A quote's `speaker` is a person's ID, `narrator` for the novel's own verse, or `saying`.
+
+## Story
+
+`moments[]`: `id`, `order`, `title {en, zh}`, `turn`, `cast[]`, `shots[]`, and `noQuoteReason` when no shot has a quote.
+
+- `turn`: `{decider, choice, cost, costShotId}`. `costShotId` may name a shot in a later moment. Use `costLater` instead, with a short description, when the cost lands outside this dossier.
+- `cast[]`: `{personId, wants, fears, knows, doesNotKnow}`
+
+Each shot:
+
+| Field | Meaning |
+|---|---|
+| `id` | `<moment>-<number>` |
+| `focus` | the person whose shot it is |
+| `label`, `caption` | `{en, zh}` |
+| `seconds` | 6 to 9 for most shots |
+| `eventIds[]` | events it shows |
+| `quoteId` | the quote spoken, if any |
+| `kills[]` | `{killer, victim, basis}`, with basis `novel`, `records` or `dramatized` |
+| `evidence`, `note` | a note is required unless the shot is `documented` |
+
+Label the shot by the main thing it shows. When it mixes documented and literary parts, the note says which is which.
+
+## Map
+
+Each shot's `map`:
+
+- `forces[]`: `id`, `commanders[]` (the person acting in the caption first), `factionId`, `kind` (`infantry`, `cavalry`, `navy`, `supply`, `garrison`), `start` and `end` as `{place, coordinates, status}`, `routeId` if it moves, `movedOffscreen` if it starts somewhere new, `evidence`. When no source names a leader, leave `commanders` empty and explain in `unnamedLeader`.
+- `routes[]`: `id`, `kind` (`march`, `raid`, `naval`, `retreat`, `flank`), `waypoints[]`, `basis` (`documented`, `reconstructed`, `literary`), `days` if known
+- `clashes[]`: `attackerId`, `defenderId`, `place`. Add `sameFactionReason` when both sides share a faction ID, as Dong Zhuo and the coalition do in the app.
+- `territory[]`: `area`, `to`, `eventId`
+
+Statuses: `marching`, `holding`, `raiding`, `besieging`, `retreating`, `routed`, `sailing`, `stationed`.
+
+Reuse a force's `id` from shot to shot so the checker can follow it.
+
+## Review
+
+`findings[]`: `id`, `shotIds[]`, `problem`, `status` (`open`, `fixed`, `accepted`), `resolution`.
+
+## Into the app
+
+The film player is currently wired to the Guandu chapter, so a finished dossier doesn't play on its own. Moving one into the app is a separate engineering task.
