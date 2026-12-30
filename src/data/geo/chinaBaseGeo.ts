@@ -9,6 +9,8 @@ import type { GeoFeatureCollection, GeoLineString, GeoPoint } from '../../types/
 // flowing past Yangwu, Yanjin & Baima north of Shandong into the Bohai Sea
 // Between Xingyang and Baima it runs north of the Han seats of Juan, Yuanwu, Suanzao and Yan,
 // and south of Huojia and Ji (CHGIS hvd_82523, 82531, 82282, 82289, 82260, 82254).
+// Between those towns it follows the raised old riverbed that modern elevation data still shows. The river kept
+// that bed for centuries after 200, so the exact line in 200 is a reconstruction.
 // (seamless join at [113.546, 34.976] with upstream Natural Earth Yellow River).
 export const YELLOW_RIVER_HAN_COURSE_GEOJSON: GeoFeatureCollection<GeoLineString> = {
   type: 'FeatureCollection',
@@ -26,13 +28,13 @@ export const YELLOW_RIVER_HAN_COURSE_GEOJSON: GeoFeatureCollection<GeoLineString
         type: 'LineString',
         coordinates: [
           [113.546, 34.976], // Joins Natural Earth upstream Yellow River near Xingyang
-          [113.72, 35.07],
-          [113.88, 35.115],
-          [114.04, 35.175],
-          [114.20, 35.265], // Yanjin Ferry
-          [114.34, 35.375],
-          [114.48, 35.51],
-          [114.62, 35.63], // Ford between Liyang and Baima
+          [113.72, 35.1],
+          [113.88, 35.185],
+          [114.02, 35.32],
+          [114.2, 35.41], // Yanjin Ferry
+          [114.34, 35.46],
+          [114.48, 35.53],
+          [114.62, 35.645], // Ford between Liyang and Baima
           [114.88, 35.75],
           [115.22, 35.94],
           [115.65, 36.22], // North of Shandong

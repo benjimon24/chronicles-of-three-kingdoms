@@ -42,7 +42,7 @@ const effects=[
   'water','', 'dust','','',
 ];
 const effectSites:Record<number,Point>={
-  16:[114.625,35.63],19:[114.22,35.275],25:[114.54,35.562],55:[114.11,35.21],
+  16:[114.625,35.647],19:[114.22,35.418],25:[114.54,35.562],55:[114.13,35.372],
   48:places.Wuchao,49:places.Wuchao,53:places.Wuchao,52:places['Guandu walls'],
 };
 // The battle sound is cut to these scene lengths, so the zoom has to fit inside them.

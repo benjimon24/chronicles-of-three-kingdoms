@@ -11,17 +11,17 @@ export const places = {
   Luoyang:[112.596,34.732], Xu:[113.85,34.03], Yijing:[115.5,39.1], Xiaopei:[116.94,34.72], Xiapi:[117.95,34.34], Qing:[118.1,36.55],
   Ye: [114.43,36.32], Liyang: [114.60,35.685], Baima: [114.66,35.575],
   'Relief column at Baima':[114.60,35.44], 'Baima walls': [114.71,35.535], 'Baima approaches': [114.56,35.41],
-  'North bank': [114.20,35.35], 'Yanjin ford': [114.22,35.225],
-  'South of Yanjin': [114.25,35.185], 'Southern slope': [114.21,35.125],
-  'Pursuit column': [114.39,35.31], 'Road from Baima': [114.32,35.235],
-  'Carts on the road': [114.262,35.158], 'Close to the carts': [114.295,35.215],
+  'North bank': [114.20,35.47], 'Yanjin ford': [114.22,35.355],
+  'South of Yanjin': [114.25,35.295], 'Southern slope': [114.21,35.235],
+  'Pursuit column': [114.39,35.41], 'Road from Baima': [114.32,35.345],
+  'Carts on the road': [114.262,35.268], 'Close to the carts': [114.295,35.325],
   Guandu: [114.08,34.72], Yangwu: [114.10,34.98], 'Northern camp': [114.04,34.91],
   'Siege lines': [114.05,34.81], 'Guandu walls': [114.06,34.76],
-  'Supply road': [114.28,35.25], Wuchao: [114.14,35.04], 'North of Wuchao': [114.14,35.09],
+  'Supply road': [114.28,35.36], Wuchao: [114.14,35.04], 'North of Wuchao': [114.14,35.09],
   'Outside Wuchao': [114.19,35.02], 'Relief column': [114.085,35.02],
-  'Yan Liang’s lines':[114.622,35.49], 'Outside Baima':[114.64,35.54], 'Vanguard camp':[114.27,35.22], 'Yangwu headquarters':[114.13,34.965],
+  'Yan Liang’s lines':[114.622,35.49], 'Outside Baima':[114.64,35.54], 'Vanguard camp':[114.27,35.33], 'Yangwu headquarters':[114.13,34.965],
   'Guan Yu’s quarters':[114.14,34.69], 'Liu Bei’s camp':[114.18,34.96], 'Edge of Liu Bei’s camp':[114.25,34.945],
-  'River road': [114.09,35.15], 'North of the river': [114.22,35.40],
+  'River road': [114.09,35.22], 'North of the river': [114.22,35.52],
 } satisfies Record<string,Point>;
 type Place = keyof typeof places;
 type Side = 'shu' | 'han' | 'wei';
@@ -115,7 +115,7 @@ function scene({label,text}:StoryBeat, focus:Point, cast:(Unit|Move)[], clashId?
   );
   return {label,text,focus,armies,routes,clashId,ongoing};
 }
-export const eastRoad:Point[] = [[114.35,35.30],[114.48,35.372]];
+export const eastRoad:Point[] = [[114.35,35.385],[114.48,35.42]];
 const friends = {...xu('Guandu','stationed','Xu You advises Cao Cao to attack the convoy.'), factionId:'wei' as const};
 const broken = fugitives('River road','routed','Soldiers scatter north, leaving equipment behind.');
 const abandoned = yuan('Northern camp','holding','The grain has been lost and the attack on Guandu has failed.');
@@ -137,7 +137,7 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
       move(feint,'gm2-feint','Feint at Yanjin','Guandu'),main,garrison,siege]),
     scene(story['guandu-m2'][1],[114.36,35.5],[
       move(west,'gm2-west','Guard the western crossing','Liyang'),main,{...feint,status:'holding'},garrison,siege]),
-    scene(story['guandu-m2'][2],[114.42,35.36],[
+    scene(story['guandu-m2'][2],[114.42,35.42],[
       move(leaders('Relief column at Baima','marching','Guan Yu and Zhang Liao lead the relief force.'),'guan-yu-baima','Relief of Baima','Yanjin ford',eastRoad),
       move(cao('Baima approaches','marching','Cao Cao follows the vanguard east.'),'gm2-follow','Follow the relief force','Yanjin ford',eastRoad), main,{...west,status:'holding'},garrison,siege]),
     scene(story['guandu-m2'][3],places.Baima,[
@@ -146,13 +146,13 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
       main,garrison,cao('Baima approaches','holding','Cao Cao prepares to evacuate the town.')],'clash-baima'),
   ],
   'guandu-m2b-yanjin': [
-    scene(story['guandu-m2b-yanjin'][0],[114.40,35.39],[
+    scene(story['guandu-m2b-yanjin'][0],[114.40,35.45],[
       move(pursuit,'yuan-pursuit','Cross the Yellow River','Liyang'),
       move({...bank,status:'marching',summary:'Cao Cao escorts the people of Baima west along the south bank.'},'gm2b-evacuation','Evacuate Baima','Baima',[...eastRoad].reverse())]),
-    scene(story['guandu-m2b-yanjin'][1],[114.30,35.22],[
+    scene(story['guandu-m2b-yanjin'][1],[114.30,35.33],[
       move(wen('Road from Baima','marching','Wen Chou and Liu Bei lead the pursuit.'),'gm2b-chase','Cavalry pursuit','Pursuit column'),
       move(train,'gm2b-baggage','Baggage from Baima','Baima',[...eastRoad].reverse()),bank,pursuit,riders]),
-    scene(story['guandu-m2b-yanjin'][2],[114.26,35.19],[
+    scene(story['guandu-m2b-yanjin'][2],[114.26,35.30],[
       move(wen('South of Yanjin','raiding','Part of the cavalry breaks away to seize the carts.'),'gm2b-loot','Turn toward the baggage','Road from Baima'),
       bank,{...train,status:'stationed',summary:'Cao Cao leaves the carts out on the road below the slope.'},pursuit,riders]),
     scene(story['guandu-m2b-yanjin'][3],places['South of Yanjin'],[
@@ -204,8 +204,8 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
     scene(story['guandu-m5'][0],[114.11,35.03],[
       move(broken,'gm5-rout','Flight toward the river','Northern camp',[],'retreat'),
       flight('Northern camp','routed','Yuan Shao gathers a mounted escort as his lines dissolve.'),defenders,surrender,victors]),
-    scene(story['guandu-m5'][1],[114.18,35.18],[
-      move(escape,'yuan-collapse-retreat','Escape across the Yellow River','Northern camp',[places['River road'],[114.12,35.23]],'retreat'),
+    scene(story['guandu-m5'][1],[114.18,35.30],[
+      move(escape,'yuan-collapse-retreat','Escape across the Yellow River','Northern camp',[places['River road'],[114.13,35.34]],'retreat'),
       broken,defenders,surrender,victors]),
     scene(story['guandu-m5'][2],places['Northern camp'],[
       move({...occupied,status:'marching'},'gm5-capture','Take the northern camp','Guandu'),escape,defenders]),
@@ -272,7 +272,7 @@ const bait:Unit={...train,status:'stationed',summary:'Cao Cao leaves the carts o
 const chasers='Wen Chou and Liu Bei close in on the carts.';
 const evacuation=watched({...old[8],routes:[...old[8].routes,convoy.route],armies:[...old[8].armies,convoy.unit]});
 const baited=(s:ReturnType<typeof scene>)=>watched({...s,armies:s.armies.map(a=>a.id===train.id?bait:a)});
-const closing=watched(frame([114.26,35.17],move(wen('Close to the carts','marching',chasers),'gm2b-close','Close in on the carts','Road from Baima'),
+const closing=watched(frame([114.26,35.28],move(wen('Close to the carts','marching',chasers),'gm2b-close','Close in on the carts','Road from Baima'),
   bait,...held(9).armies.filter(a=>a.id!==train.id&&a.id!==old[9].armies[0].id)));
 const looting=move(wen('South of Yanjin','raiding','Part of the cavalry breaks away to seize the carts.'),'gm2b-loot','Turn toward the baggage','Close to the carts');
 const ambush=watched({...old[11],routes:[...old[11].routes,looting.route],armies:[...old[11].armies.map((a):Unit=>
@@ -292,7 +292,7 @@ const frames=[
   frame(eastFocus,move(commander('Xiapi','marching','Cao Cao takes Xiapi.'),'take-xiapi','Advance to Xiapi','Xiaopei'),ye,move(bei('Qing','retreating','Liu Bei escapes into Qing Province.'),'liu-flight','Flight to Qing','Xiaopei',[],'retreat')),
   frame(eastFocus,move({...bei('Ye','stationed','Yuan Shao welcomes Liu Bei.'),factionId:'han'},'liu-ye','Join Yuan Shao','Qing'),ye,move({...fort,status:'marching'},'cao-west','Return west','Xiapi'),{...guan('Xiapi','stationed','Guan Yu is taken into Cao Cao’s service.'),factionId:'wei'}),
   {...old[0],armies:[...old[0].armies,jailed]},old[1],old[2],old[3],
-  {...old[4],routes:[...old[4].routes,...old[5].routes],armies:[...old[4].armies,old[5].armies[0]],focus:[114.38,35.37] as Point},
+  {...old[4],routes:[...old[4].routes,...old[5].routes],armies:[...old[4].armies,old[5].armies[0]],focus:[114.38,35.43] as Point},
   old[6],turning,sizing,breakthrough,kill,
   evacuation,baited({...old[9],routes:old[9].routes.slice(0,1)}),baited(held(9)),closing,ambush,
   old[12],frame(places.Guandu,honoured,confidant,resting,yangwu),frame(places.Guandu,resting,yangwu),frame(places.Guandu,resting,yangwu),

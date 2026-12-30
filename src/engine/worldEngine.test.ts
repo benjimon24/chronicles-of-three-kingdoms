@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { MAP_LOCATIONS } from '../data/locations';
 import {
   YELLOW_RIVER_HAN_COURSE_GEOJSON,
   splitModernYellowRiver,
@@ -404,5 +405,6 @@ test('The main army stops at Liyang until the relief of Baima', () => {
   const crossing = pursuit.activeRoutes.find(r => r.id === 'yuan-pursuit')!;
   assert.deepEqual(crossing.waypoints[0], approach.waypoints.at(-1));
   assert.equal(pursuit.moment.steps![0].routeId, crossing.id);
-  assert.ok(pursuit.moment.clashes![0].position[1] < 35.19);
+  const ferry = MAP_LOCATIONS.find(l => l.id === 'yanjin')!.coordinates;
+  assert.ok(pursuit.moment.clashes![0].position[1] < ferry[1] - .05, 'south of the ferry');
 });

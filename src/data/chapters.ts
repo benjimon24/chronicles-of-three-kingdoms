@@ -423,7 +423,7 @@ export const CHAPTERS: ChapterData[] = [
         year: 200,
         title: { en: 'The Chase to Yanjin', zh: '追兵至延津' },
         novelRef: 'Romance Ch. 26',
-        focusCenter: [114.12, 35.16],
+        focusCenter: [114.16, 35.26],
         focusZoom: 8.25,
         evidence: 'documented',
         summary: 'Cao Cao leads the people of Baima west along the south bank. Only now does Yuan Shao cross the Yellow River. Wen Chou and Liu Bei lead his cavalry south of Yanjin.',
@@ -434,7 +434,7 @@ export const CHAPTERS: ChapterData[] = [
           {
             id: 'clash-yanjin',
             label: { en: 'Guan Yu kills Wen Chou', zh: '關羽斬文醜' },
-            position: [114.25, 35.185],
+            position: [114.25, 35.295],
             attackerId: 'gm2b-guan-yu',
             defenderId: 'gm2b-wen-chou',
             attackerLabel: 'Guan Yu',

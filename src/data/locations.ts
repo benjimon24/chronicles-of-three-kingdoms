@@ -497,7 +497,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'yanjin',
     name: { en: 'Yanjin Ferry', zh: '延津' },
-    coordinates: [114.22, 35.265],
+    coordinates: [114.22, 35.395],
     category: 'crossing',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },

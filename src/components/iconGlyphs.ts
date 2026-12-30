@@ -2,7 +2,7 @@
  * The one set of drawings behind every map symbol. Rules:
  * solid shapes on a 24-unit grid, one color each, parts separated by gaps rather than lines.
  * Army blocks, seals, the map key and the side panel all reuse these, so a boat is always the same boat.
- * Scenery is not a symbol: terrainIcons.ts paints it into the ground.
+ * Scenery is not a symbol: scripts/paint_ground.py paints it into the ground.
  */
 export const INK = '#1D1611';
 export const IVORY = '#FFF1CD';

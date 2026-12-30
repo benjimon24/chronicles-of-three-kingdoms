@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {countySeats,farmable,guanduTerrain,inside,marshes} from './geo/guanduTerrain';
+import {countySeats,groundBounds,guanduTerrain,inside,marshes} from './geo/guanduTerrain';
 import {places} from './guanduScenes';
 import {duelFrame,duels,DUEL_SECONDS} from './duels';
 import {castOf} from './filmCast';
-import {shots,travel} from '../engine/guanduFilm';
+import {cameraFrame,shots,travel} from '../engine/guanduFilm';
 import {atStoryStep,resolveWorldState} from '../engine/worldEngine';
 import {sidesOnMap} from '../components/MapKey';
 import {orderLabel} from '../engine/battlefield';
@@ -25,15 +25,22 @@ test('the marshes lie where the Water Classic puts them',()=>{
   for(const p of [places.Wuchao,places.Guandu,places['Outside Wuchao'],places['Northern camp']])
     assert.ok(!marshes.some(m=>inside(p,m.ring)),'no army stands in a marsh');
 });
-test('fields stay off the water, and siege works appear only while they stand',()=>{
-  for(const m of marshes)assert.equal(farmable(m.label),false);
-  assert.equal(farmable([114.20,35.265]),false,'the Yellow River');
+test('siege works appear only while they stand, and nothing is scattered for decoration',()=>{
   const at=(kind:string,beat:number)=>guanduTerrain.features.filter(f=>f.properties.kind===kind&&f.properties.from<=beat&&beat<f.properties.to).length;
-  assert.ok(at('field',-1)>=countySeats.length,'plowed land around every town');
-  for(const [kind,first,last] of [['tower',37,37],['tunnel',38,54],['mound',37,54]] as const){
+  for(const [kind,first,last] of [['rampart',37,54],['tunnel',38,54],['trench',38,55]] as const){
     assert.equal(at(kind,first-1),0);assert.ok(at(kind,first)&&at(kind,last));assert.equal(at(kind,last+1),0);
   }
-  assert.equal(at('wagon',39),0);assert.ok(at('wagon',52));assert.equal(at('wagon',53),0,'burned');
+  assert.equal(at('dune',34),0);assert.equal(at('dune',35),1);
+  assert.ok(guanduTerrain.features.every(f=>f.geometry.type!=='Point'),'no point symbols');
+});
+test('the painted ground covers every close view',()=>{
+  const [[west,north],,[east,south]]=groundBounds;
+  shots.forEach((s,i)=>{
+    const f=cameraFrame(s,1280,650);
+    if(s.illustration||f.zoom<9)return;
+    const [x,y]=f.center as [number,number],w=1280*360/(512*2**f.zoom)/2,h=w*650/1280*.82;
+    assert.ok(x-w>west&&x+w<east&&y-h>south&&y+h<north,i+' '+s.step.label);
+  });
 });
 test('each victory panel names people in the shot and follows the blow',()=>{
   for(const [key,duel] of Object.entries(duels)){

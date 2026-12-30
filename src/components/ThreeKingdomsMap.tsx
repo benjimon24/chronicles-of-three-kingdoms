@@ -62,8 +62,7 @@ import {
 import { MapControlsOverlay } from './MapControlsOverlay';
 import { SideKey, SymbolKey } from './MapKey';
 import { DuelPanel } from './DuelPanel';
-import { countySeats, guanduTerrain, marshes } from '../data/geo/guanduTerrain';
-import { createFieldPattern, createMarshPattern, createTerrainImage, terrainIcons } from './terrainIcons';
+import { countySeats, duneLabel, groundBounds, guanduTerrain, marshes } from '../data/geo/guanduTerrain';
 import { isNamed, namedPlaces } from '../data/sceneLabels';
 import {
   PICTORIAL_LOCATION_CATEGORIES,
@@ -102,8 +101,14 @@ interface ThreeKingdomsMapProps {
   onRequestFocusChapter: () => void;
 }
 
+const MAP_CREDITS = [
+  '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">Terrain: Mapzen</a>. Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey',
+  '<a href="https://www.naturalearthdata.com" target="_blank" rel="noreferrer">Made with Natural Earth</a>',
+  'Historical places: <a href="https://chgis.hudci.org/tgaz/" target="_blank" rel="noreferrer">CHGIS, Version 6</a>. © Fairbank Center for Chinese Studies of Harvard University and the Center for Historical Geographical Studies at Fudan University, 2016',
+  'Yellow River of 200, canals and borders reconstructed for this atlas',
+];
 // Close-up ground detail fades in as the camera nears a fight.
-const terrainLayers = ['terrain-fields', 'terrain-marsh', 'terrain-marsh-edge', 'terrain-marsh-texture', 'terrain-stream', 'terrain-bars', 'terrain-works', 'terrain-symbols'];
+const terrainLayers = ['terrain-ground', 'terrain-dune', 'terrain-marsh', 'terrain-marsh-shore', 'terrain-stream', 'terrain-rampart-shade', 'terrain-rampart', 'terrain-works'];
 const closeUp = (opacity: number): maplibregl.ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.6, opacity];
 // Colors thin out up close so the ground shows through them.
 const thinning = (property: string): maplibregl.ExpressionSpecification =>
@@ -180,6 +185,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         encoding: 'terrarium',
         maxzoom: 12,
       },
+      ground: { type: 'image', url: '/geo/guandu-ground.webp', coordinates: groundBounds },
       guanduTerrain: { type: 'geojson', data: guanduTerrain as unknown as GeoJSONSourceInput },
       hanProvinces: { type: 'geojson', data: HAN_PROVINCES_LINES_GEOJSON },
       territories: { type: 'geojson', tolerance: 0.08, data: { type: 'FeatureCollection', features: [] } },
@@ -245,51 +251,6 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
           'fill-opacity': thinning('hatchOpacity'),
         },
       },
-      {
-        id: 'terrain-fields',
-        type: 'fill',
-        source: 'guanduTerrain',
-        minzoom: 8.5,
-        filter: during(-1, 'field'),
-        paint: {
-          'fill-pattern': 'terrain-field',
-          'fill-opacity': closeUp(1),
-        },
-      },
-      {
-        id: 'terrain-marsh',
-        type: 'fill',
-        source: 'guanduTerrain',
-        minzoom: 7.5,
-        filter: during(-1, 'marsh'),
-        paint: { 'fill-color': '#4C7A6C', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.34] },
-      },
-      {
-        // A blurred rim, so the wetland fades into the plain.
-        id: 'terrain-marsh-edge',
-        type: 'line',
-        source: 'guanduTerrain',
-        minzoom: 7.5,
-        filter: during(-1, 'marsh'),
-        paint: { 'line-color': '#4C7A6C', 'line-width': 16, 'line-blur': 14, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.5] },
-      },
-      {
-        id: 'terrain-marsh-texture',
-        type: 'fill',
-        source: 'guanduTerrain',
-        minzoom: 8.5,
-        filter: during(-1, 'marsh'),
-        paint: { 'fill-pattern': 'terrain-marsh', 'fill-opacity': closeUp(1) },
-      },
-      {
-        id: 'terrain-stream',
-        type: 'line',
-        source: 'guanduTerrain',
-        minzoom: 7.5,
-        filter: during(-1, 'stream'),
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#8AD8D2', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 11, 3.6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.85] },
-      },
       // Shade the political pigment as well as the underlying land.
       {
         id: 'terrain-hillshade',
@@ -302,6 +263,48 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
           'hillshade-shadow-color': '#261910',
           'hillshade-accent-color': '#60442C',
         },
+      },
+      {
+        // Close in, the plain is too flat for ordinary relief. This one is painted from the same elevations.
+        id: 'terrain-ground',
+        type: 'raster',
+        source: 'ground',
+        minzoom: 8.2,
+        paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 8.2, 0, 9.2, 1], 'raster-fade-duration': 0 },
+      },
+      {
+        id: 'terrain-dune',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'dune'),
+        paint: { 'fill-color': '#E2C78E', 'fill-opacity': closeUp(0.5), 'fill-outline-color': '#F3DFB0' },
+      },
+      {
+        id: 'terrain-marsh',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'marsh'),
+        paint: { 'fill-color': '#3F7F7C', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.6] },
+      },
+      {
+        id: 'terrain-marsh-shore',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'marsh'),
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': '#8AD8D2', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.6, 11, 1.6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.7] },
+      },
+      {
+        id: 'terrain-stream',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'stream'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#8AD8D2', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 11, 3.6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.85] },
       },
       // Subtle international borders beneath territories — fade out completely at battle zoom
       {
@@ -467,12 +470,23 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         },
       },
       {
-        id: 'terrain-bars',
-        type: 'fill',
+        // Siege mounds: a bank of earth lit from the northwest, like the hills.
+        id: 'terrain-rampart-shade',
+        type: 'line',
         source: 'guanduTerrain',
         minzoom: 8.5,
-        filter: during(-1, 'bar'),
-        paint: { 'fill-color': '#D9C693', 'fill-opacity': closeUp(0.8) },
+        filter: during(-1, 'rampart'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#1E130B', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4, 11, 13], 'line-blur': 4, 'line-translate': [2, 3], 'line-opacity': closeUp(0.7) },
+      },
+      {
+        id: 'terrain-rampart',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'rampart'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#CDAE78', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 11, 8], 'line-blur': 2.5, 'line-opacity': closeUp(0.95) },
       },
       {
         id: 'terrain-works',
@@ -487,20 +501,6 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
           'line-dasharray': [1.4, 0.9],
           'line-opacity': closeUp(0.95),
         },
-      },
-      {
-        id: 'terrain-symbols',
-        type: 'symbol',
-        source: 'guanduTerrain',
-        minzoom: 8.5,
-        filter: during(-1, 'trees', 'village', 'dune', 'walls', 'tent', 'mound', 'tower', 'wagon'),
-        layout: {
-          'icon-image': ['concat', 'terrain-', ['get', 'kind']],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 8.5, ['*', 0.42, ['coalesce', ['get', 'size'], 1.1]], 11, ['*', 0.95, ['coalesce', ['get', 'size'], 1.1]]],
-          'icon-allow-overlap': true,
-          'icon-ignore-placement': true,
-        },
-        paint: { 'icon-opacity': closeUp(0.85) },
       },
       // Post-1855 modern Yellow River downstream course — hidden unless Modern Reference is enabled
       {
@@ -821,6 +821,15 @@ export function ThreeKingdomsMap({
 
     mapRef.current = map;
 
+    // The elevation tiles and CHGIS ask for these credits.
+    const credits = new maplibregl.AttributionControl({ compact: true, customAttribution: MAP_CREDITS });
+    map.addControl(credits, 'bottom-right');
+    // It opens by itself on every load. Start closed, one click away.
+    map.once('load', () => {
+      const panel = container.querySelector('.maplibregl-ctrl-attrib');
+      panel?.classList.remove('maplibregl-compact-show');
+      panel?.removeAttribute('open');
+    });
     map.addControl(
       new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }),
       'bottom-right'
@@ -843,9 +852,6 @@ export function ThreeKingdomsMap({
           // Silently ignore transient fetch errors in restricted previews
         });
 
-      for (const name of terrainIcons) map.addImage('terrain-' + name, createTerrainImage(name), { pixelRatio: 4 });
-      map.addImage('terrain-marsh', createMarshPattern(), { pixelRatio: 2 });
-      map.addImage('terrain-field', createFieldPattern(), { pixelRatio: 3 });
       // Register custom canvas hatch patterns for uncertain/disputed historical zones
       for (const [key, style] of Object.entries(banners)) {
         for (const cat of PICTORIAL_LOCATION_CATEGORIES) {
@@ -1346,7 +1352,10 @@ export function ThreeKingdomsMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     map.setFilter('terrain-works', during(beat, 'tunnel', 'trench'));
-    map.setFilter('terrain-symbols', during(beat, 'trees', 'village', 'dune', 'walls', 'tent', 'mound', 'tower', 'wagon'));
+    for (const id of ['terrain-rampart', 'terrain-rampart-shade']) map.setFilter(id, during(beat, 'rampart'));
+    map.setFilter('terrain-dune', during(beat, 'dune'));
+    // The painted ground carries its own relief, without the modern villages and river the plain has today.
+    map.setPaintProperty('terrain-hillshade', 'hillshade-exaggeration', ['interpolate', ['linear'], ['zoom'], 4, .48, 7, .82, ...(beat < 0 ? [9, .68] : [8.2, .74, 9.2, .1])] as maplibregl.ExpressionSpecification);
   }, [mapReady, beat]);
 
   // Toggle independent MapLibre layer visibility
@@ -1525,11 +1534,14 @@ export function ThreeKingdomsMap({
           html: `<div class="atlas-banner">曹操<small>Cao Cao</small></div>`,
         },
       ];
+      // A shape on the ground without a name only raises questions.
+      if ((everyName || cinematic) && zoomLevel >= 8.6) {
+        for (const m of marshes) guanduGeoLabels.push({ coord: m.label, html: landName(m.en, m.zh, 'water') });
+        if (beat >= 35) guanduGeoLabels.push({ coord: duneLabel, html: landName('Sand dunes', '沙塠') });
+      }
       if (everyName && zoomLevel >= 8.6) {
-        for (const m of marshes) guanduGeoLabels.push({ coord: m.label, html: landName(m.en, m.zh) });
         for (const s of countySeats) guanduGeoLabels.push({ coord: [s.at[0], s.at[1] - 0.6 / 2 ** (zoomLevel - 5)], html: landName(s.en, s.zh) });
         guanduGeoLabels.push({ coord: [114.52, 35.075], html: landName('Ji River', '濟水', 'water') });
-        if (beat >= 35) guanduGeoLabels.push({ coord: [114.155, 34.878], html: landName('Sand dunes', '沙塠') });
       }
       if (named?.has('siege-works')) guanduGeoLabels.push({ coord: [114.105, 34.768], html: landName('Tunnels and trench', '地道、長塹') });
       if (layers.modernReference) {

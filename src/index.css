@@ -72,6 +72,22 @@
   border-radius: 4px 0 0 0 !important;
 }
 
+/* Closed, the credits are a small round button. Open, they are a readable note. */
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  max-width: min(340px, calc(100vw - 40px));
+  min-height: 24px;
+  margin: 8px !important;
+  padding: 2px 28px 2px 8px !important;
+  border-radius: 12px !important;
+  background: #0f1c1de6 !important;
+  color: #d9d3c4 !important;
+  font-size: 11px !important;
+  line-height: 1.45;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { padding: 2px !important; width: 24px; }
+.maplibregl-ctrl-attrib.maplibregl-compact a { color: #f0d79a !important; text-decoration: underline; }
+.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button { filter: invert(.85); background-color: transparent !important; }
+
 .maplibregl-ctrl-attrib a {
   color: rgba(234, 230, 221, 0.72) !important;
 }
