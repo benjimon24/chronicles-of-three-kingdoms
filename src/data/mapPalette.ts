@@ -16,7 +16,7 @@ const ids: Record<string, Banner> = {
   'dz-west': 'dong', 'dong-zhuo': 'dong', 'dz-entry': 'dong',
   'north-yuan': 'yuan', 'yuan-shao': 'yuan', 'yuan-south-advance': 'yuan',
   'yuan-pursuit': 'yuan', 'yan-liang-crossing': 'yuan',
-  'yuan-collapse-retreat': 'yuan', 'coalition-advance': 'yuan',
+  'yuan-collapse-retreat': 'yuan', 'coalition-advance': 'yuan', 'coalition-east': 'yuan',
   'court': 'court', 'court-xu': 'court', 'court-luoyang': 'court',
   'yellow-turban-hotspots': 'turban', 'zhang-jue': 'turban',
   'jing-liu-biao': 'biao', 'liu-biao': 'biao',

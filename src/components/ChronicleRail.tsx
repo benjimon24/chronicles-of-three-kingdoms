@@ -15,14 +15,23 @@ interface RailProps {
   chapter: ChapterData;
   moment: StoryMoment;
   onChapter: (id: string) => void;
+  onMoment: (id: string) => void;
   onStep: (direction: 1 | -1) => void;
 }
 
-export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: RailProps) {
+export function ChronicleRail({ playback, chapter, moment, onChapter, onMoment, onStep }: RailProps) {
   const { playing, toggle, shot, index, finished, film } = playback;
   const {shots,runtime,shotStart}=film??{shots:[],runtime:0,shotStart:[]};
   const zh=useChinese();
   const [wide,setWide]=useState(false);
+  // The bar opens on the chapter's sections. The years come back only to pick another chapter.
+  const [choosing,setChoosing]=useState(false);
+  useEffect(()=>setChoosing(false),[chapter.id,!!shot]);
+  const sections=(open:(id:string)=>void)=><div ref={shot?undefined:track}>{chapter.moments.map(m=>{
+    const title=zh?m.title.zh:m.title.en;
+    return <button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={title} aria-label={title} onClick={()=>open(m.id)}>
+      {m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b></button>;
+  })}</div>;
   useEffect(()=>{
     const changed=()=>setWide(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange',changed);
@@ -65,7 +74,7 @@ export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: 
     const observer = new ResizeObserver(center);
     observer.observe(rail);
     return () => observer.disconnect();
-  }, [chapter.id, !!shot]);
+  }, [chapter.id, moment.id, !!shot, choosing]);
 
   useEffect(() => {
     if (last && playing) playback.exit();
@@ -93,7 +102,7 @@ export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: 
         <div className="film-controls">
           <span ref={timeRef} className="film-time">{time(finished ? runtime : shotStart[index])} / {time(runtime)}</span>
           <div className="film-strip">
-            <div>{chapter.moments.map(m=><button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={zh?m.title.zh:m.title.en} aria-label={zh?m.title.zh:m.title.en} onClick={()=>playback.seek(shots.findIndex(s=>s.moment.id===m.id),playing)}>{m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b></button>)}</div>
+            {sections(id=>playback.seek(shots.findIndex(s=>s.moment.id===id),playing))}
           <input ref={scrub} aria-label="Seek scene" type="range" min={0} max={runtime} step={0.1}
             defaultValue={shotStart[index]} aria-valuetext={zh?translated(shot.moment.id,shot.step.order)[0]:shot.step.label}
             onChange={e => {const target=locateTime(film,Number(e.target.value));playback.seek(target.index,false,target.offset)}} /></div>
@@ -109,17 +118,24 @@ export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: 
           </select>
           <button onClick={playback.exit} aria-label="Exit cinematic playback">{zh?'退出':'Exit'}</button>
         </div>
-      ) : <div className="chapter-track" ref={track}>
+      ) : <>
+        <button className="rail-switch" aria-expanded={choosing} onClick={()=>setChoosing(c=>!c)}>
+          {choosing?(zh?'本章各節':'Sections'):(zh?'各章':'Chapters')}</button>
+        {!choosing ? <>
+          <strong className="rail-section">{zh?moment.title.zh:moment.title.en}</strong>
+          <div className="film-strip idle" role="group" aria-label={zh?'本章各節':'Sections of this chapter'}>{sections(onMoment)}</div>
+        </> : <div className="chapter-track" ref={track}>
         {CHAPTERS.map(ch => (
           <button key={ch.id} aria-current={chapter.id === ch.id ? 'step' : undefined}
             className={ch.number < chapter.number ? 'past' : ''}
             title={(zh?ch.title.zh:ch.title.en) + ' · ' + ch.yearLabel}
             aria-label={(zh?ch.title.zh:ch.title.en) + ', ' + ch.yearLabel}
-            onClick={() => onChapter(ch.id)}>
+            onClick={() => {setChoosing(false);onChapter(ch.id);}}>
             <span>{ch.year}</span><i aria-hidden="true"/>
           </button>
         ))}
-      </div>}
+        </div>}
+      </>}
     </nav>
   );
 }

@@ -8561,10 +8561,10 @@
             "zh": "袁紹登壇盟誓"
           },
           "caption": {
-            "en": "The lords make Yuan Shao their leader. He swears them in: “All who join us, be one heart and one strength!” Many weep.",
-            "zh": "眾人推袁紹為盟主。他登壇焚香，領眾立誓：「凡我同盟，齊心戮力！」聞者無不涕泣。"
+            "en": "The lords make Yuan Shao their leader. He vows to save the dynasty from Dong Zhuo: “All who join us, be one heart and one strength!” His words move the lords to tears.",
+            "zh": "眾人推袁紹為盟主。他登壇歷數董卓之罪，誓救漢室：「凡我同盟，齊心戮力！」辭氣慷慨，眾人感動落淚。"
           },
-          "seconds": 9,
+          "seconds": 12,
           "eventIds": [
             "oath"
           ],
@@ -10130,10 +10130,10 @@
             "zh": "呂布殺敗王匡"
           },
           "caption": {
-            "en": "Dong Zhuo sends Lu Bu down from Hulao Pass, and he shatters Lord Wang Kuang’s line. “Among men, Lu Bu; among horses, Red Hare.”",
-            "zh": "董卓坐鎮虎牢關，命呂布出戰，一陣衝垮諸侯王匡軍馬。果然是「人中呂布，馬中赤兔」！"
+            "en": "Dong Zhuo sends Lu Bu down from Hulao Pass. Wang Kuang, the first of the lords to arrive, draws up his army. Lu Bu charges straight through it, and the soldiers scatter. People say: “Among men, Lu Bu; among horses, Red Hare.”",
+            "zh": "董卓坐鎮虎牢關，命呂布出戰。諸侯之中，王匡最先趕到，剛列好陣勢，呂布便縱馬衝入，殺得他全軍四散奔逃。果然是「人中呂布，馬中赤兔」！"
           },
-          "seconds": 10,
+          "seconds": 15,
           "eventIds": [
             "wang-kuang-beaten"
           ],

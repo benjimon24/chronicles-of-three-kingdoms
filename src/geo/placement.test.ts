@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { placeLabel, overlaps, type Box } from './placement';
 import { refineBorders } from './refineBorders';
-import { POLY_NORTH_YUAN, POLY_CAO_CENTRAL_200 } from '../data/historicalTerritories';
+import { POLY_COALITION_EAST_189, POLY_DONG_ZHUO_189, POLY_NORTH_YUAN, POLY_CAO_CENTRAL_200 } from '../data/historicalTerritories';
 import { YELLOW_RIVER_HAN_COURSE_GEOJSON } from '../data/geo/chinaBaseGeo';
 import { buildCurvedArc } from './geometry';
 
@@ -49,4 +49,13 @@ test('Guandu banks follow identical river samples in opposite directions', () =>
     assert.deepEqual(ring.slice(start,start+section.length),section);
   }
   assert.equal(JSON.stringify(zones), original);
+});
+
+test('realms on opposite banks share the whole curve of the river between them', () => {
+  const borders = refineBorders([POLY_DONG_ZHUO_189, POLY_COALITION_EAST_189]);
+  const stretch = (id: string) => borders.get(id)![0]
+    .filter(([x, y]) => x >= 111.897 && x <= 113.21 && y > 34.75 && y < 35.1).map(p => p.join()).sort();
+  const south = new Set(stretch('dz-west')), north = new Set(stretch('coalition-east'));
+  assert.ok(south.size > 24);
+  assert.deepEqual([...north], [...south]);
 });

@@ -306,6 +306,13 @@ button[data-force-side] small { color:var(--side); }
 .film-strip button {position:relative;min-width:0;flex:1;padding:0;overflow:hidden;height:28px;opacity:.68}
 .film-strip button:is([aria-current],:hover) {opacity:1;border-color:#ffd786}
 .film-strip img {width:100%;height:100%;object-fit:cover}
+.film-strip.idle button {height:38px;border:1px solid var(--rule);border-radius:3px;cursor:pointer;background:#1b2523;color:var(--silk)}
+.film-strip.idle button:not(:has(img)) b {inset:0;display:grid;place-items:center;background:none;font-size:13px}
+.film-strip.idle button[aria-current] {background:#3a301f;color:#ffdc99}
+.rail-switch {flex:none;border:1px solid var(--rule);border-radius:3px;padding:6px 10px;font-size:12px;color:var(--bronze);cursor:pointer}
+.rail-switch:hover {color:var(--silk)}
+.rail-section {flex:0 1 190px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--silk)}
+@media(max-width:1023px){.rail-section{display:none}}
 .film-strip b {position:absolute;left:0;bottom:0;background:#101917ca;padding:0 4px;font-size:10px}
 .film-strip input {display:block;width:100%;height:18px}
 .chronicle-shell:has([data-wide]) .atlas-masthead,.chronicle-shell:has([data-wide]) main>.hidden:has(.reader):not(:has(.force-list)) {display:none}
@@ -536,3 +543,12 @@ button[data-force-side] small { color:var(--side); }
 @keyframes shade-in {from {opacity:0}}
 @media(max-width:767px) {.story-stack {bottom:10px}.story-panel {width:calc(100% - 20px)}.story-panel:not([data-age="0"]) {margin-bottom:8px}}
 @media(max-height:500px) {.story-stack {bottom:4px}.story-panel:not([data-age="0"],[data-age="1"]) {opacity:0}}
+
+@media(max-width:560px){
+  .film-strip.idle{position:static}
+  .film-strip.idle>div{position:relative;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .film-strip.idle button{flex:1 0 30px;height:34px}
+  .film-strip.idle b{display:block}
+}
+/* Land where people follow Zhang Jue, before anyone rises. */
+.side-key i.influence {opacity:.5;outline:1px dashed #ffcf58;outline-offset:-1px}

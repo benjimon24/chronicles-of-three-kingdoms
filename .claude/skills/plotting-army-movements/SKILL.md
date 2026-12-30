@@ -50,6 +50,10 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 
 **Territory**
 - Control changes with a cited event, not with an army passing through. Use `contested` until the sources settle it.
+- Give each side in a war its own colored land, and an alliance its leader's color. Its documented camps and home cities lie inside that land.
+- Neighbors share one border, using the same points. Place it just outside the last pass or city the defender holds.
+- When a side loses a city, redraw its land in the same shot, back to the front line the records give. When an alliance breaks up, its shared land goes too.
+- Test it: name one city or camp per side, and check who holds it before and after each change.
 
 **Duels and heroic deeds**
 - Give the hero a marker and route of their own, starting from their army, so the viewer sees them ride out alone. Leave their army holding behind them.

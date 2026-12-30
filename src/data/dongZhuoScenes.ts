@@ -5,7 +5,7 @@ import type {
 } from '../types/atlas';
 import {cameraFrame,middleOf} from '../engine/film';
 import {CHARACTERS_BY_ID} from './characters';
-import {POLY_COALITION_EAST_189,POLY_DONG_ZHUO_189} from './historicalTerritories';
+import {POLY_COALITION_EAST_189,POLY_DONG_ZHUO_189,POLY_DONG_ZHUO_191} from './historicalTerritories';
 
 // Turns the researched dossier into scenes the map and film can play. Story text is edited in the dossier, never here.
 type Point=[number,number];
@@ -59,7 +59,7 @@ const dongMen=new Set(['dong-zhuo','li-ru','hua-xiong','hu-zhen','li-jue','guo-s
 const lords=new Set(['yuan-shao','yuan-shu','yuan-shu-adviser','liu-dai','zhang-miao','wang-kuang','gongsun-zan','kong-rong','zhang-yang']);
 const from=(id:string,until?:string)=>[shotIndex(id),until?shotIndex(until):Infinity] as const;
 const within=(i:number,[a,b]:readonly [number,number])=>i>=a&&i<b;
-const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-bribe','kd-4'), coalition=from('ld-1','dc-1');
+const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-bribe','kd-4'), coalition=from('ld-1','js-4');
 const liuBianReigns=from('hj-1','ys-4');
 export type Camp='court'|'dong'|'yuan'|undefined;
 export function campOf(force:Pick<Force,'commanders'|'factionId'>,i:number):Camp {
@@ -168,14 +168,15 @@ export interface Scene {
 const dong=(note?:string):OwnershipSpan=>({startYear:189,endYear:192,factionId:'han',ruler:{en:'Dong Zhuo',zh:'董卓'},note});
 const court=(note?:string):OwnershipSpan=>({startYear:189,endYear:192,factionId:'han',ruler:{en:'Han court',zh:'漢廷'},note});
 // Dong Zhuo holds the capital once he has taken Ding Yuan’s army, and loses it to Sun Jian.
-const holdsLuoyang=from('lb-5','sl-5'), holdsChangan=from('bl-3','kd-8'), warInEast=from('ld-1','dc-1');
+const holdsLuoyang=from('lb-5','sl-5'), holdsChangan=from('bl-3','kd-8');
 // Dong Zhuo's generals storm Chang'an after his death.
 const generalsHoldChangan=from('wy-4');
 const generals:OwnershipSpan={startYear:192,endYear:195,factionId:'han',ruler:{en:'Li Jue & Guo Si',zh:'李傕、郭汜'}};
 function control(i:number) {
   const territories:TerritoryZone[]=[];
-  if(i>=holdsLuoyang[0]&&i<holdsChangan[1])territories.push(POLY_DONG_ZHUO_189);
-  if(within(i,warInEast))territories.push(POLY_COALITION_EAST_189);
+  if(i>=holdsLuoyang[0]&&i<holdsChangan[1])territories.push(i<holdsLuoyang[1]?POLY_DONG_ZHUO_189:POLY_DONG_ZHUO_191);
+  // By early 192 the lords are at war with each other, so their shared land goes with the alliance.
+  if(within(i,coalition))territories.push(POLY_COALITION_EAST_189);
   const luoyang:OwnershipSpan=i<holdsLuoyang[0]?court():within(i,holdsLuoyang)?dong()
     :{startYear:191,endYear:192,factionId:'contested',note:'Burned and empty. Sun Jian enters, then withdraws.'};
   return {territories,owners:{luoyang,'hulao-pass':luoyang,changan:within(i,holdsChangan)?dong():within(i,generalsHoldChangan)?generals:court()}};

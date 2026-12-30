@@ -1451,7 +1451,7 @@ export function ThreeKingdomsMap({
     // Use hand-placed anchors so concave realms keep their names on land.
     if (layers.territories && zoomLevel < 6 && !cinematic) {
       const anchors: Record<string, [number, number]> = {
-        'liu-xu':[117.74,34.98], 'dz-west': [107.8, 35.1], 'north-yuan': [115, 38], 'cao-central-200': [114, 33],
+        'liu-xu':[117.74,34.98], 'dz-west': [107.8, 35.1], 'coalition-east': [116.4, 35.6], 'north-yuan': [115, 38], 'cao-central-200': [114, 33],
         'wei-tripartite': [112, 36], 'wu-tripartite': [117, 28], 'shu-tripartite': [104, 31],
         'wu-208': [118, 30], 'wei-north-208': [113, 37], 'jin-280': [111, 35],
       };

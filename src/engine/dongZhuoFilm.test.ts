@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {sceneText,shotIndex} from '../data/dongZhuoScenes';
+import {mapFaction} from '../data/mapPalette';
 import {translated} from '../data/reader';
 import {cameraFrame,locateTime,travel} from './film';
 import {dongZhuoFilm as film} from './dongZhuoFilm';
@@ -150,12 +151,33 @@ test('Luoyang changes hands only when it is taken',()=>{
   assert.equal(owner('dz-sl',5).factionId,'contested');
 });
 
+test('the lords’ land is yellow, and meets Dong Zhuo’s outside Hulao Pass',()=>{
+  const inside=([x,y]:readonly number[],ring:readonly (readonly number[])[])=>ring.slice(1).reduce((r,[bx,by],i)=>{
+    const [ax,ay]=ring[i];
+    return ay>y!==by>y&&x<(bx-ax)*(y-ay)/(by-ay)+ax?!r:r;
+  },false);
+  const holder=(m:string,n:number,p:[number,number])=>frame(at(m,n)).territories
+    .filter(t=>inside(p,t.coordinates[0])).map(t=>mapFaction(t.factionId,t.id).banner).join();
+  const hulao:[number,number]=[113.191,34.852], camp:[number,number]=[113.38,34.862], luoyang:[number,number]=[112.596,34.732];
+  assert.equal(holder('dz-lu',8,camp),'');
+  for(const p of [camp,[112.75,34.9],[112.53,33],[112.902,33.737],[114.066,35.139],[114.412,36.272]] as [number,number][])
+    assert.equal(holder('dz-ld',1,p),'yuan',p.join());
+  assert.equal(holder('dz-hl',1,hulao),'dong');
+  assert.equal(holder('dz-hl',1,luoyang),'dong');
+  // Sun Jian takes Luoyang, and Dong Zhuo's line falls back to Mianchi.
+  assert.equal(holder('dz-sl',4,luoyang),'dong');
+  assert.equal(holder('dz-sl',5,luoyang),'');
+  assert.equal(holder('dz-sl',5,[111.713,34.766]),'dong');
+  // The lords have turned on each other by the time Sun Jian attacks Liu Biao.
+  assert.equal(holder('dz-js',4,camp),'');
+});
+
 test('Chang’an falls to Dong Zhuo’s generals only when they storm it',()=>{
   const ruler=(m:string,n:number)=>frame(at(m,n)).locationOwners.changan!.ruler?.en;
   assert.equal(ruler('dz-kd',7),'Dong Zhuo');
   assert.equal(ruler('dz-wy',3),'Han court');
   assert.equal(ruler('dz-wy',4),'Li Jue & Guo Si');
-  assert.equal(film.shots[at('dz-wy',10)].duel?.loser,'Wang Yun');
+  assert.match(film.shots[at('dz-wy',10)].caption,/Li Jue cuts him down/);
 });
 
 test('every main character is introduced before their first big scene',()=>{

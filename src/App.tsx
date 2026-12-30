@@ -380,7 +380,7 @@ export default function App() {
           </div>
         )}
       </main>
-      <ChronicleRail playback={playback} chapter={world.chapter} moment={world.moment} onStep={handleStep}
+      <ChronicleRail playback={playback} chapter={world.chapter} moment={world.moment} onStep={handleStep} onMoment={handleSelectMoment}
         onChapter={id => { handleSelectChapter(id); setActiveTab('story'); }} />
     </div></Chinese.Provider>
   );

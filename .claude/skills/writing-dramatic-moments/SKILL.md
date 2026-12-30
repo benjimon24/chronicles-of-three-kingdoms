@@ -79,7 +79,8 @@ The viewer has never heard of these people and hears each caption once. Every ro
 - **Say whom an agent serves and who sent them.** For envoys, spies and officers, name the master whose plan it is. If the plan matters, give the master a shot making it before the agent acts. Say so again when they change sides.
 - **Give the meaning of a custom before the gesture.** Hanging up a staff, sending back a seal or cutting a robe means nothing to a newcomer. Explain the custom itself in the note.
 - **Name the leader of a group** the first time it appears.
-- **Say why someone kills, betrays or draws a sword**, in that caption or the one before. "Chen Gong draws his sword over the sleeping Cao Cao" is a puzzle until we hear that he took him for a good man and now fears what this killer will do next. The novel usually gives the thought.
+- **Describe fighting in plain words.** Military shorthand such as "shatters his line" or "turns his flank" loses a newcomer. Say what they would see: "Lu Bu charges straight through his army, and the soldiers scatter."
+- **Say why someone kills, betrays or draws a sword**, in that caption or the one before. "Chen Gong draws his sword over the sleeping Cao Cao" is a puzzle until we hear that he took him for a good man and now fears what this killer will do next. The novel usually gives the thought. Strong feeling needs its cause too: "Many weep" means nothing until we hear the vow that moved them.
 - **Say who a minor figure is on arrival, and again when they return.** "His adviser Li Ru", "Dong Zhuo’s general Hua Xiong". After about ten shots away, a name alone is forgotten: "Liu Bian, the boy emperor he deposed". The card beside the caption is not enough, because viewers listen.
 
 ## Crediting a kill
@@ -93,6 +94,8 @@ A death lands harder when a named rival deals it. Credit one general with anothe
 This rule is for generals the viewer knows by name. A minor champion who appears only to lose can stay unnamed ("spears a champion") and needs no `kills` entry.
 
 Record it in the shot's `kills` with `basis` set to `novel`, `records` or `dramatized`, and explain it in `note`. For `dramatized`, the note says the credit is ours. The credited general must be alive, on the right side, and shown on the map in that shot. Who died, when and where still follow the records unless the scene comes from the novel.
+
+**The kill panel** (portraits, slice and X) stops the film, so save it for a thrilling kill between two famous generals, such as Guan Yu and Yan Liang. Two or three in a chapter keep it special. Murders, poisonings, executions, ambushes and deaths of lesser officers are told by the caption and the map, though they still need a `kills` entry. Choose them in the chapter's film file.
 
 ## Character
 

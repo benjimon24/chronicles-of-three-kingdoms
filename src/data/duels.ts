@@ -1,4 +1,5 @@
-// Shots where one commander defeats another. Keyed by shot index, from zero.
+// The panel for a famous general's victory over another. Ordinary deaths are left to the caption and the map.
+// Keyed by shot index, from zero.
 export interface Duel {
   winner:string; loser:string;
   /** Said of the winner, so the panel reads as a sentence. */
@@ -15,7 +16,6 @@ export const duels:Record<number,Duel|undefined>={
   24:{winner:'Guan Yu',loser:'Yan Liang',verb:'kills',verbZh:'斬',killed:true},
   29:{winner:'Guan Yu',loser:'Wen Chou',verb:'kills',verbZh:'斬',killed:true},
   36:{winner:'Yuan Shao',loser:'Cao Cao',verb:'beats',verbZh:'擊敗',killed:false},
-  53:{winner:'Cao Cao',loser:'Chunyu Qiong',verb:'kills',verbZh:'斬',killed:true},
 };
 const ease=(x:number)=>{const p=Math.max(0,Math.min(1,x));return 1-(1-p)**3};
 /** 斬 means cut down in a fight, so the blade is shown. Other deaths (殺) get only the cross, unless the scene asks for a slice. */

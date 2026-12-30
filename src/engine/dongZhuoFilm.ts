@@ -6,15 +6,14 @@ import {cameraMove,makeFilm,middleOf,type Shot} from './film';
 
 const chapter=CHAPTERS.find(ch=>ch.id==='ch02-dong-zhuo')!;
 
-// Killed in a fight, so the Chinese verb is 斬. Everyone else is 殺: murdered, poisoned, executed or ambushed.
-const inBattle=new Set(['sj-4','ww-5','ch-5']);
-// Lu Bu murders Dong Zhuo, so the verb stays 殺, but it is the climax and he does it with his halberd.
-const sliced=new Set(['kd-7']);
+// The kill panel stops the film, so it is kept for the great kills between famous generals. Captions tell the rest.
+// Lu Bu murders Dong Zhuo, so the verb is 殺 and the slice is asked for. Guan Yu wins a fight: 斬.
+const showdowns:Record<string,Pick<Duel,'verbZh'|'slice'>>={'ww-5':{verbZh:'斬'},'kd-7':{verbZh:'殺',slice:true}};
 function duelOf({shot}:typeof dongZhuoShots[number]):Duel|undefined {
-  // The panel holds one pair. A shot with two deaths tells them in the caption.
-  if(shot.kills?.length!==1)return;
-  const [{killer,victim}]=shot.kills;
-  return {winner:personName(killer).en,loser:personName(victim).en,verb:'kills',verbZh:inBattle.has(shot.id)?'斬':'殺',killed:true,...(sliced.has(shot.id)&&{slice:true as const})};
+  const showdown=showdowns[shot.id];
+  if(!showdown)return;
+  const [{killer,victim}]=shot.kills!;
+  return {winner:personName(killer).en,loser:personName(victim).en,verb:'kills',killed:true,...showdown};
 }
 
 // Fire and darkness come from the story. Other shots take their effect from what moves on the map.

@@ -36,6 +36,16 @@ export function refineBorders(zones: TerritoryZone[]) {
         out.push(...segment);
         continue;
       }
+      // Where a realm leaves the river, follow its half of the bend, so it matches the realm that carries on.
+      const beside = ri !== undefined && ri > 0 && ri < river.length-1
+        ? [prev, next].filter(v => Math.abs((riverIndex.get(v.join()) ?? -2) - ri) === 1) : [];
+      if (ri !== undefined && beside.length === 1) {
+        const middle = (ri-1)*12+6, downstream = riverIndex.get(beside[0].join())! > ri;
+        // Both halves run outward from the middle of the bend.
+        const half = downstream ? course.slice(middle, ri*12+1) : course.slice((ri-1)*12, middle+1).reverse();
+        out.push(...(beside[0] === next ? half : half.reverse()));
+        continue;
+      }
       if (ri !== undefined || neighbours.get(p.join())?.size !== 2) {
         out.push(p);
         continue;
