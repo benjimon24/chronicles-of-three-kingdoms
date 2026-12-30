@@ -79,6 +79,8 @@ The viewer has never heard of these people and hears each caption once. Every ro
 - **Say whom an agent serves and who sent them.** For envoys, spies and officers, name the master whose plan it is. If the plan matters, give the master a shot making it before the agent acts. Say so again when they change sides.
 - **Give the meaning of a custom before the gesture.** Hanging up a staff, sending back a seal or cutting a robe means nothing to a newcomer. Explain the custom itself in the note.
 - **Name the leader of a group** the first time it appears.
+- **Say why someone kills, betrays or draws a sword**, in that caption or the one before. "Chen Gong draws his sword over the sleeping Cao Cao" is a puzzle until we hear that he took him for a good man and now fears what this killer will do next. The novel usually gives the thought.
+- **Say who a minor figure is on arrival, and again when they return.** "His adviser Li Ru", "Dong Zhuo’s general Hua Xiong". After about ten shots away, a name alone is forgotten: "Liu Bian, the boy emperor he deposed". The card beside the caption is not enough, because viewers listen.
 
 ## Crediting a kill
 
@@ -96,7 +98,7 @@ Record it in the shot's `kills` with `basis` set to `novel`, `records` or `drama
 
 - **Show feeling through action.** "Cao Cao runs out barefoot to greet Xu You" beats "Cao Cao is delighted."
 - **Introduce people by their stake.** "Zhang Liao fears this could get Guan Yu killed" tells us more than "Zhang Liao, a general under Cao Cao". Add the role only when the viewer needs it to follow.
-- **Introduce main characters before they matter.** Give each one a shot of their own (`introduces`) just before their first big scene. Build it on one telling fact or deed, not a job title: at seventeen, Sun Jian scares off a band of pirates by waving orders to an army that isn’t there. The opening shot also says who holds power and what they are fighting over.
+- **Introduce main characters before they matter.** Give each one a shot of their own (`introduces`) just before their first big scene. Build it on one telling fact or deed, not a job title, and pick one that bears on the scene it leads into. Before Sun Jian marches on Dong Zhuo, tell how he once urged his commander to execute him. That he scared off pirates at seventeen is a better-known story, but there it has nothing to do with the war and a viewer called it out of place. The opening shot also says who holds power and what they are fighting over.
 - **Let opponents be right.** Give the losing side its best argument. Ju Shou's good advice makes Yuan Shao's refusal hurt.
 - **Carry debts forward.** A favor, insult or warning in one moment should be paid off in a later one.
 - **Keep to one or two people per shot.** Use full names, since many names look alike to newcomers. Leave out the names of minor champions who appear only to lose.

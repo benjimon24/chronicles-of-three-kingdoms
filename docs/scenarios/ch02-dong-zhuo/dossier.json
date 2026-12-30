@@ -1212,7 +1212,7 @@
       "citations": [
         {
           "sourceId": "novel-04",
-          "passage": "便欲拔劍來殺曹操",
+          "passage": "我將謂曹操是好人，棄官跟他；原來是個狠心之徒！今日留之，必為後患。」便欲拔劍來殺曹操",
           "checked": true
         },
         {
@@ -2404,6 +2404,11 @@
           "sourceId": "novel-08",
           "passage": "侍從將一紅盤，托張溫頭入獻",
           "checked": true
+        },
+        {
+          "sourceId": "novel-08",
+          "passage": "張溫結連袁術，欲圖害我",
+          "checked": true
         }
       ]
     },
@@ -3035,26 +3040,27 @@
       "id": "who-sun-jian",
       "order": -19,
       "date": {
-        "label": "孫堅年十七",
-        "western": "about 172",
+        "label": "中平三年",
+        "western": "186",
         "certainty": "approximate"
       },
-      "place": "Qiantang",
+      "place": "Chang’an",
       "people": [
-        "sun-jian"
+        "sun-jian",
+        "dong-zhuo"
       ],
-      "summary": "Sun Jian, seventeen, goes ashore alone and scares off a band of pirates.",
+      "summary": "Dong Zhuo answers a summons late and rudely. Sun Jian urges the commander, Zhang Wen, to execute him, and Zhang Wen will not.",
       "basis": "records",
       "evidence": "documented",
       "citations": [
         {
           "sourceId": "sgz-46",
-          "passage": "以手東西指麾，若分部人兵以羅遮賊狀",
+          "passage": "卓不怖罪而鴟張大語，宜以召不時至，陳軍法斬之",
           "checked": true
         },
         {
-          "sourceId": "novel-02",
-          "passage": "東西指揮，如喚人狀。賊以為官兵至，盡棄財物奔走",
+          "sourceId": "sgz-46",
+          "passage": "溫不忍發舉",
           "checked": true
         }
       ]
@@ -3380,7 +3386,7 @@
       "novel": "Zhongmou first, then three days’ ride to Chenggao.",
       "records": "魏書, quoted by Pei Songzhi, makes Lü Boshe a man of Chenggao. The main text has him pass Zhongmou after leaving the pass. Chenggao lies west of Zhongmou, so he would reach it first.",
       "uses": "novel",
-      "reason": "Chen Gong has to be present. The map shows no arrow for the backward journey."
+      "reason": "Chen Gong has to be present, so the novel’s order stands. Its geography cannot: Chenggao is behind them. We place the farm on the road east of Zhongmou, so the flight runs one way."
     },
     {
       "id": "lu-boshe-motive",
@@ -4692,10 +4698,10 @@
             "zh": "何進召董卓入京"
           },
           "caption": {
-            "en": "He Jin sends for Dong Zhuo anyway. Zheng Tai begs him: “Dong Zhuo is a wolf. Let him into the capital and he will eat men.”",
+            "en": "He Jin sends for Dong Zhuo anyway. Minister Zheng Tai begs him: “Dong Zhuo is a wolf. Let him into the capital and he will eat men.”",
             "zh": "何進偏召董卓。鄭泰苦諫：「董卓乃豺狼也，引入京城，必食人矣。」何進不聽。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "summons"
           ],
@@ -7874,19 +7880,19 @@
           "id": "lu-3",
           "focus": "cao-cao",
           "label": {
-            "en": "Cao Cao hears knives",
-            "zh": "曹操聞磨刀聲"
+            "en": "Cao Cao suspects his host",
+            "zh": "曹操起疑"
           },
           "caption": {
-            "en": "They shelter with Lü Boshe, his father’s sworn brother. Lü goes out for wine. Behind the house, Cao Cao hears knives being sharpened.",
-            "zh": "二人投宿呂伯奢家。伯奢是曹操父親的結義弟兄，出門沽酒未歸。曹操忽聞莊後有磨刀之聲。"
+            "en": "They shelter with a family friend, Lü Boshe, who goes out for wine. Cao Cao hears knives being sharpened and grows suspicious.",
+            "zh": "二人投宿世交呂伯奢家。伯奢出門沽酒，久久不歸。忽聞莊後有磨刀之聲，曹操起了疑心。"
           },
           "seconds": 9,
           "eventIds": [
             "household-killed"
           ],
           "evidence": "literary",
-          "note": "From the novel. The novel puts the farm three days on, at Chenggao, which is back to the west. We draw no arrow for a journey that does not fit the map. 魏書, quoted by Pei Songzhi, also makes Lü Boshe a man of Chenggao.",
+          "note": "From the novel. It puts the farm at Chenggao, three days on from Zhongmou. But Chenggao lies back to the west, and Cao Cao is fleeing east, so we place the farm on his road home. 魏書, quoted by Pei Songzhi, also makes Lü Boshe a man of Chenggao.",
           "map": {
             "forces": [
               {
@@ -7898,37 +7904,57 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.059,
+                    34.732
                   ],
-                  "status": "holding"
+                  "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "The novel puts the farm three days on, at Chenggao, which is back to the west. We draw no arrow for a journey that does not fit the map."
+                "routeId": "r-cao-cao"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.059,
+                    34.732
+                  ],
+                  [
+                    114.18,
+                    34.725
+                  ],
+                  [
+                    114.3,
+                    34.7
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [],
             "territory": [],
             "places": [
               {
                 "name": {
-                  "en": "Chenggao",
-                  "zh": "成皋"
+                  "en": "Zhongmou",
+                  "zh": "中牟"
                 },
                 "coordinates": [
-                  113.23,
-                  34.835
+                  114.059,
+                  34.732
                 ]
               }
             ]
@@ -7938,12 +7964,12 @@
           "id": "lu-4",
           "focus": "cao-cao",
           "label": {
-            "en": "Cao Cao cuts down the household",
-            "zh": "曹操殺呂家八口"
+            "en": "Cao Cao thinks his hosts mean to kill him",
+            "zh": "曹操疑呂家謀害"
           },
           "caption": {
-            "en": "A voice behind the wall: “Bind and kill. What do you say?” Cao Cao bursts in with his sword and kills all eight people there.",
-            "zh": "只聽有人說：「縛而殺之，何如？」曹操拔劍直入，不問男女，一連殺死八口。"
+            "en": "Cao Cao hears a voice: “Bind and kill. What do you say?” Sure they mean to murder him, he strikes first and kills all eight.",
+            "zh": "只聽有人說：「縛而殺之，何如？」曹操認定呂家要謀害自己，便先下手，拔劍直入，一連殺死八口。"
           },
           "seconds": 9,
           "eventIds": [
@@ -7951,7 +7977,7 @@
           ],
           "evidence": "literary",
           "quoteId": "bind-and-kill",
-          "note": "The words are the novel’s. Two works quoted by Pei Songzhi agree that Cao Cao killed the household out of suspicion. A third says they tried to rob him. In the novel Chen Gong goes in with his sword too. We show only Cao Cao.",
+          "note": "The words are the novel’s, and so is his reasoning: strike first or be caught. Two works quoted by Pei Songzhi agree that Cao Cao killed the household out of suspicion. A third says they tried to rob him. In the novel Chen Gong goes in with his sword too. We show only Cao Cao.",
           "map": {
             "forces": [
               {
@@ -7963,18 +7989,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
@@ -7988,20 +8014,20 @@
                 "factionId": "han",
                 "kind": "garrison",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
-                  "status": "stationed"
+                  "status": "routed"
                 },
                 "evidence": "literary"
               }
@@ -8025,10 +8051,10 @@
             "zh": "陳宮發現縛豬"
           },
           "caption": {
-            "en": "In the kitchen Chen Gong finds a pig, tied up for slaughter. The family was making them dinner.",
-            "zh": "搜到廚下，卻見一頭豬縛在那裏待宰。陳宮大驚：原來人家要殺豬待客，誤殺好人了！"
+            "en": "Chen Gong finds a pig tied up in the kitchen. The knives were for the pig. The family was making dinner, and Cao Cao was wrong.",
+            "zh": "搜到廚下，卻見一頭豬縛在那裏待宰。原來呂家磨刀是要殺豬待客。陳宮大驚：曹操多心，誤殺好人了！"
           },
-          "seconds": 7,
+          "seconds": 9,
           "eventIds": [
             "household-killed"
           ],
@@ -8045,18 +8071,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
@@ -8076,10 +8102,10 @@
             "zh": "曹操殺呂伯奢"
           },
           "caption": {
-            "en": "They flee and meet Lü Boshe riding home with the wine. Cao Cao passes him, turns back, and cuts the old man down.",
-            "zh": "二人急走，路遇呂伯奢攜酒歸來。曹操策馬走過，忽又拔劍折回，將伯奢砍於驢下。"
+            "en": "They flee and meet Lü Boshe riding home with the wine. Afraid he will raise the alarm, Cao Cao turns back and cuts the old man down.",
+            "zh": "二人急走，路遇呂伯奢攜酒歸來。曹操怕他到家見了屍首，率人追來，便拔劍折回，將伯奢砍於驢下。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "lu-boshe-killed"
           ],
@@ -8103,18 +8129,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
@@ -8128,18 +8154,18 @@
                 "factionId": "han",
                 "kind": "supply",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
@@ -8186,18 +8212,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "holding"
                 },
@@ -8217,10 +8243,10 @@
             "zh": "陳宮棄曹操而去"
           },
           "caption": {
-            "en": "That night Chen Gong draws his sword over the sleeping Cao Cao. Killing him would be wrong too. Before dawn he rides away alone.",
-            "zh": "夜宿客店，曹操先睡。陳宮拔劍欲殺，轉念一想，殺之不義，便插劍上馬，不等天明獨自離去。"
+            "en": "Chen Gong took Cao Cao for a good man. Now he fears what this killer will do next. He draws his sword over the sleeping Cao Cao, then stops. Murder would be wrong too. He rides away alone.",
+            "zh": "陳宮本以為曹操是好人，才棄官相隨，如今方知他心狠，留着必為後患。當夜陳宮拔劍，要殺熟睡的曹操，轉念殺之不義，便獨自上馬離去。"
           },
-          "seconds": 9,
+          "seconds": 14,
           "eventIds": [
             "chen-gong-leaves"
           ],
@@ -8236,18 +8262,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Inn near Chenggao",
+                  "place": "Inn east of Lü Boshe’s farm",
                   "coordinates": [
-                    113.27,
-                    34.835
+                    114.38,
+                    34.69
                   ],
                   "status": "holding"
                 },
@@ -8262,18 +8288,18 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, Chenggao",
+                  "place": "Lü Boshe’s farm, east of Zhongmou",
                   "coordinates": [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Inn near Chenggao",
+                  "place": "Inn east of Lü Boshe’s farm",
                   "coordinates": [
-                    113.27,
-                    34.835
+                    114.38,
+                    34.69
                   ],
                   "status": "marching"
                 },
@@ -8288,12 +8314,12 @@
                 "kind": "march",
                 "waypoints": [
                   [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   [
-                    113.27,
-                    34.835
+                    114.38,
+                    34.69
                   ]
                 ],
                 "basis": "literary"
@@ -8303,12 +8329,12 @@
                 "kind": "march",
                 "waypoints": [
                   [
-                    113.23,
-                    34.835
+                    114.3,
+                    34.7
                   ],
                   [
-                    113.27,
-                    34.835
+                    114.38,
+                    34.69
                   ]
                 ],
                 "basis": "literary"
@@ -8613,10 +8639,10 @@
             "zh": "李儒鴆殺少帝"
           },
           "caption": {
-            "en": "Dong Zhuo answers with murder. Li Ru brings poisoned wine. Liu Bian sings farewell to his mother, and Li Ru makes him drink.",
-            "zh": "董卓聞東方兵起，命李儒帶鴆酒入宮。少帝與太后作歌訣別，李儒強灌鴆酒，將他毒殺。"
+            "en": "Dong Zhuo answers with murder. He sends his adviser Li Ru to poison Liu Bian, the boy emperor he deposed. Liu Bian sings farewell to his mother. Li Ru makes him drink.",
+            "zh": "董卓聞東方兵起，命謀士李儒帶鴆酒入宮，去殺已被廢黜的少帝劉辯。少帝與太后作歌訣別，李儒強灌鴆酒，將他毒殺。"
           },
-          "seconds": 9,
+          "seconds": 12,
           "eventIds": [
             "boy-emperor-poisoned"
           ],
@@ -8733,19 +8759,19 @@
             "sun-jian"
           ],
           "label": {
-            "en": "Sun Jian scares off the pirates alone",
-            "zh": "孫堅獨退海賊"
+            "en": "Sun Jian wanted Dong Zhuo dead years ago",
+            "zh": "孫堅曾勸斬董卓"
           },
           "caption": {
-            "en": "At seventeen, Sun Jian saw pirates sharing out their loot. He went ashore alone, waving orders to an army that wasn’t there. They fled.",
-            "zh": "孫堅十七歲時，見海賊在岸上分贓，便獨自提刀上岸，東西指揮，如有大軍在後。賊人以為官兵到了，棄財而逃。"
+            "en": "Four years ago, Sun Jian urged his commander to execute Dong Zhuo for insolence. The commander refused. Now Sun Jian comes for him.",
+            "zh": "四年前，董卓傲慢抗命，孫堅勸主帥張溫按軍法將他斬首。張溫不忍下手。如今，孫堅親自來討董卓。"
           },
-          "seconds": 10,
+          "seconds": 9,
           "eventIds": [
             "who-sun-jian"
           ],
           "evidence": "documented",
-          "note": "Both the novel and his biography tell this story. It took place at Qiantang, far to the southeast. The map shows where he is now.",
+          "note": "From Sun Jian’s biography in 三國志. In 186 Dong Zhuo came late to a summons from the commander, Zhang Wen, and answered him rudely. Zhang Wen thought he needed Dong Zhuo in the west and let him live.",
           "map": {
             "forces": [
               {
@@ -9008,10 +9034,10 @@
             "zh": "華雄夜襲孫堅"
           },
           "caption": {
-            "en": "At midnight Hua Xiong storms the starving camp. Sun Jian flees, but the red cloth on his head draws every rider after him.",
-            "zh": "華雄乘夜下關，殺入缺糧的孫堅營寨。孫堅突圍而走，頭上赤幘卻引得追兵緊追不捨。"
+            "en": "At midnight Dong Zhuo’s general Hua Xiong storms the starving camp. Sun Jian flees, but the red cloth on his head draws every rider after him.",
+            "zh": "董卓部將華雄乘夜下關，殺入缺糧的孫堅營寨。孫堅突圍而走，頭上赤幘卻引得追兵緊追不捨。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "camp-stormed"
           ],
@@ -10104,10 +10130,10 @@
             "zh": "呂布殺敗王匡"
           },
           "caption": {
-            "en": "Dong Zhuo sends Lu Bu down from Hulao Pass, and he shatters Wang Kuang’s line. “Among men, Lu Bu; among horses, Red Hare.”",
-            "zh": "董卓坐鎮虎牢關，命呂布出戰，一陣衝垮王匡軍馬。果然是「人中呂布，馬中赤兔」！"
+            "en": "Dong Zhuo sends Lu Bu down from Hulao Pass, and he shatters Lord Wang Kuang’s line. “Among men, Lu Bu; among horses, Red Hare.”",
+            "zh": "董卓坐鎮虎牢關，命呂布出戰，一陣衝垮諸侯王匡軍馬。果然是「人中呂布，馬中赤兔」！"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "wang-kuang-beaten"
           ],
@@ -11300,10 +11326,10 @@
             "zh": "楊彪諫遷都"
           },
           "caption": {
-            "en": "The lords close in, so Dong Zhuo moves the capital. Yang Biao warns: “Stirring up the realm is easy. Calming it is hard.”",
+            "en": "The lords close in, so Dong Zhuo moves the capital. Minister Yang Biao warns: “Stirring up the realm is easy. Calming it is hard.”",
             "zh": "關東諸侯起兵，董卓要遷都長安。司徒楊彪力諫：「天下動之至易，安之至難。」"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "move-debated"
           ],
@@ -11428,10 +11454,10 @@
             "zh": "李傕驅民西遷"
           },
           "caption": {
-            "en": "Li Jue’s soldiers drive the whole city toward Chang’an and kill anyone who lags behind. Bodies line the road.",
-            "zh": "李傕、郭汜驅趕洛陽百姓西行，走得慢的，當場殺死。沿途啼哭震天，屍骸滿路。"
+            "en": "Dong Zhuo’s general Li Jue drives the whole city toward Chang’an. His soldiers kill anyone who lags behind. Bodies line the road.",
+            "zh": "董卓部將李傕、郭汜驅趕洛陽百姓西行，走得慢的，當場殺死。沿途啼哭震天，屍骸滿路。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "people-driven-west"
           ],
@@ -12162,10 +12188,10 @@
             "zh": "徐榮射中曹操"
           },
           "caption": {
-            "en": "Near Xingyang, Xu Rong breaks Cao Cao’s army. His arrow hits Cao Cao in the shoulder. Two soldiers spear his horse and seize him.",
-            "zh": "徐榮在滎陽大破曹軍，一箭射中曹操肩膊。兩個軍士又刺倒他的馬，將他擒住。"
+            "en": "Near Xingyang, Dong Zhuo’s general Xu Rong breaks Cao Cao’s army. His arrow hits Cao Cao in the shoulder. Two soldiers spear his horse and seize him.",
+            "zh": "董卓部將徐榮在滎陽大破曹軍，一箭射中曹操肩膊。兩個軍士又刺倒他的馬，將他擒住。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "xingyang-defeat"
           ],
@@ -12276,10 +12302,10 @@
             "zh": "曹洪讓馬救曹操"
           },
           "caption": {
-            "en": "Cao Hong cuts the soldiers down and gives Cao Cao his own horse. He says: “The world can do without me. It cannot do without you.”",
-            "zh": "曹洪飛馬趕到，砍死二卒，把馬讓給曹操：「天下可無洪，不可無公。」"
+            "en": "Cao Cao’s cousin Cao Hong cuts the soldiers down and gives him his own horse. He says: “The world can do without me. It cannot do without you.”",
+            "zh": "曹操堂弟曹洪飛馬趕到，砍死二卒，把馬讓給曹操：「天下可無洪，不可無公。」"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "cao-hong-horse"
           ],
@@ -12466,10 +12492,10 @@
             "zh": "夏侯惇刺徐榮"
           },
           "caption": {
-            "en": "At dawn Xu Rong crosses upstream and catches them. Xiahou Dun gallops in with a dozen riders and spears Xu Rong from his horse.",
-            "zh": "天明時徐榮從上游渡河追來。夏侯惇引十數騎飛至，挺鎗直取徐榮，刺於馬下。"
+            "en": "At dawn Xu Rong crosses upstream and catches them. Cao Cao’s kinsman Xiahou Dun gallops in with a dozen riders and spears Xu Rong from his horse.",
+            "zh": "天明時徐榮從上游渡河追來。曹操族兄弟夏侯惇引十數騎飛至，挺鎗直取徐榮，刺於馬下。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "xu-rong-killed"
           ],
@@ -12764,10 +12790,10 @@
             "zh": "孫堅破呂布於陽人"
           },
           "caption": {
-            "en": "A year later Sun Jian is back. At Yangren the generals Hu Zhen and Lu Bu quarrel, and Sun Jian smashes their army.",
-            "zh": "次年，孫堅重整兵馬，進屯陽人。董卓派胡軫、呂布來攻，二人不和，被孫堅殺得大敗。"
+            "en": "A year later Sun Jian is back. At Yangren, Dong Zhuo’s generals Hu Zhen and Lu Bu quarrel, and Sun Jian smashes their army.",
+            "zh": "次年，孫堅重整兵馬，進屯陽人。董卓派部將胡軫、呂布來攻，二人不和，被孫堅殺得大敗。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "yangren"
           ],
@@ -13780,10 +13806,10 @@
             "zh": "孫堅藏匿玉璽"
           },
           "caption": {
-            "en": "Cheng Pu whispers that Heaven means Sun Jian to be emperor. Sun Jian hides the seal and plans to slip home, pleading illness.",
-            "zh": "程普說，天授此璽，主公必登九五之位。孫堅聽了，決意藏起玉璽，託病返回江東。"
+            "en": "His officer Cheng Pu whispers that Heaven means Sun Jian to be emperor. Sun Jian hides the seal and plans to slip home, pleading illness.",
+            "zh": "部將程普說，天授此璽，主公必登九五之位。孫堅聽了，決意藏起玉璽，託病返回江東。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "seal-hidden"
           ],
@@ -13908,10 +13934,10 @@
             "zh": "呂公射殺孫堅"
           },
           "caption": {
-            "en": "Attacking Liu Biao at Xiangyang, Sun Jian chases Lü Gong into the hills, alone. Rocks and arrows pour down. The oath comes true.",
-            "zh": "孫堅攻打劉表，圍住襄陽，單騎追趕呂公入峴山。忽然矢石齊下，孫堅中箭身死，應了誓言。"
+            "en": "Sun Jian attacks Liu Biao, governor of Jing Province. He chases Liu Biao’s officer Lü Gong into the hills, alone. Rocks and arrows pour down. The oath comes true.",
+            "zh": "孫堅攻打劉表，圍住襄陽，單騎追趕劉表部將呂公入峴山。忽然矢石齊下，孫堅中箭身死，應了誓言。"
           },
-          "seconds": 9,
+          "seconds": 11,
           "eventIds": [
             "sun-jian-killed"
           ],
@@ -14069,10 +14095,10 @@
             "zh": "呂布席上揪張溫"
           },
           "caption": {
-            "en": "Chang’an. Lu Bu drags a minister from Dong Zhuo’s banquet. The man’s head comes back on a dish. Dong Zhuo tells his guests to relax.",
-            "zh": "長安宴上，呂布揪走司空張溫，轉眼間侍從托著人頭進來。董卓笑著叫眾人不必驚畏。"
+            "en": "Chang’an. At a banquet, Dong Zhuo accuses a minister of plotting with Yuan Shu. Lu Bu drags the man out, and his head comes back on a dish. Dong Zhuo tells his guests to relax.",
+            "zh": "長安宴上，董卓指司空張溫勾結袁術，命呂布當席揪走。轉眼間侍從托著人頭進來，董卓笑著叫眾人不必驚畏。"
           },
-          "seconds": 9,
+          "seconds": 12,
           "eventIds": [
             "feast-of-heads"
           ],

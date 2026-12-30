@@ -7,7 +7,7 @@ import { clashResult, orderLabel, routeMarks } from '../engine/battlefield';
 import { cameraFrame, travel } from '../engine/film';
 import { filmOf } from '../engine/films';
 import { shots } from '../engine/guanduFilm';
-import { FilmCaption, Introduction } from './FilmCaption';
+import { FilmCaption, Introduction, StoryStack } from './FilmCaption';
 import { movementProgress } from '../data/guanduScenes';
 import { siteZoom } from './iconStandards';
 import { glyphSvg } from './iconGlyphs';
@@ -2182,9 +2182,10 @@ export function ThreeKingdomsMap({
         aria-hidden="true"
       />
 
-      {shot && playback.film && !playback.finished && (
-        <FilmCaption film={playback.film} shot={shot} key={shot.step.label}/>
-      )}
+      {shot && playback.film && !playback.finished && <>
+        <StoryStack film={playback.film} index={playback.index!}/>
+        {shot.talk === undefined && <FilmCaption film={playback.film} shot={shot} key={shot.step.label}/>}
+      </>}
 
       {shot?.introduction && !playback.finished && <Introduction shot={shot} key={'who-'+shot.step.label}/>}
       {shot && !playback.finished && <DuelPanel playback={playback} />}

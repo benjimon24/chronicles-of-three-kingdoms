@@ -40,6 +40,29 @@ test('every scene draws its own armies, routes and duels',()=>{
   });
 });
 
+test('captions stack only in runs where nothing moves on the map',()=>{
+  for(const f of [film,guanduFilm]){
+    assert.ok(f.shots.some(s=>s.talk!==undefined));
+    f.shots.forEach((s,i)=>{
+      if(s.talk===undefined)return;
+      assert.ok(!s.step.routeId&&!s.step.clashId&&!s.duel&&!s.introduction,s.step.label);
+      const run=f.shots.filter(o=>o.talk===s.talk);
+      assert.ok(run.length>1&&run.every(o=>o.moment===s.moment),s.step.label);
+      assert.deepEqual(run,f.shots.slice(s.talk,s.talk+run.length));
+      assert.ok(i>=s.talk);
+    });
+  }
+});
+
+test('lifting a talking scene keeps its places below the top edge',()=>{
+  const w=1280,h=650,y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
+  for(const s of [...film.shots,...guanduFilm.shots].filter(s=>s.talk!==undefined)){
+    const f=cameraFrame(s,w,h),scale=512*2**f.zoom;
+    const top=Math.min(...s.points.map(p=>h/2+f.offset[1]-(y(p[1])-y(f.center[1]))*scale));
+    assert.ok(top>=60,s.step.label+': '+top.toFixed(0)+' px from the top');
+  }
+});
+
 test('flags do not cover each other once everyone has arrived',()=>{
   film.shots.forEach((s,i)=>{
     const scale=512*2**cameraFrame(s,1280,650).zoom/360, armies=frame(i).activeArmies;

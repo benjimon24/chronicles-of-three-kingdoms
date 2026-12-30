@@ -19,6 +19,8 @@ export interface Shot {
   pinned?:boolean;
   /** Towns and passes named for this film only. */
   places?:{name:BilingualName;coordinates:Point}[];
+  /** Index of the first shot in a run told in words while nothing moves on the map. Its captions stack up. */
+  talk?:number;
   /** Seconds the camera needs to arrive. Armies set off after that. */
   settle?:number;
 }
@@ -32,10 +34,22 @@ export interface Film {
   figure:(name:string,index:number)=>Figure;
 }
 
+const quiet=(s:Shot)=>!s.introduction&&!s.duel&&!s.step.routeId&&!s.step.clashId;
+
+/** Marks runs of two or more quiet shots within one moment. */
+function markTalk(shots:Shot[]):Shot[] {
+  const joins=(i:number)=>i>0&&i<shots.length&&quiet(shots[i-1])&&quiet(shots[i])&&shots[i-1].moment===shots[i].moment;
+  let first=0;
+  return shots.map((s,i)=>{
+    if(!joins(i))first=i;
+    return joins(i)||joins(i+1)?{...s,talk:first}:s;
+  });
+}
+
 export function makeFilm(film:Omit<Film,'shotStart'|'runtime'>):Film {
   let runtime=0;
   const shotStart=film.shots.map(s=>{const start=runtime;runtime+=s.seconds;return start});
-  return {...film,shotStart,runtime};
+  return {...film,shots:markTalk(film.shots),shotStart,runtime};
 }
 
 export function middleOf(points:Point[]):Point {
@@ -53,7 +67,7 @@ export function travel(shot:Shot,t:number){
 }
 
 // Mercator world size is 512 pixels at zoom zero. Reserve space below for subtitles.
-export function cameraFrame(shot:Pick<Shot,'center'|'points'|'zoom'>,width:number,height:number){
+export function cameraFrame(shot:Pick<Shot,'center'|'points'|'zoom'|'talk'>,width:number,height:number){
   const y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
   const [lon,lat]=shot.center;
   const dx=Math.max(...shot.points.map(p=>Math.abs(p[0]-lon)/360));
@@ -62,7 +76,9 @@ export function cameraFrame(shot:Pick<Shot,'center'|'points'|'zoom'>,width:numbe
   const xRoom=Math.max(60,width/2-Math.min(width*.23,175));
   const yRoom=Math.max(45,(height-bottom)/2-72);
   const zoom=Math.max(3.4,Math.min(shot.zoom,Math.log2(Math.min(xRoom/dx,yRoom/dy)/512)));
-  return {center:shot.center,zoom,offset:[0,-bottom/2] as Point};
+  // Stacked captions need more room, so lift the scene as far as its points allow.
+  const lift=shot.talk===undefined?0:Math.max(0,Math.min(height*.2,yRoom-dy*512*2**zoom));
+  return {center:shot.center,zoom,offset:[0,-bottom/2-lift] as Point};
 }
 
 /** Screens crossed and zoom steps between two views on a desktop map. */

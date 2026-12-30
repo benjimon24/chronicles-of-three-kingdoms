@@ -16,6 +16,30 @@ function Speaker({figure,zh}:{figure:Figure;zh:boolean}) {
   </figure>;
 }
 
+/** Earlier panels still on screen above the newest one. */
+const KEPT=2;
+
+/**
+ * Captions of a scene told in words. Each new panel floats in from below and lifts the older ones, which fade as they rise.
+ * The shot after the run still renders them, so the last ones can drift away.
+ */
+export function StoryStack({film,index}:{film:Film;index:number}) {
+  const talking=film.shots[index].talk!==undefined;
+  const newest=talking?index:index-1, first=film.shots[newest]?.talk;
+  if(first===undefined)return null;
+  // One more than is visible, so the oldest has time to fade out.
+  const from=Math.max(first,newest-KEPT-1);
+  return <>
+    <div className="story-shade" data-leaving={!talking||undefined} aria-hidden="true"/>
+    <div className="story-stack" data-leaving={!talking||undefined}>
+      {film.shots.slice(from,newest+1).map((shot,i)=>{
+        const age=newest-from-i;
+        return <div className="story-panel" key={from+i} data-age={age} aria-hidden={age>0||!talking||undefined}><div><FilmCaption film={film} shot={shot}/></div></div>;
+      })}
+    </div>
+  </>;
+}
+
 export function FilmCaption({film,shot}:{film:Film;shot:Shot}) {
   const zh=useChinese();
   const [lead,other]=shot.cast;
