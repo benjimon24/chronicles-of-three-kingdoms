@@ -5,6 +5,7 @@ import {translated} from '../data/reader';
 import {sceneText} from '../data/storyScenes';
 import {shotIndex} from '../data/yellowTurbanScenes';
 import {mapFaction} from '../data/mapPalette';
+import {yellowTurbanShots} from '../data/yellowTurbanScenes';
 import {outlineAt} from '../geo/spread';
 import {cameraFrame,locateTime} from './film';
 import {filmOf,filmWithMoment} from './films';
@@ -16,7 +17,7 @@ const scene=(id:string)=>frame(shotIndex(id));
 
 test('the film plays every scene of all twelve moments in order',()=>{
   assert.equal(film.chapter.moments.length,12);
-  assert.equal(film.shots.length,84);
+  assert.equal(film.shots.length,90);
   assert.deepEqual(film.shots.map(s=>s.step),film.chapter.moments.flatMap(m=>m.steps));
   film.shots.forEach((s,i)=>assert.deepEqual(locateTime(film,film.shotStart[i]+.5),{index:i,offset:.5},s.step.label));
   assert.equal(filmOf('ch01-yellow-turbans'),film);
@@ -115,6 +116,28 @@ test('rebel camps lie on rebel land, and the cities the court holds do not',()=>
 
 test('no rebel army stands in Qing province, where the records name no rising in 184',()=>{
   for(const id of ['ri-3','ri-answer'])assert.ok(!scene(id).activeArmies.some(a=>a.id.includes('qing')),id);
+});
+
+test('no flag is pushed far from where its people really are',()=>{
+  yellowTurbanShots.forEach(({shot},i)=>shot.map.forces.forEach((force,j)=>{
+    const [x,y]=frame(i).activeArmies[j].position, [a,b]=force.end.coordinates;
+    const km=Math.hypot((x-a)*91,(y-b)*111);
+    // Two flags at one city stand on either side of it. Anything more is a wrong place.
+    assert.ok(km<70,`${shot.id}: ${force.id} is ${km.toFixed(0)} km from ${force.end.place}`);
+  }));
+});
+
+test('people stay on the map from one scene to the next until they are beaten or leave',()=>{
+  // Killed, sent away, or only passing through.
+  const gone=new Set(['ma-yuanyi','tang-zhou','feng-xu','xu-feng','zhang-bao','zhang-liang','deng-mao','zuo-feng']);
+  yellowTurbanShots.forEach(({shot,momentId},i)=>{
+    const before=yellowTurbanShots[i-1];
+    // The last section stays inside the palace, where people come and go.
+    if(!before||before.momentId!==momentId||shot.id.startsWith('su-')||film.shots[i-1].center.join()!==film.shots[i].center.join())return;
+    const here=new Set(shot.map.forces.flatMap(f=>f.commanders)), killed=new Set((before.shot.kills??[]).map(k=>k.victim));
+    for(const f of before.shot.map.forces)if(f.kind!=='garrison')for(const who of f.commanders)
+      if(!gone.has(who)&&!killed.has(who))assert.ok(here.has(who),`${shot.id} drops ${who}`);
+  });
 });
 
 test('scenes where land changes are not buried under stacked panels',()=>{

@@ -1,3 +1,5 @@
+import {useEffect,useState} from 'react';
+import type {Playback} from '../engine/usePlayback';
 import type {Film,Shot} from '../engine/film';
 import type {Figure} from '../data/filmCast';
 import {translated,useChinese} from '../data/reader';
@@ -55,9 +57,16 @@ export function FilmCaption({film,shot}:{film:Film;shot:Shot}) {
 }
 
 /** Large cards for the people a shot introduces, beside the map. */
-export function Introduction({shot}:{shot:Shot}) {
+export function Introduction({shot,playback}:{shot:Shot;playback:Playback}) {
   const zh=useChinese();
-  return <div className="introduction">{shot.cast.map(f=><figure key={f.name} data-side={f.side}>
+  // While the map zooms in on a new place, the cards wait so they don't cover it.
+  const [wait,setWait]=useState(shot.opening?undefined:0);
+  // The scene clock starts after this first renders, so read it in an effect.
+  useEffect(()=>{
+    if(shot.opening)setWait(Math.max(0,shot.opening.to-.5-playback.elapsed())/playback.speed);
+  },[shot,playback.revision]);
+  if(wait===undefined)return null;
+  return <div className="introduction">{shot.cast.map((f,i)=><figure key={f.name+playback.revision} data-side={f.side} style={{animationDelay:wait+i*.15+'s'}}>
     <Face figure={f}/>
     <figcaption><b lang="zh-Hant">{f.zh}</b>{!zh&&<strong>{f.name}</strong>}<span>{zh?f.roleZh:f.role}</span></figcaption>
   </figure>)}</div>;

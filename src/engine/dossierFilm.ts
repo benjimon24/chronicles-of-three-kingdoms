@@ -3,7 +3,7 @@ import type {Duel} from '../data/duels';
 import type {Figure} from '../data/filmCast';
 import type {ChapterData} from '../types/atlas';
 import {scenePainting} from '../data/paintings';
-import {cameraMove,middleOf,type Shot} from './film';
+import {cameraMove,middleOf,openWide,type Shot} from './film';
 
 interface Staging {
   chapter:ChapterData;
@@ -39,5 +39,5 @@ export function storyShots({chapter,story,cast,duelOf,effects,effectSites={}}:St
     const {screens,zoom}=cameraMove(shots[i-1],shot);
     shot.settle=Math.min(2.4,.85+screens*.7+zoom*.45);
   });
-  return shots;
+  return openWide(shots,{hold:1.2,zoom:2.8,longer:true});
 }

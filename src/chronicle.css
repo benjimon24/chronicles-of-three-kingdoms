@@ -517,7 +517,7 @@ button[data-force-side] small { color:var(--side); }
 .introduction strong {display:block;font:600 clamp(15px,1.5vw,21px)/1.3 Georgia,serif}
 .introduction figcaption span {display:block;margin-top:3px;font:13px/1.35 system-ui;color:#d9d3c4}
 .film-caption.introducing .film-line {padding-inline:22px}
-@media(prefers-reduced-motion:no-preference) {.introduction figure {animation:introduce .6s ease-out backwards}.introduction figure:nth-child(2) {animation-delay:.15s}.introduction figure:nth-child(3) {animation-delay:.3s}}
+@media(prefers-reduced-motion:no-preference) {.introduction figure {animation:introduce .6s ease-out backwards}}
 @keyframes introduce {from {opacity:0;transform:translateX(40px)}}
 @media(max-width:767px) {.introduction {inset:10px 10px auto auto;height:min(34%,190px);gap:6px}.introduction figure {width:128px}.introduction figcaption {padding:26px 8px 7px}.introduction figcaption b,.introduction figcaption span {display:none}.introduction .figure-seal {inset:12px 0 auto;padding:10px 7px;font-size:28px}}
 @media(max-height:500px) {.introduction {inset:4px 10px 84px auto}.introduction figcaption {padding:20px 10px 5px}}

@@ -1324,8 +1324,38 @@
       ]
     },
     {
-      "id": "three-meet",
+      "id": "call-to-arms",
       "order": 250,
+      "date": {
+        "label": "中平元年（小說）",
+        "western": "184, spring",
+        "certainty": "unknown"
+      },
+      "place": "Zhuo county",
+      "people": [
+        "liu-yan",
+        "zou-jing",
+        "cheng-yuanzhi"
+      ],
+      "summary": "Rebels threaten You province. Zou Jing says the government troops are too few, and Liu Yan posts a call for volunteers.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-01",
+          "passage": "前犯幽州界分",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-01",
+          "passage": "賊兵眾，我兵寡，明公宜作速招軍應敵",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "three-meet",
+      "order": 260,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1350,12 +1380,32 @@
           "sourceId": "novel-01",
           "passage": "正飲間，見一大漢，推著一輛車子，到店門首歇了",
           "checked": true
+        },
+        {
+          "sourceId": "novel-01",
+          "passage": "吾頗有資財，當招募鄉勇，與公同舉大事",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-01",
+          "passage": "因本處勢豪，倚勢凌人，被吾殺了",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-01",
+          "passage": "玄德遂以己志告之。雲長大喜",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-36",
+          "passage": "亡命奔涿郡",
+          "checked": true
         }
       ]
     },
     {
       "id": "peach-oath",
-      "order": 260,
+      "order": 270,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1385,7 +1435,7 @@
     },
     {
       "id": "weapons-forged",
-      "order": 270,
+      "order": 280,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1412,12 +1462,22 @@
           "sourceId": "novel-01",
           "passage": "共聚鄉勇五百餘人，來見鄒靖",
           "checked": true
+        },
+        {
+          "sourceId": "novel-01",
+          "passage": "願將良馬五十匹相送",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-32",
+          "passage": "見而異之，乃多與之金財",
+          "checked": true
         }
       ]
     },
     {
       "id": "daxing-hill",
-      "order": 280,
+      "order": 290,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1450,7 +1510,7 @@
     },
     {
       "id": "qingzhou-ambush",
-      "order": 290,
+      "order": 300,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1481,7 +1541,7 @@
     },
     {
       "id": "liu-bei-service",
-      "order": 300,
+      "order": 310,
       "date": {
         "label": "靈帝末",
         "western": "184 or soon after",
@@ -1505,7 +1565,7 @@
     },
     {
       "id": "you-inspector-killed",
-      "order": 310,
+      "order": 320,
       "date": {
         "label": "中平元年四月",
         "western": "184, fourth month",
@@ -1526,7 +1586,7 @@
     },
     {
       "id": "zhu-jun-beaten",
-      "order": 320,
+      "order": 330,
       "date": {
         "label": "中平元年四月",
         "western": "184, fourth month",
@@ -1556,7 +1616,7 @@
     },
     {
       "id": "changshe-fire",
-      "order": 330,
+      "order": 340,
       "date": {
         "label": "中平元年五月",
         "western": "184, fifth month",
@@ -1595,7 +1655,7 @@
     },
     {
       "id": "cao-cao-arrives",
-      "order": 340,
+      "order": 350,
       "date": {
         "label": "中平元年五月",
         "western": "184, fifth month",
@@ -1630,7 +1690,7 @@
     },
     {
       "id": "yingchuan-cleared",
-      "order": 350,
+      "order": 360,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1666,7 +1726,7 @@
     },
     {
       "id": "sun-jian-horse",
-      "order": 360,
+      "order": 370,
       "date": {
         "label": "中平元年夏",
         "western": "184, summer",
@@ -1689,7 +1749,7 @@
     },
     {
       "id": "mancheng-killed",
-      "order": 370,
+      "order": 380,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1724,7 +1784,7 @@
     },
     {
       "id": "guangzong-siege",
-      "order": 380,
+      "order": 390,
       "date": {
         "label": "中平元年春至六月",
         "western": "184, spring to sixth month",
@@ -1748,7 +1808,7 @@
     },
     {
       "id": "liu-bei-joins-lu-zhi",
-      "order": 390,
+      "order": 400,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1779,7 +1839,7 @@
     },
     {
       "id": "lu-zhi-bribe",
-      "order": 400,
+      "order": 410,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1814,7 +1874,7 @@
     },
     {
       "id": "cage-on-road",
-      "order": 410,
+      "order": 420,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1845,7 +1905,7 @@
     },
     {
       "id": "dong-zhuo-fails",
-      "order": 420,
+      "order": 430,
       "date": {
         "label": "中平元年六月至八月",
         "western": "184, sixth to eighth month",
@@ -1879,7 +1939,7 @@
     },
     {
       "id": "dong-zhuo-rescued",
-      "order": 430,
+      "order": 440,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1926,7 +1986,7 @@
     },
     {
       "id": "sorcery-battle",
-      "order": 440,
+      "order": 450,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, autumn",
@@ -1958,7 +2018,7 @@
     },
     {
       "id": "cangting",
-      "order": 450,
+      "order": 460,
       "date": {
         "label": "中平元年八月",
         "western": "184, eighth month",
@@ -1988,7 +2048,7 @@
     },
     {
       "id": "song-sent-north",
-      "order": 460,
+      "order": 470,
       "date": {
         "label": "中平元年八月乙巳（資治通鑑作己巳）",
         "western": "184, eighth month",
@@ -2016,7 +2076,7 @@
     },
     {
       "id": "zhang-jue-dies",
-      "order": 470,
+      "order": 480,
       "date": {
         "label": "中平元年十月以前",
         "western": "184, before the tenth month",
@@ -2044,7 +2104,7 @@
     },
     {
       "id": "guangzong-falls",
-      "order": 480,
+      "order": 490,
       "date": {
         "label": "中平元年十月",
         "western": "184, tenth month",
@@ -2079,7 +2139,7 @@
     },
     {
       "id": "xiaquyang",
-      "order": 490,
+      "order": 500,
       "date": {
         "label": "中平元年十一月",
         "western": "184, eleventh month",
@@ -2109,7 +2169,7 @@
     },
     {
       "id": "yan-zheng-betrays",
-      "order": 500,
+      "order": 510,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, winter",
@@ -2134,7 +2194,7 @@
     },
     {
       "id": "wan-siege",
-      "order": 510,
+      "order": 520,
       "date": {
         "label": "中平元年六月至十一月",
         "western": "184, sixth to eleventh month",
@@ -2170,7 +2230,7 @@
     },
     {
       "id": "liu-bei-at-wan",
-      "order": 520,
+      "order": 530,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, autumn",
@@ -2196,7 +2256,7 @@
     },
     {
       "id": "wan-novel",
-      "order": 530,
+      "order": 540,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, winter",
@@ -2238,7 +2298,7 @@
     },
     {
       "id": "wan-falls",
-      "order": 540,
+      "order": 550,
       "date": {
         "label": "中平元年十一月癸巳",
         "western": "184, eleventh month (possibly January 185)",
@@ -2278,7 +2338,7 @@
     },
     {
       "id": "song-beloved",
-      "order": 550,
+      "order": 560,
       "date": {
         "label": "中平元年末",
         "western": "winter 184–185",
@@ -2306,7 +2366,7 @@
     },
     {
       "id": "throne-offered",
-      "order": 560,
+      "order": 570,
       "date": {
         "label": "中平元年末至二年初",
         "western": "winter 184–185",
@@ -2335,7 +2395,7 @@
     },
     {
       "id": "era-changed",
-      "order": 570,
+      "order": 580,
       "date": {
         "label": "中平元年十二月己巳",
         "western": "184, twelfth month (probably early 185)",
@@ -2358,7 +2418,7 @@
     },
     {
       "id": "cao-cao-jinan",
-      "order": 580,
+      "order": 590,
       "date": {
         "label": "光和末以後",
         "western": "c. 184–185",
@@ -2381,7 +2441,7 @@
     },
     {
       "id": "song-stripped",
-      "order": 590,
+      "order": 600,
       "date": {
         "label": "中平二年秋",
         "western": "185, autumn",
@@ -2416,7 +2476,7 @@
     },
     {
       "id": "liu-bei-passed-over",
-      "order": 600,
+      "order": 610,
       "date": {
         "label": "中平二年（小說）",
         "western": "c. 185",
@@ -2451,7 +2511,7 @@
     },
     {
       "id": "inspector-beaten",
-      "order": 610,
+      "order": 620,
       "date": {
         "label": "不詳（靈帝末）",
         "western": "c. 185–188",
@@ -2480,7 +2540,7 @@
     },
     {
       "id": "inspector-beaten-novel",
-      "order": 620,
+      "order": 630,
       "date": {
         "label": "安喜到任後四月內（小說）",
         "western": "c. 185",
@@ -2521,7 +2581,7 @@
     },
     {
       "id": "governors-created",
-      "order": 630,
+      "order": 640,
       "date": {
         "label": "中平五年",
         "western": "188",
@@ -2549,7 +2609,7 @@
     },
     {
       "id": "west-garden-army",
-      "order": 640,
+      "order": 650,
       "date": {
         "label": "中平五年八月",
         "western": "188, eighth month",
@@ -2580,7 +2640,7 @@
     },
     {
       "id": "ling-dies",
-      "order": 650,
+      "order": 660,
       "date": {
         "label": "中平六年四月丙辰",
         "western": "189, fourth month",
@@ -2610,7 +2670,7 @@
     },
     {
       "id": "pan-yin-warns",
-      "order": 660,
+      "order": 670,
       "date": {
         "label": "中平六年四月",
         "western": "189, fourth month",
@@ -2640,7 +2700,7 @@
     },
     {
       "id": "bian-enthroned",
-      "order": 670,
+      "order": 680,
       "date": {
         "label": "中平六年四月戊午",
         "western": "189, fourth month",
@@ -2672,7 +2732,7 @@
     },
     {
       "id": "jian-shuo-killed",
-      "order": 680,
+      "order": 690,
       "date": {
         "label": "中平六年四月庚午",
         "western": "189, fourth month",
@@ -2702,7 +2762,7 @@
     },
     {
       "id": "dowager-dong-falls",
-      "order": 690,
+      "order": 700,
       "date": {
         "label": "中平六年五月辛巳至六月辛亥",
         "western": "189, fifth to sixth month",
@@ -2743,7 +2803,7 @@
     },
     {
       "id": "purge-refused",
-      "order": 700,
+      "order": 710,
       "date": {
         "label": "中平六年六月至八月前",
         "western": "189, summer",
@@ -3160,6 +3220,34 @@
       }
     },
     {
+      "id": "lack-the-means",
+      "zh": "我本漢室宗親，姓劉，名備。今聞黃巾倡亂，有志欲破賊安民；恨力不能，故長嘆耳",
+      "en": "I am of the royal house. I want to beat the rebels and give the people peace. I lack the means, so I sigh.",
+      "speaker": "liu-bei",
+      "listener": "Zhang Fei",
+      "occasion": "He answers Zhang Fei at the recruiting notice.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-01",
+        "passage": "我本漢室宗親，姓劉，名備。今聞黃巾倡亂，有志欲破賊安民；恨力不能，故長嘆耳",
+        "checked": true
+      }
+    },
+    {
+      "id": "become-brothers",
+      "zh": "吾莊後有一桃園，花開正盛；明日當於園中祭告天地，我三人結為兄弟，協力同心，然後可圖大事",
+      "en": "My peach garden is in bloom. Tomorrow let us become brothers there. Together we can do great things.",
+      "speaker": "zhang-fei",
+      "listener": "Liu Bei and Guan Yu",
+      "occasion": "The three plan together at his farm.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-01",
+        "passage": "吾莊後有一桃園，花開正盛；明日當於園中祭告天地，我三人結為兄弟，協力同心，然後可圖大事",
+        "checked": true
+      }
+    },
+    {
       "id": "same-day",
       "zh": "不求同年同月同日生，只願同年同月同日死",
       "en": "We could not be born on the same day of the same month of the same year. Let us die on the same day of the same month of the same year.",
@@ -3556,31 +3644,7 @@
               {
                 "id": "liu-hong",
                 "commanders": [
-                  "liu-hong"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "documented"
-              },
-              {
-                "id": "zhang-rang",
-                "commanders": [
+                  "liu-hong",
                   "zhang-rang",
                   "zhao-zhong"
                 ],
@@ -3727,12 +3791,12 @@
                 "factionId": "contested",
                 "kind": "infantry",
                 "start": {
-                  "place": "Hills west of Julu",
+                  "place": "Julu",
                   "coordinates": [
-                    114.3,
-                    37.2
+                    115.04,
+                    37.22
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Hills west of Julu",
@@ -3743,10 +3807,30 @@
                   "status": "stationed"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "He has gone into the hills to gather herbs."
+                "routeId": "r-turban-zhang-jue"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-turban-zhang-jue",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.04,
+                    37.22
+                  ],
+                  [
+                    114.65,
+                    37.26
+                  ],
+                  [
+                    114.3,
+                    37.2
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [],
             "territory": [],
             "frame": [
@@ -3795,12 +3879,12 @@
                 "factionId": "contested",
                 "kind": "infantry",
                 "start": {
-                  "place": "Julu",
+                  "place": "Hills west of Julu",
                   "coordinates": [
-                    115.04,
-                    37.22
+                    114.3,
+                    37.2
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Julu",
@@ -3810,11 +3894,31 @@
                   ],
                   "status": "stationed"
                 },
-                "evidence": "documented",
-                "movedOffscreen": "He has come down from the hills to preach."
+                "evidence": "literary",
+                "routeId": "r-turban-zhang-jue"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-turban-zhang-jue",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.3,
+                    37.2
+                  ],
+                  [
+                    114.65,
+                    37.26
+                  ],
+                  [
+                    115.04,
+                    37.22
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [],
             "territory": [],
             "frame": [
@@ -3836,7 +3940,7 @@
               ],
               [
                 113.5,
-                28.6
+                30.4
               ]
             ],
             "newView": true
@@ -3936,7 +4040,7 @@
                 "routeId": "r-turban-qing"
               },
               {
-                "id": "turban:yingchuan",
+                "id": "turban:yang",
                 "commanders": [],
                 "factionId": "contested",
                 "kind": "infantry",
@@ -3949,16 +4053,16 @@
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Yangdi",
+                  "place": "Shouchun",
                   "coordinates": [
-                    113.467,
-                    34.162
+                    116.785,
+                    32.577
                   ],
                   "status": "stationed"
                 },
                 "evidence": "reconstructed",
                 "unnamedLeader": "The records say he sent eight disciples and name none of them.",
-                "routeId": "r-turban-yingchuan"
+                "routeId": "r-turban-yang"
               },
               {
                 "id": "turban:nanyang",
@@ -4074,7 +4178,7 @@
                 "basis": "reconstructed"
               },
               {
-                "id": "r-turban-yingchuan",
+                "id": "r-turban-yang",
                 "kind": "march",
                 "waypoints": [
                   [
@@ -4122,8 +4226,36 @@
                     34.23
                   ],
                   [
-                    113.467,
-                    34.162
+                    114.1,
+                    33.95
+                  ],
+                  [
+                    114.35,
+                    33.68
+                  ],
+                  [
+                    114.75,
+                    33.45
+                  ],
+                  [
+                    115.15,
+                    33.2
+                  ],
+                  [
+                    115.5,
+                    33
+                  ],
+                  [
+                    115.85,
+                    32.85
+                  ],
+                  [
+                    116.3,
+                    32.72
+                  ],
+                  [
+                    116.785,
+                    32.577
                   ]
                 ],
                 "basis": "reconstructed"
@@ -4233,10 +4365,20 @@
               ],
               [
                 113.5,
-                28.6
+                30.4
               ]
             ],
             "places": [
+              {
+                "name": {
+                  "en": "Shouchun",
+                  "zh": "壽春"
+                },
+                "coordinates": [
+                  116.785,
+                  32.577
+                ]
+              },
               {
                 "name": {
                   "en": "Yangdi",
@@ -4301,8 +4443,9 @@
           "map": {
             "forces": [
               {
-                "id": "yang-ci",
+                "id": "liu-hong",
                 "commanders": [
+                  "liu-hong",
                   "yang-ci"
                 ],
                 "factionId": "han",
@@ -4326,25 +4469,25 @@
                 "evidence": "documented"
               },
               {
-                "id": "liu-hong",
+                "id": "turban:zhang-jue",
                 "commanders": [
-                  "liu-hong"
+                  "zhang-jue"
                 ],
-                "factionId": "han",
-                "kind": "garrison",
+                "factionId": "contested",
+                "kind": "infantry",
                 "start": {
-                  "place": "Luoyang",
+                  "place": "Julu",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    115.04,
+                    37.22
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Luoyang",
+                  "place": "Julu",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    115.04,
+                    37.22
                   ],
                   "status": "stationed"
                 },
@@ -4573,6 +4716,31 @@
                   "coordinates": [
                     112.596,
                     34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
                   ],
                   "status": "stationed"
                 },
@@ -4974,6 +5142,31 @@
                     34.732
                   ],
                   "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "stationed"
                 },
                 "evidence": "documented"
               }
@@ -5800,24 +5993,12 @@
                 34.732
               ],
               [
-                115.04,
-                37.22
-              ],
-              [
-                118.37,
-                36.864
-              ],
-              [
-                115.968,
-                39.487
+                116.39,
+                39.9
               ],
               [
                 112.535,
                 33.002
-              ],
-              [
-                113.5,
-                31.2
               ]
             ],
             "newView": true,
@@ -5859,7 +6040,8 @@
               {
                 "id": "liu-hong",
                 "commanders": [
-                  "liu-hong"
+                  "liu-hong",
+                  "zhang-rang"
                 ],
                 "factionId": "han",
                 "kind": "garrison",
@@ -5882,27 +6064,126 @@
                 "evidence": "documented"
               },
               {
-                "id": "zhang-rang",
+                "id": "turban:zhang-jue",
                 "commanders": [
-                  "zhang-rang"
+                  "zhang-jue"
                 ],
-                "factionId": "han",
-                "kind": "garrison",
+                "factionId": "contested",
+                "kind": "infantry",
                 "start": {
-                  "place": "Luoyang",
+                  "place": "Julu",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:guangyang",
+                "commanders": [],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ji, seat of Guangyang",
+                  "coordinates": [
+                    116.39,
+                    39.9
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Luoyang",
+                  "place": "Ji, seat of Guangyang",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    116.39,
+                    39.9
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed",
+                "unnamedLeader": "The records name the officials these rebels killed and not their leader."
+              },
+              {
+                "id": "turban:bu-ji",
+                "commanders": [
+                  "bu-ji"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
                   ],
                   "status": "stationed"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:peng-tuo",
+                "commanders": [
+                  "peng-tuo"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:nanyang",
+                "commanders": [
+                  "zhang-mancheng"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Wan",
+                  "coordinates": [
+                    112.535,
+                    33.002
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Wan",
+                  "coordinates": [
+                    112.535,
+                    33.002
+                  ],
+                  "status": "raiding"
                 },
                 "evidence": "documented"
               }
@@ -5916,25 +6197,25 @@
                 34.732
               ],
               [
-                115.04,
-                37.22
-              ],
-              [
-                118.37,
-                36.864
-              ],
-              [
-                115.968,
-                39.487
+                116.39,
+                39.9
               ],
               [
                 112.535,
                 33.002
-              ],
-              [
-                113.5,
-                31.2
               ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Wan",
+                  "zh": "宛城"
+                },
+                "coordinates": [
+                  112.535,
+                  33.002
+                ]
+              }
             ]
           }
         },
@@ -6010,7 +6291,8 @@
               {
                 "id": "huangfu-song",
                 "commanders": [
-                  "huangfu-song"
+                  "huangfu-song",
+                  "zhu-jun"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -6034,30 +6316,79 @@
                 "routeId": "r-huangfu-song"
               },
               {
-                "id": "zhu-jun",
+                "id": "turban:zhang-jue",
                 "commanders": [
-                  "zhu-jun"
+                  "zhang-jue"
                 ],
-                "factionId": "han",
+                "factionId": "contested",
                 "kind": "infantry",
                 "start": {
-                  "place": "Luoyang",
+                  "place": "Julu",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    115.04,
+                    37.22
                   ],
-                  "status": "marching"
+                  "status": "raiding"
                 },
                 "end": {
-                  "place": "Yangcheng",
+                  "place": "Julu",
                   "coordinates": [
-                    113.147,
-                    34.4
+                    115.04,
+                    37.22
                   ],
-                  "status": "marching"
+                  "status": "raiding"
                 },
-                "evidence": "reconstructed",
-                "routeId": "r-zhu-jun"
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:bu-ji",
+                "commanders": [
+                  "bu-ji"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:peng-tuo",
+                "commanders": [
+                  "peng-tuo"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
               }
             ],
             "routes": [
@@ -6150,33 +6481,6 @@
                   ]
                 ],
                 "basis": "reconstructed"
-              },
-              {
-                "id": "r-zhu-jun",
-                "kind": "march",
-                "waypoints": [
-                  [
-                    112.596,
-                    34.732
-                  ],
-                  [
-                    112.75,
-                    34.7
-                  ],
-                  [
-                    112.9,
-                    34.54
-                  ],
-                  [
-                    112.97,
-                    34.48
-                  ],
-                  [
-                    113.147,
-                    34.4
-                  ]
-                ],
-                "basis": "reconstructed"
               }
             ],
             "clashes": [],
@@ -6191,22 +6495,15 @@
                 37.22
               ],
               [
-                118.37,
-                36.864
+                113.467,
+                34.162
               ],
               [
-                115.968,
-                39.487
-              ],
-              [
-                112.535,
-                33.002
-              ],
-              [
-                113.5,
-                31.2
+                114.412,
+                36.272
               ]
-            ]
+            ],
+            "newView": true
           },
           "note": "No source gives the armies’ routes."
         },
@@ -6231,58 +6528,10 @@
           "map": {
             "forces": [
               {
-                "id": "zhang-jun",
-                "commanders": [
-                  "zhang-jun"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "documented"
-              },
-              {
                 "id": "liu-hong",
                 "commanders": [
-                  "liu-hong"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "documented"
-              },
-              {
-                "id": "zhang-rang",
-                "commanders": [
+                  "liu-hong",
+                  "zhang-jun",
                   "zhang-rang"
                 ],
                 "factionId": "han",
@@ -6304,6 +6553,132 @@
                   "status": "stationed"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "lu-zhi",
+                "commanders": [
+                  "lu-zhi"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.412,
+                    36.272
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Ye",
+                  "coordinates": [
+                    114.412,
+                    36.272
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "huangfu-song",
+                "commanders": [
+                  "huangfu-song",
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Yangcheng",
+                  "coordinates": [
+                    113.147,
+                    34.4
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Yangcheng",
+                  "coordinates": [
+                    113.147,
+                    34.4
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:bu-ji",
+                "commanders": [
+                  "bu-ji"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:peng-tuo",
+                "commanders": [
+                  "peng-tuo"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
               }
             ],
             "routes": [],
@@ -6319,20 +6694,12 @@
                 37.22
               ],
               [
-                118.37,
-                36.864
+                113.467,
+                34.162
               ],
               [
-                115.968,
-                39.487
-              ],
-              [
-                112.535,
-                33.002
-              ],
-              [
-                113.5,
-                31.2
+                114.412,
+                36.272
               ]
             ]
           }
@@ -6365,7 +6732,7 @@
           "wants": "To put his money and his strength to use.",
           "fears": "Missing his chance.",
           "knows": "He can pay for a small army.",
-          "doesNotKnow": "That the man he is scolding is of imperial blood."
+          "doesNotKnow": "That the mat seller he is scolding is of imperial blood."
         },
         {
           "personId": "guan-yu",
@@ -6396,7 +6763,7 @@
           ],
           "quoteId": "under-this-canopy",
           "evidence": "literary",
-          "note": "The wording is the novel’s. In 三國志 he says he will ride in a carriage with a feathered canopy, and his uncle tells him to hush before he gets the family killed.",
+          "note": "The wording is the novel’s. In 三國志 he says he will ride in a carriage with a feathered canopy, and his uncle tells him to hush before he gets the family killed. The novel names his village, Loushang. We place it south of Zhuo.",
           "map": {
             "forces": [
               {
@@ -6407,18 +6774,18 @@
                 "factionId": "shu",
                 "kind": "infantry",
                 "start": {
-                  "place": "Zhuo",
+                  "place": "Loushang village",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    115.93,
+                    39.4
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Zhuo",
+                  "place": "Loushang village",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    115.93,
+                    39.4
                   ],
                   "status": "stationed"
                 },
@@ -6430,11 +6797,129 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-notice",
+          "focus": "liu-bei",
+          "label": {
+            "en": "Rebels march on Liu Bei’s home",
+            "zh": "黃巾逼近劉備家鄉"
+          },
+          "caption": {
+            "en": "The rebels are now marching on Liu Bei’s home. The government has too few soldiers, so it posts a call for volunteers.",
+            "zh": "黃巾一軍進犯幽州，直逼劉備的家鄉涿縣。官軍兵少，急忙出榜招募義兵。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "call-to-arms"
+          ],
+          "evidence": "literary",
+          "note": "From the novel, where the governor Liu Yan posts the call. The records put Liu Yan elsewhere, so we leave out his name. The rebels’ road is ours.",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Loushang village",
+                  "coordinates": [
+                    115.93,
+                    39.4
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Loushang village",
+                  "coordinates": [
+                    115.93,
+                    39.4
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "South of Zhuo",
+                  "coordinates": [
+                    116.07,
+                    39.1
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "routeId": "r-turban-cheng-yuanzhi"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-turban-cheng-yuanzhi",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    116.07,
+                    39.1
+                  ],
+                  [
+                    116.08,
+                    39.17
+                  ],
+                  [
+                    116.12,
+                    39.24
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
                 39.2
               ]
             ],
@@ -6460,8 +6945,8 @@
             "zh": "張飛喝問劉備"
           },
           "caption": {
-            "en": "Liu Bei sells mats. He reads a call to fight the rebels and sighs. “A real man fights for his country. Why sigh?” roars Zhang Fei.",
-            "zh": "織蓆販屨的劉備看著招兵討黃巾的榜文，長嘆一聲。身後張飛厲聲道：「大丈夫不與國家出力，何故長嘆？」"
+            "en": "Liu Bei, a poor mat seller, reads the notice and sighs. “A real man fights for his country. Why sigh?” roars Zhang Fei behind him.",
+            "zh": "織蓆販屨的劉備看了榜文，長嘆一聲。身後張飛厲聲喝道：「大丈夫不與國家出力，何故長嘆？」"
           },
           "seconds": 9,
           "eventIds": [
@@ -6480,12 +6965,12 @@
                 "factionId": "shu",
                 "kind": "infantry",
                 "start": {
-                  "place": "Zhuo",
+                  "place": "Loushang village",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    115.93,
+                    39.4
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Zhuo",
@@ -6495,7 +6980,8 @@
                   ],
                   "status": "stationed"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "routeId": "r-liu-bei"
               },
               {
                 "id": "zhang-fei",
@@ -6521,6 +7007,150 @@
                   "status": "stationed"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-liu-bei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.93,
+                    39.4
+                  ],
+                  [
+                    115.94,
+                    39.45
+                  ],
+                  [
+                    115.968,
+                    39.487
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-reply",
+          "focus": "liu-bei",
+          "label": {
+            "en": "Liu Bei tells Zhang Fei what he wants",
+            "zh": "劉備向張飛吐露志向"
+          },
+          "caption": {
+            "en": "Liu Bei answers: “I am of the royal house. I want to beat the rebels and give the people peace. I lack the means, so I sigh.”",
+            "zh": "劉備答道：「我本漢室宗親……有志欲破賊安民；恨力不能，故長嘆耳。」"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "three-meet"
+          ],
+          "evidence": "literary",
+          "note": "From the novel.",
+          "quoteId": "lack-the-means",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -6528,11 +7158,11 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
                 39.2
               ]
             ],
@@ -6557,12 +7187,12 @@
             "zhang-fei"
           ],
           "label": {
-            "en": "Zhang Fei offers his fortune",
+            "en": "Zhang Fei offers Liu Bei his fortune",
             "zh": "張飛散財募兵"
           },
           "caption": {
-            "en": "Zhang Fei sells wine, butchers pigs and has money to spare. He offers to spend it raising an army with Liu Bei.",
-            "zh": "張飛世居涿郡，賣酒屠豬，頗有家財，聲若巨雷。他願出錢招募鄉勇，與劉備共舉大事。"
+            "en": "Zhang Fei sells wine and butchers pigs, and is always looking for bold men. He offers Liu Bei his fortune to raise an army.",
+            "zh": "張飛世居涿郡，賣酒屠豬，專好結交天下豪傑。他聽了劉備的志向，願拿出家財招募鄉勇，與他共舉大事。"
           },
           "seconds": 9,
           "eventIds": [
@@ -6573,9 +7203,10 @@
           "map": {
             "forces": [
               {
-                "id": "zhang-fei",
+                "id": "liu-bei",
                 "commanders": [
-                  "zhang-fei"
+                  "zhang-fei",
+                  "liu-bei"
                 ],
                 "factionId": "shu",
                 "kind": "infantry",
@@ -6598,27 +7229,27 @@
                 "evidence": "literary"
               },
               {
-                "id": "liu-bei",
+                "id": "turban:cheng-yuanzhi",
                 "commanders": [
-                  "liu-bei"
+                  "cheng-yuanzhi"
                 ],
-                "factionId": "shu",
+                "factionId": "contested",
                 "kind": "infantry",
                 "start": {
-                  "place": "Zhuo",
+                  "place": "On the road to Zhuo",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    116.12,
+                    39.24
                   ],
-                  "status": "stationed"
+                  "status": "holding"
                 },
                 "end": {
-                  "place": "Zhuo",
+                  "place": "On the road to Zhuo",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    116.12,
+                    39.24
                   ],
-                  "status": "stationed"
+                  "status": "holding"
                 },
                 "evidence": "literary"
               }
@@ -6628,11 +7259,11 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
                 39.2
               ]
             ],
@@ -6661,8 +7292,8 @@
             "zh": "關羽推車入店"
           },
           "caption": {
-            "en": "A long-bearded giant strides in, on his way to enlist. Guan Yu killed a local bully and has been on the run for five years.",
-            "zh": "一條長髯大漢推車到店，催著斟酒，要趕去投軍。此人正是關羽，因殺了當地惡霸，已逃亡五六年。"
+            "en": "A long-bearded giant hurries in on his way to enlist. Guan Yu killed a man who bullied the weak, and has run for five years.",
+            "zh": "二人正飲酒，一條長髯大漢推車到店，趕著要去投軍。此人正是關羽，因殺了倚勢凌人的豪強，已逃亡五六年。"
           },
           "seconds": 9,
           "eventIds": [
@@ -6682,8 +7313,8 @@
                 "start": {
                   "place": "Road into Zhuo",
                   "coordinates": [
-                    115.92,
-                    39.46
+                    115.74,
+                    39.37
                   ],
                   "status": "marching"
                 },
@@ -6701,31 +7332,7 @@
               {
                 "id": "liu-bei",
                 "commanders": [
-                  "liu-bei"
-                ],
-                "factionId": "shu",
-                "kind": "infantry",
-                "start": {
-                  "place": "Zhuo",
-                  "coordinates": [
-                    115.968,
-                    39.487
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Zhuo",
-                  "coordinates": [
-                    115.968,
-                    39.487
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "literary"
-              },
-              {
-                "id": "zhang-fei",
-                "commanders": [
+                  "liu-bei",
                   "zhang-fei"
                 ],
                 "factionId": "shu",
@@ -6747,6 +7354,31 @@
                   "status": "stationed"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -6755,8 +7387,12 @@
                 "kind": "march",
                 "waypoints": [
                   [
-                    115.92,
-                    39.46
+                    115.74,
+                    39.37
+                  ],
+                  [
+                    115.8,
+                    39.42
                   ],
                   [
                     115.968,
@@ -6770,11 +7406,326 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-guest",
+          "focus": "liu-bei",
+          "label": {
+            "en": "Liu Bei gives the fugitive a seat",
+            "zh": "劉備邀關羽同坐"
+          },
+          "caption": {
+            "en": "Liu Bei sees no ordinary man. He gives Guan Yu a seat and tells him his hopes. Guan Yu is overjoyed to find a cause.",
+            "zh": "劉備見關羽相貌堂堂、威風凜凜，便邀他同坐，把破賊安民的志向說給他聽。關羽大喜。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "three-meet"
+          ],
+          "evidence": "literary",
+          "note": "From the novel, which says only that Guan Yu was overjoyed.",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-three",
+          "focus": "liu-bei",
+          "label": {
+            "en": "Each man has what the others lack",
+            "zh": "三人各有所長"
+          },
+          "caption": {
+            "en": "Liu Bei has a royal name and a cause. Zhang Fei has the money. Guan Yu has already risked his life for the weak.",
+            "zh": "劉備有宗室之名、安民之志；張飛有家財，肯傾囊相助；關羽曾為弱者拔刀。三人各有所長，正好互補。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "three-meet"
+          ],
+          "evidence": "literary",
+          "note": "The comparison is ours, drawn from what each man says in the novel. The records say the two guarded Liu Bei as he gathered men.",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-offer",
+          "focus": "zhang-fei",
+          "label": {
+            "en": "Zhang Fei asks them to become brothers",
+            "zh": "張飛提議結義"
+          },
+          "caption": {
+            "en": "At his farm, Zhang Fei says: “My peach garden is in bloom. Tomorrow let us become brothers there. Together we can do great things.”",
+            "zh": "三人同到張飛莊上。張飛說：「吾莊後有一桃園，花開正盛……我三人結為兄弟，協力同心，然後可圖大事。」"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "three-meet"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. We place Zhang Fei’s farm just outside Zhuo.",
+          "quoteId": "become-brothers",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "zhang-fei",
+                  "liu-bei",
+                  "guan-yu"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Zhuo",
+                  "coordinates": [
+                    115.968,
+                    39.487
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Zhang Fei’s peach garden",
+                  "coordinates": [
+                    115.87,
+                    39.52
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary",
+                "routeId": "r-liu-bei"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-liu-bei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.968,
+                    39.487
+                  ],
+                  [
+                    115.87,
+                    39.52
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
                 39.2
               ]
             ],
@@ -6800,10 +7751,10 @@
             "zh": "三人同拜桃園"
           },
           "caption": {
-            "en": "Peach trees bloom behind Zhang Fei’s farm. The three offer a black ox and a white horse, light incense and kneel.",
-            "zh": "張飛莊後桃花正盛。三人備下烏牛白馬，焚香再拜，祭告天地。"
+            "en": "Next day the peach trees are in full bloom. The three offer a black ox and a white horse, light incense and kneel.",
+            "zh": "次日，桃花正盛。三人在園中備下烏牛白馬，焚香再拜，祭告天地。"
           },
-          "seconds": 8,
+          "seconds": 9,
           "eventIds": [
             "peach-oath"
           ],
@@ -6823,18 +7774,43 @@
                 "start": {
                   "place": "Zhang Fei’s peach garden",
                   "coordinates": [
-                    115.98,
-                    39.48
+                    115.87,
+                    39.52
                   ],
                   "status": "stationed"
                 },
                 "end": {
                   "place": "Zhang Fei’s peach garden",
                   "coordinates": [
-                    115.98,
-                    39.48
+                    115.87,
+                    39.52
                   ],
                   "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
                 },
                 "evidence": "literary"
               }
@@ -6844,11 +7820,11 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
                 39.2
               ]
             ],
@@ -6898,18 +7874,43 @@
                 "start": {
                   "place": "Zhang Fei’s peach garden",
                   "coordinates": [
-                    115.98,
-                    39.48
+                    115.87,
+                    39.52
                   ],
                   "status": "stationed"
                 },
                 "end": {
                   "place": "Zhang Fei’s peach garden",
                   "coordinates": [
-                    115.98,
-                    39.48
+                    115.87,
+                    39.52
                   ],
                   "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
                 },
                 "evidence": "literary"
               }
@@ -6919,11 +7920,151 @@
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
+                39.2
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhuo",
+                  "zh": "涿縣"
+                },
+                "coordinates": [
+                  115.968,
+                  39.487
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "pg-horses",
+          "focus": "liu-bei",
+          "label": {
+            "en": "Two horse traders back Liu Bei",
+            "zh": "兩位馬商資助劉備"
+          },
+          "caption": {
+            "en": "Two horse traders see something in Liu Bei too. They give him fifty horses, silver, and iron for weapons.",
+            "zh": "兩位販馬的大商人也看重劉備，送他良馬五十匹，又贈金銀和鑌鐵，助他起兵。"
+          },
+          "seconds": 8,
+          "eventIds": [
+            "weapons-forged"
+          ],
+          "evidence": "literary",
+          "note": "The novel gives the numbers. The records name the same two traders, Zhang Shiping and Su Shuang, and say they gave him a great deal of money.",
+          "map": {
+            "forces": [
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Zhang Fei’s peach garden",
+                  "coordinates": [
+                    115.87,
+                    39.52
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Zhang Fei’s peach garden",
+                  "coordinates": [
+                    115.87,
+                    39.52
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "horse-traders",
+                "commanders": [],
+                "factionId": "shu",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Road from the north",
+                  "coordinates": [
+                    115.98,
+                    39.6
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Zhang Fei’s peach garden",
+                  "coordinates": [
+                    115.87,
+                    39.52
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary",
+                "unnamedLeader": "Zhang Shiping and Su Shuang, who appear only here.",
+                "routeId": "r-horse-traders"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-horse-traders",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.98,
+                    39.6
+                  ],
+                  [
+                    115.87,
+                    39.52
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                115.72,
+                39.45
+              ],
+              [
+                116.36,
                 39.2
               ]
             ],
@@ -6945,12 +8086,12 @@
           "id": "pg-4",
           "focus": "guan-yu",
           "label": {
-            "en": "The brothers forge their weapons",
-            "zh": "三兄弟打造兵器"
+            "en": "The brothers arm and march out",
+            "zh": "三兄弟領兵出征"
           },
           "caption": {
-            "en": "Smiths forge twin swords for Liu Bei, the Green Dragon blade for Guan Yu and a long spear for Zhang Fei. Five hundred men join them.",
-            "zh": "劉備打造雙股劍，關羽打造青龍偃月刀，重八十二斤，張飛打造丈八點鋼矛。三人領鄉勇五百，投軍而去。"
+            "en": "Smiths forge twin swords for Liu Bei, a great blade for Guan Yu, a long spear for Zhang Fei. Five hundred men march out with them.",
+            "zh": "劉備打造雙股劍，關羽打造青龍偃月刀，張飛打造丈八點鋼矛。三人領鄉勇五百，出涿縣迎敵。"
           },
           "seconds": 9,
           "eventIds": [
@@ -6965,39 +8106,106 @@
                 "commanders": [
                   "liu-bei",
                   "guan-yu",
-                  "zhang-fei"
+                  "zhang-fei",
+                  "zou-jing"
                 ],
                 "factionId": "shu",
                 "kind": "infantry",
                 "start": {
-                  "place": "Zhuo",
+                  "place": "Zhang Fei’s peach garden",
                   "coordinates": [
-                    115.968,
-                    39.487
+                    115.87,
+                    39.52
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
-                  "place": "Zhuo",
+                  "place": "Daxing Hill",
                   "coordinates": [
+                    116.05,
+                    39.4
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "routeId": "r-liu-bei"
+              },
+              {
+                "id": "turban:cheng-yuanzhi",
+                "commanders": [
+                  "cheng-yuanzhi"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "On the road to Zhuo",
+                  "coordinates": [
+                    116.12,
+                    39.24
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Rebel line at Daxing Hill",
+                  "coordinates": [
+                    116.1,
+                    39.36
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "routeId": "r-turban-cheng-yuanzhi"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-liu-bei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.87,
+                    39.52
+                  ],
+                  [
                     115.968,
                     39.487
                   ],
-                  "status": "stationed"
-                },
-                "evidence": "literary"
+                  [
+                    116.01,
+                    39.44
+                  ],
+                  [
+                    116.05,
+                    39.4
+                  ]
+                ],
+                "basis": "literary"
+              },
+              {
+                "id": "r-turban-cheng-yuanzhi",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    116.12,
+                    39.24
+                  ],
+                  [
+                    116.1,
+                    39.36
+                  ]
+                ],
+                "basis": "literary"
               }
             ],
-            "routes": [],
             "clashes": [],
             "territory": [],
             "frame": [
               [
-                115.2,
+                115.72,
                 39.45
               ],
               [
-                116.9,
+                116.36,
                 39.2
               ]
             ],
@@ -7065,13 +8273,14 @@
                   "status": "raiding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "Zou Jing has led the volunteers out from Zhuo.",
+                "movedOffscreen": "He rides out from Liu Bei’s side.",
                 "routeId": "r-zhang-fei"
               },
               {
                 "id": "liu-bei",
                 "commanders": [
                   "liu-bei",
+                  "guan-yu",
                   "zou-jing"
                 ],
                 "factionId": "shu",
@@ -7092,8 +8301,7 @@
                   ],
                   "status": "holding"
                 },
-                "evidence": "literary",
-                "movedOffscreen": "Zou Jing has led the volunteers out from Zhuo."
+                "evidence": "literary"
               },
               {
                 "id": "turban:deng-mao",
@@ -7261,7 +8469,7 @@
                   "status": "raiding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "Zou Jing has led the volunteers out from Zhuo.",
+                "movedOffscreen": "He rides out from Liu Bei’s side.",
                 "routeId": "r-guan-yu"
               },
               {
@@ -7470,7 +8678,8 @@
               {
                 "id": "huangfu-song",
                 "commanders": [
-                  "huangfu-song"
+                  "huangfu-song",
+                  "zhu-jun"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -8148,6 +9357,81 @@
                   "status": "stationed"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "turban:bo-cai",
+                "commanders": [
+                  "bo-cai"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Rebel camp outside Changshe",
+                  "coordinates": [
+                    113.87,
+                    34.255
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Rebel camp outside Changshe",
+                  "coordinates": [
+                    113.87,
+                    34.255
+                  ],
+                  "status": "routed"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "huangfu-song",
+                "commanders": [
+                  "huangfu-song"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Rebel camp outside Changshe",
+                  "coordinates": [
+                    113.87,
+                    34.255
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Rebel camp outside Changshe",
+                  "coordinates": [
+                    113.87,
+                    34.255
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road back to Yangcheng",
+                  "coordinates": [
+                    113.36,
+                    34.33
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road back to Yangcheng",
+                  "coordinates": [
+                    113.36,
+                    34.33
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "reconstructed"
               }
             ],
             "routes": [],
@@ -8161,7 +9445,23 @@
               [
                 111.9,
                 34.8
+              ],
+              [
+                116,
+                34.2
               ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Changshe",
+                  "zh": "長社"
+                },
+                "coordinates": [
+                  113.85,
+                  34.23
+                ]
+              }
             ]
           }
         },
@@ -8259,6 +9559,31 @@
                     34.255
                   ],
                   "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road back to Yangcheng",
+                  "coordinates": [
+                    113.36,
+                    34.33
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Road back to Yangcheng",
+                  "coordinates": [
+                    113.36,
+                    34.33
+                  ],
+                  "status": "holding"
                 },
                 "evidence": "reconstructed"
               }
@@ -8671,6 +9996,31 @@
                   "status": "stationed"
                 },
                 "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -9052,6 +10402,33 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road south to Yingchuan",
+                  "coordinates": [
+                    115.1,
+                    36.35
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Road south to Yingchuan",
+                  "coordinates": [
+                    115.1,
+                    36.35
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -9101,32 +10478,6 @@
           "map": {
             "forces": [
               {
-                "id": "zuo-feng",
-                "commanders": [
-                  "zuo-feng"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Luoyang",
-                  "coordinates": [
-                    112.596,
-                    34.732
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "documented",
-                "movedOffscreen": "He has gone back to the capital to report."
-              },
-              {
                 "id": "liu-hong",
                 "commanders": [
                   "liu-hong"
@@ -9152,6 +10503,32 @@
                 "evidence": "documented"
               },
               {
+                "id": "zuo-feng",
+                "commanders": [
+                  "zuo-feng"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Behind the siege camp",
+                  "coordinates": [
+                    115.36,
+                    36.9
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "reconstructed",
+                "routeId": "r-zuo-feng"
+              },
+              {
                 "id": "lu-zhi",
                 "commanders": [
                   "lu-zhi"
@@ -9175,9 +10552,161 @@
                   "status": "besieging"
                 },
                 "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Road south to Yingchuan",
+                  "coordinates": [
+                    115.1,
+                    36.35
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "South bank of the Yellow River",
+                  "coordinates": [
+                    114.71,
+                    35.535
+                  ],
+                  "status": "marching"
+                },
+                "evidence": "literary",
+                "routeId": "r-liu-bei"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-zuo-feng",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.36,
+                    36.9
+                  ],
+                  [
+                    115.2,
+                    36.78
+                  ],
+                  [
+                    114.9,
+                    36.6
+                  ],
+                  [
+                    114.412,
+                    36.272
+                  ],
+                  [
+                    114.376,
+                    36.145
+                  ],
+                  [
+                    114.376,
+                    35.967
+                  ],
+                  [
+                    114.337,
+                    35.771
+                  ],
+                  [
+                    113.925,
+                    35.409
+                  ],
+                  [
+                    113.783,
+                    35.373
+                  ],
+                  [
+                    113.601,
+                    35.239
+                  ],
+                  [
+                    113.33,
+                    35.09
+                  ],
+                  [
+                    113.167,
+                    35.001
+                  ],
+                  [
+                    113.041,
+                    34.906
+                  ],
+                  [
+                    112.86,
+                    34.87
+                  ],
+                  [
+                    112.706,
+                    34.87
+                  ],
+                  [
+                    112.61,
+                    34.84
+                  ],
+                  [
+                    112.596,
+                    34.732
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-liu-bei",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    115.1,
+                    36.35
+                  ],
+                  [
+                    114.8,
+                    36
+                  ],
+                  [
+                    114.62,
+                    35.63
+                  ],
+                  [
+                    114.71,
+                    35.535
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [],
             "territory": [],
             "frame": [
@@ -9297,6 +10826,31 @@
                 },
                 "evidence": "reconstructed",
                 "unnamedLeader": "Lu Zhi has been arrested and his replacement has not arrived."
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -9564,6 +11118,31 @@
                   "status": "besieging"
                 },
                 "evidence": "disputed"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -10061,6 +11640,32 @@
           "map": {
             "forces": [
               {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "He has fallen back into Guangzong."
+              },
+              {
                 "id": "dong-zhuo",
                 "commanders": [
                   "dong-zhuo"
@@ -10208,6 +11813,31 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -10304,6 +11934,31 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -10400,6 +12055,31 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Guangzong",
+                  "coordinates": [
+                    115.433,
+                    36.966
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -10552,7 +12232,8 @@
                   ],
                   "status": "holding"
                 },
-                "evidence": "documented"
+                "evidence": "documented",
+                "movedOffscreen": "He was with Zhang Jue and has taken over his army at Guangzong."
               }
             ],
             "routes": [
@@ -11088,7 +12769,8 @@
                   ],
                   "status": "routed"
                 },
-                "evidence": "reconstructed"
+                "evidence": "reconstructed",
+                "movedOffscreen": "He held the north of Zhang Jue’s land. No source says when he went there."
               }
             ],
             "routes": [
@@ -11361,6 +13043,58 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun",
+                  "liu-bei"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "reconstructed",
+                "movedOffscreen": "Liu Bei camps with Zhu Jun."
+              },
+              {
+                "id": "turban:zhao-hong",
+                "commanders": [
+                  "zhao-hong"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Wan",
+                  "coordinates": [
+                    112.535,
+                    33.002
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Wan",
+                  "coordinates": [
+                    112.535,
+                    33.002
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -11377,6 +13111,16 @@
               ]
             ],
             "places": [
+              {
+                "name": {
+                  "en": "Wan",
+                  "zh": "宛城"
+                },
+                "coordinates": [
+                  112.535,
+                  33.002
+                ]
+              },
               {
                 "name": {
                   "en": "Xihua",
@@ -11438,7 +13182,8 @@
               {
                 "id": "zhu-jun",
                 "commanders": [
-                  "zhu-jun"
+                  "zhu-jun",
+                  "liu-bei"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -11458,7 +13203,8 @@
                   ],
                   "status": "besieging"
                 },
-                "evidence": "reconstructed"
+                "evidence": "reconstructed",
+                "movedOffscreen": "Liu Bei camps with Zhu Jun."
               },
               {
                 "id": "turban:zhao-hong",
@@ -11529,6 +13275,7 @@
             ],
             "clashes": [],
             "territory": [],
+            "newView": true,
             "places": [
               {
                 "name": {
@@ -11646,6 +13393,56 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "North of Wan",
+                  "coordinates": [
+                    112.56,
+                    33.05
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "North of Wan",
+                  "coordinates": [
+                    112.56,
+                    33.05
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -11786,6 +13583,56 @@
                   "status": "routed"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "North of Wan",
+                  "coordinates": [
+                    112.56,
+                    33.05
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "North of Wan",
+                  "coordinates": [
+                    112.56,
+                    33.05
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -11912,6 +13759,31 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "zhu-jun",
+                "commanders": [
+                  "zhu-jun"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Siege camp west of Wan",
+                  "coordinates": [
+                    112.48,
+                    33.01
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "reconstructed"
               }
             ],
             "routes": [
@@ -11974,7 +13846,9 @@
               {
                 "id": "zhu-jun",
                 "commanders": [
-                  "zhu-jun"
+                  "zhu-jun",
+                  "sun-jian",
+                  "liu-bei"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -11998,29 +13872,30 @@
                 "routeId": "r-zhu-jun"
               },
               {
-                "id": "sun-jian",
+                "id": "huangfu-song",
                 "commanders": [
-                  "sun-jian"
+                  "huangfu-song",
+                  "guo-dian"
                 ],
-                "factionId": "wu",
+                "factionId": "han",
                 "kind": "infantry",
                 "start": {
-                  "place": "Wan",
+                  "place": "Xiaquyang",
                   "coordinates": [
-                    112.535,
-                    33.002
+                    115.03,
+                    38.03
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Wan",
+                  "place": "Xiaquyang",
                   "coordinates": [
-                    112.535,
-                    33.002
+                    115.03,
+                    38.03
                   ],
                   "status": "holding"
                 },
-                "evidence": "documented"
+                "evidence": "reconstructed"
               }
             ],
             "routes": [
@@ -12067,6 +13942,16 @@
               ]
             ],
             "places": [
+              {
+                "name": {
+                  "en": "Xiaquyang",
+                  "zh": "下曲陽"
+                },
+                "coordinates": [
+                  115.03,
+                  38.03
+                ]
+              },
               {
                 "name": {
                   "en": "Wan",
@@ -12714,7 +14599,8 @@
                 "id": "liu-bei",
                 "commanders": [
                   "liu-bei",
-                  "guan-yu"
+                  "guan-yu",
+                  "zhang-fei"
                 ],
                 "factionId": "shu",
                 "kind": "infantry",
@@ -12787,7 +14673,8 @@
                 "id": "liu-bei",
                 "commanders": [
                   "liu-bei",
-                  "guan-yu"
+                  "guan-yu",
+                  "zhang-fei"
                 ],
                 "factionId": "shu",
                 "kind": "infantry",
@@ -12906,7 +14793,7 @@
                   "status": "holding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "He came to Anxi with Liu Bei."
+                "movedOffscreen": "He is in Anxi and has been out drinking."
               },
               {
                 "id": "inspector",
@@ -12915,6 +14802,32 @@
                 ],
                 "factionId": "han",
                 "kind": "garrison",
+                "start": {
+                  "place": "Anxi",
+                  "coordinates": [
+                    115.128,
+                    38.471
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Anxi",
+                  "coordinates": [
+                    115.128,
+                    38.471
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
                 "start": {
                   "place": "Anxi",
                   "coordinates": [
@@ -13012,6 +14925,32 @@
                 ],
                 "factionId": "han",
                 "kind": "garrison",
+                "start": {
+                  "place": "Anxi",
+                  "coordinates": [
+                    115.128,
+                    38.471
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Anxi",
+                  "coordinates": [
+                    115.128,
+                    38.471
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "liu-bei",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
                 "start": {
                   "place": "Anxi",
                   "coordinates": [

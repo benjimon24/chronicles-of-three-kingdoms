@@ -2072,9 +2072,20 @@ export function ThreeKingdomsMap({
     const map=mapRef.current;
     if(!map || !mapReady || !shot)return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let zoomIn=0;
     const reframe=(animate=false)=>{
       const {clientWidth:w,clientHeight:h}=map.getContainer();
       if(!w||!h)return;
+      window.clearTimeout(zoomIn);
+      const {opening}=shot, now=playback.elapsed();
+      if(opening && !reduced && now<opening.to){
+        // Wait at the wide view, then close in on the new place.
+        if(now<opening.from)map.easeTo({...cameraFrame(opening,w,h),bearing:0,pitch:0,duration:0});
+        const close=()=>map.flyTo({...cameraFrame(shot,w,h),bearing:0,pitch:0,
+          duration:(opening.to-Math.max(now,opening.from))*1000/speed,easing:t=>t*t*(3-2*t)});
+        if(playing)zoomIn=window.setTimeout(close,Math.max(0,opening.from-now)*1000/speed);
+        if(playing||now<opening.from)return;
+      }
       const target=cameraFrame(shot,w,h);
       const remaining=Math.max(0,(shot.settle ?? (shot.step.routeId ? .85 : 1.45))-playback.elapsed());
       const move={...target,bearing:0,pitch:0,duration:animate && !reduced && !shot.intro ? remaining*1000/speed:0,
@@ -2086,7 +2097,7 @@ export function ThreeKingdomsMap({
     reframe(playing);
     const resize=()=>reframe();
     map.on('resize',resize);
-    return ()=>{map.off('resize',resize);map.stop()};
+    return ()=>{window.clearTimeout(zoomIn);map.off('resize',resize);map.stop()};
   }, [shot, playing, speed, mapReady, playback.revision]);
 
   useLayoutEffect(() => {
@@ -2191,7 +2202,7 @@ export function ThreeKingdomsMap({
         {shot.talk === undefined && <FilmCaption film={playback.film} shot={shot} key={shot.step.label}/>}
       </>}
 
-      {shot?.introduction && !playback.finished && <Introduction shot={shot} key={'who-'+shot.step.label}/>}
+      {shot?.introduction && !playback.finished && <Introduction shot={shot} key={'who-'+shot.step.label} playback={playback}/>}
       {shot && !playback.finished && <DuelPanel playback={playback} />}
       {cinematic && !playback.finished && (
         <aside className="map-key film-key" data-map-obstacle="">

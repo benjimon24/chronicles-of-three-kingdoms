@@ -25,6 +25,8 @@ export interface Shot {
   talk?:number;
   /** Seconds the camera needs to arrive. Armies set off after that. */
   settle?:number;
+  /** A section that begins somewhere new opens on this wider view, then zooms in between these two seconds. */
+  opening?:{center:Point;points:Point[];zoom:number;from:number;to:number};
   /** Land spreads or falls during the shot, so there is something to watch. */
   land?:boolean;
 }
@@ -67,7 +69,7 @@ export function middleOf(points:Point[]):Point {
 }
 
 export function travel(shot:Shot,t:number){
-  const delay=shot.intro||shot.settle||.85;
+  const delay=shot.opening?.to??(shot.intro||shot.settle||.85);
   const p=Math.max(0,Math.min(1,(t-delay)/(shot.seconds-delay-(shot.duel?DUEL_SECONDS:1.15))));
   return p*p*(3-2*p);
 }
@@ -95,6 +97,30 @@ export function cameraMove(from:Shot,to:Shot){
     screens:Math.hypot(b.center[0]-a.center[0],(b.center[1]-a.center[1])*1.22)*scale/1280,
     zoom:Math.abs(b.zoom-a.zoom),
   };
+}
+
+const LUOYANG:Point=[112.596,34.732];
+/** The widest a section opening gets, close enough to tell the regions apart. */
+const WIDE_ZOOM=5.3;
+/**
+ * When a section begins in another part of the map, start wide enough to show the new place, the last one and the capital.
+ * The wide view waits behind the title card. `longer` adds the time this takes to the scene.
+ */
+export function openWide(shots:Shot[],{hold,zoom,longer}:{hold:number;zoom:number;longer:boolean}):Shot[] {
+  return shots.map((shot,i)=>{
+    if(!shot.intro||shot.illustration)return shot;
+    const last=shots[i-1], close=cameraFrame(shot,1280,650).zoom;
+    // Already wide, or still in the same place.
+    if(close<WIDE_ZOOM+.9)return shot;
+    if(last){
+      const move=cameraMove(last,shot);
+      if(move.screens<.35&&move.zoom<1.5)return shot;
+    }
+    const points=[...shot.points,LUOYANG,...last?[last.center]:[]];
+    const from=shot.intro+hold;
+    return {...shot,seconds:shot.seconds+(longer?hold+zoom:0),
+      opening:{center:middleOf(points),points,zoom:WIDE_ZOOM,from,to:from+zoom}};
+  });
 }
 
 export function locateTime(film:Film,time:number){

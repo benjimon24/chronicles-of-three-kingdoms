@@ -3,7 +3,7 @@ import {CHAPTERS} from '../data/chapters';
 import {guanduScenes,places} from '../data/guanduScenes';
 import {duels} from '../data/duels';
 import {castOf,figureAt} from '../data/filmCast';
-import {locateTime as locateIn,makeFilm,middleOf,type Point,type Shot} from './film';
+import {locateTime as locateIn,makeFilm,middleOf,openWide,type Point,type Shot} from './film';
 export {cameraFrame,travel} from './film';
 
 export const guandu = CHAPTERS.find(ch => ch.id === 'ch04-guandu')!;
@@ -45,7 +45,8 @@ const effectSites:Record<number,Point>={
   16:[114.625,35.63],19:[114.22,35.275],25:[114.54,35.562],55:[114.11,35.21],
   48:places.Wuchao,49:places.Wuchao,53:places.Wuchao,52:places['Guandu walls'],
 };
-export const shots:Shot[]=guandu.moments.flatMap((moment,i)=>plan[i].steps.map(({caption,seconds},j)=>{
+// The battle sound is cut to these scene lengths, so the zoom has to fit inside them.
+export const shots:Shot[]=openWide(guandu.moments.flatMap((moment,i)=>plan[i].steps.map(({caption,seconds},j)=>{
   const step=moment.steps![j], scene=guanduScenes[moment.id][j];
   const [base,...sites]=direction[moment.id][j];
   // Bring the battlefield close enough to separate the armies. cameraFrame still fits every route.
@@ -59,7 +60,7 @@ export const shots:Shot[]=guandu.moments.flatMap((moment,i)=>plan[i].steps.map((
     (moment.id==='guandu-m3b-xuyou'&&j===3)||(moment.id==='guandu-m5'&&j===3);
   return {moment,step,center,points,zoom,seconds,caption,intro,illustration,duel:duels[index],
     cast:castOf(index),effect:effects[index],effectAt:effectSites[index]??step.focusCoord!,rain:index===41||index===42};
-}));
+})),{hold:0,zoom:1.5,longer:false});
 export type {Shot};
 // The battlefield mix was cut to an earlier shot order. A moved shot plays the stretch made
 // for it, which has the same length but starts at a different second of the file.

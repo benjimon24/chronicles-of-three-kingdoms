@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {dongZhuoFilm} from './dongZhuoFilm';
-import {cameraFrame} from './film';
+import {cameraFrame,cameraMove,travel} from './film';
+import {guanduFilm} from './guanduFilm';
 import {atStoryStep,resolveWorldState} from './worldEngine';
 import {yellowTurbanFilm} from './yellowTurbanFilm';
 
@@ -23,4 +24,23 @@ test('no flag is hidden behind the map key, an introduction card or the story pa
       assert.ok(py<height-20-stacked*panel.height||px<panel.left||px>panel.right,where+' is behind the panels');
     }
   });
+});
+
+test('a section that begins somewhere new starts wide and zooms in before anyone moves',()=>{
+  for(const film of [yellowTurbanFilm,dongZhuoFilm,guanduFilm]){
+    film.shots.forEach((s,i)=>{
+      if(!s.intro||s.illustration)return;
+      const close=cameraFrame(s,width,height).zoom, name=s.moment.title.en;
+      if(!s.opening){
+        // It is wide enough already, or the last section ended here.
+        const move=i?cameraMove(film.shots[i-1],s):undefined;
+        assert.ok(close<6.2||move&&move.screens<.35&&move.zoom<1.5,name+' jumps without showing where');
+        return;
+      }
+      assert.ok(s.opening.from>=s.intro,name+' zooms behind the title card');
+      assert.ok(cameraFrame(s.opening,width,height).zoom<=close-.9,name);
+      assert.equal(travel(s,s.opening.to),0,name);
+      assert.ok(s.seconds-s.opening.to>3,name+' leaves no time for the scene');
+    });
+  }
 });

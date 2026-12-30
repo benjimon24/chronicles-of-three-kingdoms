@@ -27,8 +27,11 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - The sources rarely place camps and fords exactly. Mark those `reconstructed`.
 - Separate the advance force from the main army, and a commander from a detachment sent under someone else.
 
-- Show only the forces in view or needed to understand the shot. A distant camp doesn't have to be repeated in every shot.
+- Show only the forces in view or needed to understand the shot. A camp outside the view doesn't have to be repeated.
+- A general in the field stays on the map in later shots, whenever their place is in view, until they are beaten, die or leave. A general who marches out in one shot and is gone in the next confuses the viewer.
+- On a wide map, people in one place share one force (`liu-hong zhang-jun`). Separate flags get pushed apart, and on a wide map that can put someone at court hundreds of kilometers away.
 - If a force moves between shots with no route shown, say why in its `movedOffscreen`.
+- When a section begins somewhere new, the film opens on the wider region and zooms in before anyone moves. The app does this by itself (`openWide` in `src/engine/film.ts`), so don't add an extra wide shot for it.
 
 **Routes**
 - The basis is `documented` when a source gives the path or its stops, and `reconstructed` when it gives only the two ends.

@@ -90,6 +90,7 @@ export const yellowTurbanStory=buildStory(book,{prefix:'yt-',campOf,control,date
   // The scarves come on with the rising.
   id.startsWith('turban:riders')?riders:id.startsWith('turban:')?(i<shotIndex('ri-3')?followers:believers):({
     'arrest-party':{en:'Men sent to arrest Zhang Jue',zh:'捉拿張角的官差'},
+    'horse-traders':{en:'Two horse traders',zh:'兩位馬商'},
     'huangfu-raiders':{en:'Huangfu Song’s best fighters',zh:'皇甫嵩的精兵'},
     'siege-army':{en:'Lu Zhi’s old army',zh:'盧植舊部'},
     'head-courier':{en:'Rider with Zhang Jue’s head',zh:'傳送張角首級的使者'},
