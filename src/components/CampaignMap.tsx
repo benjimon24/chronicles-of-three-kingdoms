@@ -11,7 +11,7 @@ type Point=[number,number];
 const river=YELLOW_RIVER_HAN_COURSE_GEOJSON.features[0].geometry.coordinates;
 const location=(id:string)=>MAP_LOCATIONS.find(p=>p.id===id)!.coordinates;
 const roads:Point[][]=[
-  [location('luoyang'),location('hulao-pass'),[113.66,34.76],p.Guandu],
+  [location('luoyang'),location('hulao-pass'),[113.66,34.79],[113.9,34.785],[114.02,34.752],p.Guandu],
   [location('xuchang'),[113.94,34.36],p.Guandu],
   [p.Ye,p.Liyang],
   [p.Guandu,p['Yanjin ford'],...eastRoad,p['Baima walls']],
@@ -32,6 +32,8 @@ export function CampaignMap({map,beat,terrain,routes,control,film}:{map:AtlasMap
      const svg=overlay.current;
      if(!svg)return;
      svg.style.visibility=map.getZoom()<5.9?'hidden':'visible';
+     // Roads widen from dotted lines to tracks as the camera closes in.
+     svg.style.setProperty('--road',String(1.5+Math.max(0,map.getZoom()-8.5)*1.5));
      svg.querySelectorAll('polyline').forEach(line=>{
        const path=line.dataset.route==='grain'?grain:line.dataset.route==='front'?front:roads[Number(line.dataset.route)];
        line.setAttribute('points',route(path,project));
@@ -51,7 +53,7 @@ export function CampaignMap({map,beat,terrain,routes,control,film}:{map:AtlasMap
  },[map,beat,terrain,routes,control,film]);
  return <>
  {createPortal(<svg ref={overlay} className="campaign-paths" aria-hidden="true" fill="none">
- {terrain&&roads.map((_,i)=><polyline key={i} data-route={i} stroke="#342611" strokeWidth="1.5" strokeOpacity=".52" strokeDasharray="2 4"/>)}
+ {terrain&&roads.map((_,i)=><polyline key={i} data-route={i} className="road"/>)}
  {control&&advance&&<polyline key={'front-'+advance} data-route="front" className="front-line" pathLength="100" stroke={advance==='yuan'?'#e8ad35':'#468bd6'} strokeWidth="17" strokeLinecap="round" strokeOpacity=".36" strokeDasharray={advance==='yuan'?'0 38 62':'100'}/>}
  {routes&&supply&&<polyline data-route="grain" stroke={burned?'#862e20':'#fff0bd'} strokeWidth="3" strokeDasharray={burned?'3 12':'9 5'} className={burned?'':'grain-road'}/>}
  {control&&beat>=40&&<circle data-camp="stores" key={'stores-'+burned} r="38" className="control-ring" stroke={burned?'#fb9b64':'#fff1ac'} fill={burned?'#98341c63':'#cd962b47'}/>}

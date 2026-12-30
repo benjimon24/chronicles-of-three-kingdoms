@@ -12,7 +12,7 @@ Build one dossier per chapter at `docs/scenarios/<chapter-id>/dossier.json`. The
 ## Workflow
 
 1. **Set the limits.** Name the opening and closing events. Check what the neighboring chapters already cover, and who is alive and on which side at each end.
-2. **Read the novel's chapters.** List its scenes, duels and famous lines. These are the candidates for the story.
+2. **Read the novel's chapters.** List its scenes, duels, heroic deeds and famous lines. For each heroic deed, copy the physical details and how others react. These are the candidates for the story.
 3. **Read the records.** Start with the annals of the main actor for the sequence. Then read the biography of every commander involved, because details often appear only there.
 4. **Build the event list in time order.** Each event gets a date, place, people present and a passage.
 5. **Record every conflict** between the novel and the records, or between two records. State which one the story uses.

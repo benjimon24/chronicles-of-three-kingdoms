@@ -1,5 +1,6 @@
 import {guanduBorders} from '../data/guanduBorders';
 import { guanduScenes } from '../data/guanduScenes';
+import { dongZhuoScenes } from '../data/dongZhuoScenes';
 import { ARMY_DISPOSITIONS_BY_MOMENT } from '../data/armyDispositions';
 import { CHARACTERS, CHARACTERS_BY_ID } from '../data/characters';
 import { CHAPTERS } from '../data/chapters';
@@ -339,6 +340,12 @@ export function filterCharacters(
 
 /** Resolve directly by step, so scrubbing never depends on a previous frame. */
 export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
+  const told = dongZhuoScenes[world.moment.id]?.[order-1];
+  if (told) return {
+    ...world, territories:told.territories, locationOwners:{...world.locationOwners,...told.owners},
+    moment:{...world.moment,clashes:told.clashes}, activeArmies:told.armies, activeRoutes:told.routes,
+    highlightedRouteIds:new Set(told.routes.map(r=>r.id)),
+  };
   const scene = guanduScenes[world.moment.id]?.[order-1];
   if (!scene) return world;
   const clashes = world.moment.clashes?.filter(c => c.id === scene.clashId || scene.ongoing.some(active=>active.id===c.id));
@@ -367,7 +374,7 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
 /** An advancing army needs its own marker until it reaches the engagement. */
 export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   const clashes = world.moment.clashes;
-  if (arrived || world.chapter.id !== 'ch04-guandu') return clashes;
+  if (arrived || !['ch02-dong-zhuo','ch04-guandu'].includes(world.chapter.id)) return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

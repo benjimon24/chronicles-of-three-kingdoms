@@ -43,6 +43,10 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 **Territory**
 - Control changes with a cited event, not with an army passing through. Use `contested` until the sources settle it.
 
+**Duels and heroic deeds**
+- Give the hero a marker and route of their own, starting from their army, so the viewer sees them ride out alone. Leave their army holding behind them.
+- The real distances are tiny. Spread the positions just enough to read on the map, and mark them `reconstructed` or `literary`.
+
 **Scenes from the novel**
 - Put them where the novel puts them and mark the force `literary`. Keep the other armies where the records have them. If the novel gathers people whom the records place apart, show only those who act in the scene. If a figure's documented position conflicts with it, add a conflict entry so the note can explain it.
 

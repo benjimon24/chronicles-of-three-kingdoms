@@ -22,7 +22,7 @@ test('Guandu film covers all 60 beats exactly once, in narrative order', () => {
 test('shot targets are in bounds and the highlighted route is present', () => {
   for (const s of shots) {
     const world = resolveWorldState(guandu.id,s.moment.id,false);
-    assert.ok(s.zoom >= 3.4 && s.zoom <= 10);
+    assert.ok(s.zoom >= 3.4 && s.zoom <= 11.2);
     assert.ok(s.center[0] > 110 && s.center[0] < 119 && s.center[1] > 32 && s.center[1] < 40);
     if (s.step.routeId) assert.ok(world.activeRoutes.some(r=>r.id === s.step.routeId), s.step.routeId);
     assert.equal(world.moment.steps?.length,5);

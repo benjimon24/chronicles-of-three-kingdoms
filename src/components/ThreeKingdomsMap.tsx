@@ -4,10 +4,13 @@ import { FilmPlate } from './FilmPlate';
 import { CampaignMap } from './CampaignMap';
 import {useChinese} from '../data/reader';
 import { clashResult, orderLabel, routeMarks } from '../engine/battlefield';
-import { cameraFrame, shots, travel } from '../engine/guanduFilm';
+import { cameraFrame, travel } from '../engine/film';
+import { filmOf } from '../engine/films';
+import { shots } from '../engine/guanduFilm';
 import { FilmCaption } from './FilmCaption';
 import { movementProgress } from '../data/guanduScenes';
 import { siteZoom } from './iconStandards';
+import { glyphSvg } from './iconGlyphs';
 import { battleEffects } from '../engine/battleEffects';
 import type { Playback } from '../engine/usePlayback';
 import { arrangeMap } from './arrangeMap';
@@ -46,16 +49,21 @@ import type {
   GeoPolygon,
   HoveredFeatureInfo,
   LayerVisibility,
+  LocationCategory,
   MapLocation,
 } from '../types/atlas';
 import {
   ARMY_STATUS_LABELS,
   formatCompactStrength,
-  getArmyUnitTier,
   renderArmyCounterSvg,
-  renderMiniClashCounterSvg,
+  renderEmperorSvg,
 } from './armyIcons';
 import { MapControlsOverlay } from './MapControlsOverlay';
+import { SideKey, SymbolKey } from './MapKey';
+import { DuelPanel } from './DuelPanel';
+import { countySeats, guanduTerrain, marshes } from '../data/geo/guanduTerrain';
+import { createFieldPattern, createMarshPattern, createTerrainImage, terrainIcons } from './terrainIcons';
+import { isNamed, namedPlaces } from '../data/sceneLabels';
 import {
   PICTORIAL_LOCATION_CATEGORIES,
   createLocationBadgeImageData,
@@ -92,6 +100,16 @@ interface ThreeKingdomsMapProps {
   onRequestFullChina: () => void;
   onRequestFocusChapter: () => void;
 }
+
+// Close-up ground detail fades in as the camera nears a fight.
+const terrainLayers = ['terrain-fields', 'terrain-marsh', 'terrain-marsh-edge', 'terrain-marsh-texture', 'terrain-stream', 'terrain-bars', 'terrain-works', 'terrain-symbols'];
+const closeUp = (opacity: number): maplibregl.ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.6, opacity];
+// Colors thin out up close so the ground shows through them.
+const thinning = (property: string): maplibregl.ExpressionSpecification =>
+  ['interpolate', ['linear'], ['zoom'], 8.2, ['get', property], 10, ['*', 0.5, ['get', property]]];
+/** Features belong to a span of shots, so siege works appear only once they are built. */
+const during = (beat: number, ...kinds: string[]): maplibregl.FilterSpecification =>
+  ['all', ['in', ['get', 'kind'], ['literal', kinds]], ['<=', ['get', 'from'], beat], ['>', ['get', 'to'], beat]];
 
 const FACTION_IDS: FactionId[] = ['wei', 'shu', 'wu', 'han', 'jin', 'contested'];
 
@@ -161,6 +179,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         encoding: 'terrarium',
         maxzoom: 12,
       },
+      guanduTerrain: { type: 'geojson', data: guanduTerrain as unknown as GeoJSONSourceInput },
       hanProvinces: { type: 'geojson', data: HAN_PROVINCES_LINES_GEOJSON },
       territories: { type: 'geojson', tolerance: 0.08, data: { type: 'FeatureCollection', features: [] } },
       routes: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -200,7 +219,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         filter: ['==', ['get', 'certainty'], 'defined'],
         paint: {
           'fill-color': ['get', 'color'],
-          'fill-opacity': ['get', 'fillOpacity'],
+          'fill-opacity': thinning('fillOpacity'),
           'fill-opacity-transition': { duration: 480 },
         },
       },
@@ -211,7 +230,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         filter: ['!=', ['get', 'certainty'], 'defined'],
         paint: {
           'fill-color': ['get', 'color'],
-          'fill-opacity': ['get', 'fillOpacity'],
+          'fill-opacity': thinning('fillOpacity'),
           'fill-opacity-transition': { duration: 480 },
         },
       },
@@ -222,8 +241,53 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         filter: ['!=', ['get', 'certainty'], 'defined'],
         paint: {
           'fill-pattern': ['get', 'hatchKey'],
-          'fill-opacity': ['get', 'hatchOpacity'],
+          'fill-opacity': thinning('hatchOpacity'),
         },
+      },
+      {
+        id: 'terrain-fields',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'field'),
+        paint: {
+          'fill-pattern': 'terrain-field',
+          'fill-opacity': closeUp(1),
+        },
+      },
+      {
+        id: 'terrain-marsh',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'marsh'),
+        paint: { 'fill-color': '#4C7A6C', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.34] },
+      },
+      {
+        // A blurred rim, so the wetland fades into the plain.
+        id: 'terrain-marsh-edge',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'marsh'),
+        paint: { 'line-color': '#4C7A6C', 'line-width': 16, 'line-blur': 14, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.5] },
+      },
+      {
+        id: 'terrain-marsh-texture',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'marsh'),
+        paint: { 'fill-pattern': 'terrain-marsh', 'fill-opacity': closeUp(1) },
+      },
+      {
+        id: 'terrain-stream',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 7.5,
+        filter: during(-1, 'stream'),
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#8AD8D2', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 11, 3.6], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.5, 0, 8.6, 0.85] },
       },
       // Shade the political pigment as well as the underlying land.
       {
@@ -323,7 +387,8 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
             ['zoom'],
             3.5, ['step', ['get', 'rank'], 2.4, 4, 1.5, 6, 0.9],
             6.5, ['step', ['get', 'rank'], 4.8, 4, 3.0, 6, 1.8],
-            9.5, ['step', ['get', 'rank'], 7.6, 4, 4.6, 6, 2.8],
+            9.5, ['step', ['get', 'rank'], 10, 4, 5, 6, 3],
+            11.5, ['step', ['get', 'rank'], 38, 4, 9, 6, 5],
           ],
           'line-opacity': 0.6,
         },
@@ -341,7 +406,8 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
             ['zoom'],
             3.5, ['step', ['get', 'rank'], 1.4, 4, 0.85, 6, 0.5],
             6.5, ['step', ['get', 'rank'], 2.8, 4, 1.7, 6, 1.0],
-            9.5, ['step', ['get', 'rank'], 4.4, 4, 2.7, 6, 1.6],
+            9.5, ['step', ['get', 'rank'], 7, 4, 3, 6, 1.8],
+            11.5, ['step', ['get', 'rank'], 33, 4, 6, 6, 3.4],
           ],
           'line-opacity': [
             'interpolate',
@@ -360,7 +426,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': '#06101B',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 2.4, 6.5, 4.8, 9.5, 7.6],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 2.4, 6.5, 4.8, 9.5, 10, 11.5, 38],
           'line-opacity': 0.72,
         },
       },
@@ -371,7 +437,7 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': '#70D3CE',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 1.4, 6.5, 2.9, 9.5, 4.6],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 1.4, 6.5, 2.9, 9.5, 7, 11.5, 33],
           'line-opacity': 0.96,
         },
       },
@@ -398,6 +464,42 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
           'line-dasharray': [2.8, 2.2],
           'line-opacity': 0.85,
         },
+      },
+      {
+        id: 'terrain-bars',
+        type: 'fill',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'bar'),
+        paint: { 'fill-color': '#D9C693', 'fill-opacity': closeUp(0.8) },
+      },
+      {
+        id: 'terrain-works',
+        type: 'line',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'tunnel', 'trench'),
+        layout: { 'line-cap': 'butt', 'line-join': 'round' },
+        paint: {
+          'line-color': ['match', ['get', 'kind'], 'trench', '#2B1A0D', '#5B3A1D'],
+          'line-width': ['match', ['get', 'kind'], 'trench', 5, 2.6],
+          'line-dasharray': [1.4, 0.9],
+          'line-opacity': closeUp(0.95),
+        },
+      },
+      {
+        id: 'terrain-symbols',
+        type: 'symbol',
+        source: 'guanduTerrain',
+        minzoom: 8.5,
+        filter: during(-1, 'trees', 'village', 'dune', 'walls', 'tent', 'mound', 'tower', 'wagon'),
+        layout: {
+          'icon-image': ['concat', 'terrain-', ['get', 'kind']],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 8.5, ['*', 0.42, ['coalesce', ['get', 'size'], 1.1]], 11, ['*', 0.95, ['coalesce', ['get', 'size'], 1.1]]],
+          'icon-allow-overlap': true,
+          'icon-ignore-placement': true,
+        },
+        paint: { 'icon-opacity': closeUp(0.85) },
       },
       // Post-1855 modern Yellow River downstream course — hidden unless Modern Reference is enabled
       {
@@ -635,6 +737,7 @@ export function ThreeKingdomsMap({
   const [mapReady, setMapReady] = useState(false);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState(world.chapter.focusZoom);
+  const [view, setView] = useState<[[number, number], [number, number]] | null>(null);
   const [routeProgress, setRouteProgress] = useState(1);
   const [hovered, setHovered] = useState<HoveredFeatureInfo | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -738,6 +841,9 @@ export function ThreeKingdomsMap({
           // Silently ignore transient fetch errors in restricted previews
         });
 
+      for (const name of terrainIcons) map.addImage('terrain-' + name, createTerrainImage(name), { pixelRatio: 4 });
+      map.addImage('terrain-marsh', createMarshPattern(), { pixelRatio: 2 });
+      map.addImage('terrain-field', createFieldPattern(), { pixelRatio: 3 });
       // Register custom canvas hatch patterns for uncertain/disputed historical zones
       for (const [key, style] of Object.entries(banners)) {
         for (const cat of PICTORIAL_LOCATION_CATEGORIES) {
@@ -779,6 +885,7 @@ export function ThreeKingdomsMap({
       setZoomLevel(map.getZoom());
       map.triggerRepaint();
     });
+    map.on('moveend', () => setView(map.getBounds().toArray()));
 
     // Interactive cursor & click/hover handlers on WebGL layers
     const interactiveLayers = [
@@ -998,13 +1105,13 @@ export function ThreeKingdomsMap({
 
     if (animRafRef.current) cancelAnimationFrame(animRafRef.current);
     const start = performance.now();
-    const duration = world.chapter.id === 'ch04-guandu' ? 1450 : 650;
+    const duration = filmOf(world.chapter.id) ? 1450 : 650;
     setRouteProgress(0.08);
 
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       // smooth ease-out cubic
-      const eased = world.chapter.id === 'ch04-guandu' ? t*t*(3-2*t) : 1 - Math.pow(1 - t, 3);
+      const eased = filmOf(world.chapter.id) ? t*t*(3-2*t) : 1 - Math.pow(1 - t, 3);
       setRouteProgress(eased);
       if (t < 1) {
         animRafRef.current = requestAnimationFrame(step);
@@ -1052,7 +1159,7 @@ export function ThreeKingdomsMap({
         duration: prefersReduced ? 0 : 1550,
       });
     } else if (viewTarget.mode === 'moment') {
-      const selected = shots.find(s=>s.step === activeStep);
+      const selected = filmOf(world.chapter.id)?.shots.find(s=>s.step === activeStep);
       const {clientWidth, clientHeight} = map.getContainer();
       map.flyTo({
         ...(selected ? cameraFrame(selected, clientWidth, clientHeight)
@@ -1229,6 +1336,14 @@ export function ThreeKingdomsMap({
     layers,
   ]);
 
+  const beat = world.chapter.id === 'ch04-guandu' ? (world.moment.order - 1) * 5 + (activeStepOrder ?? 1) - 1 : -1;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    map.setFilter('terrain-works', during(beat, 'tunnel', 'trench'));
+    map.setFilter('terrain-symbols', during(beat, 'trees', 'village', 'dune', 'walls', 'tent', 'mound', 'tower', 'wagon'));
+  }, [mapReady, beat]);
+
   // Toggle independent MapLibre layer visibility
   useEffect(() => {
     const map = mapRef.current;
@@ -1253,6 +1368,7 @@ export function ThreeKingdomsMap({
         'historical-canals-core',
         'lakes-fill',
         'lakes-outline',
+        ...terrainLayers,
       ],
       layers.terrainAndRivers
     );
@@ -1273,11 +1389,18 @@ export function ThreeKingdomsMap({
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
 
+    const named = namedPlaces(beat);
+    // The film always keeps to the scene. Readers can ask for every name.
+    const everyName = !cinematic && layers.placeNames;
+    const oneName = (en: string, zhName: string) => cinematic ? (zh ? zhName : en) : `${en} <span lang="zh-Hant">${zhName}</span>`;
+    const landName = (en: string, zhName: string, kind = '') => `<div class="land-name ${kind}">${oneName(en, zhName)}</div>`;
+
     // 1. Sea / Region / River cartographic labels (national/regional scale)
     if (layers.terrainAndRivers) {
       for (const feat of GEO_LABELS_GEOJSON.features) {
         const props = feat.properties as { en: string; zh: string; kind: 'sea' | 'region' | 'river' };
         const coords = feat.geometry.coordinates;
+        if (props.kind !== 'sea' && !everyName) continue;
         if (props.kind === 'region' && zoomLevel >= 6.8) continue;
         if (props.kind === 'sea' && zoomLevel >= 6.6) continue;
 
@@ -1323,7 +1446,7 @@ export function ThreeKingdomsMap({
     }
 
     // Use hand-placed anchors so concave realms keep their names on land.
-    if (layers.territories && zoomLevel < 6) {
+    if (layers.territories && zoomLevel < 6 && !cinematic) {
       const anchors: Record<string, [number, number]> = {
         'liu-xu':[117.74,34.98], 'dz-west': [107.8, 35.1], 'north-yuan': [115, 38], 'cao-central-200': [114, 33],
         'wei-tripartite': [112, 36], 'wu-tripartite': [117, 28], 'shu-tripartite': [104, 31],
@@ -1346,20 +1469,30 @@ export function ThreeKingdomsMap({
       }
     }
 
+    if (named?.has('yellow-river') || everyName && beat >= 0) {
+      // Write the river's name along the stretch nearest the middle of the shot.
+      const { center } = shots[beat];
+      const course = YELLOW_RIVER_HAN_COURSE_GEOJSON.features.flatMap(f => {
+        const line = f.geometry.coordinates as [number, number][];
+        return line.slice(1).map((b, i) => ({ a: line[i], b, mid: [(line[i][0] + b[0]) / 2, (line[i][1] + b[1]) / 2] as [number, number] }));
+      });
+      const away = (p: [number, number]) => Math.hypot((p[0] - center[0]) * 0.82, p[1] - center[1]);
+      const { a, b, mid } = course.reduce((best, s) => away(s.mid) < away(best.mid) ? s : best);
+      let turn = -Math.atan2((b[1] - a[1]) / 0.82, b[0] - a[0]) * 180 / Math.PI;
+      if (Math.abs(turn) > 90) turn -= 180 * Math.sign(turn);
+      const el = document.createElement('div');
+      el.className = 'pointer-events-none select-none whitespace-nowrap';
+      el.dataset.priority = '2';
+      el.innerHTML = `<div style="transform:rotate(${turn.toFixed(1)}deg) translateY(17px)">${landName('Yellow River', '黃河', 'water')}</div>`;
+      markersRef.current.push(new maplibregl.Marker({ subpixelPositioning: true, element: el }).setLngLat(mid).addTo(map));
+    }
+
     // 2b. Restrained tactical geography labels for Guandu (200 CE river course, canal & rival banks)
     if ((layers.terrainAndRivers || layers.territories) && world.chapter.id === 'ch04-guandu' && world.moment.order>=4 && zoomLevel >= 6.0) {
       const guanduGeoLabels: {
         coord: [number, number];
         html: string;
-      }[] = [
-        {
-          coord: [115.22, 36.02],
-          html: `<div style="transform:rotate(-32deg);font-size:11.5px;font-style:italic;letter-spacing:0.04em;color:rgba(134,202,245,0.92);font-weight:500;text-shadow:0 1px 5px #090D12;">Yellow River (200 CE) <span style="font-family:var(--font-tc);font-style:normal;">黃河故道</span></div>`,
-        },
-        {
-          coord: [114.84, 34.47],
-          html: `<div style="transform:rotate(21deg);font-size:11.5px;font-style:italic;letter-spacing:0.04em;color:rgba(125,200,234,0.88);text-shadow:0 1px 5px #090D12;">Bian Canal <span style="font-family:var(--font-tc);font-style:normal;">汴水</span></div>`,
-        },
+      }[] = cinematic ? [] : [
         {
           coord: [113.72, 35.62],
           html: `<div class="atlas-banner">袁紹<small>Yuan Shao</small></div>`,
@@ -1369,6 +1502,13 @@ export function ThreeKingdomsMap({
           html: `<div class="atlas-banner">曹操<small>Cao Cao</small></div>`,
         },
       ];
+      if (everyName && zoomLevel >= 8.6) {
+        for (const m of marshes) guanduGeoLabels.push({ coord: m.label, html: landName(m.en, m.zh) });
+        for (const s of countySeats) guanduGeoLabels.push({ coord: [s.at[0], s.at[1] - 0.6 / 2 ** (zoomLevel - 5)], html: landName(s.en, s.zh) });
+        guanduGeoLabels.push({ coord: [114.52, 35.075], html: landName('Ji River', '濟水', 'water') });
+        if (beat >= 35) guanduGeoLabels.push({ coord: [114.155, 34.878], html: landName('Sand dunes', '沙塠') });
+      }
+      if (named?.has('siege-works')) guanduGeoLabels.push({ coord: [114.105, 34.768], html: landName('Tunnels and trench', '地道、長塹') });
       if (layers.modernReference) {
         guanduGeoLabels.push({
           coord: [115.24, 35.38],
@@ -1401,8 +1541,7 @@ export function ThreeKingdomsMap({
 
       const owner = world.locationOwners[loc.id];
       const fId = owner?.factionId ?? 'han';
-      const borderColor = mapFaction(fId, owner?.ruler?.en.toLowerCase().replaceAll(' ', '-') ?? '').borderColor;
-      const isKey = activeChapterLocs.has(loc.id);
+      const isKey = named ? named.has(loc.id) : activeChapterLocs.has(loc.id);
       const isSelected = selectedLocationId === loc.id;
       const fDef = FACTIONS[fId] ?? FACTIONS.han;
       const familyMatch = factionFilter === 'all' || fDef.family === factionFilter;
@@ -1414,22 +1553,15 @@ export function ThreeKingdomsMap({
       btn.type = 'button';
       btn.setAttribute('aria-label', `${loc.name.en} (${loc.name.zh}), ${loc.category}`);
       btn.className =
-        'pointer-events-auto cursor-pointer select-none whitespace-nowrap transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EAE6DD] rounded px-1.5 py-0.5';
+        'pointer-events-auto cursor-pointer select-none whitespace-nowrap transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EAE6DD] rounded place-name';
 
+      wrapper.toggleAttribute('data-quiet', !isKey && !isSelected && !everyName);
+      wrapper.toggleAttribute('data-chosen', isSelected);
       wrapper.dataset.site = loc.id;
       wrapper.dataset.symbolSize = String(sitePixels(loc.category));
       wrapper.dataset.priority = isSelected ? '5' : isKey ? '3' : loc.category === 'capital' ? '2' : '1';
-      const pillBg = isSelected
-        ? 'background:rgba(234,230,221,0.95);color:#0B0F14;'
-        : isKey
-        ? `background:rgba(11,15,20,0.88);border:1px solid ${borderColor}77;color:#EAE6DD;`
-        : 'background:rgba(11,15,20,0.68);color:#DCD7CC;';
-
-      btn.setAttribute(
-        'style',
-        `display:inline-block; ${pillBg} opacity: ${familyMatch ? 1 : 0.32}; text-shadow: ${isSelected ? 'none' : '0 1px 4px #090D12'};`
-      );
-      btn.innerHTML = `<span style="font-size:${loc.category === 'capital' || isKey ? '12.5px' : '11.5px'};font-weight:${loc.category === 'capital' || isKey ? '600' : '500'};">${loc.name.en}</span> <span style="font-family:var(--font-tc);font-size:11px;opacity:0.84;">${loc.name.zh}</span>`;
+      btn.style.opacity = familyMatch ? '1' : '0.32';
+      btn.innerHTML = oneName(loc.name.en, loc.name.zh);
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         onSelectLocationRef.current(loc.id);
@@ -1443,7 +1575,7 @@ export function ThreeKingdomsMap({
       );
     }
 
-  }, [mapReady, world, zoomLevel, layers, factionFilter, selectedLocationId]);
+  }, [mapReady, world, beat, zoomLevel, layers, factionFilter, selectedLocationId, cinematic, zh]);
 
   // Fast lookup map for route curved coordinates
   // Keep an approaching unit visible along its route until it reaches the defense.
@@ -1478,20 +1610,20 @@ export function ThreeKingdomsMap({
 
       const fDef = mapFaction(army.factionId, army.id, army.commanderId);
       const familyMatch = factionFilter === 'all' || fDef.family === factionFilter;
-      const isKeyFigure = Boolean(army.commanderId && keyCharSet.has(army.commanderId));
+      const isEmperor = army.id === 'court';
+      const isKeyFigure = isEmperor || Boolean(army.commanderId && keyCharSet.has(army.commanderId));
       const isCharHighlighted = Boolean(selectedCharacterId && army.commanderId === selectedCharacterId);
       const isSelected = selectedArmyId === army.id || isCharHighlighted;
       const isRouted = army.status === 'routed';
       const isRetreating = army.status === 'retreating';
       const isAlert = army.status === 'raiding' || army.status === 'besieging';
       const routeCoords = army.routeId ? routeCoordsById.get(army.routeId) ?? null : null;
-      const tier = getArmyUnitTier(army.strengthLabel);
       const compactStrength = formatCompactStrength(army.strengthLabel);
 
 
       const wrapper = document.createElement('div');
       const order = orderLabel(army, world.activeRoutes.find(r=>r.id===army.routeId));
-      const title = zh ? ({March:'行軍',Defend:'防守',Siege:'圍攻',Attack:'進攻',Retreat:'撤退',Routed:'潰敗',Guard:'駐守',Sail:'航行',Surrender:'歸降',Defect:'投奔'} as Record<string,string>)[order] : order;
+      const title = zh ? ({March:'行軍',Defend:'防守',Siege:'圍攻',Attack:'進攻',Retreat:'撤退',Routed:'潰敗',Guard:'駐守',Sail:'航行',Surrender:'歸降',Defect:'投奔',Jailed:'下獄',Court:'朝廷'} as Record<string,string>)[order] : order;
       wrapper.dataset.order = order;
       wrapper.setAttribute('data-army-id', army.id);
       wrapper.dataset.side = army.factionId;
@@ -1501,15 +1633,12 @@ export function ThreeKingdomsMap({
       wrapper.style.opacity = familyMatch ? (isRouted ? '0.94' : '1') : '0.24';
       wrapper.style.zIndex = isSelected ? '30' : isAlert ? '24' : isRouted ? '22' : '18';
 
-      const borderCol = isSelected ? '#FDE68A' : isRouted ? '#F87171' : isRetreating ? '#FDBA74' : fDef.borderColor;
-      const counterSvg = renderArmyCounterSvg(
-        'command',
+      const counterSvg = isEmperor ? renderEmperorSvg(undefined, isSelected) : renderArmyCounterSvg(
+        army.kind === 'supply' ? 'supply' : 'command',
         fDef.color,
         fDef.borderColor,
         army.status,
-        tier,
-        isSelected,
-        isKeyFigure
+        isSelected
       );
 
       const pulseHtml = isAlert || isCharHighlighted
@@ -1520,14 +1649,15 @@ export function ThreeKingdomsMap({
       wrapper.dataset.priority = isSelected ? '5' : !familyMatch ? '0' : isKeyFigure ? '3' : '2';
       wrapper.dataset.dx = String(army.labelOffset?.[0] ?? 0);
       wrapper.dataset.dy = String(army.labelOffset?.[1] ?? 24);
-      const statusChipHtml = world.chapter.id === 'ch04-guandu' || isRouted || isRetreating
+      // Standing still is what an unmarked army does. Say only what the flag and route do not.
+      const statusChipHtml = ['Siege','Attack','Retreat','Routed','Surrender','Defect','Jailed'].includes(order)
         ? `<span class="unit-order">${title}</span>` : '';
       const strengthHtml = compactStrength
-        ? `<span style="margin-left:4px;font-family:var(--font-mono);font-size:10.5px;color:#CFCBC1;opacity:0.88;">${compactStrength}</span>`
+        ? `<span class="strength">${compactStrength}</span>`
         : '';
 
-      const labelHtml = `<div data-map-label class="pointer-events-auto absolute left-1/2 top-1/2 whitespace-nowrap rounded px-1.5 py-0.5 text-[11.5px] leading-tight shadow-md flex items-center"
-            style="transform:translate(-50%, -50%);background:${isRouted ? 'rgba(30,14,16,0.94)' : 'rgba(10,14,20,0.92)'};border:1px solid ${borderCol}88;color:${isRouted ? '#FECACA' : '#EAE6DD'};font-weight:600;">
+      const labelHtml = `<div data-map-label class="army-name pointer-events-auto absolute left-1/2 top-1/2 whitespace-nowrap flex items-baseline"
+            style="transform:translate(-50%, -50%)">
             <span>${zh?army.commanderLabel.zh:army.commanderLabel.en}</span>${strengthHtml}${statusChipHtml}<span data-stack-label></span>
           </div>`;
 
@@ -1586,7 +1716,9 @@ export function ThreeKingdomsMap({
         else onSelectArmyRef.current(id);
       });
 
-      const marker = new maplibregl.Marker({ subpixelPositioning: true, element: wrapper, anchor: 'center' })
+      // Beside his host, not underneath him.
+      const hosted = isEmperor && fieldArmies.some(a => a !== army && a.position[0] === army.position[0] && a.position[1] === army.position[1]);
+      const marker = new maplibregl.Marker({ subpixelPositioning: true, element: wrapper, anchor: 'center', offset: hosted ? [-54, 0] : [0, 0] })
         .setLngLat(initialPos)
         .addTo(map);
 
@@ -1648,20 +1780,21 @@ export function ThreeKingdomsMap({
         factionFilter === 'all' || atkFamily === factionFilter || defFamily === factionFilter;
 
       const attackerSvg = attackerUnit
-        ? renderMiniClashCounterSvg(
+        ? renderArmyCounterSvg(
             'command',
             mapFaction(attackerUnit.factionId, attackerUnit.id, attackerUnit.commanderId).color,
-            atkSelected ? '#FDE68A' : mapFaction(attackerUnit.factionId, attackerUnit.id, attackerUnit.commanderId).borderColor,
+            mapFaction(attackerUnit.factionId, attackerUnit.id, attackerUnit.commanderId).borderColor,
             attackerUnit.status,
-            false
+            atkSelected
           )
         : '';
       const defenderSvg = defenderUnit
-        ? renderMiniClashCounterSvg(
+        ? renderArmyCounterSvg(
             'command',
             mapFaction(defenderUnit.factionId, defenderUnit.id, defenderUnit.commanderId).color,
-            defSelected ? '#FDE68A' : mapFaction(defenderUnit.factionId, defenderUnit.id, defenderUnit.commanderId).borderColor,
+            mapFaction(defenderUnit.factionId, defenderUnit.id, defenderUnit.commanderId).borderColor,
             defenderUnit.status,
+            defSelected,
             true
           )
         : '';
@@ -1700,16 +1833,7 @@ export function ThreeKingdomsMap({
             <button type="button" data-clash-center="${clash.id}" aria-label="Clash: ${clash.label.en} (${clash.label.zh}). ${clash.attackerLabel} vs ${clash.defenderLabel}. ${clash.outcome}" class="relative flex items-center justify-center shrink-0 cursor-pointer focus:outline-none transition-transform hover:scale-110">
               <span class="clash-pulse-ring pointer-events-none absolute inset-0 rounded-full" style="border:1.5px solid #F97316;"></span>
               <div class="clash-swords">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-                  <line x1="13" y1="19" x2="19" y2="13"/>
-                  <line x1="16" y1="16" x2="20" y2="20"/>
-                  <line x1="19" y1="21" x2="21" y2="19"/>
-                  <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-                  <line x1="5" y1="14" x2="9" y2="18"/>
-                  <line x1="7" y1="17" x2="4" y2="20"/>
-                  <line x1="3" y1="19" x2="5" y2="21"/>
-                </svg>
+                ${glyphSvg('swords', 13)}
               </div>
             </button>
             ${
@@ -1867,11 +1991,11 @@ export function ThreeKingdomsMap({
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const selected = world.chapter.id === 'ch04-guandu' ? shots.find(s=>s.step===activeStep) : undefined;
+    const selected = filmOf(world.chapter.id)?.shots.find(s=>s.step===activeStep);
     const {clientWidth, clientHeight} = map.getContainer();
     map.flyTo({
       ...(selected ? cameraFrame(selected, clientWidth, clientHeight)
-        : {center: focusCoordTarget.coord, zoom: world.chapter.id === 'ch04-guandu' ? 7.4 : Math.max(map.getZoom(), 7.8)}),
+        : {center: focusCoordTarget.coord, zoom: filmOf(world.chapter.id) ? 7.4 : Math.max(map.getZoom(), 7.8)}),
       duration: prefersReduced ? 0 : 750,
       essential: true,
     });
@@ -1882,7 +2006,7 @@ export function ThreeKingdomsMap({
     const map = mapRef.current;
     stepBeaconRef.current?.remove();
     stepBeaconRef.current = null;
-    if (!map || !mapReady || !activeStep || cinematic || world.chapter.id === 'ch04-guandu') return;
+    if (!map || !mapReady || !activeStep || cinematic || filmOf(world.chapter.id)) return;
 
     let coord: [number, number] | null = activeStep.focusCoord ?? null;
     if (!coord && activeStep.clashId) {
@@ -1943,14 +2067,14 @@ export function ThreeKingdomsMap({
     for (const entry of armyMarkersRef.current) {
       const el = entry.marker.getElement();
       const unit = entry.army;
-      const primary = unit.id === activeStep?.armyId;
-      const engaged = world.moment.clashes?.some(c=>c.attackerId===unit.id || c.defenderId===unit.id);
-      const involved = primary || engaged || unit.routeId || unit.id===selectedArmyId ||
-        (selectedCharacterId && selectedCharacterId===unit.commanderId);
+      // Named armies are in full color. Bystanders are dimmed and unnamed.
+      const quiet = !isNamed(unit, beat) && unit.id !== selectedArmyId && unit.commanderId !== (selectedCharacterId ?? '');
+      const primary = unit.id === activeStep?.armyId && !quiet;
+      el.toggleAttribute('data-quiet', quiet);
       el.toggleAttribute('data-featured', primary);
-      el.toggleAttribute('data-background', cinematic && !involved);
+      el.toggleAttribute('data-background', cinematic && quiet);
     }
-  }, [shot, world, zoomLevel, layers.armies, factionFilter, selectedArmyId, selectedCharacterId, mapReady, visibleClashes, activeStep, cinematic]);
+  }, [shot, world, zoomLevel, layers.armies, factionFilter, selectedArmyId, selectedCharacterId, mapReady, visibleClashes, activeStep, cinematic, beat, zh, fieldArmies]);
 
   // React owns marker creation, MapLibre owns camera frames.
   useLayoutEffect(() => {
@@ -1974,6 +2098,23 @@ export function ThreeKingdomsMap({
   useEffect(() => {
     if (mapReady) mapRef.current?.triggerRepaint();
   }, [mapReady, world, zoomLevel, routeProgress, trace, layers, factionFilter, selectedArmyId, selectedLocationId, selectedCharacterId]);
+
+  // The film key lists only the kinds of place in the shot.
+  const { placesInView, others } = useMemo<{ placesInView: LocationCategory[]; others: boolean }>(() => {
+    if (!view) return { placesInView: [], others: false };
+    const [[west, south], [east, north]] = view;
+    const key = new Set(world.moment.keyLocationIds);
+    const shown = MAP_LOCATIONS.filter(({ coordinates: [x, y] }) => x > west && x < east && y > south && y < north)
+      .filter(loc => shouldShowLocation(loc, world.chapter.id, zoomLevel, layers, key, selectedLocationId));
+    return {
+      placesInView: [...new Set(shown.map(loc => loc.id === 'wuchao' && !key.has('wuchao') ? 'city' : loc.category))],
+      others: shown.some(loc => {
+        const owner = world.locationOwners[loc.id];
+        return loc.category !== 'crossing' && loc.category !== 'battlefield' && (owner?.factionId ?? 'han') === 'han' &&
+          !mapFaction('han', owner?.ruler?.en.toLowerCase().replaceAll(' ', '-') ?? '').banner;
+      }),
+    };
+  }, [view, world, zoomLevel, layers, selectedLocationId]);
 
   const handleZoomIn = () => mapRef.current?.zoomIn({ duration: 250 });
   const handleZoomOut = () => mapRef.current?.zoomOut({ duration: 250 });
@@ -2006,7 +2147,7 @@ export function ThreeKingdomsMap({
       <div ref={containerRef} className="w-full h-full atlas-surface isolate" />
 
       {mapReady && mapRef.current && world.chapter.id==='ch04-guandu' && world.moment.order>=4 &&
-        <CampaignMap map={mapRef.current} beat={(world.moment.order-1)*5+(activeStepOrder??1)-1}
+        <CampaignMap map={mapRef.current} beat={beat}
           terrain={layers.terrainAndRivers} routes={layers.campaignRoutes} control={layers.territories} film={cinematic}/>}
       {shot && <FilmPlate playback={playback} />}
       {/* Subtle atmospheric vignette edge to anchor dark atlas framing */}
@@ -2019,12 +2160,22 @@ export function ThreeKingdomsMap({
         aria-hidden="true"
       />
 
-      {shot && !playback.finished && (
-        <FilmCaption shot={shot} key={shot.step.label}/>
+      {shot && playback.film && !playback.finished && (
+        <FilmCaption film={playback.film} shot={shot} key={shot.step.label}/>
+      )}
+
+      {shot && !playback.finished && <DuelPanel playback={playback} />}
+      {cinematic && !playback.finished && (
+        <aside className="map-key film-key" data-map-obstacle="">
+          <SideKey world={world} secondary={zoomLevel < 5.8} others={others} />
+          <SymbolKey only={placesInView} emperor={world.activeArmies.some(a => a.id === 'court')} />
+        </aside>
       )}
 
       {/* Controls Overlay */}
       <MapControlsOverlay
+        world={world}
+        othersInView={others}
         layers={layers}
         onToggleLayer={onToggleLayer}
         factionFilter={factionFilter}

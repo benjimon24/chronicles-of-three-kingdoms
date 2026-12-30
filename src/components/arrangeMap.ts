@@ -55,7 +55,9 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
   if (root.dataset.bannerSize !== compact) root.dataset.bannerSize = compact;
   const read = (marker: Marker) => {
     const el = marker.getElement();
-    const { x, y } = map.project(marker.getLngLat());
+    const { x: px, y: py } = map.project(marker.getLngLat());
+    const shift = marker.getOffset?.();
+    const x = px + (shift?.x ?? 0), y = py + (shift?.y ?? 0);
     const label = el.querySelector<HTMLElement>('[data-map-label]');
     const origin = {x: Math.round(x), y: Math.round(y), w: el.offsetWidth, h: el.offsetHeight};
     return { el, label, origin, priority: el.dataset.clashId ? 10 : el.dataset.featured !== undefined ? 7 : el.dataset.background !== undefined ? 1 : Number(el.dataset.priority ?? 0) };
@@ -109,6 +111,9 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
   for (const {front, members} of stacks) {
     const names = members.map(el=>el.dataset.commander!);
     const data = front.el.dataset;
+    const quiet = (el: HTMLElement) => el.dataset.quiet !== undefined;
+    if (members.every(quiet)) data.silent = '';
+    else delete data.silent;
     if (names.length < 2) {
       if (data.stackCount) {
         delete data.stackCount;
@@ -118,7 +123,7 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
     }
     const unique = [...new Set(names)];
     const roster = unique.join(' · ');
-    const memberIds = members.map(el=>el.dataset.armyId).join('|');
+    const memberIds = members.map(el=>el.dataset.armyId+(quiet(el)?'-':'')).join('|');
     if (data.stackNames !== roster || data.memberIds !== memberIds) {
       data.memberIds = memberIds;
       data.stackCount = String(names.length);
@@ -128,6 +133,7 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
         const button = text.ownerDocument.createElement('button');
         button.type = 'button';
         button.dataset.member = member.dataset.armyId!;
+        if (quiet(member)) button.dataset.quiet = '';
         button.textContent = member.dataset.commander!;
         return button;
       }));
@@ -141,6 +147,12 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
     if (!label) return;
     const size = {w:label.offsetWidth, h:label.offsetHeight};
     const preferred = {x:Number(el.dataset.dx ?? 0), y:Number(el.dataset.dy ?? 24)};
+    // An unnamed army takes no space. Its name waits below the flag for a pointer or the keyboard.
+    if (el.dataset.silent !== undefined) {
+      show(label, true);
+      move(label, 0, (anchor.h + size.h) / 2 + 2);
+      return;
+    }
     const id = el.dataset.armyId ?? el.dataset.clashId ?? el.id;
     const stack = !!el.dataset.stackCount;
     const eligible = stack || zoom >= 5.2 || (zoom >= 4.8 && priority >= 3) || priority >= 5;
@@ -151,19 +163,23 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
       occupied.push(pos);
     }
   };
-  for (const counter of counters) if (counter.item.el.dataset.stackCount) placeCounter(counter);
   // Troops may cover a site, but text must clear both the troops and the site.
   for (const {el, origin} of sites) {
     if (el.dataset.site && inView(origin)) occupied.push(siteBounds(el,origin));
   }
-
+  for (const counter of counters) if (counter.item.el.dataset.stackCount) placeCounter(counter);
   for (const counter of counters) if (!counter.item.el.dataset.stackCount) placeCounter(counter);
   for (const {el, origin, priority} of sites) {
     // A battle on top of a place would otherwise hide its name, so try again just outside the marker.
     const near = el.dataset.site ? siteBounds(el,origin) : origin;
+    if (el.dataset.quiet !== undefined) {
+      show(el, inView(origin));
+      move(el, 0, -(near.h + origin.h) / 2 - 2);
+      continue;
+    }
     const pos = inView(origin) && (el.dataset.site
       ? (zoom >= 5 || priority >= 2) && (position("site:"+el.dataset.site, near, origin, {x:0, y:-24})
-        || filming && placeLabel({...near, w:near.w+76, h:near.h+52}, origin, occupied, width, height, {x:0, y:-24}))
+        || (filming || priority >= 3) && placeLabel({...near, w:near.w+76, h:near.h+52}, origin, occupied, width, height, {x:0, y:-24}))
       : fits(origin, occupied, width, height) && origin);
     show(el, !!pos);
     if (!pos) continue;

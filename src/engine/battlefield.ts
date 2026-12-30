@@ -7,6 +7,8 @@ const orders: Record<ArmyUnit['status'], string> = {
 };
 
 export function orderLabel(unit: ArmyUnit, route?: CampaignRoute) {
+  if (unit.id === 'court') return 'Court';
+  if (unit.id === 'gm-tian-feng') return 'Jailed';
   if (unit.status === 'routed') return 'Routed';
   if (route?.kind === 'retreat') return 'Retreat';
   if (route?.id === 'gm4b-surrender') return 'Surrender';
@@ -17,8 +19,9 @@ export function orderLabel(unit: ArmyUnit, route?: CampaignRoute) {
 
 export const clashResult: Record<string,string> = {
   'clash-baima-siege':'Liu Yan holds Baima',
-  'clash-baima':'Yan Liang killed · Siege lifted',
-  'clash-yanjin':'Wen Chou cut down · Cavalry flees',
+  'clash-baima':'Guan Yu kills Yan Liang · Siege lifted',
+  'clash-yanjin':'Guan Yu kills Wen Chou · Cavalry flees',
+  'clash-guandu-field':'Yuan Shao beats Cao Cao',
   'clash-guandu-trench':'Stalemate at Guandu',
   'clash-guandu-walls':'Guandu under attack',
   'clash-guandu-assault':'Cao Hong repels the assault',

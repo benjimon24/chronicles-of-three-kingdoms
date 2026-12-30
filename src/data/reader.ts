@@ -1,5 +1,6 @@
 import {createContext, useContext} from 'react';
 import {plan,cues} from './guanduPlan';
+import {dongZhuoDatesZh,sceneText} from './dongZhuoScenes';
 
 export const Chinese = createContext(false);
 export const useChinese = () => useContext(Chinese);
@@ -11,6 +12,8 @@ export function save(key:string,value:unknown) {
   try {localStorage.setItem('atlas.'+key,JSON.stringify(value))} catch { /* private browsing */ }
 }
 export function translated(moment:string,order:number) {
+  const scene=sceneText(moment,order);
+  if(scene)return [scene.label.zh,scene.caption.zh,scene.caption.zh] as const;
   const beat=plan.find(m=>m.id===moment)!.steps[order-1];
   return [beat.zh.split(/[。，]/)[0],beat.zh,beat.zh] as const;
 }
@@ -28,23 +31,25 @@ export const sourceNotes = [
 export function citations(moment:number,order:number) {
   const beat=cues[(moment-1)*5+order-1]+1;
   const id=moment+'.'+order;
-  // Guan Yu's promise is in his own biography, not the annals.
-  const promise=['5.1','5.2','5.3'].includes(id);
-  const passage=moment===7?2:id==='9.1'?5:Math.floor((beat-1)/4);
-  const annals=promise?undefined:sourceNotes[passage];
-  const guanYu=moment===7||[7,8,10].includes(beat);
+  // The promise links to its own passage in Guan Yu's biography.
+  const promise=id==='7.2';
+  // The duels appear in both the biography and the novel.
+  const duel=['5.3','5.4','5.5'].includes(id)?'yan':id==='6.5'?'wen':undefined;
+  const passage=moment===7?2:id==='9.1'?5:id==='4.4'?1:Math.floor((beat-1)/4);
+  const annals=sourceNotes[passage];
+  const guanYu=moment===7||beat===10;
   const zhangHe=[23,25,26,27].includes(beat);
-  const linked=[...(annals?['01']:[]),...(promise?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[])];
+  const linked=[...(annals?['01']:[]),...(duel==='yan'?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[])];
   const volumes=plan[moment-1].sources.filter(v=>/^\d+$/.test(v)&&!linked.includes(v));
-  return {beat,annals,promise,guanYu,zhangHe,volumes};
+  return {beat,annals,promise,duel,guanYu,zhangHe,volumes};
 }
 export const fieldChanges:Record<number,[string,string]>={
   2:['Guo Tu, Chunyu Qiong and Yan Liang are named in the attack. The map groups this advance force under Yan Liang.','郭圖、淳于瓊、顏良共同進攻。圖中以顏良代表先鋒。'],
   5:['A northern detachment moves west. Its size is unknown.','袁軍分兵西援，人數不詳。'],
   7:['Guan Yu and Zhang Liao lead the relief.','關羽、張遼率先救援。'],
-  8:['Yan Liang is killed. The siege ends.','顏良戰死，白馬解圍。'],
+  8:['Guan Yu kills Yan Liang. The siege ends.','關羽斬顏良，白馬解圍。'],
   10:['The account puts the pursuing cavalry at five to six thousand.','追擊的騎兵約五六千人。'],
-  12:['Wen Chou is killed. The annals describe fewer than 600 riders in Cao Cao’s counterattack.','文醜戰死。據本紀，曹軍出擊時騎兵不足六百。'],
+  12:['Guan Yu kills Wen Chou. The annals describe fewer than 600 riders in Cao Cao’s counterattack.','關羽斬文醜。據本紀，曹軍出擊時騎兵不足六百。'],
   14:['The annals report fewer than 10,000 men and two or three wounded in ten. Pei Songzhi disputes the force total.','本紀稱曹軍不滿萬人，傷者十之二三。裴松之對總兵力有異議。'],
   16:['Five commanders escort the grain with over 10,000 men. This is the escort total.','五將率萬餘人護糧，此數為護糧全軍。'],
   18:['Xu You leaves Yuan Shao for Cao Cao.','許攸離袁紹，投奔曹操。'],
@@ -61,12 +66,12 @@ export const contextZh = [
   '北上有兩處渡口。威脅一處，便可能引走另一處的守軍。',
   '曹操若從此渡河，便能威脅白馬圍軍的後方。',
   '袁紹向西分兵，東面白馬的圍軍便少了支援。',
-  '援軍必須在袁軍回師前趕到白馬。',
-  '解圍後，曹操得以遷走居民，避免孤軍留守。',
+  '本傳稱關羽刺顏良於萬眾之中。「插標賣首」一語與袁軍「如波開浪裂」的描寫出自《三國演義》第二十五回。',
+  '本傳記載關羽望見麾蓋，刺顏良於萬眾之中，斬其首而還，袁軍諸將無人能擋。單騎衝陣與「插標賣首」一語出自《三國演義》第二十五回。',
   '這次渡河的是袁紹主力，先前攻打南岸白馬的只是先鋒。',
   '追擊的騎兵先於袁紹主力抵達。',
   '部分騎兵離隊爭奪輜重，兵力較少的曹軍趁機反擊。',
-  '《徐晃傳》記載徐晃參戰。《武帝紀》則描述眾騎一同出擊。',
+  '關羽斬文醜出自《三國演義》第二十六回。《武帝紀》只說曹軍出擊斬文醜，未載何人所殺。《徐晃傳》記載徐晃參戰。',
   '《關羽傳》將辭曹置於白馬解圍之後，《先主傳》則在汝南戰事中提及重聚。兩傳均未交代確切日期與路線。',
   '官渡扼守通往許都的道路，撤退便會讓出這條通道。',
   '雙方相持不下，下一批軍糧成了關鍵。',
@@ -100,4 +105,4 @@ export function dateText(label:string,zh:boolean) {
   return zh ? (datesZh[label] ?? label.replace(/(\d+) CE/g,'$1 年')) : label;
 }
 
-Object.assign(datesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','Spring to early summer 200':'200 年春夏之交','After Yanjin, 200':'200 年延津戰後','Autumn 200':'200 年秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});
+Object.assign(datesZh,dongZhuoDatesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','Spring to early summer 200':'200 年春夏之交','After Yanjin, 200':'200 年延津戰後','Autumn 200':'200 年秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});

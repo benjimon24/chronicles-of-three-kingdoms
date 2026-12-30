@@ -29,7 +29,7 @@ export const YELLOW_RIVER_HAN_COURSE_GEOJSON: GeoFeatureCollection<GeoLineString
           [113.72, 35.07],
           [113.88, 35.115],
           [114.04, 35.175],
-          [114.20, 35.265], // Yanjin Crossing
+          [114.20, 35.265], // Yanjin Ferry
           [114.34, 35.375],
           [114.48, 35.51],
           [114.62, 35.63], // Ford between Liyang and Baima

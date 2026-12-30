@@ -1,13 +1,15 @@
 import {saved, save} from '../data/reader';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { guandu, shots } from './guanduFilm';
+import { filmWithMoment } from './films';
 
 export function usePlayback(momentId: string, select: (id:string) => void, step: (dir: 1|-1) => void, selectedOrder:number|null) {
+  const film = filmWithMoment(momentId);
+  const shots = film?.shots ?? [];
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const [speed, setSpeed] = useState(()=>saved('speed',1));
   useEffect(()=>save('speed',speed),[speed]);
-  useEffect(()=>{if(index!==null)save('resume-v2',index)},[index]);
+  useEffect(()=>{if(index!==null&&film){save('resume-v2',index);save('resume-chapter',film.chapter.id)}},[index,film]);
   const [finished, setFinished] = useState(false);
   const remaining = useRef(0);
   const [revision,setRevision]=useState(0);
@@ -21,7 +23,7 @@ export function usePlayback(momentId: string, select: (id:string) => void, step:
     return Math.min(shot.seconds, Math.max(0, shot.seconds - left / 1000));
   }
   const shot = index === null ? undefined : shots[index];
-  const inChapter = guandu.moments.some(m => m.id === momentId);
+  const inChapter = !!film;
 
   function exit() {
     setPlaying(false);
@@ -53,7 +55,7 @@ export function usePlayback(momentId: string, select: (id:string) => void, step:
 
   useEffect(() => {
     if (!shot) return;
-    const next = guandu.moments[shot.moment.order]?.illustration;
+    const next = film?.chapter.moments[shot.moment.order]?.illustration;
     if (next) {
       const image = new Image();
       image.fetchPriority = 'low';
@@ -134,6 +136,6 @@ export function usePlayback(momentId: string, select: (id:string) => void, step:
       document.removeEventListener('wheel', interrupt);
     };
   }, [playing,index,finished,momentId]);
-  return {elapsed, revision, playing, index, shot, finished, speed, setSpeed, exit, toggle, seek, inChapter};
+  return {film, elapsed, revision, playing, index, shot, finished, speed, setSpeed, exit, toggle, seek, inChapter};
 }
 export type Playback = ReturnType<typeof usePlayback>;

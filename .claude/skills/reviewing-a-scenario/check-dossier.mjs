@@ -15,7 +15,11 @@ const PASSIVE=/\b(falls|fell|dies|burns(?=\s*(?:[.!?,;]|$))|(is|are|was|were) (c
 const PASSIVE_ZH=/戰死|陣亡|身亡|被殺|被擒|失守|淪陷/;
 const CERTAINTY=['exact','approximate','disputed','unknown'];
 const INFANTRY_KM_PER_DAY=17;
-const han=t=>t.replace(/\P{Script=Han}/gu,'');
+// Saved wiki pages may wrap names in links and templates. Keep only the text a reader sees.
+const plain=t=>t.replace(/\{\{ProperNoun\|([^{}|]*)\}\}/g,'$1').replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]/g,'$1');
+// A trimmed quote may skip words but not reorder or add any.
+const trimmed=(said,full)=>{let i=0;for(const w of full)if(w===said[i])i++;return i===said.length};
+const han=t=>plain(t).replace(/\P{Script=Han}/gu,'');
 
 export function distanceKm(points){
   const rad=d=>d*Math.PI/180;
@@ -134,11 +138,11 @@ export function check(d,{final=false,texts}={}){
       lastOrder=Math.max(lastOrder,e.order);
     }
     if(s.quoteId&&known(s.id,quotes,s.quoteId,'quote')){
-      const words=t=>(t??'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+      const words=(t,l)=>l==='zh'?[...han(t??'')]:(t??'').toLowerCase().replace(/[’']/g,'').match(/[\p{L}\p{N}]+/gu)??[];
       for(const l of ['en','zh']){
         const said=[...(s.caption?.[l]??'').matchAll(/[“「]([^”」]+)[”」]/g)].map(x=>x[1]).join('');
         if(!said)warn(s.id,`quoteId is set but the ${l} caption has no quotation marks`);
-        else if(!words(quotes.get(s.quoteId)[l]).includes(words(said)))warn(s.id,`the ${l} caption's wording differs from quote ${s.quoteId}`);
+        else if(!trimmed(words(said,l),words(quotes.get(s.quoteId)[l],l)))warn(s.id,`the ${l} caption's wording differs from quote ${s.quoteId}`);
       }
     }else if(/[“「]/.test((s.caption?.en??'')+(s.caption?.zh??'')))error(s.id,'quotation marks but no quoteId');
 

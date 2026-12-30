@@ -45,7 +45,8 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     color: '#AD6033',
     softTint: '#FEF3C7',
     fillOpacity: 0.25,
-    borderColor: '#FBBF24',
+    // Copper, so other warlords' towns are not mistaken for Yuan Shao's yellow.
+    borderColor: '#DB8A5C',
     description:
       'The declining Eastern Han court, Yellow Turban rebels, Dong Zhuo, Yuan Shao, and independent regional warlords of the late 2nd century.',
   },

@@ -17,7 +17,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'luoyang',
     name: { en: 'Luoyang', zh: '洛陽' },
-    coordinates: [112.45, 34.62],
+    coordinates: [112.596, 34.732],
     category: 'capital',
     tier: 'national',
     province: { en: 'Sili', zh: '司隸' },
@@ -330,7 +330,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'hulao-pass',
     name: { en: 'Hulao Pass', zh: '虎牢關' },
-    coordinates: [113.18, 34.81],
+    coordinates: [113.191, 34.852],
     category: 'pass',
     tier: 'regional',
     province: { en: 'Sili', zh: '司隸' },
@@ -496,7 +496,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   },
   {
     id: 'yanjin',
-    name: { en: 'Yanjin Crossing', zh: '延津' },
+    name: { en: 'Yanjin Ferry', zh: '延津' },
     coordinates: [114.22, 35.265],
     category: 'crossing',
     tier: 'local',
@@ -531,7 +531,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'chenliu',
     name: { en: 'Chenliu', zh: '陳留' },
-    coordinates: [114.35, 34.78],
+    coordinates: [114.525, 34.673],
     category: 'city',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },

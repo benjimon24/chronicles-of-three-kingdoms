@@ -1,7 +1,6 @@
 import {useChinese,save,saved} from '../data/reader';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import {battleStart,shotStart} from '../engine/guanduFilm';
 import type {Playback} from '../engine/usePlayback';
 import {canNarrate,narrate} from '../engine/narration';
 
@@ -11,7 +10,7 @@ type Channel=typeof sources[number];
 
 export function FilmSound({playback}:{playback:Playback}){
   const zh=useChinese();
-  const {index,playing,speed,revision}=playback;
+  const {film,index,playing,speed,revision}=playback;
   const refs=useRef<Partial<Record<Channel,HTMLAudioElement>>>({});
   const [enabled,setEnabled]=useState(()=>({
     score:saved('score',true), battle:saved('battle',true), narration:saved('guanduNarration',false)
@@ -32,17 +31,18 @@ export function FilmSound({playback}:{playback:Playback}){
   },[]);
 
   useEffect(()=>{
-    if(index===null){
+    if(index===null||!film){
       for(const track of Object.values(refs.current))track.pause();
       return;
     }
     let active=true;
-    // Both mixes span the entire film.
+    // Guandu’s mixes span the whole film. A shorter score starts again when it ends.
     const sync=(start:boolean)=>{
       for(const channel of sources){
         const track=refs.current[channel];
         if(!track)continue;
-        const t=(channel==='battle'?battleStart(index):shotStart[index])+playback.elapsed();
+        const t=(channel==='battle'&&film.sound.battleStart?film.sound.battleStart(index):film.shotStart[index])+playback.elapsed();
+        const at=track.duration>0&&t>track.duration?t%track.duration:t;
         if(!playing||!enabled[channel]){
           if(!track.paused)track.pause();
           continue;
@@ -50,7 +50,7 @@ export function FilmSound({playback}:{playback:Playback}){
         track.volume=channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
         track.playbackRate=speed;
         track.preservesPitch=true;
-        if(!track.seeking && Math.abs(track.currentTime-t)>.14)track.currentTime=t;
+        if(!track.seeking && Math.abs(track.currentTime-at)>.14)track.currentTime=at;
         if(start && track.paused)track.play().catch(e=>{
           if(active && e.name!=='AbortError')setError(true);
         });
@@ -59,7 +59,7 @@ export function FilmSound({playback}:{playback:Playback}){
     sync(true);
     const timer=playing?window.setInterval(()=>sync(false),300):undefined;
     return ()=>{active=false;window.clearInterval(timer)};
-  },[index,playing,speed,revision,enabled,retry]);
+  },[film,index,playing,speed,revision,enabled,retry]);
 
   useEffect(()=>{
     if(index===null||!playing||!enabled.narration)return;
@@ -71,14 +71,14 @@ export function FilmSound({playback}:{playback:Playback}){
       {error?'!':Object.values(enabled).some(Boolean)?<Volume2 size={16}/>:<VolumeX size={16}/>}
     </summary>
     <div>
-      {channels.map((channel,i)=>(channel!=='narration'||canNarrate())&&<label key={channel}>
+      {channels.map((channel,i)=>(channel==='narration'?canNarrate():film?.sound[channel])&&<label key={channel}>
         <input type="checkbox" checked={enabled[channel]}
           onChange={()=>{setError(false);setEnabled(old=>({...old,[channel]:!old[channel]}))}}/>
         {labels[i]}
       </label>)}
       {error&&<button onClick={()=>{setError(false);setRetry(n=>n+1)}}>{zh?'重試音訊':'Retry audio'}</button>}
     </div>
-    {sources.map(channel=><audio key={channel} ref={el=>{if(el)refs.current[channel]=el}}
-      preload={enabled[channel]?'auto':'none'} src={'/audio/guandu-'+channel+'.mp3'}/>)}
+    {sources.map(channel=>film?.sound[channel]&&<audio key={film.chapter.id+channel} ref={el=>{if(el)refs.current[channel]=el;else delete refs.current[channel]}}
+      preload={enabled[channel]?'auto':'none'} loop={channel==='score'} src={film.sound[channel]}/>)}
   </details>;
 }

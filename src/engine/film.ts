@@ -1,0 +1,67 @@
+import {DUEL_SECONDS,type Duel} from '../data/duels';
+import type {Figure} from '../data/filmCast';
+import type {BilingualName,ChapterData,MomentStep,StoryMoment} from '../types/atlas';
+
+// What every chapter film is made of, whichever chapter it tells.
+export type Point=[number,number];
+export interface Shot {
+  moment:StoryMoment; step:MomentStep;
+  center:Point; points:Point[]; zoom:number;
+  seconds:number; caption:string; intro:number; illustration:boolean;
+  duel?:Duel;
+  /** Who is on screen. The first leads, the second is the other party. */
+  cast:Figure[];
+  /** Weather and battle effect drawn over the map, and where it sits when it follows no route. */
+  effect:string; effectAt:Point; rain?:boolean;
+  /** Keeps the effect at `effectAt` even when armies are moving. */
+  pinned?:boolean;
+}
+export interface Film {
+  chapter:ChapterData; shots:Shot[]; shotStart:number[]; runtime:number;
+  /** Short name on the title cards. */
+  name:BilingualName;
+  end:{years:string;title:BilingualName;text:BilingualName};
+  /** `score` loops when it is shorter than the film. A film without recorded battle sound has no `battle`. */
+  sound:{score:string;battle?:string;battleStart?:(index:number)=>number};
+  figure:(name:string,index:number)=>Figure;
+}
+
+export function makeFilm(film:Omit<Film,'shotStart'|'runtime'>):Film {
+  let runtime=0;
+  const shotStart=film.shots.map(s=>{const start=runtime;runtime+=s.seconds;return start});
+  return {...film,shotStart,runtime};
+}
+
+export function middleOf(points:Point[]):Point {
+  const middle=(axis:0|1)=>{
+    const values=points.map(p=>p[axis]);
+    return (Math.min(...values)+Math.max(...values))/2;
+  };
+  return [middle(0),middle(1)];
+}
+
+export function travel(shot:Shot,t:number){
+  const delay=shot.intro||.85;
+  const p=Math.max(0,Math.min(1,(t-delay)/(shot.seconds-delay-(shot.duel?DUEL_SECONDS:1.15))));
+  return p*p*(3-2*p);
+}
+
+// Mercator world size is 512 pixels at zoom zero. Reserve space below for subtitles.
+export function cameraFrame(shot:Shot,width:number,height:number){
+  const y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
+  const [lon,lat]=shot.center;
+  const dx=Math.max(...shot.points.map(p=>Math.abs(p[0]-lon)/360));
+  const dy=Math.max(...shot.points.map(p=>Math.abs(y(p[1])-y(lat))));
+  const bottom=Math.min(height*.32,width<620?178:160);
+  const xRoom=Math.max(60,width/2-Math.min(width*.23,175));
+  const yRoom=Math.max(45,(height-bottom)/2-72);
+  const zoom=Math.max(3.4,Math.min(shot.zoom,Math.log2(Math.min(xRoom/dx,yRoom/dy)/512)));
+  return {center:shot.center,zoom,offset:[0,-bottom/2] as Point};
+}
+
+export function locateTime(film:Film,time:number){
+  const t=Math.max(0,Math.min(film.runtime,time));
+  const next=film.shotStart.findIndex(start=>start>t);
+  const index=(next<0?film.shots.length:next)-1;
+  return {index,offset:t-film.shotStart[index]};
+}

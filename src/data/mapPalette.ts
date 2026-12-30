@@ -7,6 +7,8 @@ export const banners = {
   yuan: { color: '#F0C326', borderColor: '#FFE581' },
   turban: { color: '#D99716', borderColor: '#FFCF58' },
   biao: { color: '#358780', borderColor: '#97DED0' },
+  // The emperor belongs to no warlord, so his ivory matches none of them.
+  court: { color: '#F6EBD3', borderColor: '#FFFFFF' },
   zhang: { color: '#AC6546', borderColor: '#F7C69F' },
 };
 type Banner = keyof typeof banners;
@@ -15,6 +17,7 @@ const ids: Record<string, Banner> = {
   'north-yuan': 'yuan', 'yuan-shao': 'yuan', 'yuan-south-advance': 'yuan',
   'yuan-pursuit': 'yuan', 'yan-liang-crossing': 'yuan',
   'yuan-collapse-retreat': 'yuan', 'coalition-advance': 'yuan',
+  'court': 'court', 'court-xu': 'court', 'court-luoyang': 'court',
   'yellow-turban-hotspots': 'turban', 'zhang-jue': 'turban',
   'jing-liu-biao': 'biao', 'liu-biao': 'biao',
   'yi-liu-zhang': 'zhang', 'liu-zhang': 'zhang',
@@ -22,7 +25,9 @@ const ids: Record<string, Banner> = {
 
 export function mapFaction(faction: FactionId, id: string, commander?: string) {
   const base = FACTIONS[faction] ?? FACTIONS.han;
-  const banner = ids[id] ?? ids[commander ?? ''] ??
+  // An ID such as 'dong:hua-xiong' names the camp, for people who changed sides during a chapter.
+  const camp = id.split(':')[0];
+  const banner = (id.includes(':') && camp in banners ? camp as Banner : undefined) ?? ids[id] ?? ids[commander ?? ''] ??
     (faction === 'han' && id.startsWith('gm') ? 'yuan' :
      faction === 'han' && id.startsWith('dz') ? 'dong' : undefined);
   return banner ? { ...base, ...banners[banner], banner } : { ...base, banner: undefined };

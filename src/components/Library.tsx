@@ -6,7 +6,8 @@ import {CHARACTERS} from '../data/characters';
 import {CHAPTERS} from '../data/chapters';
 import {MAP_LOCATIONS} from '../data/locations';
 import {saved,save,useChinese,translated} from '../data/reader';
-import {shots} from '../engine/guanduFilm';
+import {filmOf} from '../engine/films';
+import {portraitStyle} from '../data/portraits';
 
 const people = [
  ['Cao Cao','曹操','Led the relief of Baima and the strike on Wuchao.','率軍解白馬之圍，後親自奇襲烏巢。'],
@@ -26,10 +27,10 @@ const people = [
  ['Xun Yu','荀彧','Advised Cao Cao to continue holding Guandu when supplies ran low.','曹軍糧草將盡時，勸曹操堅守官渡。'],
  ['Guo Jia','郭嘉','Strategist in Cao Cao’s circle during the struggle with Yuan Shao.','曹操與袁紹爭雄時的謀士。']
 ];
-export const hasPortrait=(name:string)=>people.some(p=>p[0]===name);
+export const hasPortrait=(name:string)=>!!portraitStyle(name);
 export function Portrait({name}:{name:string}) {
- const i=people.findIndex(p=>p[0]===name);
- return i<0?null:<span role="img" aria-label={name+' illustration'} className="portrait" style={{backgroundPosition:(i%4)*100/3+'% '+Math.floor(i/4)*100/3+'%'}}/>;
+ const style=portraitStyle(name);
+ return style?<span role="img" aria-label={name+' illustration'} className="portrait" style={style}/>:null;
 }
 const entries=CHAPTERS.flatMap(c=>c.moments.map(m=>({c,m})));
 const roster=[...people,...CHARACTERS.filter(c=>!people.some(p=>p[0]===c.name.en)).map(c=>[c.name.en,c.name.zh,c.roleSummary])];
@@ -44,7 +45,7 @@ export function Library({moment,step,jump,locate,language}:{moment:string;step:n
  const matches=(...names:string[])=>names.join(' ').toLowerCase().includes(q.trim().toLowerCase());
  const ch=CHARACTERS.find(c=>c.name.en===person);
  const bio=roster.find(r=>r[0]===person);
- const resume=saved('resume-v2',-1);
+ const resumed=filmOf(saved('resume-chapter','ch04-guandu')), last=resumed?.shots[saved('resume-v2',-1)];
  const go=(c:string,m:string,s:number)=>{dialog.current?.close(); jump(c,m,s)};
  return <>
  <button title="Search atlas and bookmarks" aria-label="Search atlas and bookmarks" onClick={()=>{select('');query('');dialog.current?.showModal();dialog.current?.querySelector('input')?.focus()}}><Search size={17}/></button>
@@ -62,7 +63,7 @@ export function Library({moment,step,jump,locate,language}:{moment:string;step:n
  {ch.relationships.map(rel=>{const target=CHARACTERS.find(t=>t.id===rel.targetId);return target&&<button key={rel.targetId+rel.label} onClick={()=>select(target.name.en)}>{zh?target.name.zh:target.name.en} · {zh?relationsZh[rel.label]:rel.label}</button>})}</details>}
  {entries.filter(({m})=>m.keyCharacterIds.includes(ch?.id??'')||m.summary.includes(person)||m.steps?.some(s=>s.text.includes(person))).map(({c,m})=><button key={m.id} onClick={()=>go(c.id,m.id,1)}>{dateText(m.dateLabel,zh)} · {zh?m.title.zh:m.title.en} ↗</button>)}
  </article>:<>
- {!q&&<>{shots[resume]&&<button onClick={()=>go('ch04-guandu',shots[resume].moment.id,shots[resume].step.order)}>{zh?'繼續':'Resume'} · {zh?translated(shots[resume].moment.id,shots[resume].step.order)[0]:shots[resume].step.label}</button>}
+ {!q&&<>{resumed&&last&&<button onClick={()=>go(resumed.chapter.id,last.moment.id,last.step.order)}>{zh?'繼續':'Resume'} · {zh?translated(last.moment.id,last.step.order)[0]:last.step.label}</button>}
  <h3>{zh?'書籤':'Bookmarks'} · {pins.length}</h3>
  {pins.map(pin=>{const [id,s]=pin.split('#');const e=entries.find(({m})=>m.id===id);
  return e&&<button key={pin} onClick={()=>go(e.c.id,id,+s)}>{zh?e.m.title.zh:e.m.title.en} · {s}</button>})}</>}

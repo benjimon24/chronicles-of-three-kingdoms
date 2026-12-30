@@ -97,10 +97,10 @@ export const story:Record<string, StoryBeat[]> = {
     {
       label: "The bait",
       caption: "Wen Chou’s riders spot the carts. Some break ranks.",
-      text: "The baggage carts from Baima roll into view. Cao Cao’s officers want to fall back. Xun You wants the carts left in sight. Some of Wen Chou’s riders peel away to seize them.",
+      text: "Cao Cao leaves the carts from Baima out on the road. Cao Cao’s officers want to fall back. Xun You wants the carts left in sight. Some of Wen Chou’s riders peel away to seize them.",
       labelZh: "輜重為餌",
       captionZh: "文醜的騎兵看見輜重車，有人離隊去搶。",
-      textZh: "白馬的輜重車出現在坡下。曹軍諸將想退回營中，荀攸卻要留下這個誘餌。果然，部分追兵離隊搶車。",
+      textZh: "曹操把白馬的輜重車留在坡下的路上。曹軍諸將想退回營中，荀攸卻要留下這個誘餌。果然，部分追兵離隊搶車。",
     },
     {
       label: "Into the gap",
@@ -305,8 +305,8 @@ export const introductions:Record<string,{en:string;zh:string}> = {
     "zh": "顏良即將渡河，劉延孤守白馬，援軍還在官渡。"
   },
   "guandu-m2": {
-    "en": "Cao Cao needs Guan Yu to save Baima. Success could cost him the very man he sends.",
-    "zh": "曹操得靠關羽救白馬。可一旦關羽報了恩，他還會留下嗎？"
+    "en": "Baima is close to breaking. Cao Cao’s best hope of saving it is a general he took prisoner only months ago.",
+    "zh": "白馬危在旦夕。曹操要靠一位剛降的敵將去解圍。"
   },
   "guandu-m2b-yanjin": {
     "en": "Cao Cao has a town to move. Among the horsemen chasing him is Liu Bei, the rival he drove into Yuan Shao’s arms.",

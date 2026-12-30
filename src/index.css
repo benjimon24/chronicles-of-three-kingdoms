@@ -198,16 +198,16 @@
 
 
 [data-banner-size="small"] [data-army-id] svg {
-  width: 36px;
-  height: 25px;
+  width: 33px;
+  height: 26px;
 }
 
 [data-banner-size="medium"] [data-army-id] svg {
-  width: 46px;
-  height: 31px;
+  width: 39px;
+  height: 30px;
 }
 
 [data-banner-size="small"] .atlas-clash [data-clash-unit] svg {
-  width: 24px;
-  height: 18px;
+  width: 33px;
+  height: 26px;
 }

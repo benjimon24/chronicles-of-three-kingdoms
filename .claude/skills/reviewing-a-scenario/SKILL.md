@@ -24,6 +24,7 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 
 - After each moment, say in one sentence who wanted what, what they chose and what it cost. If you can't, the moment fails.
 - Does each label and caption say who did what to whom? Check deaths, surrenders and captures of cities first.
+- Does every heroic deed get room: the odds, the deed, and how others react?
 - Is a named general credited with each general's death?
 - Does each quote land, with pressure before it and room around it? Is a famous line missing?
 - Does the Chinese read as Chinese, and does it say the same thing as the English?

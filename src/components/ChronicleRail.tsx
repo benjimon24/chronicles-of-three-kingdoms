@@ -4,7 +4,7 @@ import {Maximize, Minimize} from 'lucide-react';
 import {useState} from 'react';
 import { FilmSound } from './FilmSound';
 import type { Playback } from '../engine/usePlayback';
-import { shots, runtime, shotStart, locateTime } from '../engine/guanduFilm';
+import { locateTime } from '../engine/film';
 import { useEffect, useRef } from 'react';
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { CHAPTERS } from '../data/chapters';
@@ -19,7 +19,8 @@ interface RailProps {
 }
 
 export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: RailProps) {
-  const { playing, toggle, shot, index, finished } = playback;
+  const { playing, toggle, shot, index, finished, film } = playback;
+  const {shots,runtime,shotStart}=film??{shots:[],runtime:0,shotStart:[]};
   const zh=useChinese();
   const [wide,setWide]=useState(false);
   useEffect(()=>{
@@ -77,8 +78,8 @@ export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: 
       </div>
       <div className="transport">
         <button aria-label="Step backward" disabled={index === null ? first : index === 0} onClick={() => index === null ? onStep(-1) : playback.seek(index-1)}><SkipBack size={15}/></button>
-        <button className="play" aria-label={playing ? 'Pause chronicle' : finished ? 'Replay Guandu' : last ? 'Replay chronicle' : 'Play chronicle'}
-          title={playing ? 'Pause' : playback.inChapter ? 'Play the Guandu campaign' : 'Advance every 12 seconds'}
+        <button className="play" aria-label={playing ? 'Pause chronicle' : finished ? 'Replay '+chapter.title.en : last ? 'Replay chronicle' : 'Play chronicle'}
+          title={playing ? 'Pause' : playback.inChapter ? 'Play '+chapter.title.en : 'Advance every 12 seconds'}
           onClick={() => {
             if (last) onChapter(CHAPTERS[0].id);
             toggle();
@@ -88,14 +89,14 @@ export function ChronicleRail({ playback, chapter, moment, onChapter, onStep }: 
         <button aria-label="Step forward" disabled={index === null ? last : index === shots.length-1} onClick={() => index === null ? onStep(1) : playback.seek(index+1)}><SkipForward size={15}/></button>
         {playback.inChapter&&<FilmSound playback={playback}/>}
       </div>
-      {shot && index !== null ? (
+      {film && shot && index !== null ? (
         <div className="film-controls">
           <span ref={timeRef} className="film-time">{time(finished ? runtime : shotStart[index])} / {time(runtime)}</span>
           <div className="film-strip">
             <div>{chapter.moments.map(m=><button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={zh?m.title.zh:m.title.en} aria-label={zh?m.title.zh:m.title.en} onClick={()=>playback.seek(shots.findIndex(s=>s.moment.id===m.id),playing)}>{m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b></button>)}</div>
-          <input ref={scrub} aria-label="Seek Guandu scene" type="range" min={0} max={runtime} step={0.1}
+          <input ref={scrub} aria-label="Seek scene" type="range" min={0} max={runtime} step={0.1}
             defaultValue={shotStart[index]} aria-valuetext={zh?translated(shot.moment.id,shot.step.order)[0]:shot.step.label}
-            onChange={e => {const target=locateTime(Number(e.target.value));playback.seek(target.index,false,target.offset)}} /></div>
+            onChange={e => {const target=locateTime(film,Number(e.target.value));playback.seek(target.index,false,target.offset)}} /></div>
 
           <button aria-label={wide?'Leave fullscreen':'Fullscreen'} onClick={async e=>{
             const root=e.currentTarget.closest<HTMLElement>('.chronicle-shell');

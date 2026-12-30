@@ -26,9 +26,27 @@ The Romance leads. It decides which scenes, dialogue and duels appear. Dates, pl
 7. **Run the checker** and fix what it reports:
    `node .claude/skills/reviewing-a-scenario/check-dossier.mjs docs/scenarios/<chapter-id>/dossier.json`
 
+## Heroic moments
+
+These are the scenes people come for: one person does what no one else could. Look for them in every campaign, and when you find one, slow down. Give it three shots or more, and take the time from marches and councils.
+
+1. **The odds.** Show what the hero faces, through someone else's fear or doubt. The hero answers with a line that shows character.
+2. **The deed.** One person against many, told in physical detail: what they ride, what they carry, how the enemy gives way.
+3. **The proof.** They come back with it done, and others react. No one dares follow, a rival goes pale, a lord stares.
+
+Guan Yu at Baima, from the novel and his biography:
+
+> Cao Cao races to Baima and points out Yan Liang. "He looks like a man with his head for sale," says Guan Yu.
+> Guan Yu charges alone into Yan Liang's army. Ten thousand men split before him like a breaking wave.
+> Guan Yu strikes down Yan Liang, takes his head and rides out. No one dares stop him. The siege is broken.
+
+One caption had held all of this: "Guan Yu spots Yan Liang's canopy, charges through his men, stabs him and cuts off his head." It was accurate, and it was over before anyone could feel it.
+
+Name the hero, not "Guan Yu and Zhang Liao's force". On the map, give them their own marker and route so they visibly leave their army behind. Take the details from the sources. The records are often as bold as the novel: 刺良於萬眾之中 is from his biography. Heroism isn't only killing: holding a bridge, refusing a bribe or telling a lord the truth can get the same treatment.
+
 ## Set-piece duels
 
-A famous duel often looks as if no one decides anything. The decision belongs to whoever steps forward when they could have stayed back, so tell it from their side. At Hulao Pass, the great lords' champions have failed, and Zhang Fei, who serves a man of no rank, rides at Lu Bu anyway. The risk he takes is the cost, and it lands in the shots where he can't win alone and his brothers must join him.
+A famous duel often looks as if no one decides anything. The decision belongs to whoever steps forward when they could have stayed back, so tell it from their side. At Hulao Pass, the great lords' champions have failed, and Zhang Fei, who serves a man of no rank, rides at Lu Bu anyway. The risk he takes can serve as the cost, for instance when he can't win alone and his brothers must ride into danger too. Treat this as one example, and look for the choice in your own scene. A duel doesn't have to follow the five-step pattern, and it can put more than two people on screen when that is the point. End on its high point, not on the skirmish after it.
 
 Keep the turn inside the scene. Bringing in a later event, such as the burning of a capital, just to supply a cost crowds the ending and claims a cause the sources may not give.
 
@@ -72,7 +90,7 @@ Record it in the shot's `kills` with `basis` set to `novel`, `records` or `drama
 Fans wait for these lines. Put one in every moment that has one, and build the shot so it lands: the shot before sets up the pressure, the quote shot contains little else.
 
 - Take the line from the dossier's `quotes`, where its Chinese has been checked against the text. If you remember a line that isn't there, look it up and add it before using it.
-- The Chinese caption uses the original wording. Trim it if needed, and keep the words that make it famous.
+- The Chinese caption uses the original wording. Trim it if needed, and keep the words that make it famous, in their original order.
 - The English is our own translation: short, speakable, and true to the meaning.
 - Say who speaks and to whom. Popular sayings and the novel's own verse count as famous lines too, such as 人中呂布，馬中赤兔. Give them the speaker `saying` or `narrator`, and put them in both languages.
 - When the novel and the records word a line differently, use the novel's and give the other in the note.
@@ -80,7 +98,7 @@ Fans wait for these lines. Put one in every moment that has one, and build the s
 
 ## Fit
 
-Captions are read aloud. Aim for 10 to 22 English words in 6 to 9 seconds. Short sentences and plain words. One idea per shot.
+Captions are read aloud. Aim for 10 to 22 English words in 6 to 9 seconds. Short sentences and plain words. One idea per shot. Aim for 20 to 40 Chinese characters. The app allows at most 15 English characters, counting spaces, for each second. If a quote needs setup, put the setup in the shot before.
 
 ## Example
 
@@ -101,6 +119,7 @@ The full version is in [example-dossier.json](../researching-a-campaign/example-
 ## Before handing over
 
 - Does every label name a person or force doing something?
+- Does every heroic deed get its own shots: the odds, the deed and the proof?
 - Does each moment turn on a choice, and does its cost appear on screen?
 - Is every line in quotation marks in `quotes`, with its source checked?
 - Does every scene from the novel, and every dramatized kill, have a note?

@@ -1,4 +1,6 @@
 import {introductions} from '../data/guanduStory';
+import {filmOf} from '../engine/films';
+import {SceneNotes} from './SceneNotes';
 import {dateText} from '../data/reader';
 import {profileZh} from '../data/fieldZh';
 import {biographiesZh,titlesZh} from '../data/biographiesZh';
@@ -19,7 +21,6 @@ import {
   Search,
   Shield,
   Star,
-  Swords,
   Users,
 } from 'lucide-react';
 import { CHARACTERS, CHARACTERS_BY_ID } from '../data/characters';
@@ -41,7 +42,8 @@ import type {
   MomentStep,
 } from '../types/atlas';
 import { RelationshipGraph } from './RelationshipGraph';
-import { getArmyIconSvg, renderMiniClashCounterSvg } from './armyIcons';
+import { glyphSvg } from './iconGlyphs';
+import { getArmyIconSvg, renderArmyCounterSvg } from './armyIcons';
 
 
 
@@ -160,6 +162,7 @@ export function ContextPanel({
 
   const zh=useChinese();
   const guandu = world.chapter.id === 'ch04-guandu';
+  const film = !!filmOf(world.chapter.id);
   const jump = (key:string) => {
     const body = bodyScrollRef.current;
     const section = body?.querySelector<HTMLElement>('[data-reader="'+key+'"]');
@@ -174,10 +177,10 @@ export function ContextPanel({
   useEffect(() => {
     if (activeTab !== 'story') return;
     if (forceRequest) jump('roster');
-    else if (guandu && (cinematic || activeStepOrder)) {
+    else if (film && (cinematic || activeStepOrder)) {
       bodyScrollRef.current?.querySelector('[data-current-step]')?.scrollIntoView({block:'nearest'});
     }
-  },[activeTab,forceRequest,activeStepOrder,world.moment.id,cinematic,guandu]);
+  },[activeTab,forceRequest,activeStepOrder,world.moment.id,cinematic,film]);
 
   const momentIdx = world.chapter.moments.findIndex((m) => m.id === world.moment.id);
   const activePerspective =
@@ -239,7 +242,7 @@ export function ContextPanel({
               <span
                 className="shrink-0"
                 dangerouslySetInnerHTML={{
-                  __html: renderMiniClashCounterSvg(
+                  __html: renderArmyCounterSvg(
                     attackerUnit.kind,
                     mapFaction(attackerUnit.factionId,attackerUnit.id).color,
                     mapFaction(attackerUnit.factionId,attackerUnit.id).borderColor,
@@ -250,20 +253,20 @@ export function ContextPanel({
               />
             )}
             <span
-              className="shrink-0 w-6 h-6 rounded-full border border-[#F97316] bg-[#24110B] flex items-center justify-center text-[#FDE68A]"
+              className="shrink-0 w-6 h-6 rounded-full border border-[#F97316] bg-[#24110B] flex items-center justify-center text-[#FFF1CD]"
               aria-hidden="true"
-            >
-              <Swords className="w-3.5 h-3.5" />
-            </span>
+              dangerouslySetInnerHTML={{ __html: glyphSvg('swords') }}
+            />
             {defenderUnit && (
               <span
                 className="shrink-0"
                 dangerouslySetInnerHTML={{
-                  __html: renderMiniClashCounterSvg(
+                  __html: renderArmyCounterSvg(
                     defenderUnit.kind,
                     mapFaction(defenderUnit.factionId,defenderUnit.id).color,
                     mapFaction(defenderUnit.factionId,defenderUnit.id).borderColor,
                     defenderUnit.status,
+                    false,
                     true
                   ),
                 }}
@@ -386,13 +389,13 @@ export function ContextPanel({
               )}
             </header>
 
-            {!guandu && <div className="story-summary">
+            {!film && <div className="story-summary">
               {world.moment.summary.split(/\n\n+/).map((para, i) => (
                 <p key={i}>{renderFormattedInline(para)}</p>
               ))}
             </div>}
 
-            {guandu && <p className="overview-stakes">{introductions[world.moment.id]?.[zh?"zh":"en"]??(zh?translated(world.moment.id,1)[1]:world.moment.summary)}</p>}
+            {film && <p className="overview-stakes">{introductions[world.moment.id]?.[zh?"zh":"en"]??(zh?translated(world.moment.id,1)[1]:world.moment.summary)}</p>}
             {/* Ordered sequential beats */}
             {world.moment.steps && world.moment.steps.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[var(--color-atlas-border)]">
@@ -430,11 +433,12 @@ export function ContextPanel({
                           </span>
                           <div className="min-w-0 space-y-0.5">
                             <div className="text-xs font-semibold text-[#EAE6DD]">
-                              {zh&&guandu?translated(world.moment.id,step.order)[0]:step.label}
+                              {zh&&film?translated(world.moment.id,step.order)[0]:step.label}
                             </div>
-                            {!guandu && <p className="text-[11.5px] leading-snug text-[#CFCBC1]">{renderFormattedInline(step.text)}</p>}
+                            {!film && <p className="text-[11.5px] leading-snug text-[#CFCBC1]">{renderFormattedInline(step.text)}</p>}
                           </div>
                         </button>
+                        {film && !guandu && isActive && <SceneNotes momentId={world.moment.id} order={step.order}/>}
                         {guandu && isActive && <FieldReport world={world} order={step.order} request={forceRequest}
                           onOpen={onOpenForces} onClose={onCloseForces} onFocus={onFocusArmy}/>}
                       </li>
@@ -445,10 +449,10 @@ export function ContextPanel({
             )}
 
             {/* Key Battle Clashes callout */}
-            {!guandu && world.moment.clashes && world.moment.clashes.length > 0 && (
+            {!film && world.moment.clashes && world.moment.clashes.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[var(--color-atlas-border)]">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-[#FDBA74]">
-                  <Swords className="w-3.5 h-3.5" />
+                  <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: glyphSvg('swords') }} />
                   <span>{zh?'決戰':'Decisive Clash'}</span>
                 </div>
                 {world.moment.clashes.map((clash) => renderClashLockup(clash, false))}
@@ -577,7 +581,7 @@ export function ContextPanel({
               </div>
             </section>
 
-            {guandu && <p className="story-summary">{zh?introductions[world.moment.id]?.zh??translated(world.moment.id,1)[1]:world.moment.summary}</p>}
+            {film && <p className="story-summary">{zh?introductions[world.moment.id]?.zh??translated(world.moment.id,1)[1]:world.moment.summary}</p>}
             {/* Selectable Narrative Perspectives for the active moment */}
             {world.moment.perspectives.length > 0 && (
               <section className="space-y-2.5 pt-4 border-t border-[var(--color-atlas-border)]">
@@ -760,7 +764,7 @@ export function ContextPanel({
                   {world.moment.clashes && world.moment.clashes.length > 0 && (
                     <div className="space-y-2">
                       <h3 className="text-[11px] font-medium text-[#FDBA74] flex items-center gap-1.5">
-                        <Swords className="w-3.5 h-3.5" />
+                        <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: glyphSvg('swords') }} />
                         <span>{zh?'交戰中':'Active Clashes'}</span>
                       </h3>
                       {world.moment.clashes.map((clash) => renderClashLockup(clash, true))}

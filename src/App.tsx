@@ -2,6 +2,7 @@ import {dateText} from './data/reader';
 import {Chinese,save,saved} from './data/reader';
 import {Library} from './components/Library';
 import type { ForceRequest, ForceSide } from './components/FieldReport';
+import { filmOf } from './engine/films';
 import { usePlayback } from './engine/usePlayback';
 import { ChronicleRail } from './components/ChronicleRail';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,6 +24,7 @@ const INITIAL_LAYERS: LayerVisibility = {
   campaignRoutes: true,
   armies: true,
   modernReference: false,
+  placeNames: false,
 };
 
 export default function App() {
@@ -79,7 +81,7 @@ export default function App() {
     setFocusClashTarget(null);
     setFocusCoordTarget(null);
     setIsTimelineOpen(false);
-    setViewTarget((prev) => ({ mode: ch.id === 'ch04-guandu' ? 'moment' : 'chapter', seq: prev.seq + 1 }));
+    setViewTarget((prev) => ({ mode: filmOf(ch.id) ? 'moment' : 'chapter', seq: prev.seq + 1 }));
   }, []);
 
   const handleSelectMoment = useCallback((nextMomentId: string) => {
@@ -106,7 +108,7 @@ export default function App() {
       setFocusClashTarget(null);
       setFocusCoordTarget(null);
       setViewTarget((prev) => ({
-        mode: changedChapter && next.chapterId !== 'ch04-guandu' ? 'chapter' : 'moment',
+        mode: changedChapter && !filmOf(next.chapterId) ? 'chapter' : 'moment',
         seq: prev.seq + 1,
       }));
     },
@@ -115,7 +117,7 @@ export default function App() {
 
   const playback = usePlayback(momentId, handleSelectMoment, handleStep, activeStepOrder);
   const shot = playback.shot;
-  const currentOrder = shot?.step.order ?? activeStepOrder ?? (chapterId === 'ch04-guandu' ? 1 : null);
+  const currentOrder = shot?.step.order ?? activeStepOrder ?? (filmOf(chapterId) ? 1 : null);
   const world = useMemo(() => currentOrder ? atStoryStep(overview,currentOrder) : overview, [overview,currentOrder]);
   useEffect(() => {setForceRequest(null);},[momentId,currentOrder]);
   useEffect(() => {

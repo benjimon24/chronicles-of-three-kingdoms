@@ -61,7 +61,7 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
   const zh=useChinese();
   const leaders=zh?{han:'袁紹',wei:'曹操',shu:'劉備',court:'漢廷'}:leadersEn;
   const chapter=plan[world.moment.order-1];
-  const {beat,annals:source,promise,guanYu,zhangHe,volumes}=citations(world.moment.order,order);
+  const {beat,annals:source,promise,duel,guanYu,zhangHe,volumes}=citations(world.moment.order,order);
   const bySide = (side:Command) => world.activeArmies.filter(a=>(a.id==='court'?'court':a.factionId)===side);
   const sides = (['han','wei','shu','court'] as const).filter(s=>bySide(s).length||request?.side===s);
 
@@ -87,6 +87,8 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
       </a>}
       <p>{zh?(promise?'本傳以「初」字追述此事，未載年月。張遼擔心好友安危一節，出自裴注所引《傅子》。':contextZh[beat-1])??chapter.steps[0].zh:chapter.note??context[world.moment.id]?.[order-1]}</p>
       {promise&&<a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷36#:~:text=吾極知曹公待我厚">{zh?'關羽的承諾':'Guan Yu’s promise to Zhang Liao'} · 三國志 卷三十六 ↗</a>}
+      {duel==='yan'&&<a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷36#:~:text=羽望見良麾蓋">{zh?'關羽斬顏良':'Guan Yu kills Yan Liang'} · 三國志 卷三十六 ↗</a>}
+      {duel&&<a className="source-note" target="_blank" rel="noreferrer" href={'https://zh.wikisource.org/wiki/三國演義/第'+(duel==='yan'?'025回#:~:text=關公奮然上馬':'026回#:~:text=關公馬快')}>{zh?'小說中的描寫':'The novel’s account'} · 三國演義 {duel==='yan'?'第二十五回':'第二十六回'} ↗</a>}
       {volumes.map(v=><a key={v} className="source-note" target="_blank" rel="noreferrer" href={'https://zh.wikisource.org/wiki/三國志/卷'+v}>三國志 卷{v} ↗ </a>)}
       {guanYu&&<>
         <p>{zh?'《三國演義》第二十六回寫孫乾告訴關羽，劉備正在袁紹處，陳震又送來劉備的信。正史記載關羽早已向張遼表明去意，並未交代他何時得知劉備的下落。':'In the novel, Sun Qian tells Guan Yu where Liu Bei is, and Chen Zhen brings a letter. The historical biography records Guan Yu’s earlier promise to Zhang Liao but never says when he learned Liu Bei’s whereabouts.'}</p>

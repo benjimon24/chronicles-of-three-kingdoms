@@ -7,6 +7,8 @@ export const postZh: Record<string,string> = {
   "North bank": "北岸",
   "Yanjin ford": "延津渡口",
   "South of Yanjin": "延津以南",
+  "Carts on the road": "路上的輜重",
+  "Close to the carts": "輜重附近",
   "Southern slope": "南阪",
   "Pursuit column": "追兵前列",
   "Road from Baima": "白馬來路",
@@ -62,7 +64,9 @@ export const summaryZh: Record<string,string> = {
   "The main army follows the advance horsemen on the south bank.": "主力在南岸跟隨前鋒騎兵。",
   "Cao Cao escorts the people of Baima west along the south bank.": "曹操護送白馬居民沿南岸西行。",
   "Wen Chou and Liu Bei lead the pursuit.": "文醜與劉備率軍追擊。",
-  "The baggage from Baima comes into view below the slope.": "白馬輜重出現在坡下。",
+  "The carts from Baima travel west with Cao Cao, ahead of the pursuit.": "白馬輜重隨曹操西行，走在追兵之前。",
+  "Cao Cao leaves the carts out on the road below the slope.": "曹操把輜重留在坡下的路上。",
+  "Wen Chou and Liu Bei close in on the carts.": "文醜與劉備逼近輜重。",
   "Cao Cao waits south of Yanjin with fewer than six hundred horsemen.": "曹操率不足六百騎在延津以南等候。",
   "Xu Huang is among the riders waiting for Cao Cao’s signal.": "徐晃與眾騎等待曹操號令。",
   "Part of the cavalry breaks away to seize the carts.": "部分騎兵離隊搶奪輜重。",
@@ -105,6 +109,7 @@ export const routeZh: Record<string,string> = {
   "Evacuate Baima": "撤離白馬",
   "Cavalry pursuit": "騎兵追擊",
   "Baggage from Baima": "白馬輜重西行",
+  "Close in on the carts": "逼近輜重",
   "Turn toward the baggage": "轉向輜重",
   "Counterattack": "反擊",
   "Withdrawal to Guandu": "退守官渡",
@@ -204,4 +209,31 @@ Object.assign(summaryZh,{
   'Liu Bei serves with Yuan Shao’s army.':'劉備在袁紹軍中效力。',
   'Guan Yu has returned to Liu Bei.':'關羽回到劉備身邊。',
   'Yuan Shao is back at Ye and still holds the north.':'袁紹返回鄴城，仍據有河北。',
+});
+postZh['Yan Liang’s lines']='顏良軍陣';
+roleZh['Lone charge']='單騎突陣';
+Object.assign(routeZh,{'Lone charge':'單騎衝陣','Battle outside Guandu':'官渡交戰'});
+Object.assign(summaryZh,{
+  'Guan Yu and Xu Huang wait with the riders for Cao Cao’s signal.':'關羽、徐晃與眾騎等待曹操號令。',
+  'Guan Yu leads the charge and kills Wen Chou.':'關羽率先衝鋒，斬殺文醜。',
+  'Guan Yu cuts Wen Chou down and the pursuit collapses.':'關羽斬文醜，追兵潰散。',
+  'Cao Cao orders the charge from the slope.':'曹操在坡上下令出擊。',
+  'Liu Bei’s riders come up behind Wen Chou.':'劉備率騎兵隨文醜之後趕來。',
+  'Cao Cao comes out to fight Yuan Shao and loses.':'曹操出營迎戰袁紹，交戰失利。',
+  'Yuan Shao has Tian Feng put in chains.':'袁紹將田豐上枷下獄。',
+  'Guan Yu rides alone into Yan Liang’s army.':'關羽單騎衝入顏良軍陣。',
+  'Zhang Liao holds the vanguard while Guan Yu rides ahead.':'張遼率先鋒列陣，關羽獨自衝鋒。',
+  'Cao Cao watches Guan Yu’s charge.':'曹操觀看關羽衝陣。',
+  'Guan Yu kills Yan Liang and takes his head.':'關羽斬顏良，取其首級。',
+});
+Object.assign(postZh,{'Outside Baima':'白馬城外'});
+Object.assign(routeZh,{'Turn to face Cao Cao':'回軍迎戰'});
+Object.assign(summaryZh,{
+  'Yan Liang breaks off the siege to face Cao Cao.':'顏良放下圍城，迎戰曹操。',
+  'Zhang Liao leads the vanguard with Guan Yu.':'張遼與關羽同為先鋒。',
+  'Guan Yu leads the vanguard with Zhang Liao.':'關羽與張遼同為先鋒。',
+  'Cao Cao follows close behind the vanguard.':'曹操緊隨先鋒之後。',
+  'Guan Yu picks out Yan Liang.':'關羽認出顏良。',
+  'Guan Yu once told Zhang Liao that he would go back to Liu Bei.':'關羽曾告訴張遼，他終要回到劉備身邊。',
+  'The troops Yuan Shao sent west still watch the ferry at Yanjin.':'袁紹西調的部隊仍在延津對岸戒備。',
 });

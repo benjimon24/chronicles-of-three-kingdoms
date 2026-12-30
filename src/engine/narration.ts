@@ -3,6 +3,13 @@ import {translated} from '../data/reader';
 
 // English voices misread pinyin. Spell names by sound so each person is always said the same way.
 const spoken:[RegExp,string][]=[
+  ['Dong Zhuo','Dong Jwor'],['Lu Bu','Loo Boo'],['He Jin','Huh Jin'],['Zheng Tai','Jung Tie'],['Zhang Rang','Jahng Rahng'],
+  ['Liu Bian','Lyo Byen'],['Liu Xie','Lyo Shyeh'],['Ding Yuan','Ding Ywen'],['Li Su','Lee Soo'],['Li Ru','Lee Roo'],
+  ['Wang Yun','Wahng Yoon'],['Wang Kuang','Wahng Kwahng'],['Chen Gong','Chun Gong'],['Lü Boshe','Lyoo Bor-shuh'],['Lü Gong','Lyoo Gong'],['Lü','Lyoo'],
+  ['Sun Jian','Swun Jyen'],['Zu Mao','Dzoo Mao'],['Cheng Pu','Chung Poo'],['Hua Xiong','Hwah Shyong'],['Hu Zhen','Hoo Jun'],
+  ['Zhang Fei','Jahng Fay'],['Yang Biao','Yahng Byow'],['Li Jue','Lee Jweh'],['Xu Rong','Shoo Rong'],['Xiahou Dun','Shyah-ho Dwun'],
+  ['Liu Biao','Lyo Byow'],['Diaochan','Dyow-chahn'],['Hulao','Hoo-lao'],['Xingyang','Shing-yahng'],['Xiangyang','Shyahng-yahng'],
+  ['Chang’an','Chahng-ahn'],['Zhongmou','Jong-moh'],['Yangren','Yahng-ren'],['Fengyi','Fung-yee'],['Mei','May'],
   ['Cao Cao','Tsao Tsao'],['Cao Hong','Tsao Hong'],['Yuan Shao','Ywen Shao'],['Yuan Tan','Ywen Tahn'],['Yuan','Ywen'],
   ['Emperor Xian','Emperor Shyen'],['Gongsun Zan','Gong-soon Zahn'],['Tian Feng','Tyen Fung'],['Ju Shou','Joo Show'],
   ['Guo Tu','Gwor Too'],['Xu You','Shoo Yoh'],['Xun You','Shoon Yoh'],['Xun Yu','Shoon Yoo'],['Jia Xu','Jah Shoo'],

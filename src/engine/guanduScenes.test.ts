@@ -22,7 +22,7 @@ test('every shot can be selected directly, with only its own routes, forces and 
     if(i>=15)assert.deepEqual(new Set(w.activeArmies.map(a=>a.factionId)),new Set(['han','wei']));
     assert.equal(w.activeRoutes[0]?.id,step.routeId);
     const expected = new Set([step.clashId].filter(Boolean));
-    if (i>=16 && i<=23) expected.add('clash-baima-siege');
+    if (i>=16 && i<=20) expected.add('clash-baima-siege');
     if (i===52 || i===53) expected.add('clash-guandu-walls');
     assert.deepEqual(new Set(w.moment.clashes?.map(c=>c.id)),expected);
     for(const c of w.moment.clashes??[]){
@@ -94,9 +94,9 @@ test('the river and Wuchao agree with the Han county seats and the annals',()=>{
 test('no premature losses, side changes or returning commanders when seeking back',()=>{
   const find=(i:number,name:string)=>frame(i).activeArmies.find(a=>a.commanderLabel.en===name);
   assert.equal(find(24,'Yan Liang')?.status,'routed');
-  assert.equal(find(21,'Yan Liang')?.status,'besieging');
+  assert.equal(find(20,'Yan Liang')?.status,'besieging');
   assert.equal(find(29,'Wen Chou')?.status,'routed');
-  assert.equal(find(28,'Wen Chou & Liu Bei')?.status,'holding');
+  assert.equal(find(28,'Wen Chou & Liu Bei')?.status,'marching');
   assert.equal(find(37,'Chunyu Qiong'),undefined);
   assert.equal(find(42,'Xu You')?.factionId,'han');
   assert.equal(find(43,'Xu You')?.factionId,'wei');
@@ -108,11 +108,10 @@ test('no premature losses, side changes or returning commanders when seeking bac
   assert.equal(find(55,'Chunyu Qiong'),undefined);
   assert.equal(find(58,'Yuan Shao & Yuan Tan')?.post,'North of the river');
 });
-test('forts use the largest landmark size at every zoom',()=>{
-  assert.ok(MAP_LOCATIONS.some(l=>l.category==='fort'));
+test('every place is drawn at one size and only capitals are larger',()=>{
   assert.equal(siteScale(4),.64);
   assert.equal(siteScale(7),1);
-  for(const [k,size] of Object.entries(siteSizes))if(k!=='fort')assert.ok(size<siteSizes.fort);
+  for(const [k,size] of Object.entries(siteSizes))if(k==='capital')assert.ok(size>siteSizes.city);else assert.equal(size,siteSizes.city);
 });
 
 
@@ -125,9 +124,9 @@ test('Baima merges only at contact, then switches to the relief battle',()=>{
   };
   assert.deepEqual(participants(15),[]);
   assert.deepEqual(participants(16,false),[]);
-  for (let i=16;i<=23;i++) assert.deepEqual(participants(i),['Liu Yan','Yan Liang']);
-  assert.deepEqual(participants(21,false),['Liu Yan','Yan Liang']);
-  assert.deepEqual(participants(24),['Guan Yu & Zhang Liao','Yan Liang']);
+  for (let i=16;i<=20;i++) assert.deepEqual(participants(i),['Liu Yan','Yan Liang']);
+  for (let i=21;i<=23;i++) assert.deepEqual(participants(i),[],'Yan Liang has turned to meet Cao Cao');
+  assert.deepEqual(participants(24),['Guan Yu','Yan Liang']);
   assert.deepEqual(participants(25),[]);
   assert.deepEqual(participants(52,false),['Cao Cao','Chunyu Qiong']);
   assert.deepEqual(participants(53),['Cao Cao','Cao Hong','Chunyu Qiong','Zhang He & Gao Lan']);

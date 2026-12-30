@@ -1,30 +1,15 @@
 import {interpolatePointAlongArc} from '../geo/geometry';
-import {movementProgress,places} from '../data/guanduScenes';
+import {movementProgress} from '../data/guanduScenes';
 import { sliceArcByProgress } from '../geo/geometry';
 import type { Map } from 'maplibre-gl';
-import { guandu,travel } from './guanduFilm';
+import { travel } from './film';
 import type { Playback } from './usePlayback';
 
-// One effect for each shot, in film order. Use the film clock so seeking is deterministic.
-const cues = [
-  '', '', '', 'dust', '',
-  'smoke', '', '', '', '',
-  'dust', '', 'dust', 'rout', 'dust',
-  'dust','water','dust','','water',
-  '','','','relief','clash',
-  'water','dust','','dust','clash',
-  'dust', '', '', '', '',
-  '','dust','stones','dust','',
-  'dust','dusk','messenger','','dusk',
-  'dusk','dusk','raid','clash','smoke',
-  '', '', 'siege','fire','surrender',
-  'water','', 'dust','','',
-];
-
-export function battleEffects(map: Map, playback: Playback, routes: {route:{kind:string};fullCoords:[number,number][]}[]) {
-  const { shot, index:beat } = playback;
-  if (!shot || beat === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cue=cues[beat];
+export function battleEffects(map: Map, playback: Playback, routes: {route:{id:string;kind:string;waypoints:[number,number][]};fullCoords:[number,number][]}[]) {
+  const { shot } = playback;
+  if (!shot || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Drawn from the film clock so seeking is deterministic.
+  const cue=shot.effect;
   if(!cue)return;
   const retreats=routes.filter(r=>r.route.kind==='retreat');
   const canvas = document.createElement('canvas');
@@ -35,10 +20,7 @@ export function battleEffects(map: Map, playback: Playback, routes: {route:{kind
   map.getCanvas().after(canvas);
   const seed = (i:number) => (Math.sin(i * 173.19) * 43758.5453 % 1 + 1) % 1;
   const night = ['dusk','messenger','raid'].includes(cue);
-  const water: Record<number,[number,number]> = {
-    16:[114.625,35.63],19:[114.22,35.275],25:[114.54,35.562],55:[114.11,35.21]
-  };
-  const fallback = water[beat] ?? ([48,49,53].includes(beat) ? places.Wuchao : beat===52?places['Guandu walls']:shot.step.focusCoord!);
+  const fallback = shot.effectAt;
   let frame = 0;
   function draw() {
     const t = playback.elapsed();
@@ -79,7 +61,7 @@ export function battleEffects(map: Map, playback: Playback, routes: {route:{kind
       c.stroke();
       c.restore();
     }
-    if (beat===41 || beat===42) {
+    if (shot!.rain) {
       c.save();
       c.strokeStyle='#b6d8ee55';
       c.beginPath();
@@ -92,7 +74,7 @@ export function battleEffects(map: Map, playback: Playback, routes: {route:{kind
     }
     const progress=travel(shot!,t);
     const primary=routes[0]?.fullCoords;
-    const follow=primary?.length && !['water','siege','stones','clash'].includes(cue);
+    const follow=!shot!.pinned && primary?.length && !['water','siege','stones','clash'].includes(cue);
     const anchor=follow ? interpolatePointAlongArc(primary,movementProgress(shot!.step.routeId!,progress)).point : fallback;
     if(shot!.step.routeId && cue==='clash')c.globalAlpha*=Math.max(0,(progress-.85)/.15);
     const {x,y} = map.project(anchor as [number,number]);
@@ -100,8 +82,8 @@ export function battleEffects(map: Map, playback: Playback, routes: {route:{kind
     if(cue==="fire") c.translate(0,-32);
     // Align dust and torchlight to the actual direction of travel on the map.
     const route = shot!.moment.steps?.length && shot!.step.routeId
-      ? guandu.routes.find(r=>r.id===shot!.step.routeId) : undefined;
-    if (route && !['water','siege','clash','stones'].includes(cue)) {
+      ? routes.find(r=>r.route.id===shot!.step.routeId)?.route : undefined;
+    if (route && !shot!.pinned && !['water','siege','clash','stones'].includes(cue)) {
       const from = map.project(route.waypoints[0]);
       const to = map.project(route.waypoints.at(-1)!);
       c.rotate(Math.atan2(to.y-from.y,to.x-from.x));

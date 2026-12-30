@@ -28,8 +28,8 @@ test('every Guandu step has a Chinese title, caption, context and moment source'
 
 test('every source listed for a moment is linked once from each of its steps',()=>{
   for(const [i,m] of plan.entries())for(const [j,s] of m.steps.entries()){
-    const {annals,promise,guanYu,zhangHe,volumes}=citations(i+1,j+1);
-    const linked=[...(annals?['01']:[]),...(promise?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[]),...volumes];
+    const {annals,duel,guanYu,zhangHe,volumes}=citations(i+1,j+1);
+    const linked=[...(annals?['01']:[]),...(duel==='yan'?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[]),...volumes];
     assert.equal(new Set(linked).size,linked.length,s.id);
     for(const v of m.sources)if(v!=='novel')assert.ok(linked.includes(v),s.id+' omits '+v);
   }

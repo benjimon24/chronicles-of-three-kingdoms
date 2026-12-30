@@ -2,15 +2,12 @@ import { arrangeMap } from './arrangeMap';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAP_LOCATIONS } from '../data/locations';
-import { sitePixels } from './locationIcons';
 import { renderArmyCounterSvg } from './armyIcons';
 
-test('Guandu landmarks use enlarged site symbols and armies use a soldier emblem', () => {
+test('Guandu landmarks keep their symbols and armies use a soldier emblem', () => {
   assert.equal(MAP_LOCATIONS.find(loc => loc.id === 'wuchao')?.category, 'depot');
   assert.equal(MAP_LOCATIONS.find(loc => loc.id === 'guandu')?.category, 'camp');
-  for (const kind of ['camp','depot','pass'] as const) assert.ok(sitePixels(kind) > sitePixels('city'));
-  for (const kind of ['pass','crossing'] as const) assert.ok(sitePixels(kind) > sitePixels('camp'));
-  const args = ['#F0C326','#FFE581','stationed',1,false] as const;
+  const args = ['#F0C326','#FFE581','stationed'] as const;
   assert.equal(renderArmyCounterSvg('command', ...args), renderArmyCounterSvg('infantry', ...args));
   assert.notEqual(renderArmyCounterSvg('command', ...args), renderArmyCounterSvg('supply', ...args));
 });

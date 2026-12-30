@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {sceneText} from '../data/dongZhuoScenes';
+import {translated} from '../data/reader';
+import {cameraFrame,locateTime,travel} from './film';
+import {dongZhuoFilm as film} from './dongZhuoFilm';
+import {filmOf,filmWithMoment} from './films';
+import {guanduFilm} from './guanduFilm';
+import {atStoryStep,beforeContact,clashesOnMap,resolveWorldState} from './worldEngine';
+
+const frame=(i:number)=>atStoryStep(resolveWorldState(film.chapter.id,film.shots[i].moment.id),film.shots[i].step.order);
+const at=(moment:string,order:number)=>film.shots.findIndex(s=>s.moment.id===moment&&s.step.order===order);
+
+test('the film plays every scene of all sixteen moments in order',()=>{
+  assert.equal(film.chapter.moments.length,16);
+  assert.deepEqual(film.shots.map(s=>s.step),film.chapter.moments.flatMap(m=>m.steps));
+  assert.equal(film.shots.length,87);
+  assert.equal(film.shots.filter(s=>s.intro).length,16);
+  film.shots.forEach((s,i)=>assert.deepEqual(locateTime(film,film.shotStart[i]+.5),{index:i,offset:.5},s.step.label));
+  assert.equal(film.shotStart.at(-1)!+film.shots.at(-1)!.seconds,film.runtime);
+});
+
+test('each moment belongs to one film',()=>{
+  assert.equal(filmOf('ch02-dong-zhuo'),film);
+  assert.equal(filmWithMoment('dz-ww'),film);
+  assert.equal(filmWithMoment('guandu-m2'),guanduFilm);
+  assert.equal(filmOf('ch05-chibi'),undefined);
+});
+
+test('every scene draws its own armies, routes and duels',()=>{
+  film.shots.forEach((s,i)=>{
+    const world=frame(i), ids=world.activeArmies.map(a=>a.id), routes=new Set(world.activeRoutes.map(r=>r.id));
+    assert.equal(new Set(ids).size,ids.length,s.step.label);
+    assert.ok(ids.includes(s.step.armyId!),s.step.label);
+    for(const a of world.activeArmies)if(a.routeId)assert.ok(routes.has(a.routeId),a.routeId);
+    const engaged=(world.moment.clashes??[]).flatMap(c=>[c.attackerId!,c.defenderId!]);
+    assert.equal(new Set(engaged).size,engaged.length,'one army in two duels: '+s.step.label);
+    for(const id of engaged)assert.ok(ids.includes(id),id);
+  });
+});
+
+test('flags do not cover each other once everyone has arrived',()=>{
+  film.shots.forEach((s,i)=>{
+    const scale=512*2**cameraFrame(s,1280,650).zoom/360, armies=frame(i).activeArmies;
+    armies.forEach((a,j)=>armies.slice(j+1).forEach(b=>{
+      const apart=Math.hypot(a.position[0]-b.position[0],(a.position[1]-b.position[1])*1.22)*scale;
+      assert.ok(apart>=44,s.step.label+': '+a.id+' and '+b.id+' are '+apart.toFixed(0)+' px apart');
+    }));
+  });
+});
+
+test('the camera keeps every army on screen',()=>{
+  for(const s of film.shots){
+    const w=860,h=700,f=cameraFrame(s,w,h),scale=512*2**f.zoom;
+    const y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
+    for(const p of s.points){
+      assert.ok(Math.abs(p[0]-f.center[0])/360*scale<=w/2-40,s.step.label);
+      assert.ok(Math.abs(y(p[1])-y(f.center[1]))*scale<=(h-160)/2-40,s.step.label);
+    }
+  }
+});
+
+test('Guan Yu rides out before he meets Hua Xiong, and Hua Xiong is beaten only after that',()=>{
+  const kill=at('dz-ww',5), ride=at('dz-ww',4);
+  assert.equal(clashesOnMap(frame(ride),false)!.length,0);
+  assert.equal(clashesOnMap(frame(ride),true)!.length,1);
+  assert.deepEqual(film.shots[kill].duel,{winner:'Guan Yu',loser:'Hua Xiong',verb:'kills',verbZh:'斬',killed:true});
+  const huaXiong=(i:number)=>beforeContact(frame(i),false).find(a=>a.id==='dong:hua-xiong')!.status;
+  assert.notEqual(huaXiong(ride),'routed');
+  // The next shot follows Guan Yu back to camp with the head.
+  assert.equal(huaXiong(kill),'routed');
+  assert.equal(travel(film.shots[ride],film.shots[ride].seconds),1);
+});
+
+test('nobody is hidden behind the duel marker',()=>{
+  film.shots.forEach((s,i)=>{
+    const scale=512*2**cameraFrame(s,1280,650).zoom/360, world=frame(i);
+    for(const c of world.moment.clashes??[])for(const a of world.activeArmies){
+      if(a.id===c.attackerId||a.id===c.defenderId)continue;
+      const apart=Math.hypot(a.position[0]-c.position[0],(a.position[1]-c.position[1])*1.22)*scale;
+      assert.ok(apart>=70,s.step.label+': '+a.id+' is '+apart.toFixed(0)+' px from the duel');
+    }
+  });
+});
+
+test('the brothers chase Lu Bu back to Dong Zhuo, and nobody overtakes him',()=>{
+  const armies=frame(at('dz-hl',6)).activeArmies, x=(id:string)=>armies.find(a=>a.id===id)!.position[0];
+  assert.ok(x('dong:dong-zhuo')<x('dong:lu-bu'));
+  for(const id of ['guan-yu','zhang-fei','brothers'])assert.ok(x('dong:lu-bu')<x(id),id);
+});
+
+test('people change sides and titles when the story says so',()=>{
+  const lead=(m:string,n:number)=>film.shots[at(m,n)].cast[0];
+  assert.notEqual(lead('dz-lb',4).side,'dong');
+  assert.equal(lead('dz-lb',5).side,'dong');
+  assert.equal(film.figure('Liu Xie',at('dz-ys',3)).side,'lord');
+  assert.equal(film.figure('Liu Xie',at('dz-ys',4)).side,'court');
+  assert.equal(lead('dz-kd',7).side,'lord');
+});
+
+test('Luoyang changes hands only when it is taken',()=>{
+  const owner=(m:string,n:number)=>frame(at(m,n)).locationOwners.luoyang!;
+  assert.equal(owner('dz-hj',5).ruler?.en,'Han court');
+  assert.equal(owner('dz-sl',4).ruler?.en,'Dong Zhuo');
+  assert.equal(owner('dz-sl',5).factionId,'contested');
+});
+
+test('every scene has a cast, both languages and a source to open',()=>{
+  for(const [i,s] of film.shots.entries()){
+    assert.ok(s.cast.length>=1&&s.cast.length<=2,s.step.label);
+    for(const f of s.cast)assert.match(f.zh+f.roleZh,/^[\p{Script=Han}，]+$/u,f.name);
+    const [title,caption]=translated(s.moment.id,s.step.order);
+    assert.match(title+caption,/\p{Script=Han}/u);
+    assert.ok(sceneText(s.moment.id,s.step.order)!.sources.length,s.step.label);
+    assert.ok(s.caption.length<=s.seconds*15,s.step.label);
+    assert.ok(i>=0);
+  }
+});

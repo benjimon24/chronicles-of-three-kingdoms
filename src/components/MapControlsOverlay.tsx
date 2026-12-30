@@ -1,7 +1,6 @@
 import {useChinese} from '../data/reader';
-import { renderArmyCounterSvg } from './armyIcons';
-import { banners } from '../data/mapPalette';
-import { FACTIONS as realms } from '../data/factions';
+import { LineKey, SideKey, SymbolKey } from './MapKey';
+import type { WorldSnapshot } from '../engine/worldEngine';
 import { useState } from 'react';
 import {
   Compass,
@@ -16,9 +15,10 @@ import {
 } from 'lucide-react';
 import { FACTION_FAMILIES } from '../data/factions';
 import type { FactionFamilyId, LayerVisibility } from '../types/atlas';
-import { getLocationLegendSvg } from './locationIcons';
 
 interface MapControlsOverlayProps {
+  world: WorldSnapshot;
+  othersInView: boolean;
   layers: LayerVisibility;
   onToggleLayer: (key: keyof LayerVisibility) => void;
   factionFilter: FactionFamilyId | 'all';
@@ -47,6 +47,7 @@ const LAYER_ITEMS: { key: keyof LayerVisibility; label: string; desc: string }[]
   { key: 'campaignRoutes', label: 'Campaign Routes', desc: 'Animated marches, raids & naval arcs' },
   { key: 'cities', label: 'Cities & Capitals', desc: 'Semantic zoom settlements' },
   { key: 'passesAndLandmarks', label: 'Camps, Depots & Passes', desc: 'Tactical camps, granaries, fords & passes' },
+  { key: 'placeNames', label: 'All Place Names', desc: 'Name every place, not only those in the scene' },
   { key: 'hanProvinces', label: 'Han 13 Provinces', desc: 'Ancient administrative boundaries' },
   { key: 'modernReference', label: 'Modern Reference', desc: 'Today’s borders & post-1855 Yellow River' },
 ];
@@ -59,10 +60,13 @@ const layersZh: Record<keyof LayerVisibility,[string,string]> = {
  campaignRoutes:['行軍路線','行軍、突襲與水路'],
  cities:['城市與都城','依縮放比例顯示聚落'],
  passesAndLandmarks:['軍營、糧倉與關隘','顯示營地、糧倉、渡口與關隘'],
+  placeNames:['全部地名','標出所有地名，不限於當前場景'],
  hanProvinces:['漢末十三州','漢代行政區劃'],
  modernReference:['現代地圖對照','現代國界與 1855 年後的黃河'],
 };
 export function MapControlsOverlay({
+  world,
+  othersInView,
   layers,
   onToggleLayer,
   factionFilter,
@@ -354,102 +358,18 @@ export function MapControlsOverlay({
         </button>
       </div>
 
-      {/* Bottom-left compact collapsible legend */}
+      {/* Colors stay in view. The symbols open on request. */}
       <div data-map-obstacle="" className="pointer-events-auto absolute bottom-8 left-4 z-20 hidden sm:block">
-        <div className="bg-[#0E141C]/88 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg shadow-xl overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setLegendExpanded((v) => !v)}
-            aria-expanded={legendExpanded}
-            className="w-full flex items-center justify-between gap-4 px-3 py-1.5 text-xs font-semibold text-[#EAE6DD] hover:bg-white/5 transition-colors cursor-pointer"
-          >
-            <span>{zh?'圖例':'Atlas Key'}</span>
-            {legendExpanded ? (
-              <ChevronDown className="w-3.5 h-3.5 text-[#9B988F]" />
-            ) : (
-              <ChevronUp className="w-3.5 h-3.5 text-[#9B988F]" />
-            )}
+        <div hidden={layersOpen || filterOpen} className="map-key">
+          <SideKey world={world} secondary={zoomLevel < 6.5} others={othersInView} />
+          <button type="button" onClick={() => setLegendExpanded((v) => !v)} aria-expanded={legendExpanded}>
+            {zh?'圖例':'Map symbols'}
+            {legendExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
           </button>
-          {legendExpanded && (
-            <div className="px-3 pb-2.5 pt-1.5 border-t border-[var(--color-atlas-border)] space-y-2 text-xs text-[#CFCBC1]">
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
-                {[...FACTION_FAMILIES,
-                  { id: "dong", label: "Dong Zhuo", zh: "董卓", color: banners.dong.color },
-                  { id: "yuan", label: "Yuan Shao", zh: "袁紹", color: banners.yuan.color },
-                  { id: "jin", label: "Western Jin", zh: "西晉", color: realms.jin.color },
-                  { id: "turban", label: "Yellow Turbans", zh: "黃巾", color: banners.turban.color },
-                ].map((f) => (
-                  <div key={f.id} className="flex items-center gap-1.5 whitespace-nowrap">
-                    <span
-                      className="w-2.5 h-2.5 rounded-[2px] shrink-0"
-                      style={{ backgroundColor: f.color }}
-                      aria-hidden="true"
-                    />
-                    <span>{f.id === 'han' ? 'Han / Warlords' : f.label}</span>
-                    <span className="font-tc text-[11px] text-[#9B988F]">{f.id === 'han' ? '漢 / 群雄' : f.zh}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="pt-1.5 border-t border-[var(--color-atlas-border)]/70 flex flex-col gap-1 text-[11px] text-[#9B988F]">
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-[3px] rounded-full bg-[#70D3CE] ring-1 ring-[#06101B] shrink-0" aria-hidden="true" />
-                  <span>{zh?'青色實線為主要河流，含漢末黃河':'Solid turquoise: major river (incl. 200 CE Yellow River)'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-0 border-t-2 border-dashed border-[#9CDBCB] shrink-0" aria-hidden="true" />
-                  <span>{zh?'青色虛線為汴渠糧運水道':'Dashed cyan: Bian Canal (supply waterway)'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-4 h-2.5 rounded-[2px] border border-dashed border-[#D97706]/70 shrink-0"
-                    style={{
-                      backgroundImage:
-                        'repeating-linear-gradient(-45deg, rgba(217,119,6,0.38) 0, rgba(217,119,6,0.38) 2px, transparent 2px, transparent 5px)',
-                    }}
-                    aria-hidden="true"
-                  />
-                  <span>{zh?'斜線為爭奪中的邊境':'Hatched edge: contested frontier'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-4 h-0.5 bg-[#60A5FA] shrink-0" aria-hidden="true" />
-                  <span>{zh?'實線箭頭為行軍，虛線為突襲或水路':'Solid arrows show marches · Dashes show raids or naval routes'}</span>
-                </div>
-                <p>{zh?'攻方 ⚔ 守方 · 點選姓名查看兵力':'Attacker ⚔ Defender · Select a name to inspect its forces.'}</p>
-                {layers.modernReference && (
-                  <div className="flex items-center gap-2 text-[#CBD5E1]">
-                    <span className="w-4 h-0 border-t-2 border-dotted border-[#CBD5E1] shrink-0" aria-hidden="true" />
-                    <span>{zh?'灰色點線為現代國界及 1855 年後的黃河':'Dotted gray: modern borders / post-1855 river'}</span>
-                  </div>
-                )}
-                <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 pt-1.5 border-t border-[var(--color-atlas-border)]/50 text-[#CFCBC1]">
-                  {(['capital', 'city', 'fort', 'camp', 'depot', 'crossing', 'pass', 'battlefield'] as const).map(category => (
-                    <span key={category} className="inline-flex items-center gap-1 capitalize">
-                      <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg(category) }} />
-                      {category === 'crossing' ? 'ford' : category}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5 pt-1 text-[#CFCBC1]">
-                  {(['army', 'routed'] as const).map(kind => (
-                    <span key={kind} className="inline-flex items-center gap-1 capitalize">
-                      <span className="[&>svg]:w-7 [&>svg]:h-5" dangerouslySetInnerHTML={{ __html: renderArmyCounterSvg(
-                        'command', realms.wei.color, realms.wei.borderColor,
-                        kind === 'routed' ? 'routed' : 'marching', 1, false
-                      ) }} />
-                      {kind}
-                    </span>
-                  ))}
-                  <span className="inline-flex items-center gap-1 text-[#FDBA74]">
-                    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
-                      <circle cx="7" cy="7" r="6" fill="#2A140E" stroke="#F97316" strokeWidth="1.2" />
-                      <path d="M4.2 4.2 L9.8 9.8 M9.8 4.2 L4.2 9.8" stroke="#FDE68A" strokeWidth="1.4" strokeLinecap="round" />
-                    </svg>
-                    <span>{zh?'交戰':'Clash'}</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
+          {legendExpanded && <>
+            <SymbolKey />
+            <LineKey modern={layers.modernReference} />
+          </>}
         </div>
       </div>
     </>

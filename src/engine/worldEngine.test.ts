@@ -28,10 +28,9 @@ import {
 import {
   formatCompactStrength,
   getArmyIconSvg,
-  getArmyUnitTier,
   renderArmyCounterSvg,
-  renderMiniClashCounterSvg,
 } from '../components/armyIcons';
+import { glyphs } from '../components/iconGlyphs';
 
 test('default Guandu state resolves 200 CE territory & highlighted routes', () => {
   const state = resolveWorldState('ch04-guandu', 'guandu-m4');
@@ -194,11 +193,7 @@ test('every chapter has at least 3 key moments and explicit figure-led army disp
   }
 });
 
-test('army unit tier scaling and compact strength labels map accurately', () => {
-  assert.equal(getArmyUnitTier('c. 100,000'), 3);
-  assert.equal(getArmyUnitTier('c. 20,000–40,000'), 2);
-  assert.equal(getArmyUnitTier('c. 800 riders'), 1);
-  assert.equal(getArmyUnitTier('Broken remnants'), 1);
+test('compact strength labels map accurately', () => {
 
   assert.equal(formatCompactStrength('c. 100,000'), '100k');
   assert.equal(formatCompactStrength('c. 20,000–40,000'), '20–40k');
@@ -254,8 +249,8 @@ test('Guandu has 12 moments with a dedicated Yanjin ambush clash for Wen Chou', 
   assert.ok(yanjinSnap.moment.clashes && yanjinSnap.moment.clashes.length >= 1);
   const clash = yanjinSnap.moment.clashes[0];
   assert.match(clash.label.en, /Wen Chou/i);
-  assert.match(clash.attackerLabel, /Cao Cao/i);
-  assert.match(clash.attackerLabel, /Xu Huang/i);
+  assert.match(clash.attackerLabel, /Guan Yu/i);
+  assert.equal(clash.evidence, 'literary', 'the novel, not the annals, names the killer');
   assert.ok(
     yanjinSnap.moment.summary.includes('\n\n') || (yanjinSnap.moment.steps?.length ?? 0) >= 3,
     'Guandu Yanjin provides rich multi-step narrative'
@@ -304,17 +299,16 @@ test('non-belligerent territories are flagged for Guandu (Sun Ce & Liu Biao) whi
 });
 
 test('soldier and horse army icons and mini clash counters render distinct valid SVGs', () => {
-  const infantrySvg = renderArmyCounterSvg('infantry', '#1D4ED8', '#60A5FA', 'marching', 2, false);
-  const cavalrySvg = renderArmyCounterSvg('cavalry', '#B45309', '#FBBF24', 'marching', 2, false);
+  const infantrySvg = renderArmyCounterSvg('infantry', '#1D4ED8', '#60A5FA', 'marching');
+  const cavalrySvg = renderArmyCounterSvg('cavalry', '#B45309', '#FBBF24', 'marching');
   assert.notEqual(infantrySvg, cavalrySvg);
-  assert.ok(infantrySvg.includes('Spear'), 'infantry uses soldier-with-spear icon');
-  assert.ok(cavalrySvg.includes('mane'), 'cavalry uses horse profile icon');
+  assert.ok(infantrySvg.includes(glyphs.soldier));
+  assert.ok(cavalrySvg.includes(glyphs.horse));
   assert.ok(!infantrySvg.includes('<line x1="6" y1="6"'), 'legacy NATO X removed');
 
-  const miniAtk = renderMiniClashCounterSvg('cavalry', '#1D4ED8', '#60A5FA', 'marching', false);
-  const miniDefRouted = renderMiniClashCounterSvg('cavalry', '#B45309', '#FBBF24', 'routed', true);
+  const miniAtk = renderArmyCounterSvg('cavalry', '#1D4ED8', '#60A5FA', 'marching');
+  const miniDefRouted = renderArmyCounterSvg('cavalry', '#B45309', '#FBBF24', 'routed', false, true);
   assert.ok(miniDefRouted.includes('scale(-1 1)'), 'defending cavalry faces left toward clash');
-  assert.ok(miniDefRouted.includes('rotate(-8deg)'), 'routed mini counter tilts');
   assert.ok(miniDefRouted.includes('stroke-dasharray="4 2.5"'), 'routed mini counter uses dashed border');
   assert.notEqual(miniAtk, miniDefRouted);
 
@@ -333,7 +327,7 @@ test('getClashedUnitIds marks armies inside Baima Ford, Yanjin, and Chibi clashe
 
   const yanjin = resolveWorldState('ch04-guandu', 'guandu-m2b-yanjin');
   const yanjinClashed = getClashedUnitIds(yanjin.moment.clashes, yanjin.activeArmies);
-  assert.ok(yanjinClashed.has('gm1-cao-main'));
+  assert.ok(yanjinClashed.has('gm2b-guan-yu'));
   assert.ok(yanjinClashed.has('gm2b-wen-chou'));
 
   const chibi = resolveWorldState('ch05-chibi', 'cb-m2');

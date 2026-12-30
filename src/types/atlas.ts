@@ -307,6 +307,7 @@ export interface LayerVisibility {
   campaignRoutes: boolean;
   armies: boolean;
   modernReference: boolean;
+  placeNames: boolean;
 }
 
 export type ContextTab = 'story' | 'context' | 'index';

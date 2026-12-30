@@ -175,43 +175,44 @@
     },
     {
       "moment": 5,
-      "title": "Guan Yu’s Debt",
+      "title": "Guan Yu at Baima",
       "date": "Fourth lunar month, 200",
       "sources": [
         "01",
-        "36"
+        "36",
+        "novel"
       ],
-      "note": "Guan Yu’s biography tells of this promise as something that happened earlier, without a date. Zhang Liao’s fear for his friend comes from the Fu Zi, quoted in the commentary.",
+      "note": "Guan Yu’s biography says he spotted Yan Liang’s canopy, stabbed him among ten thousand men and rode back with his head, and that none of Yuan Shao’s generals could stop him. The remark about a head for sale, the lone charge and the ranks parting like waves come from Chapter 25 of the novel. Cao Cao’s annals say he was still more than ten li from Baima when Yan Liang, alarmed, came out to meet him.",
       "steps": [
         {
           "id": "guandu-5-1",
           "start": 142,
           "seconds": 7,
-          "caption": "With Cao Cao rides Guan Yu, the general he captured. Cao Cao treats him well, but doubts he will stay."
+          "caption": "Yuan Shao has split his army. Cao Cao races east to Baima, with Guan Yu and Zhang Liao out in front."
         },
         {
           "id": "guandu-5-2",
           "start": 149,
           "seconds": 8,
-          "caption": "Earlier, Zhang Liao asked Guan Yu his plans. “I will repay Cao Cao,” said Guan Yu. “Then I will go back to Liu Bei.”"
+          "caption": "Cao Cao is almost at Baima before Yan Liang finds out. Yan Liang breaks off the siege and turns to fight."
         },
         {
           "id": "guandu-5-3",
           "start": 157,
           "seconds": 8,
-          "caption": "Zhang Liao feared Cao Cao would kill Guan Yu for this, but told him anyway. “A man of honor,” said Cao Cao."
+          "caption": "Cao Cao points out Yan Liang. “He looks like a man with his head for sale,” says Guan Yu."
         },
         {
           "id": "guandu-5-4",
           "start": 165,
           "seconds": 7,
-          "caption": "Now Cao Cao turns east and races for Baima. Zhang Liao and Guan Yu lead the attack."
+          "caption": "Guan Yu charges alone into Yan Liang’s army. Ten thousand men split before him like a breaking wave."
         },
         {
           "id": "guandu-5-5",
           "start": 172,
           "seconds": 8,
-          "caption": "Guan Yu spots Yan Liang’s command canopy, charges through his men, stabs him and cuts off his head. The siege is over."
+          "caption": "Guan Yu strikes down Yan Liang, takes his head and rides out. No one dares stop him. The siege is broken."
         }
       ]
     },
@@ -222,15 +223,16 @@
       "sources": [
         "01",
         "10",
-        "32"
+        "32",
+        "novel"
       ],
-      "note": "Cao Cao’s annals name Liu Bei and Wen Chou as leaders of the pursuit. They do not identify the man who killed Wen Chou.",
+      "note": "Guan Yu kills Wen Chou in Chapter 26 of the novel, which the film follows here. Cao Cao’s annals say his cavalry killed Wen Chou and do not name the man. They name Liu Bei and Wen Chou as leaders of the pursuit. The annals put Yuan Shao’s main army at Liyang and say he sent only part of it west to answer the feint at Yanjin. They do not say where the main army crossed.",
       "steps": [
         {
           "id": "guandu-6-1",
           "start": 180,
           "seconds": 8,
-          "caption": "Cao Cao leads the people of Baima west along the river. Yuan Shao’s main army crosses and comes after them."
+          "caption": "Cao Cao leads Baima’s people and carts west along the river. Yuan Shao’s main army crosses from Liyang in pursuit."
         },
         {
           "id": "guandu-6-2",
@@ -248,13 +250,13 @@
           "id": "guandu-6-4",
           "start": 203,
           "seconds": 8,
-          "caption": "Carts from Baima roll into view. Cao Cao’s officers want to pull back. Xun You says stay. The carts are bait."
+          "caption": "Cao Cao leaves the Baima carts on the road. His officers want to retreat. “This is the bait,” says Xun You. “Why leave?”"
         },
         {
           "id": "guandu-6-5",
           "start": 211,
           "seconds": 8,
-          "caption": "Wen Chou’s riders break ranks to loot the carts. “Now,” says Cao Cao. His men charge and cut Wen Chou down."
+          "caption": "Wen Chou’s riders scatter to loot. “Now,” says Cao Cao. Guan Yu runs Wen Chou down and cuts him from his horse."
         }
       ]
     },
@@ -268,7 +270,7 @@
         "32",
         "novel"
       ],
-      "note": "Cao Cao’s annals record his return to Guandu and Yuan Shao’s move to Yangwu, then Guan Yu’s return to Liu Bei. Liu Bei’s biography places the reunion during his mission near Xu, while Guan Yu’s says he went to Yuan Shao’s army. In Chapter 26 of the novel, Sun Qian reveals Liu Bei’s whereabouts and Chen Zhen delivers his letter. The novel also credits Guan Yu with killing Wen Chou.",
+      "note": "Guan Yu’s biography tells of his promise to Zhang Liao as something said earlier, without a date. It says Cao Cao knew he would leave once he had killed Yan Liang. Cao Cao’s annals record his return to Guandu and Yuan Shao’s move to Yangwu, then Guan Yu’s return to Liu Bei. Liu Bei’s biography places the reunion during his mission near Xu, while Guan Yu’s says he went to Yuan Shao’s army. In Chapter 26 of the novel, Sun Qian reveals Liu Bei’s whereabouts and Chen Zhen delivers his letter. The novel also credits Guan Yu with killing Wen Chou.",
       "steps": [
         {
           "id": "guandu-7-1",
@@ -280,25 +282,25 @@
           "id": "guandu-7-2",
           "start": 226,
           "seconds": 7,
-          "caption": "Guan Yu has repaid his debt. Cao Cao showers him with gifts, but knows he will leave."
+          "caption": "“I will repay Cao Cao, then go back to Liu Bei,” Guan Yu once told Zhang Liao. Now the debt is paid."
         },
         {
           "id": "guandu-7-3",
           "start": 233,
           "seconds": 6,
-          "caption": "Guan Yu seals up every gift, leaves a letter for Cao Cao and rides away."
+          "caption": "Guan Yu seals up every gift from Cao Cao, leaves him a letter and rides for Liu Bei."
         },
         {
           "id": "guandu-7-4",
           "start": 239,
           "seconds": 7,
-          "caption": "Cao Cao’s men want to chase Guan Yu. “Let him go,” says Cao Cao. “Each man serves his own lord.”"
+          "caption": "Cao Cao knew this day would come. “Let him go,” he tells his men. “Each man serves his own lord.”"
         },
         {
           "id": "guandu-7-5",
           "start": 246,
           "seconds": 7,
-          "caption": "In Yuan Shao’s camp, Guan Yu rejoins Liu Bei. Cao Cao has lost the man who killed Yan Liang."
+          "caption": "Guan Yu keeps his promise. In Yuan Shao’s camp, he is back at Liu Bei’s side."
         }
       ]
     },
@@ -463,7 +465,7 @@
           "id": "guandu-11-4",
           "start": 389,
           "seconds": 8,
-          "caption": "Yuan Shao’s riders close in from behind. Cao Cao storms the depot anyway, kills Chunyu Qiong and burns the grain."
+          "caption": "Enemy riders close in. “Tell me when they’re at my back!” roars Cao Cao. He kills Chunyu Qiong and burns the grain."
         },
         {
           "id": "guandu-11-5",
