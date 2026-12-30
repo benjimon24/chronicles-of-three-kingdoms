@@ -1139,7 +1139,8 @@ export function ThreeKingdomsMap({
   const trace = tracing.shot === shot ? tracing.ratio : .025;
   useEffect(() => {
     const landChanges = world.territories.some((t) => t.change);
-    if (!shot || !(shot.step.routeId || shot.step.clashId || landChanges) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const someoneFalls = world.activeArmies.some((a) => a.falls);
+    if (!shot || !(shot.step.routeId || shot.step.clashId || landChanges || someoneFalls) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTrace({shot, ratio: 1});
       return;
     }
@@ -1153,7 +1154,7 @@ export function ThreeKingdomsMap({
     if (!playing) window.clearInterval(timer);
     tick();
     return () => window.clearInterval(timer);
-  }, [shot, playing, speed, playback.revision, world.territories]);
+  }, [shot, playing, speed, playback.revision, world.territories, world.activeArmies]);
 
   // Fly camera when chapter/moment/full-china target changes
   useEffect(() => {

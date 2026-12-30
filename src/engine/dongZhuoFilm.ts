@@ -10,7 +10,7 @@ const chapter=CHAPTERS.find(ch=>ch.id==='ch02-dong-zhuo')!;
 
 // The kill panel stops the film, so it is kept for the great kills between famous generals. Captions tell the rest.
 // Lu Bu murders Dong Zhuo, so the verb is 殺 and the slice is asked for. Guan Yu wins a fight: 斬.
-const showdowns:Record<string,Pick<Duel,'verbZh'|'slice'>>={'ww-5':{verbZh:'斬'},'kd-7':{verbZh:'殺',slice:true}};
+const showdowns:Record<string,Pick<Duel,'verbZh'|'slice'>>={'ww-4':{verbZh:'斬'},'kd-7':{verbZh:'殺',slice:true}};
 function duelOf({shot}:StoryShot):Duel|undefined {
   const showdown=showdowns[shot.id];
   if(!showdown)return;

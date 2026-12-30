@@ -175,6 +175,8 @@ export interface ArmyUnit {
   commanderLabel: BilingualName;
   strengthLabel?: string;
   status: ArmyUnitStatus;
+  /** Beaten or killed during this scene, so it stands unbroken until the blow lands. */
+  falls?: true;
   position: [number, number]; // Anchor / fallback [lng, lat]
   routeId?: string; // If linked to an active route, animates smoothly along that curve
   routeProgress?: number; // Final normalized position [0..1] along route at this moment

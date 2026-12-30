@@ -5,6 +5,7 @@ import {places} from './guanduScenes';
 import {duelFrame,duels,DUEL_SECONDS} from './duels';
 import {castOf} from './filmCast';
 import {cameraFrame,shots,travel} from '../engine/guanduFilm';
+import {duelEnd} from '../engine/film';
 import {atStoryStep,resolveWorldState} from '../engine/worldEngine';
 import {sidesOnMap} from '../components/MapKey';
 import {orderLabel} from '../engine/battlefield';
@@ -48,11 +49,12 @@ test('each victory panel names people in the shot and follows the blow',()=>{
     assert.equal(shot.duel,duel);
     assert.ok(shot.caption.includes(duel!.winner)&&shot.caption.includes(duel!.loser),shot.caption);
     assert.ok(castOf(+key).some(f=>f.name===duel!.winner||f.name===duel!.loser));
-    const contact=shot.seconds-DUEL_SECONDS;
-    assert.equal(duelFrame(contact-.05,shot.seconds).winner,0,'nothing before contact');
-    if(shot.step.routeId)assert.equal(travel(shot,contact),1);
-    assert.ok(duelFrame(contact+1.5,shot.seconds).loser>.99);
-    assert.ok(duelFrame(shot.seconds,shot.seconds).winner<.01,'gone before the next shot');
+    const end=duelEnd(shot),contact=end-DUEL_SECONDS;
+    assert.equal(duelFrame(contact-.05,end).winner,0,'nothing before contact');
+    if(duel!.first)assert.equal(travel(shot,end),0,'nobody leaves before the blow');
+    else if(shot.step.routeId)assert.equal(travel(shot,contact),1);
+    assert.ok(duelFrame(contact+1.5,end).loser>.99);
+    assert.ok(duelFrame(end,end).winner<.01,'gone before the next shot');
     const loser=world.activeArmies.find(a=>a.commanderLabel.en===duel!.loser);
     if(duel!.killed)assert.equal(loser?.status,'routed');
   }

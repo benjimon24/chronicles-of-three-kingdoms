@@ -58,6 +58,7 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - Check which way the loser runs. Sources often give it indirectly, by saying where he turns up next.
 - A force becomes `routed` or `retreating` at the end of the shot in which it is beaten, never at the start.
 - A retreat heads away from the enemy. If someone rides out, loses and runs in one shot, start them where they fight and draw only the flight, or the map labels their charge "Retreat".
+- Put `kills` in the shot where the killer reaches the victim. The blow lands when the riding stops. The ride home, or the head thrown down in camp, is the next shot, without the victim.
 - A dead or captured commander leaves the map after that shot. Their troops continue under someone else or scatter.
 - When someone changes sides, their faction changes in the shot that shows it.
 

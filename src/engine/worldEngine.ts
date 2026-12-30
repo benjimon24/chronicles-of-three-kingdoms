@@ -385,5 +385,5 @@ export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
 export function beforeContact(world:WorldSnapshot, arrived:boolean) {
   if (arrived) return world.activeArmies;
   return world.activeArmies.map(a => a.status==='routed' &&
-    world.moment.clashes?.some(c=>c.attackerId===a.id || c.defenderId===a.id) ? {...a,status:'holding' as const} : a);
+    (a.falls || world.moment.clashes?.some(c=>c.attackerId===a.id || c.defenderId===a.id)) ? {...a,status:'holding' as const} : a);
 }

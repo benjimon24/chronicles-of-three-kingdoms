@@ -10237,7 +10237,14 @@
             "hua-xiong-killed"
           ],
           "evidence": "literary",
-          "note": "From the novel, which keeps the reader in the tent and never describes the fight.",
+          "kills": [
+            {
+              "killer": "guan-yu",
+              "victim": "hua-xiong",
+              "basis": "novel"
+            }
+          ],
+          "note": "From the novel, which keeps the reader in the tent and never describes the fight. The records say Sun Jian’s army took Hua Xiong’s head at Yangren in 191.",
           "map": {
             "forces": [
               {
@@ -10287,7 +10294,7 @@
                     113.325,
                     34.857
                   ],
-                  "status": "holding"
+                  "status": "routed"
                 },
                 "evidence": "literary"
               },
@@ -10376,8 +10383,8 @@
           "id": "ww-5",
           "focus": "guan-yu",
           "label": {
-            "en": "Guan Yu kills Hua Xiong",
-            "zh": "關羽溫酒斬華雄"
+            "en": "Guan Yu throws down Hua Xiong’s head",
+            "zh": "關羽擲下華雄首級"
           },
           "caption": {
             "en": "Bells jingle. Guan Yu walks in and throws Hua Xiong’s head on the ground. The wine is still warm.",
@@ -10388,41 +10395,9 @@
             "hua-xiong-killed"
           ],
           "evidence": "literary",
-          "kills": [
-            {
-              "killer": "guan-yu",
-              "victim": "hua-xiong",
-              "basis": "novel"
-            }
-          ],
           "note": "From the novel. The records say Sun Jian’s army took Hua Xiong’s head at Yangren in 191.",
           "map": {
             "forces": [
-              {
-                "id": "hua-xiong",
-                "commanders": [
-                  "hua-xiong"
-                ],
-                "factionId": "han",
-                "kind": "cavalry",
-                "start": {
-                  "place": "The duel",
-                  "coordinates": [
-                    113.325,
-                    34.857
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "The duel",
-                  "coordinates": [
-                    113.325,
-                    34.857
-                  ],
-                  "status": "routed"
-                },
-                "evidence": "literary"
-              },
               {
                 "id": "guan-yu",
                 "commanders": [
@@ -10520,13 +10495,7 @@
                 "basis": "literary"
               }
             ],
-            "clashes": [
-              {
-                "attackerId": "guan-yu",
-                "defenderId": "hua-xiong",
-                "place": "Before the lords’ camp"
-              }
-            ],
+            "clashes": [],
             "territory": []
           }
         },

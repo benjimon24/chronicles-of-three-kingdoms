@@ -215,7 +215,8 @@ export function buildStory({dossier,allShots,personName,shotIndex}:ReturnType<ty
     }).sort((a,b)=>Number(b.force===lead)-Number(a.force===lead));
     const armies=forces.map((f):ArmyUnit=>({
       id:unitId(f.id),name:kinds[f.kind],factionId:f.factionId,kind:f.kind,commanderId:f.commanders[0],
-      commanderLabel:nameOf(f,i),status:f.end.status,position:finish(f),
+      commanderLabel:nameOf(f,i),status:f.end.status,
+      ...f.end.status==='routed'&&f.start.status!=='routed'&&shot.kills?.some(k=>f.commanders.includes(k.victim))?{falls:true as const}:{},position:finish(f),
       routeId:routes.find(r=>r.force===f)?.route.id,summary:f.end.place+'.',evidence:f.evidence,
     }));
     const clashes=pairs.map((c):BattleClash=>{

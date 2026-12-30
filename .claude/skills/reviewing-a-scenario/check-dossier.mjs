@@ -225,6 +225,10 @@ export function check(d,{final=false,texts}={}){
       if(!['novel','records','dramatized'].includes(k.basis))error(s.id,'a kill needs basis novel, records or dramatized');
       if(k.basis!=='records'&&!s.note)error(s.id,`a ${k.basis} kill needs a note`);
       for(const role of ['killer','victim'])if(known(s.id,people,k[role],'person')&&!force(k[role]))error(s.id,`${role} ${k[role]} is not on the map`);
+      // The blow lands when the riding stops, so a killer who is riding away has already struck.
+      const [by,of]=[force(k.killer),force(k.victim)];
+      const apart=end=>Math.hypot(by[end].coordinates[0]-of[end].coordinates[0],by[end].coordinates[1]-of[end].coordinates[1]);
+      if(by?.routeId&&of&&by.start?.coordinates&&of.start?.coordinates&&apart('end')>apart('start')+.02)error(s.id,`${k.killer} rides away from ${k.victim} in the shot that kills them. Put the kill in the shot where they meet`);
       dead.set(k.victim,s.id);
     }
   }

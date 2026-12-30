@@ -108,15 +108,16 @@ test('Dong Zhuo marches from Hedong to Luoyang by road, without a gap',()=>{
 });
 
 test('Guan Yu rides out before he meets Hua Xiong, and Hua Xiong is beaten only after that',()=>{
-  const kill=at('dz-ww',5), ride=at('dz-ww',4);
+  const ride=at('dz-ww',4), back=at('dz-ww',5);
   assert.equal(clashesOnMap(frame(ride),false)!.length,0);
   assert.equal(clashesOnMap(frame(ride),true)!.length,1);
-  assert.deepEqual(film.shots[kill].duel,{winner:'Guan Yu',loser:'Hua Xiong',verb:'kills',verbZh:'斬',killed:true});
-  const huaXiong=(i:number)=>beforeContact(frame(i),false).find(a=>a.id==='dong:hua-xiong')!.status;
-  assert.notEqual(huaXiong(ride),'routed');
-  // The next shot follows Guan Yu back to camp with the head.
-  assert.equal(huaXiong(kill),'routed');
-  assert.equal(travel(film.shots[ride],film.shots[ride].seconds),1);
+  assert.deepEqual(film.shots[ride].duel,{winner:'Guan Yu',loser:'Hua Xiong',verb:'kills',verbZh:'斬',killed:true});
+  const huaXiong=(i:number,arrived:boolean)=>beforeContact(frame(i),arrived).find(a=>a.id==='dong:hua-xiong')?.status;
+  assert.equal(huaXiong(ride,false),'holding');
+  assert.equal(huaXiong(ride,true),'routed');
+  // The next shot follows Guan Yu back to camp with the head. Nobody dies in it.
+  assert.equal(huaXiong(back,true),undefined);
+  assert.equal(film.shots[back].duel,undefined);
 });
 
 test('nobody is hidden behind the duel marker',()=>{

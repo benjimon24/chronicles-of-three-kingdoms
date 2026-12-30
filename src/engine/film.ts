@@ -70,9 +70,13 @@ export function middleOf(points:Point[]):Point {
   return [middle(0),middle(1)];
 }
 
+/** Second at which the victory panel is gone again. */
+export const duelEnd=(shot:Shot)=>shot.duel?.first?(shot.intro||.4)+DUEL_SECONDS:shot.seconds;
+
 export function travel(shot:Shot,t:number){
-  const delay=shot.opening?.to??(shot.intro||shot.settle||.85);
-  const p=Math.max(0,Math.min(1,(t-delay)/(shot.seconds-delay-(shot.duel?DUEL_SECONDS:1.15))));
+  const first=shot.duel?.first;
+  const delay=first?duelEnd(shot):shot.opening?.to??(shot.intro||shot.settle||.85);
+  const p=Math.max(0,Math.min(1,(t-delay)/(shot.seconds-delay-(shot.duel&&!first?DUEL_SECONDS:1.15))));
   return p*p*(3-2*p);
 }
 

@@ -1,6 +1,7 @@
 import {useEffect,useRef} from 'react';
 import {duelFrame,isSliced} from '../data/duels';
 import {useChinese} from '../data/reader';
+import {duelEnd} from '../engine/film';
 import type {Playback} from '../engine/usePlayback';
 import {Portrait,hasPortrait} from './Library';
 
@@ -17,7 +18,7 @@ export function DuelPanel({playback}:{playback:Playback}) {
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame=0;
     const update=()=>{
-      const f=duelFrame(playback.elapsed(),shot.seconds,sliced);
+      const f=duelFrame(playback.elapsed(),duelEnd(shot),sliced);
       // Without motion the panels simply appear, already crossed out.
       const still=(n:number)=>reduce?Number(n>.5):n;
       el.style.setProperty('--winner',String(still(f.winner)));
