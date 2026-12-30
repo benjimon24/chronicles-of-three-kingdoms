@@ -15,7 +15,7 @@ const at=(moment:string,scene:number)=>shotIndex(moment.replace('dz-','')+'-'+sc
 test('the film plays every scene of all seventeen moments in order',()=>{
   assert.equal(film.chapter.moments.length,17);
   assert.deepEqual(film.shots.map(s=>s.step),film.chapter.moments.flatMap(m=>m.steps));
-  assert.equal(film.shots.length,107);
+  assert.equal(film.shots.length,108);
   assert.equal(film.shots.filter(s=>s.intro).length,17);
   film.shots.forEach((s,i)=>assert.deepEqual(locateTime(film,film.shotStart[i]+.5),{index:i,offset:.5},s.step.label));
   assert.equal(film.shotStart.at(-1)!+film.shots.at(-1)!.seconds,film.runtime);
@@ -59,6 +59,27 @@ test('the camera keeps every army on screen',()=>{
       assert.ok(Math.abs(y(p[1])-y(f.center[1]))*scale<=(h-160)/2-40,s.step.label);
     }
   }
+});
+
+test('the camera moves only when the story goes somewhere',()=>{
+  const view=(i:number)=>{const {center,zoom}=cameraFrame(film.shots[i],1280,650);return [...center,zoom].join()};
+  for(const [first,last] of [[at('dz-px',1),at('dz-lb',5)],[at('dz-ww',1),at('dz-hl',6)],[at('dz-sl',1),at('dz-sl',5)],[at('dz-kd',1),at('dz-kd',4)]])
+    for(let i=first;i<last;i++)assert.equal(view(i),view(i+1),film.shots[i+1].step.label);
+  const changes=film.shots.filter((_,i)=>i&&view(i)!==view(i-1)).length;
+  assert.ok(changes<=36,changes+' camera moves');
+  // Armies wait for a long camera move to finish.
+  for(const s of film.shots)if(s.settle)assert.equal(travel(s,s.settle),0,s.step.label);
+});
+
+test('Dong Zhuo marches from Hedong to Luoyang by road, without a gap',()=>{
+  const route=(i:number)=>frame(i).activeRoutes.find(r=>r.id.endsWith('r-dong-zhuo'))!.waypoints;
+  const camp=shotIndex('who-dong-zhuo'), summons=at('dz-hj',2), arrival=at('dz-hj',5);
+  const position=(i:number)=>frame(i).activeArmies.find(a=>a.id==='dong:dong-zhuo')!.position;
+  assert.deepEqual(film.shots[camp].points,film.shots[summons].points);
+  assert.deepEqual(route(summons)[0],position(camp));
+  assert.deepEqual(route(arrival)[0],position(summons));
+  for(const i of [summons,arrival])assert.ok(route(i).length>=8,'the road has bends');
+  for(const name of ['Hedong','Mianchi'])assert.ok(film.shots[camp].places!.some(p=>p.name.en===name),name);
 });
 
 test('Guan Yu rides out before he meets Hua Xiong, and Hua Xiong is beaten only after that',()=>{

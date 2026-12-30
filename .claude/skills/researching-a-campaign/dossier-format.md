@@ -50,6 +50,8 @@ Each shot's `map`:
 - `routes[]`: `id`, `kind` (`march`, `raid`, `naval`, `retreat`, `flank`), `waypoints[]`, `basis` (`documented`, `reconstructed`, `literary`), `days` if known
 - `clashes[]`: `attackerId`, `defenderId`, `place`. Add `sameFactionReason` when both sides share a faction ID, as Dong Zhuo and the coalition do in the app.
 - `territory[]`: `area`, `to`, `eventId`
+- `places[]`: `{name {en, zh}, coordinates}`, towns and passes to name that the atlas has no marker for
+- `frame[]`: extra `[longitude, latitude]` points the camera keeps in view
 
 Statuses: `marching`, `holding`, `raiding`, `besieging`, `retreating`, `routed`, `sailing`, `stationed`.
 

@@ -85,7 +85,7 @@ export function dongZhuoFigure(name:string,index:number):Figure {
 
 // Shots whose pair is not simply the acting person and the first other name in the caption.
 const pairs:Record<string,string>={
-  'hj-5':'yuan-shao dong-zhuo','lb-2':'lu-bu dong-zhuo','ys-4':'dong-zhuo liu-xie','kn-2':'cao-cao wang-yun','kn-3':'cao-cao dong-zhuo',
+  'hj-5':'yuan-shao dong-zhuo','lb-2':'lu-bu dong-zhuo','ys-3':'yuan-shao yuan-wei','ys-4':'dong-zhuo liu-xie','kn-2':'cao-cao wang-yun','kn-3':'cao-cao dong-zhuo',
   'kn-5':'cao-cao dong-zhuo','lu-1':'chen-gong cao-cao','lu-2':'chen-gong cao-cao','lu-4':'cao-cao lu-household','ld-1':'cao-cao yuan-shao',
   'sj-4':'zu-mao hua-xiong','ww-4':'guan-yu hua-xiong','ww-6':'zhang-fei yuan-shu','hl-1':'lu-bu wang-kuang','hl-3':'zhang-fei lu-bu',
   'hl-4':'guan-yu lu-bu','bl-4':'dong-zhuo lu-bu','sl-1':'sun-jian lu-bu','sl-3':'sun-jian li-jue','dc-1':'lu-bu dong-zhuo',

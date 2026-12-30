@@ -723,6 +723,7 @@ export function ThreeKingdomsMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
+  const stopDotsRef = useRef<maplibregl.Marker[]>([]);
   const clashMarkersRef = useRef<maplibregl.Marker[]>([]);
   const stepBeaconRef = useRef<maplibregl.Marker | null>(null);
   const armyMarkersRef = useRef<
@@ -1388,6 +1389,8 @@ export function ThreeKingdomsMap({
     // Clear previous markers cleanly
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
+    stopDotsRef.current.forEach((m) => m.remove());
+    stopDotsRef.current = [];
 
     const named = namedPlaces(beat);
     // The film always keeps to the scene. Readers can ask for every name.
@@ -1487,6 +1490,22 @@ export function ThreeKingdomsMap({
       markersRef.current.push(new maplibregl.Marker({ subpixelPositioning: true, element: el }).setLngLat(mid).addTo(map));
     }
 
+    // Stops on a march that the atlas has no marker for.
+    for (const { name, coordinates } of shot?.places ?? []) {
+      const dot = document.createElement('div');
+      dot.className = 'route-stop';
+      stopDotsRef.current.push(new maplibregl.Marker({ element: dot, anchor: 'center' }).setLngLat(coordinates).addTo(map));
+      const el = document.createElement('div');
+      el.className = 'pointer-events-none select-none whitespace-nowrap';
+      el.dataset.site = 'stop:' + name.en;
+      el.dataset.symbolSize = '10';
+      el.dataset.priority = '2';
+      el.innerHTML = landName(name.en, name.zh);
+      markersRef.current.push(
+        new maplibregl.Marker({ subpixelPositioning: true, element: el, anchor: 'center' }).setLngLat(coordinates).addTo(map)
+      );
+    }
+
     // 2b. Restrained tactical geography labels for Guandu (200 CE river course, canal & rival banks)
     if ((layers.terrainAndRivers || layers.territories) && world.chapter.id === 'ch04-guandu' && world.moment.order>=4 && zoomLevel >= 6.0) {
       const guanduGeoLabels: {
@@ -1575,7 +1594,7 @@ export function ThreeKingdomsMap({
       );
     }
 
-  }, [mapReady, world, beat, zoomLevel, layers, factionFilter, selectedLocationId, cinematic, zh]);
+  }, [mapReady, world, beat, zoomLevel, layers, factionFilter, selectedLocationId, cinematic, zh, shot]);
 
   // Fast lookup map for route curved coordinates
   // Keep an approaching unit visible along its route until it reaches the defense.
@@ -2053,9 +2072,12 @@ export function ThreeKingdomsMap({
       const {clientWidth:w,clientHeight:h}=map.getContainer();
       if(!w||!h)return;
       const target=cameraFrame(shot,w,h);
-      const remaining=Math.max(0,(shot.step.routeId ? .85 : 1.45)-playback.elapsed());
-      map.easeTo({...target,bearing:0,pitch:0, duration:animate && !reduced && !shot.intro ? remaining*1000/speed:0,
-        easing:t=>t*t*(3-2*t)});
+      const remaining=Math.max(0,(shot.settle ?? (shot.step.routeId ? .85 : 1.45))-playback.elapsed());
+      const move={...target,bearing:0,pitch:0,duration:animate && !reduced && !shot.intro ? remaining*1000/speed:0,
+        easing:(t:number)=>t*t*(3-2*t)};
+      // A long move pulls back first, so the viewer sees where the next place lies.
+      if(shot.settle && move.duration) map.flyTo(move);
+      else map.easeTo(move);
     };
     reframe(playing);
     const resize=()=>reframe();

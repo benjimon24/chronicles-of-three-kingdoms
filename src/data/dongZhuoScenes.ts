@@ -3,11 +3,13 @@ import type {
   ArmyUnit,ArmyUnitKind,ArmyUnitStatus,BattleClash,BilingualName,CampaignRoute,EvidenceType,FactionId,
   MomentStep,OwnershipSpan,RouteKind,StoryMoment,TerritoryZone,
 } from '../types/atlas';
+import {cameraFrame,middleOf} from '../engine/film';
 import {CHARACTERS_BY_ID} from './characters';
 import {POLY_COALITION_EAST_189,POLY_DONG_ZHUO_189} from './historicalTerritories';
 
 // Turns the researched dossier into scenes the map and film can play. Story text is edited in the dossier, never here.
 type Point=[number,number];
+export interface Place {name:BilingualName;coordinates:Point}
 interface Post {place:string;coordinates:Point;status:ArmyUnitStatus}
 interface Force {id:string;commanders:string[];factionId:FactionId;kind:ArmyUnitKind;start:Post;end:Post;routeId?:string;evidence:EvidenceType}
 interface Citation {sourceId:string;passage:string}
@@ -18,6 +20,8 @@ interface DossierShot {
     forces:Force[];
     routes:{id:string;kind:RouteKind;waypoints:Point[];basis:string}[];
     clashes:{attackerId:string;defenderId:string;place:string}[];
+    /** Towns and passes to name, and points to keep in view besides the armies. */
+    places?:Place[];frame?:Point[];
   };
 }
 interface Dossier {
@@ -55,7 +59,7 @@ const dongMen=new Set(['dong-zhuo','li-ru','hua-xiong','hu-zhen','li-jue','guo-s
 const lords=new Set(['yuan-shao','yuan-shu','yuan-shu-adviser','liu-dai','zhang-miao','wang-kuang','gongsun-zan','kong-rong','zhang-yang']);
 const from=(id:string,until?:string)=>[shotIndex(id),until?shotIndex(until):Infinity] as const;
 const within=(i:number,[a,b]:readonly [number,number])=>i>=a&&i<b;
-const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-3','kd-4'), coalition=from('ld-1','dc-1');
+const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-bribe','kd-4'), coalition=from('ld-1','dc-1');
 const liuBianReigns=from('hj-1','ys-4');
 export type Camp='court'|'dong'|'yuan'|undefined;
 export function campOf(force:Pick<Force,'commanders'|'factionId'>,i:number):Camp {
@@ -80,17 +84,16 @@ const kinds:Record<ArmyUnitKind,BilingualName>={
 
 const leadOf=({focus,map:{forces}}:DossierShot)=>
   forces.find(f=>f.commanders[0]===focus)??forces.find(f=>f.commanders.includes(focus))??forces[0];
+/** Two forces that finish closer than this, in degrees, are still fighting. Farther apart, one has broken away. */
+const MEETING=.037;
 /**
  * People in one scene often share a building or fight face to face. Set them side by side where they finish,
  * just far enough apart to read as separate flags at the zoom that fits the shot. Routes still start at the true place.
  * Returns where each force finishes and which pairs meet there.
  */
-function arrange(shot:DossierShot) {
+function arrange(shot:DossierShot,pixels:number) {
   const {forces}=shot.map;
-  const points=forces.flatMap(f=>[f.start.coordinates,f.end.coordinates]);
-  const size=(axis:0|1)=>Math.max(...points.map(p=>p[axis]))-Math.min(...points.map(p=>p[axis]));
-  const span=Math.max(size(0),size(1)*1.9);
-  const gap=76/(span?Math.min(3300,420/span):STILL_PIXELS);
+  const gap=76/pixels;
   const nodes=new Map(forces.map(f=>[f.id,{x:f.end.coordinates[0],y:f.end.coordinates[1]*1.22,from:f.start.coordinates[0],fixed:false}]));
   const node=(id:string)=>{
     const n=nodes.get(id);
@@ -102,7 +105,7 @@ function arrange(shot:DossierShot) {
   const lead=leadOf(shot);
   const pairs=[...shot.map.clashes].sort((a,b)=>Number(b.attackerId===lead.id)-Number(a.attackerId===lead.id)).filter(c=>{
     const a=node(c.attackerId), b=node(c.defenderId);
-    if(a.fixed||b.fixed||Math.hypot(a.x-b.x,a.y-b.y)>gap*1.6)return false;
+    if(a.fixed||b.fixed||Math.hypot(a.x-b.x,a.y-b.y)>MEETING)return false;
     const middle=(a.x+b.x)/2, way=Math.sign(a.from-a.x)||(a.x>b.x?1:-1);
     // The attacker stands on the side they rode in from.
     a.x=middle+way*gap/2;b.x=middle-way*gap/2;
@@ -131,13 +134,35 @@ function arrange(shot:DossierShot) {
   }
   return {pairs,finish:(f:Force):Point=>[node(f.id).x,f.end.coordinates[1]]};
 }
-/** Zoom for a scene that stays in one place, and the width of a degree of longitude there. */
-export const STILL_ZOOM=10;
-const STILL_PIXELS=512*2**STILL_ZOOM/360;
+/** The closest view in the film. One limit for every scene, so the map does not zoom in just because someone moves. */
+export const CLOSE_ZOOM=10.7;
+/** How much wider a scene may be shown so that it can share its neighbors' view. */
+const SHARE_ZOOM=1;
+const pointsOf=({map}:DossierShot)=>[
+  ...map.forces.flatMap(f=>[f.start.coordinates,f.end.coordinates]),...map.routes.flatMap(r=>r.waypoints),...map.frame??[],
+];
+const fitted=(points:Point[])=>cameraFrame({points,center:middleOf(points),zoom:CLOSE_ZOOM},1280,650).zoom;
+/** Neighboring scenes in one area share a view, so the camera moves only when the story does. */
+const views=allShots.reduce<{shots:DossierShot[];points:Point[];closest:number}[]>((all,shot)=>{
+  const own=pointsOf(shot), view=all.at(-1), zoom=fitted(own);
+  if(view){
+    const points=[...view.points,...own], closest=Math.max(view.closest,zoom);
+    if(fitted(points)>=closest-SHARE_ZOOM){Object.assign(view,{points,closest});view.shots.push(shot);return all}
+  }
+  return [...all,{shots:[shot],points:own,closest:zoom}];
+},[]);
+const viewOf=new Map(views.flatMap(v=>v.shots.map(s=>[s.id,v] as const)));
+/** Width of a degree of longitude in pixels, on a map as narrow as a phone's. */
+function pixelsPerDegree(points:Point[]) {
+  const size=(axis:0|1)=>Math.max(...points.map(p=>p[axis]))-Math.min(...points.map(p=>p[axis]));
+  return Math.min(512*2**CLOSE_ZOOM/360,420/Math.max(size(0),size(1)*1.9,1e-6));
+}
 
 export interface Scene {
   armies:ArmyUnit[];routes:CampaignRoute[];clashes:BattleClash[];step:MomentStep;
-  territories:TerritoryZone[];owners:Record<string,OwnershipSpan>;points:Point[];
+  territories:TerritoryZone[];owners:Record<string,OwnershipSpan>;
+  /** Everything the camera keeps in view, shared by neighboring scenes. */
+  points:Point[];places:Place[];
 }
 
 const dong=(note?:string):OwnershipSpan=>({startYear:189,endYear:192,factionId:'han',ruler:{en:'Dong Zhuo',zh:'董卓'},note});
@@ -158,7 +183,8 @@ function control(i:number) {
 
 function buildScene(shot:DossierShot,order:number):Scene {
   const i=shotIndex(shot.id);
-  const {pairs,finish}=arrange(shot), lead=leadOf(shot);
+  const view=viewOf.get(shot.id)!;
+  const {pairs,finish}=arrange(shot,pixelsPerDegree(view.points)), lead=leadOf(shot);
   const {forces}=shot.map;
   const unitId=(id:string)=>{
     const force=forces.find(f=>f.id===id);
@@ -170,7 +196,11 @@ function buildScene(shot:DossierShot,order:number):Scene {
     const force=forces.find(f=>f.routeId===r.id);
     if(!force)throw new Error(shot.id+' has an unused route '+r.id);
     const camp=campOf(force,i);
-    const waypoints=[...r.waypoints.slice(0,-1),finish(force)];
+    // A force may stop short of its destination to leave room for another flag. Leave out the road beyond that point.
+    const end=r.waypoints.at(-1)!, stop=finish(force), road=r.waypoints.slice(0,-1);
+    const away=(p:Point)=>Math.hypot(p[0]-end[0],p[1]-end[1]);
+    while(road.length>1&&away(road.at(-1)!)<=away(stop)*1.1)road.pop();
+    const waypoints=[...road,stop];
     return {force,route:{
       id:(camp?camp+':':'')+shot.id+':'+r.id,label:label(force.commanders),factionId:force.factionId,kind:r.kind,waypoints,
       curvature:.1,commanderIds:camp==='court'?[]:force.commanders,summary:force.start.place+' to '+force.end.place,
@@ -192,9 +222,10 @@ function buildScene(shot:DossierShot,order:number):Scene {
       outcome:shot.label.en,summary:c.place,evidence:shot.evidence,
     };
   });
-  const points=[...armies.map(a=>a.position),...routes.flatMap(r=>r.route.waypoints)];
+  const points=[...armies.map(a=>a.position),...routes.flatMap(r=>r.route.waypoints),...shot.map.frame??[]];
   return {
     armies,routes:routes.map(r=>r.route),clashes,points,...control(i),
+    places:[...new Map(view.shots.flatMap(s=>s.map.places??[]).map(p=>[p.name.en,p])).values()],
     step:{order,label:shot.label.en,text:shot.caption.en,focusCoord:armies.find(a=>a.id===unitId(lead.id))!.position,
       armyId:unitId(lead.id),routeId:routes[0]?.route.id,clashId:clashes[0]?.id},
   };
@@ -206,6 +237,13 @@ export const dongZhuoScenes:Record<string,Scene[]>=Object.fromEntries(dossier.mo
   for(const scene of scenes)scene.routes=scene.routes.map(r=>({...r,activeMomentIds:[id],highlightMomentIds:[id]}));
   return [id,scenes];
 }));
+// Flags spread out a little from their true places, so a shared view covers where they end up.
+const built=dossier.moments.flatMap(m=>m.shots.map((s,j)=>[viewOf.get(s.id)!,dongZhuoScenes[dongZhuoMomentId(m.id)][j]] as const));
+for(const view of views){
+  const scenes=built.filter(([v])=>v===view).map(([,scene])=>scene);
+  const points=scenes.flatMap(s=>s.points);
+  for(const scene of scenes)scene.points=points;
+}
 export const dongZhuoRoutes=Object.values(dongZhuoScenes).flatMap(scenes=>scenes.flatMap(s=>s.routes));
 
 const work=new Map(dossier.sources.map(s=>[s.id,s]));

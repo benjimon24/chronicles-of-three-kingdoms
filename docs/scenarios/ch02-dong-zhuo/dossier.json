@@ -808,6 +808,35 @@
       ]
     },
     {
+      "id": "li-su-sent",
+      "order": 23.5,
+      "date": {
+        "label": "小說情節，未繫年月",
+        "western": "189",
+        "certainty": "unknown"
+      },
+      "place": "Dong Zhuo’s camp",
+      "people": [
+        "dong-zhuo",
+        "li-su"
+      ],
+      "summary": "Beaten by Lu Bu, Dong Zhuo sends his officer Li Su to buy him with Red Hare and gold.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-03",
+          "passage": "某與呂布同鄉，知其勇而無謀，見利忘義",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-03",
+          "passage": "卓欣然與之，更與黃金一千兩、明珠數十顆、玉帶一條",
+          "checked": true
+        }
+      ]
+    },
+    {
       "id": "red-hare-gift",
       "order": 24,
       "date": {
@@ -3775,6 +3804,20 @@
       }
     },
     {
+      "id": "if-i-had-lu-bu",
+      "zh": "吾若得此人，何慮天下哉？",
+      "en": "If I had this man, I would fear no one under heaven!",
+      "speaker": "dong-zhuo",
+      "listener": "His officers",
+      "occasion": "Dong Zhuo regroups after Lu Bu beats him.",
+      "famous": false,
+      "citation": {
+        "sourceId": "novel-03",
+        "passage": "吾若得此人，何慮天下哉？",
+        "checked": true
+      }
+    },
+    {
       "id": "good-bird",
       "zh": "良禽擇木而棲，賢臣擇主而事。",
       "en": "A good bird picks its tree. A good man picks his lord.",
@@ -4413,10 +4456,10 @@
             "zh": "何進與宦官爭權"
           },
           "caption": {
-            "en": "The emperor of Han is dead, and his heir is a boy. His uncle, General He Jin, and the eunuchs who run the palace both want control.",
-            "zh": "中平六年，漢靈帝駕崩，少帝年少。帝舅大將軍何進與把持宮中的宦官，爭奪朝政大權。"
+            "en": "The emperor of Han is dead, and his heir is a boy. His uncle, General He Jin, and the eunuchs led by Zhang Rang who run the palace both want control.",
+            "zh": "中平六年，漢靈帝駕崩，少帝年少。帝舅大將軍何進與張讓為首、把持宮中的宦官，爭奪朝政大權。"
           },
-          "seconds": 10,
+          "seconds": 11,
           "eventIds": [
             "who-court"
           ],
@@ -4567,8 +4610,8 @@
             "zh": "董卓擁兵不交"
           },
           "caption": {
-            "en": "Dong Zhuo leads a hardened army on the northwest frontier. The court ordered him to hand it over. He refused, and waited.",
-            "zh": "董卓久鎮西陲，手握精兵。朝廷命他交出兵權，他抗旨不從，屯兵河東，坐觀時變。"
+            "en": "Dong Zhuo commands a hardened frontier army. The court orders him to give it up. He refuses, and camps at Hedong, northwest of Luoyang.",
+            "zh": "董卓久鎮西陲，手握精兵。朝廷命他交出兵權，他抗旨不從，屯兵洛陽西北的河東，坐觀時變。"
           },
           "seconds": 9,
           "eventIds": [
@@ -4606,7 +4649,39 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                110.35,
+                34.9
+              ],
+              [
+                113.75,
+                34.732
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Hedong",
+                  "zh": "河東"
+                },
+                "coordinates": [
+                  111.22,
+                  35.14
+                ]
+              },
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              }
+            ]
           }
         },
         {
@@ -4626,7 +4701,7 @@
           ],
           "evidence": "literary",
           "quoteId": "wolf",
-          "note": "He Jin’s summons is in the records. Zheng Tai’s words are the novel’s, and so is Dong Zhuo waiting quietly at Mianchi. In the records He Jin loses his nerve and orders him to stop there, and he refuses. The road from Shan is our reconstruction. 資治通鑑 has Zheng Tai give the same warning in other words.",
+          "note": "He Jin’s summons is in the records. Zheng Tai’s words are the novel’s, and so is Dong Zhuo waiting quietly at Mianchi. In the records He Jin loses his nerve and orders him to stop there, and he refuses. The camp in Hedong and the halt at Mianchi are documented. The road between them is our reconstruction, along the valleys. 資治通鑑 has Zheng Tai give the same warning in other words.",
           "map": {
             "forces": [
               {
@@ -4662,10 +4737,10 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Shan",
+                  "place": "Hedong",
                   "coordinates": [
-                    111.151,
-                    34.792
+                    111.22,
+                    35.14
                   ],
                   "status": "marching"
                 },
@@ -4678,8 +4753,7 @@
                   "status": "holding"
                 },
                 "evidence": "reconstructed",
-                "routeId": "r-dong-zhuo",
-                "movedOffscreen": "He has crossed the Yellow River from Hedong."
+                "routeId": "r-dong-zhuo"
               }
             ],
             "routes": [
@@ -4688,8 +4762,52 @@
                 "kind": "march",
                 "waypoints": [
                   [
+                    111.22,
+                    35.14
+                  ],
+                  [
+                    111.162,
+                    35.01
+                  ],
+                  [
+                    111.179,
+                    34.933
+                  ],
+                  [
+                    111.206,
+                    34.906
+                  ],
+                  [
+                    111.19,
+                    34.879
+                  ],
+                  [
+                    111.201,
+                    34.852
+                  ],
+                  [
+                    111.184,
+                    34.812
+                  ],
+                  [
                     111.151,
                     34.792
+                  ],
+                  [
+                    111.289,
+                    34.717
+                  ],
+                  [
+                    111.476,
+                    34.735
+                  ],
+                  [
+                    111.552,
+                    34.712
+                  ],
+                  [
+                    111.607,
+                    34.753
                   ],
                   [
                     111.713,
@@ -4700,7 +4818,39 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                110.35,
+                34.9
+              ],
+              [
+                113.75,
+                34.732
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Hedong",
+                  "zh": "河東"
+                },
+                "coordinates": [
+                  111.22,
+                  35.14
+                ]
+              },
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              }
+            ]
           }
         },
         {
@@ -4909,7 +5059,7 @@
             "palace-stormed"
           ],
           "evidence": "documented",
-          "note": "The slaughter and Dong Zhuo’s dash toward the fire are documented. The spot west of the city is approximate. The head thrown over the wall is the novel’s. In the records a eunuch throws it to an official.",
+          "note": "The slaughter and Dong Zhuo’s dash toward the fire are documented. The spot west of the city is approximate. The head thrown over the wall is the novel’s. In the records a eunuch throws it to an official. The map shows his whole march from Mianchi here. In the records he had already come on to a park west of the city when he saw the fire.",
           "map": {
             "forces": [
               {
@@ -4971,12 +5121,12 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Xianyang park, west of Luoyang",
+                  "place": "Mianchi",
                   "coordinates": [
-                    112.5,
-                    34.735
+                    111.713,
+                    34.766
                   ],
-                  "status": "holding"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "West side of Luoyang",
@@ -4987,7 +5137,6 @@
                   "status": "marching"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He ignored an order to stop at Mianchi and came on to the park west of the city.",
                 "routeId": "r-dong-zhuo"
               }
             ],
@@ -4996,6 +5145,38 @@
                 "id": "r-dong-zhuo",
                 "kind": "march",
                 "waypoints": [
+                  [
+                    111.713,
+                    34.766
+                  ],
+                  [
+                    111.877,
+                    34.735
+                  ],
+                  [
+                    111.942,
+                    34.744
+                  ],
+                  [
+                    111.981,
+                    34.726
+                  ],
+                  [
+                    112.03,
+                    34.739
+                  ],
+                  [
+                    112.15,
+                    34.72
+                  ],
+                  [
+                    112.25,
+                    34.694
+                  ],
+                  [
+                    112.453,
+                    34.694
+                  ],
                   [
                     112.5,
                     34.735
@@ -5016,7 +5197,19 @@
                 "sameFactionReason": "The app files both sides under the Han faction ID."
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              }
+            ]
           }
         }
       ]
@@ -5224,7 +5417,19 @@
                 "sameFactionReason": "The app files both sides under the Han faction ID."
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Xiaoping Ford",
+                  "zh": "小平津"
+                },
+                "coordinates": [
+                  112.7,
+                  34.835
+                ]
+              }
+            ]
           }
         },
         {
@@ -5438,7 +5643,7 @@
             "zh": "陳留王喝問董卓"
           },
           "caption": {
-            "en": "Nine-year-old Liu Xie rides up to Dong Zhuo. “Have you come to guard the emperor, or to seize him?”",
+            "en": "Nine-year-old Liu Xie rides up to Dong Zhuo and demands: “Have you come to guard the emperor, or to seize him?”",
             "zh": "陳留王年方九歲，勒馬上前，喝問董卓：「汝來保駕耶？汝來劫駕耶？」"
           },
           "seconds": 8,
@@ -5515,10 +5720,10 @@
             "zh": "陳留王喝令董卓下馬"
           },
           "caption": {
-            "en": "Dong Zhuo says he came to guard. “Then the emperor is here. Why are you still on your horse?” Dong Zhuo climbs down and bows.",
+            "en": "Dong Zhuo says he came to guard the emperor. Liu Xie snaps: “Then the emperor is here. Why are you still on your horse?” Dong Zhuo climbs down and bows.",
             "zh": "董卓答稱保駕。陳留王道：「既來保駕，天子在此，何不下馬？」董卓慌忙下馬，拜於道左。"
           },
-          "seconds": 9,
+          "seconds": 11,
           "eventIds": [
             "dong-meets-emperor"
           ],
@@ -5995,17 +6200,119 @@
           }
         },
         {
+          "id": "lb-bribe",
+          "focus": "dong-zhuo",
+          "label": {
+            "en": "Dong Zhuo sends Li Su to buy Lu Bu",
+            "zh": "董卓遣李肅收買呂布"
+          },
+          "caption": {
+            "en": "“If I had this man, I would fear no one under heaven!” says Dong Zhuo. He sends his officer Li Su, Lu Bu’s old friend, to buy him.",
+            "zh": "董卓敗退，歎道：「吾若得此人，何慮天下哉？」部將李肅與呂布同鄉，董卓便命他帶着重禮，前去收買呂布。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "li-su-sent"
+          ],
+          "evidence": "literary",
+          "quoteId": "if-i-had-lu-bu",
+          "note": "From the novel, where Li Su comes from Lu Bu’s home district and offers to go. The records say only that Dong Zhuo tempted Lu Bu to kill Ding Yuan.",
+          "map": {
+            "forces": [
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Thirty li west",
+                  "coordinates": [
+                    112.42,
+                    34.735
+                  ],
+                  "status": "routed"
+                },
+                "end": {
+                  "place": "Thirty li west",
+                  "coordinates": [
+                    112.42,
+                    34.735
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "li-su",
+                "commanders": [
+                  "li-su"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Thirty li west",
+                  "coordinates": [
+                    112.42,
+                    34.735
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Thirty li west",
+                  "coordinates": [
+                    112.42,
+                    34.735
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu",
+                  "ding-yuan"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Open ground west of Luoyang",
+                  "coordinates": [
+                    112.55,
+                    34.735
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Open ground west of Luoyang",
+                  "coordinates": [
+                    112.55,
+                    34.735
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "lb-3",
           "focus": "li-su",
           "label": {
-            "en": "Li Su tempts Lu Bu",
-            "zh": "李肅說呂布"
+            "en": "Li Su bribes Lu Bu for Dong Zhuo",
+            "zh": "李肅為董卓說呂布"
           },
           "caption": {
-            "en": "Li Su brings Lu Bu gold and a matchless horse, Red Hare. “A good bird picks its tree. A good man picks his lord.”",
-            "zh": "李肅帶著金珠與赤兔馬來見呂布，勸道：「良禽擇木而棲，賢臣擇主而事。」"
+            "en": "On Dong Zhuo’s orders, Li Su brings Lu Bu gold and a matchless horse, Red Hare. “A good bird picks its tree. A good man picks his lord,” he says.",
+            "zh": "李肅奉董卓之命，帶著金珠與赤兔馬來見呂布，勸道：「良禽擇木而棲，賢臣擇主而事。」"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "red-hare-gift"
           ],
@@ -6032,7 +6339,7 @@
                 "end": {
                   "place": "Open ground west of Luoyang",
                   "coordinates": [
-                    112.55,
+                    112.535,
                     34.735
                   ],
                   "status": "holding"
@@ -6066,30 +6373,29 @@
                 "evidence": "literary"
               },
               {
-                "id": "ding-yuan",
+                "id": "dong-zhuo",
                 "commanders": [
-                  "ding-yuan"
+                  "dong-zhuo"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Open ground west of Luoyang",
+                  "place": "Thirty li west",
                   "coordinates": [
-                    112.55,
+                    112.42,
                     34.735
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Open ground west of Luoyang",
+                  "place": "Thirty li west",
                   "coordinates": [
-                    112.55,
+                    112.42,
                     34.735
                   ],
                   "status": "holding"
                 },
-                "evidence": "literary",
-                "movedOffscreen": "He led his troops out to challenge Dong Zhuo, with Lu Bu."
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -6102,7 +6408,7 @@
                     34.735
                   ],
                   [
-                    112.55,
+                    112.535,
                     34.735
                   ]
                 ],
@@ -6121,10 +6427,10 @@
             "zh": "呂布斬丁原"
           },
           "caption": {
-            "en": "That night Lu Bu walks into Ding Yuan’s tent with a blade. “Why should a man like me be your son?” He takes Ding Yuan’s head.",
-            "zh": "當夜呂布提刀闖入丁原帳中：「吾堂堂丈夫，安肯為汝子乎！」一刀砍下丁原首級。"
+            "en": "That night, bought by Dong Zhuo, Lu Bu enters Ding Yuan’s tent with a blade. He snarls: “Why should a man like me be your son?” He takes Ding Yuan’s head.",
+            "zh": "呂布貪圖董卓厚禮，當夜提刀闖入丁原帳中：「吾堂堂丈夫，安肯為汝子乎！」一刀砍下丁原首級。"
           },
-          "seconds": 9,
+          "seconds": 11,
           "eventIds": [
             "ding-yuan-killed"
           ],
@@ -6188,7 +6494,8 @@
                   ],
                   "status": "holding"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "movedOffscreen": "He led his troops out to challenge Dong Zhuo, with Lu Bu."
               }
             ],
             "routes": [],
@@ -6572,19 +6879,19 @@
           "id": "ys-3",
           "focus": "yuan-shao",
           "label": {
-            "en": "Yuan Shao rides out of Luoyang",
-            "zh": "袁紹懸節出走"
+            "en": "Yuan Shao quits and flees Luoyang",
+            "zh": "袁紹棄官出奔"
           },
           "caption": {
-            "en": "Yuan Shao hangs his staff of office on the east gate and rides north. His uncle Yuan Wei stays behind, in Dong Zhuo’s reach.",
-            "zh": "袁紹把符節懸在上東門，奔冀州而去。叔父袁隗仍留在京中，落在董卓手裏。"
+            "en": "Yuan Shao quits Dong Zhuo’s court. He hangs his staff of office on the city gate and flees north. His uncle Yuan Wei stays, in Dong Zhuo’s reach.",
+            "zh": "袁紹不肯事董卓，棄官而去，把朝廷所授符節懸在東門，逃奔冀州。叔父袁隗仍留在京中，落在董卓手裏。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "yuan-shao-leaves"
           ],
           "evidence": "documented",
-          "note": "The sources say only that he fled to Jizhou. The road and Ye as its end are our choice.",
+          "note": "The staff (節) was the token of authority the court gave a high official. Hanging it on the gate was a public resignation. The sources say only that he fled to Jizhou. The road and Ye as its end are our choice.",
           "map": {
             "forces": [
               {
@@ -6675,12 +6982,52 @@
                     34.732
                   ],
                   [
-                    112.612,
-                    34.738
+                    112.61,
+                    34.84
+                  ],
+                  [
+                    112.706,
+                    34.87
+                  ],
+                  [
+                    112.86,
+                    34.87
+                  ],
+                  [
+                    113.041,
+                    34.906
+                  ],
+                  [
+                    113.167,
+                    35.001
                   ],
                   [
                     113.33,
                     35.09
+                  ],
+                  [
+                    113.601,
+                    35.239
+                  ],
+                  [
+                    113.783,
+                    35.373
+                  ],
+                  [
+                    113.925,
+                    35.409
+                  ],
+                  [
+                    114.337,
+                    35.771
+                  ],
+                  [
+                    114.376,
+                    35.967
+                  ],
+                  [
+                    114.376,
+                    36.145
                   ],
                   [
                     114.412,
@@ -7098,10 +7445,10 @@
             "zh": "董卓鏡中見刀"
           },
           "caption": {
-            "en": "Dong Zhuo sees the blade in his mirror and spins around. “What are you doing, Cao Cao?” Outside, Lu Bu is back with the horse.",
+            "en": "Dong Zhuo sees the blade in his mirror. He spins around and shouts: “What are you doing, Cao Cao?” Outside, Lu Bu is back with the horse.",
             "zh": "董卓在衣鏡中照見曹操拔刀，急回身喝問：「孟德何為？」此時呂布已牽馬到了門外。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "knife-attempt"
           ],
@@ -7250,8 +7597,40 @@
                     34.732
                   ],
                   [
+                    112.657,
+                    34.712
+                  ],
+                  [
+                    112.909,
+                    34.708
+                  ],
+                  [
+                    112.992,
+                    34.789
+                  ],
+                  [
+                    113.085,
+                    34.834
+                  ],
+                  [
                     113.191,
                     34.852
+                  ],
+                  [
+                    113.206,
+                    34.839
+                  ],
+                  [
+                    113.535,
+                    34.83
+                  ],
+                  [
+                    113.744,
+                    34.789
+                  ],
+                  [
+                    113.964,
+                    34.784
                   ],
                   [
                     114.059,
@@ -7262,7 +7641,19 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhongmou",
+                  "zh": "中牟"
+                },
+                "coordinates": [
+                  114.059,
+                  34.732
+                ]
+              }
+            ]
           }
         }
       ]
@@ -7376,7 +7767,19 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhongmou",
+                  "zh": "中牟"
+                },
+                "coordinates": [
+                  114.059,
+                  34.732
+                ]
+              }
+            ]
           }
         },
         {
@@ -7387,10 +7790,10 @@
             "zh": "陳宮棄官從曹操"
           },
           "caption": {
-            "en": "Chen Gong asks why he ran. “How can a sparrow know the ambitions of a swan?” Moved, Chen Gong frees him and flees with him.",
+            "en": "Chen Gong asks why he ran. Cao Cao answers: “How can a sparrow know the ambitions of a swan?” Moved, Chen Gong frees him and flees with him.",
             "zh": "夜裏陳宮私下問他何故惹禍。曹操答道：「燕雀安知鴻鵠志哉！」陳宮敬他忠義，親釋其縛，棄官同逃。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "chen-gong-frees"
           ],
@@ -7452,7 +7855,19 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Zhongmou",
+                  "zh": "中牟"
+                },
+                "coordinates": [
+                  114.059,
+                  34.732
+                ]
+              }
+            ]
           }
         },
         {
@@ -7504,7 +7919,19 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.23,
+                  34.835
+                ]
+              }
+            ]
           }
         },
         {
@@ -8067,6 +8494,10 @@
                     34.673
                   ],
                   [
+                    114.348,
+                    34.884
+                  ],
+                  [
                     114.066,
                     35.139
                   ]
@@ -8080,6 +8511,18 @@
                 "area": "Henei, Chenliu, Yingchuan and Nanyang",
                 "to": "contested",
                 "eventId": "coalition-camps"
+              }
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Suanzao",
+                  "zh": "酸棗"
+                },
+                "coordinates": [
+                  114.066,
+                  35.139
+                ]
               }
             ]
           }
@@ -10003,7 +10446,7 @@
             "zh": "張飛喝住呂布"
           },
           "caption": {
-            "en": "The foot soldier Yuan Shu threw out charges in. “Stop, you slave of three surnames! Zhang Fei of Yan is here!”",
+            "en": "Zhang Fei, the foot soldier Yuan Shu threw out, charges in. He roars: “Stop, you slave of three surnames! Zhang Fei of Yan is here!”",
             "zh": "被袁術趕出帳的張飛，圓睜環眼，挺矛飛馬大叫：「三姓家奴休走！燕人張飛在此！」"
           },
           "seconds": 9,
@@ -10934,10 +11377,10 @@
             "zh": "董卓不惜小民"
           },
           "caption": {
-            "en": "A minister pleads for the people. “I plan for the realm. Why should I care about little people?” Dong Zhuo beheads two who object.",
+            "en": "A minister pleads for the people. Dong Zhuo snaps: “I plan for the realm. Why should I care about little people?” He beheads two who object.",
             "zh": "荀爽為百姓求情。董卓大怒：「吾為天下計，豈惜小民哉！」又斬了兩名勸阻的大臣。"
           },
-          "seconds": 9,
+          "seconds": 10,
           "eventIds": [
             "move-debated"
           ],
@@ -11086,12 +11529,108 @@
                     34.732
                   ],
                   [
+                    112.453,
+                    34.694
+                  ],
+                  [
+                    112.25,
+                    34.694
+                  ],
+                  [
+                    112.15,
+                    34.72
+                  ],
+                  [
+                    112.03,
+                    34.739
+                  ],
+                  [
+                    111.981,
+                    34.726
+                  ],
+                  [
+                    111.942,
+                    34.744
+                  ],
+                  [
+                    111.877,
+                    34.735
+                  ],
+                  [
+                    111.713,
+                    34.766
+                  ],
+                  [
+                    111.607,
+                    34.753
+                  ],
+                  [
+                    111.552,
+                    34.712
+                  ],
+                  [
+                    111.476,
+                    34.735
+                  ],
+                  [
+                    111.289,
+                    34.717
+                  ],
+                  [
                     111.151,
                     34.792
                   ],
                   [
-                    110.096,
-                    34.568
+                    111.086,
+                    34.748
+                  ],
+                  [
+                    110.932,
+                    34.712
+                  ],
+                  [
+                    110.888,
+                    34.672
+                  ],
+                  [
+                    110.734,
+                    34.64
+                  ],
+                  [
+                    110.701,
+                    34.617
+                  ],
+                  [
+                    110.597,
+                    34.604
+                  ],
+                  [
+                    110.152,
+                    34.613
+                  ],
+                  [
+                    110.1,
+                    34.57
+                  ],
+                  [
+                    109.734,
+                    34.54
+                  ],
+                  [
+                    109.701,
+                    34.518
+                  ],
+                  [
+                    109.317,
+                    34.509
+                  ],
+                  [
+                    109.234,
+                    34.45
+                  ],
+                  [
+                    109.113,
+                    34.441
                   ],
                   [
                     108.937,
@@ -11109,12 +11648,108 @@
                     34.732
                   ],
                   [
+                    112.453,
+                    34.694
+                  ],
+                  [
+                    112.25,
+                    34.694
+                  ],
+                  [
+                    112.15,
+                    34.72
+                  ],
+                  [
+                    112.03,
+                    34.739
+                  ],
+                  [
+                    111.981,
+                    34.726
+                  ],
+                  [
+                    111.942,
+                    34.744
+                  ],
+                  [
+                    111.877,
+                    34.735
+                  ],
+                  [
+                    111.713,
+                    34.766
+                  ],
+                  [
+                    111.607,
+                    34.753
+                  ],
+                  [
+                    111.552,
+                    34.712
+                  ],
+                  [
+                    111.476,
+                    34.735
+                  ],
+                  [
+                    111.289,
+                    34.717
+                  ],
+                  [
                     111.151,
                     34.792
                   ],
                   [
-                    110.096,
-                    34.568
+                    111.086,
+                    34.748
+                  ],
+                  [
+                    110.932,
+                    34.712
+                  ],
+                  [
+                    110.888,
+                    34.672
+                  ],
+                  [
+                    110.734,
+                    34.64
+                  ],
+                  [
+                    110.701,
+                    34.617
+                  ],
+                  [
+                    110.597,
+                    34.604
+                  ],
+                  [
+                    110.152,
+                    34.613
+                  ],
+                  [
+                    110.1,
+                    34.57
+                  ],
+                  [
+                    109.734,
+                    34.54
+                  ],
+                  [
+                    109.701,
+                    34.518
+                  ],
+                  [
+                    109.317,
+                    34.509
+                  ],
+                  [
+                    109.234,
+                    34.45
+                  ],
+                  [
+                    109.113,
+                    34.441
                   ],
                   [
                     108.937,
@@ -11141,7 +11776,29 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              },
+              {
+                "name": {
+                  "en": "Tong Pass",
+                  "zh": "潼關"
+                },
+                "coordinates": [
+                  110.1,
+                  34.57
+                ]
+              }
+            ]
           }
         },
         {
@@ -11317,7 +11974,29 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              },
+              {
+                "name": {
+                  "en": "Tong Pass",
+                  "zh": "潼關"
+                },
+                "coordinates": [
+                  110.1,
+                  34.57
+                ]
+              }
+            ]
           }
         }
       ]
@@ -11444,6 +12123,14 @@
                     35.139
                   ],
                   [
+                    113.876,
+                    35.001
+                  ],
+                  [
+                    113.777,
+                    34.965
+                  ],
+                  [
                     113.6,
                     34.862
                   ]
@@ -11452,7 +12139,19 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Suanzao",
+                  "zh": "酸棗"
+                },
+                "coordinates": [
+                  114.066,
+                  35.139
+                ]
+              }
+            ]
           }
         },
         {
@@ -11577,7 +12276,7 @@
             "zh": "曹洪讓馬救曹操"
           },
           "caption": {
-            "en": "Cao Hong cuts the soldiers down and gives Cao Cao his own horse. “The world can do without me. It cannot do without you.”",
+            "en": "Cao Hong cuts the soldiers down and gives Cao Cao his own horse. He says: “The world can do without me. It cannot do without you.”",
             "zh": "曹洪飛馬趕到，砍死二卒，把馬讓給曹操：「天下可無洪，不可無公。」"
           },
           "seconds": 9,
@@ -12003,7 +12702,19 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Suanzao",
+                  "zh": "酸棗"
+                },
+                "coordinates": [
+                  114.066,
+                  35.139
+                ]
+              }
+            ]
           }
         }
       ]
@@ -12129,6 +12840,18 @@
                     34.24
                   ],
                   [
+                    112.64,
+                    34.264
+                  ],
+                  [
+                    112.574,
+                    34.318
+                  ],
+                  [
+                    112.607,
+                    34.373
+                  ],
+                  [
                     112.62,
                     34.45
                   ]
@@ -12143,7 +12866,53 @@
                 "place": "Yangren"
               }
             ],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                112.902,
+                33.737
+              ],
+              [
+                111.713,
+                34.766
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Luyang",
+                  "zh": "魯陽"
+                },
+                "coordinates": [
+                  112.902,
+                  33.737
+                ]
+              },
+              {
+                "name": {
+                  "en": "Yangren",
+                  "zh": "陽人"
+                },
+                "coordinates": [
+                  112.73,
+                  34.15
+                ]
+              },
+              {
+                "name": {
+                  "en": "Dagu Pass",
+                  "zh": "大谷關"
+                },
+                "coordinates": [
+                  112.62,
+                  34.45
+                ]
+              }
+            ]
           }
         },
         {
@@ -12229,6 +12998,22 @@
                     34.15
                   ],
                   [
+                    112.827,
+                    34.087
+                  ],
+                  [
+                    112.887,
+                    34.019
+                  ],
+                  [
+                    112.931,
+                    33.795
+                  ],
+                  [
+                    112.926,
+                    33.754
+                  ],
+                  [
                     112.902,
                     33.737
                   ]
@@ -12238,7 +13023,53 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                112.902,
+                33.737
+              ],
+              [
+                111.713,
+                34.766
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Luyang",
+                  "zh": "魯陽"
+                },
+                "coordinates": [
+                  112.902,
+                  33.737
+                ]
+              },
+              {
+                "name": {
+                  "en": "Yangren",
+                  "zh": "陽人"
+                },
+                "coordinates": [
+                  112.73,
+                  34.15
+                ]
+              },
+              {
+                "name": {
+                  "en": "Dagu Pass",
+                  "zh": "大谷關"
+                },
+                "coordinates": [
+                  112.62,
+                  34.45
+                ]
+              }
+            ]
           }
         },
         {
@@ -12249,7 +13080,7 @@
             "zh": "孫堅怒拒結親"
           },
           "caption": {
-            "en": "Dong Zhuo sends Li Jue to offer his daughter as a bride for Sun Jian’s son. “Marry my family to a traitor? Never!”",
+            "en": "Dong Zhuo sends Li Jue to offer his daughter as a bride for Sun Jian’s son. Sun Jian roars: “Marry my family to a traitor? Never!”",
             "zh": "董卓派李傕前來，願把女兒許配孫堅之子。孫堅大怒：「安肯與逆賊結親耶！」"
           },
           "seconds": 9,
@@ -12324,6 +13155,18 @@
                     33.737
                   ],
                   [
+                    112.931,
+                    33.795
+                  ],
+                  [
+                    112.887,
+                    34.019
+                  ],
+                  [
+                    112.827,
+                    34.087
+                  ],
+                  [
                     112.73,
                     34.15
                   ]
@@ -12332,7 +13175,53 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                112.902,
+                33.737
+              ],
+              [
+                111.713,
+                34.766
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Luyang",
+                  "zh": "魯陽"
+                },
+                "coordinates": [
+                  112.902,
+                  33.737
+                ]
+              },
+              {
+                "name": {
+                  "en": "Yangren",
+                  "zh": "陽人"
+                },
+                "coordinates": [
+                  112.73,
+                  34.15
+                ]
+              },
+              {
+                "name": {
+                  "en": "Dagu Pass",
+                  "zh": "大谷關"
+                },
+                "coordinates": [
+                  112.62,
+                  34.45
+                ]
+              }
+            ]
           }
         },
         {
@@ -12418,8 +13307,24 @@
                     34.15
                   ],
                   [
+                    112.574,
+                    34.291
+                  ],
+                  [
+                    112.563,
+                    34.364
+                  ],
+                  [
                     112.62,
                     34.45
+                  ],
+                  [
+                    112.618,
+                    34.477
+                  ],
+                  [
+                    112.651,
+                    34.513
                   ],
                   [
                     112.66,
@@ -12441,6 +13346,34 @@
                     34.732
                   ],
                   [
+                    112.453,
+                    34.694
+                  ],
+                  [
+                    112.25,
+                    34.694
+                  ],
+                  [
+                    112.15,
+                    34.72
+                  ],
+                  [
+                    112.03,
+                    34.739
+                  ],
+                  [
+                    111.981,
+                    34.726
+                  ],
+                  [
+                    111.942,
+                    34.744
+                  ],
+                  [
+                    111.877,
+                    34.735
+                  ],
+                  [
                     111.713,
                     34.766
                   ]
@@ -12455,7 +13388,53 @@
                 "place": "Among the imperial tombs"
               }
             ],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                112.902,
+                33.737
+              ],
+              [
+                111.713,
+                34.766
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Yangren",
+                  "zh": "陽人"
+                },
+                "coordinates": [
+                  112.73,
+                  34.15
+                ]
+              },
+              {
+                "name": {
+                  "en": "Dagu Pass",
+                  "zh": "大谷關"
+                },
+                "coordinates": [
+                  112.62,
+                  34.45
+                ]
+              },
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
+              }
+            ]
           }
         },
         {
@@ -12556,6 +13535,34 @@
                     34.732
                   ],
                   [
+                    112.453,
+                    34.694
+                  ],
+                  [
+                    112.25,
+                    34.694
+                  ],
+                  [
+                    112.15,
+                    34.72
+                  ],
+                  [
+                    112.03,
+                    34.739
+                  ],
+                  [
+                    111.981,
+                    34.726
+                  ],
+                  [
+                    111.942,
+                    34.744
+                  ],
+                  [
+                    111.877,
+                    34.735
+                  ],
+                  [
                     111.713,
                     34.766
                   ]
@@ -12575,6 +13582,52 @@
                 "area": "Luoyang",
                 "to": "contested",
                 "eventId": "luoyang-entered"
+              }
+            ],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                112.902,
+                33.737
+              ],
+              [
+                111.713,
+                34.766
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Yangren",
+                  "zh": "陽人"
+                },
+                "coordinates": [
+                  112.73,
+                  34.15
+                ]
+              },
+              {
+                "name": {
+                  "en": "Dagu Pass",
+                  "zh": "大谷關"
+                },
+                "coordinates": [
+                  112.62,
+                  34.45
+                ]
+              },
+              {
+                "name": {
+                  "en": "Mianchi",
+                  "zh": "澠池"
+                },
+                "coordinates": [
+                  111.713,
+                  34.766
+                ]
               }
             ]
           }
@@ -13227,7 +14280,7 @@
             "zh": "貂蟬願以死報王允"
           },
           "caption": {
-            "en": "Wang Yun weeps in his garden. Diaochan, the singer he raised, offers him her life. “Who knew the fate of Han lay in your hands!”",
+            "en": "Wang Yun weeps in his garden. Diaochan, the singer he raised, offers her life. He says: “Who knew the fate of Han lay in your hands!”",
             "zh": "王允夜裏在園中垂淚，歌伎貂蟬願以死相報。王允道：「誰想漢天下卻在汝手中耶！」"
           },
           "seconds": 9,
@@ -13279,7 +14332,7 @@
             "zh": "貂蟬許下連環計"
           },
           "caption": {
-            "en": "Dong Zhuo and Lu Bu will both want her. She must make them enemies. “If I fail, let ten thousand blades take me.”",
+            "en": "Dong Zhuo and Lu Bu will both want her. She must make them enemies. Diaochan swears: “If I fail, let ten thousand blades take me.”",
             "zh": "王允要她離間董卓、呂布父子。貂蟬立誓：「妾若不報大義，死於萬刃之下。」"
           },
           "seconds": 9,
@@ -13683,6 +14736,22 @@
                     34.318
                   ],
                   [
+                    108.68,
+                    34.305
+                  ],
+                  [
+                    108.647,
+                    34.287
+                  ],
+                  [
+                    108.141,
+                    34.269
+                  ],
+                  [
+                    107.998,
+                    34.3
+                  ],
+                  [
                     107.839,
                     34.292
                   ]
@@ -13706,7 +14775,29 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                107.839,
+                34.292
+              ],
+              [
+                108.937,
+                34.318
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Mei fortress",
+                  "zh": "郿塢"
+                },
+                "coordinates": [
+                  107.839,
+                  34.292
+                ]
+              }
+            ]
           }
         },
         {
@@ -13783,7 +14874,29 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                107.839,
+                34.292
+              ],
+              [
+                108.937,
+                34.318
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Mei fortress",
+                  "zh": "郿塢"
+                },
+                "coordinates": [
+                  107.839,
+                  34.292
+                ]
+              }
+            ]
           }
         },
         {
@@ -13859,7 +14972,29 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                107.839,
+                34.292
+              ],
+              [
+                108.937,
+                34.318
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Mei fortress",
+                  "zh": "郿塢"
+                },
+                "coordinates": [
+                  107.839,
+                  34.292
+                ]
+              }
+            ]
           }
         },
         {
@@ -13870,10 +15005,10 @@
             "zh": "李肅誘董卓入朝"
           },
           "caption": {
-            "en": "Li Su, who once bought Lu Bu with a horse, tells Dong Zhuo the emperor will give him the throne. Dong Zhuo sets out at once.",
-            "zh": "當年以赤兔馬說動呂布的李肅，如今到郿塢傳詔，說天子要禪位。董卓大喜，即日起駕。"
+            "en": "Li Su once bribed Lu Bu for Dong Zhuo. Now he works for Wang Yun. He tells Dong Zhuo the emperor will give him the throne. Dong Zhuo sets out.",
+            "zh": "李肅當年替董卓收買呂布，如今卻為王允行計。他到郿塢假傳詔書，說天子要禪位。董卓大喜，即日起程。"
           },
-          "seconds": 9,
+          "seconds": 11,
           "eventIds": [
             "dong-lured"
           ],
@@ -13945,6 +15080,22 @@
                     34.292
                   ],
                   [
+                    107.998,
+                    34.3
+                  ],
+                  [
+                    108.141,
+                    34.269
+                  ],
+                  [
+                    108.647,
+                    34.287
+                  ],
+                  [
+                    108.68,
+                    34.305
+                  ],
+                  [
                     108.937,
                     34.318
                   ]
@@ -13960,6 +15111,22 @@
                     34.292
                   ],
                   [
+                    107.998,
+                    34.3
+                  ],
+                  [
+                    108.141,
+                    34.269
+                  ],
+                  [
+                    108.647,
+                    34.287
+                  ],
+                  [
+                    108.68,
+                    34.305
+                  ],
+                  [
                     108.937,
                     34.318
                   ]
@@ -13968,7 +15135,29 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                107.839,
+                34.292
+              ],
+              [
+                108.937,
+                34.318
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Mei fortress",
+                  "zh": "郿塢"
+                },
+                "coordinates": [
+                  107.839,
+                  34.292
+                ]
+              }
+            ]
           }
         },
         {
@@ -14344,7 +15533,39 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                108.937,
+                34.318
+              ],
+              [
+                111.151,
+                34.792
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Shan",
+                  "zh": "陝縣"
+                },
+                "coordinates": [
+                  111.151,
+                  34.792
+                ]
+              },
+              {
+                "name": {
+                  "en": "Tong Pass",
+                  "zh": "潼關"
+                },
+                "coordinates": [
+                  110.1,
+                  34.57
+                ]
+              }
+            ]
           }
         }
       ]
@@ -14460,7 +15681,39 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                108.937,
+                34.318
+              ],
+              [
+                111.151,
+                34.792
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Shan",
+                  "zh": "陝縣"
+                },
+                "coordinates": [
+                  111.151,
+                  34.792
+                ]
+              },
+              {
+                "name": {
+                  "en": "Tong Pass",
+                  "zh": "潼關"
+                },
+                "coordinates": [
+                  110.1,
+                  34.57
+                ]
+              }
+            ]
           }
         },
         {
@@ -14546,8 +15799,52 @@
                     34.792
                   ],
                   [
-                    110.096,
-                    34.568
+                    111.086,
+                    34.748
+                  ],
+                  [
+                    110.932,
+                    34.712
+                  ],
+                  [
+                    110.888,
+                    34.672
+                  ],
+                  [
+                    110.734,
+                    34.64
+                  ],
+                  [
+                    110.701,
+                    34.617
+                  ],
+                  [
+                    110.597,
+                    34.604
+                  ],
+                  [
+                    110.152,
+                    34.613
+                  ],
+                  [
+                    110.1,
+                    34.57
+                  ],
+                  [
+                    109.734,
+                    34.54
+                  ],
+                  [
+                    109.701,
+                    34.518
+                  ],
+                  [
+                    109.317,
+                    34.509
+                  ],
+                  [
+                    109.059,
+                    34.35
                   ],
                   [
                     109.0,
@@ -14558,7 +15855,39 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                108.937,
+                34.318
+              ],
+              [
+                111.151,
+                34.792
+              ]
+            ],
+            "places": [
+              {
+                "name": {
+                  "en": "Shan",
+                  "zh": "陝縣"
+                },
+                "coordinates": [
+                  111.151,
+                  34.792
+                ]
+              },
+              {
+                "name": {
+                  "en": "Tong Pass",
+                  "zh": "潼關"
+                },
+                "coordinates": [
+                  110.1,
+                  34.57
+                ]
+              }
+            ]
           }
         },
         {
@@ -14854,7 +16183,7 @@
             "zh": "王允拒絕出逃"
           },
           "caption": {
-            "en": "Wang Yun will not leave the young emperor. “If I cannot save the realm, I will die for it. I will not run to save my skin.”",
+            "en": "Wang Yun will not leave the young emperor. He says: “If I cannot save the realm, I will die for it. I will not run to save my skin.”",
             "zh": "天子年幼，王允不忍離去：「得安國家，吾之願也；若不獲已，則允奉身以死。臨難苟免，吾不為也。」"
           },
           "seconds": 10,
@@ -15029,12 +16358,72 @@
                     34.318
                   ],
                   [
+                    109.064,
+                    34.3
+                  ],
+                  [
+                    109.168,
+                    34.219
+                  ],
+                  [
+                    109.273,
+                    34.187
+                  ],
+                  [
                     109.32,
                     34.15
                   ],
                   [
+                    109.399,
+                    34.15
+                  ],
+                  [
+                    109.476,
+                    34.191
+                  ],
+                  [
+                    109.635,
+                    34.15
+                  ],
+                  [
+                    109.767,
+                    34.155
+                  ],
+                  [
+                    109.778,
+                    34.123
+                  ],
+                  [
+                    109.866,
+                    34.078
+                  ],
+                  [
+                    109.959,
+                    33.95
+                  ],
+                  [
+                    109.91,
+                    33.9
+                  ],
+                  [
                     109.94,
                     33.87
+                  ],
+                  [
+                    110.19,
+                    33.722
+                  ],
+                  [
+                    110.311,
+                    33.704
+                  ],
+                  [
+                    110.388,
+                    33.658
+                  ],
+                  [
+                    110.613,
+                    33.617
                   ],
                   [
                     110.62,
@@ -15045,7 +16434,19 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Wu Pass",
+                  "zh": "武關"
+                },
+                "coordinates": [
+                  110.62,
+                  33.6
+                ]
+              }
+            ]
           }
         },
         {

@@ -29,14 +29,21 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 - Does each quote land, with pressure before it and room around it? Is a famous line missing?
 - Does the Chinese read as Chinese, and does it say the same thing as the English?
 - Could a newcomer tell the people apart?
+- For every quote, who is speaking? For every agent or officer, whom do they serve, and whose order is this?
+- Does any gesture, title or custom need explaining to someone new to the period?
 
 ## Each shot, side by side
 
 - **Caption and map:** same people, same place, same moment, at the start and at the end.
+- **Movement:** watch the shots in order on the running map. Can you tell where each army came from? Does its line follow a road or valley? Does the camera move only when the story does, and is anything hidden behind the map key or a panel?
 - **Caption and source:** open the link. The passage must support this claim, not just the same battle.
 - **Quote and source:** compare it character by character. Check the speaker.
 - **Order:** nothing happens before its cause. No one acts on news they haven't received.
 - **Notes:** a viewer can tell what comes from the novel, what the records say, and which kill credits are ours.
+
+## When the user corrects something
+
+Treat a correction as one example of a kind. Look for the same problem in every other shot and fix those too. Then add the rule to the skill it belongs to, and to `check-dossier.mjs` if a script can detect it, so the next chapter starts with it.
 
 ## Reporting
 

@@ -33,7 +33,15 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 **Routes**
 - The basis is `documented` when a source gives the path or its stops, and `reconstructed` when it gives only the two ends.
 - If the source gives no journey, move the person between shots without an arrow, and say so in the note.
+- Show where a main force comes from. Its first shot has its camp and its destination in one view, both named, and the march runs unbroken from there. An army that appears near its goal looks as if it came from nowhere.
+- Trace roads on elevation data, with a waypoint at each bend. A line with two points is drawn as an arc, straight over the mountains.
+- Name the stops the atlas has no marker for, in `map.places`.
 - Follow river valleys, passes and known fords. The lower Yellow River ran a different course then, so use the app's Han-era river, not the modern one.
+
+**Camera**
+- The camera fits everything in the shot, and neighboring shots in one area share a view. Every change of view should mean the story has gone somewhere.
+- Add points to `map.frame` to hold one view through a campaign, or to show how two places relate. Keep the upper left clear for the map key, and the right side clear in introductions.
+- Avoid wide, close, wide in three shots running unless the story really jumps.
 
 **Status**
 - A force becomes `routed` or `retreating` at the end of the shot in which it is beaten, never at the start.

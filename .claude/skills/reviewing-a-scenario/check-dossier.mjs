@@ -15,6 +15,16 @@ const PASSIVE=/\b(falls|fell|dies|burns(?=\s*(?:[.!?,;]|$))|(is|are|was|were) (c
 const PASSIVE_ZH=/戰死|陣亡|身亡|被殺|被擒|失守|淪陷/;
 const CERTAINTY=['exact','approximate','disputed','unknown'];
 const INFANTRY_KM_PER_DAY=17;
+// A straight line longer than this usually cuts across hills or rivers that the road goes around.
+const STRAIGHT_KM=60;
+const SPEECH=/\b(says?|asks?|answers?|repl(y|ies)|tells?|cr(y|ies)|calls?|shouts?|roars?|snaps?|swears?|warns?|begs?|weeps?|laughs?|whispers?|curses?|orders?)\b/i;
+/** Does the caption hand the quoted words to someone? "Liu Xie snaps: “…”" and "“…” says Guan Yu" do. A quote standing alone does not. */
+export function speakerIsClear(caption,name){
+  const open=caption.indexOf('“');
+  if(open<0||/[:,]$/.test(caption.slice(0,open).trim()))return true;
+  // Otherwise look right after each closing mark, up to the end of that sentence.
+  return [...caption.matchAll(/”([^“.!?]*)/g)].some(([,after])=>SPEECH.test(after)&&(after.includes(name)||/\b(he|she|they)\b/i.test(after)));
+}
 // Saved wiki pages may wrap names in links and templates. Keep only the text a reader sees.
 const plain=t=>t.replace(/\{\{ProperNoun\|([^{}|]*)\}\}/g,'$1').replace(/\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]/g,'$1');
 // A trimmed quote may skip words but not reorder or add any.
@@ -147,6 +157,8 @@ export function check(d,{final=false,texts}={}){
         if(!said)warn(s.id,`quoteId is set but the ${l} caption has no quotation marks`);
         else if(!trimmed(words(said,l),words(quotes.get(s.quoteId)[l],l)))warn(s.id,`the ${l} caption's wording differs from quote ${s.quoteId}`);
       }
+      const speaker=people.get(quotes.get(s.quoteId).speaker)?.name?.en?.replace(/ \(.*\)$/,'');
+      if(speaker&&!speakerIsClear(s.caption?.en??'',speaker))warn(s.id,`say in the same sentence that ${speaker} speaks: "${s.caption?.en}"`);
     }else if(/[“「]/.test((s.caption?.en??'')+(s.caption?.zh??'')))error(s.id,'quotation marks but no quoteId');
 
     if(!s.map){incomplete(s.id,'no map');for(const k of s.kills??[])dead.set(k.victim,s.id);continue}
@@ -157,12 +169,21 @@ export function check(d,{final=false,texts}={}){
       const ok=(r.waypoints??[]).length>1&&r.waypoints.every(p=>point(`${s.id} ${r.id}`,p));
       if(!ok)error(s.id,`route ${r.id} needs at least two valid waypoints`);
       if(!['documented','reconstructed','literary'].includes(r.basis))error(s.id,`route ${r.id} needs a basis`);
+      if(ok)for(let i=1;i<r.waypoints.length;i++){
+        const km=distanceKm(r.waypoints.slice(i-1,i+1));
+        if(km>STRAIGHT_KM)warn(s.id,`route ${r.id} runs ${km.toFixed(0)} km in a straight line; add waypoints along the road`);
+      }
       const riders=[...forces.values()].filter(f=>f.routeId===r.id);
       if(!riders.length)error(s.id,`no force uses route ${r.id}`);
       if(ok&&r.days>0&&riders.some(f=>['infantry','supply'].includes(f.kind))){
         const pace=distanceKm(r.waypoints)/r.days;
         if(pace>INFANTRY_KM_PER_DAY)warn(s.id,`route ${r.id} is ${pace.toFixed(0)} km a day; cite a passage that explains the speed`);
       }
+    }
+    for(const p of s.map.frame??[])point(`${s.id} frame`,p);
+    for(const p of s.map.places??[]){
+      point(`${s.id} place`,p.coordinates);
+      if(!p.name?.en||!p.name?.zh)error(s.id,'a named place needs both languages');
     }
     for(const f of forces.values()){
       const where=`${s.id} ${f.id}`;

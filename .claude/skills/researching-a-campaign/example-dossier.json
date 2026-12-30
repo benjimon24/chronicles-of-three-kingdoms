@@ -353,10 +353,10 @@
       "zh": "荀攸留下誘餌"
      },
      "caption": {
-      "en": "Cao Cao's officers beg him to pull back. Xun You points at the supply carts. “This is the bait. Why would we leave?”",
+      "en": "Cao Cao's officers beg him to pull back. Xun You points at the supply carts and says: “This is the bait. Why would we leave?”",
       "zh": "諸將勸曹操退兵，荀攸指着輜重說：「此所以餌敵，如何去之！」"
      },
-     "seconds": 8,
+     "seconds": 9,
      "eventIds": [
       "unsaddle"
      ],

@@ -17,6 +17,10 @@ export interface Shot {
   effect:string; effectAt:Point; rain?:boolean;
   /** Keeps the effect at `effectAt` even when armies are moving. */
   pinned?:boolean;
+  /** Towns and passes named for this film only. */
+  places?:{name:BilingualName;coordinates:Point}[];
+  /** Seconds the camera needs to arrive. Armies set off after that. */
+  settle?:number;
 }
 export interface Film {
   chapter:ChapterData; shots:Shot[]; shotStart:number[]; runtime:number;
@@ -43,13 +47,13 @@ export function middleOf(points:Point[]):Point {
 }
 
 export function travel(shot:Shot,t:number){
-  const delay=shot.intro||.85;
+  const delay=shot.intro||shot.settle||.85;
   const p=Math.max(0,Math.min(1,(t-delay)/(shot.seconds-delay-(shot.duel?DUEL_SECONDS:1.15))));
   return p*p*(3-2*p);
 }
 
 // Mercator world size is 512 pixels at zoom zero. Reserve space below for subtitles.
-export function cameraFrame(shot:Shot,width:number,height:number){
+export function cameraFrame(shot:Pick<Shot,'center'|'points'|'zoom'>,width:number,height:number){
   const y=(lat:number)=>Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI);
   const [lon,lat]=shot.center;
   const dx=Math.max(...shot.points.map(p=>Math.abs(p[0]-lon)/360));
@@ -59,6 +63,16 @@ export function cameraFrame(shot:Shot,width:number,height:number){
   const yRoom=Math.max(45,(height-bottom)/2-72);
   const zoom=Math.max(3.4,Math.min(shot.zoom,Math.log2(Math.min(xRoom/dx,yRoom/dy)/512)));
   return {center:shot.center,zoom,offset:[0,-bottom/2] as Point};
+}
+
+/** Screens crossed and zoom steps between two views on a desktop map. */
+export function cameraMove(from:Shot,to:Shot){
+  const [a,b]=[from,to].map(s=>cameraFrame(s,1280,650));
+  const scale=512*2**Math.min(a.zoom,b.zoom)/360;
+  return {
+    screens:Math.hypot(b.center[0]-a.center[0],(b.center[1]-a.center[1])*1.22)*scale/1280,
+    zoom:Math.abs(b.zoom-a.zoom),
+  };
 }
 
 export function locateTime(film:Film,time:number){

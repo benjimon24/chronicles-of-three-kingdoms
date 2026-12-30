@@ -64,6 +64,22 @@ Name who acts, what they do, and whom they do it to. This covers **labels, capti
 
 Use a strong physical verb: *storms, slips across, cuts down, seals up, begs*. Give the subject to the person whose choice it is, not to an army, a place or "the situation".
 
+## Clear to a newcomer
+
+The viewer has never heard of these people and hears each caption once. Every row below confused a real viewer.
+
+| Leaves the viewer guessing | Tells them |
+|---|---|
+| Dong Zhuo says he came to guard. “Why are you still on your horse?” | Dong Zhuo says he came to guard the emperor. Liu Xie snaps: “Why are you still on your horse?” |
+| Li Su brings Lu Bu gold and a horse. | On Dong Zhuo’s orders, Li Su brings Lu Bu gold and a horse. |
+| Yuan Shao hangs his staff of office on the gate and rides north. | Yuan Shao quits Dong Zhuo’s court. He hangs his staff of office on the gate and flees north. |
+| the eunuchs who run the palace | the eunuchs led by Zhang Rang who run the palace |
+
+- **Give every quote its speaker in the same sentence**: "Liu Xie snaps: “…”" or "“…” says Guan Yu". It matters most when two people are talking.
+- **Say whom an agent serves and who sent them.** For envoys, spies and officers, name the master whose plan it is. If the plan matters, give the master a shot making it before the agent acts. Say so again when they change sides.
+- **Give the meaning of a custom before the gesture.** Hanging up a staff, sending back a seal or cutting a robe means nothing to a newcomer. Explain the custom itself in the note.
+- **Name the leader of a group** the first time it appears.
+
 ## Crediting a kill
 
 A death lands harder when a named rival deals it. Credit one general with another general's death wherever possible:
@@ -120,6 +136,7 @@ The full version is in [example-dossier.json](../researching-a-campaign/example-
 ## Before handing over
 
 - Does every label name a person or force doing something?
+- Does every quote name its speaker, every agent their master, and every custom its meaning?
 - Does every heroic deed get its own shots: the odds, the deed and the proof?
 - Does each moment turn on a choice, and does its cost appear on screen?
 - Is every line in quotation marks in `quotes`, with its source checked?
