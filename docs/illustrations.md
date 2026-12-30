@@ -8,6 +8,8 @@ There are 57 story pictures and three portraits to paint. Every prompt is writte
 2. **[Reference cards](pictures/2-reference-cards.md):** one sheet for each main person, with face, whole figure and weapon.
 3. **The pictures:** [Yellow Turbans](pictures/yellow-turbans.md), [Dong Zhuo](pictures/dong-zhuo.md), [Cao Cao’s Revenge](pictures/cao-cao-revenge.md), [The Emperor and the Tigers](pictures/emperor-and-tigers.md), [The Fall of Lu Bu](pictures/fall-of-lu-bu.md), [Guandu](pictures/guandu.md), [The Sleeping Dragon](pictures/sleeping-dragon.md), [Red Cliffs](pictures/red-cliffs.md).
 
+The moving effects on the map, such as fire, dust and arrows, have [their own list](effects.md).
+
 You need only the cards of the people in the picture you are painting. A good first set is Zhang Fei, Zhao Yun, Zhuge Liang, Liu Bei, Guan Yu and Cao Cao: with those you can paint all five pictures in The Sleeping Dragon.
 
 ## How to paint one
