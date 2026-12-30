@@ -171,3 +171,43 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.atlas-surface .maplibregl-canvas-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.69' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+
+.atlas-banner {
+  font: 600 clamp(18px, 1.7vw, 28px) var(--font-tc), serif;
+  color: #fff2cd;
+  letter-spacing: .24em;
+  text-align: center;
+  text-shadow: 0 1px 2px #19120c, 0 0 5px #19120c;
+}
+
+.atlas-banner small {
+  display: block;
+  font: 600 11px Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+
+[data-banner-size="small"] [data-army-id] svg {
+  width: 36px;
+  height: 25px;
+}
+
+[data-banner-size="medium"] [data-army-id] svg {
+  width: 46px;
+  height: 31px;
+}
+
+[data-banner-size="small"] .atlas-clash [data-clash-unit] svg {
+  width: 24px;
+  height: 18px;
+}

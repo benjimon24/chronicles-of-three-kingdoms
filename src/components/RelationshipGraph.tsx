@@ -1,3 +1,4 @@
+import {useChinese} from '../data/reader';
 import { CHARACTERS_BY_ID } from '../data/characters';
 import { getFactionColor } from '../data/factions';
 import type { ResolvedCharacterState } from '../engine/worldEngine';
@@ -22,12 +23,13 @@ export function RelationshipGraph({
   allStates,
   onSelectCharacter,
 }: RelationshipGraphProps) {
+  const zh=useChinese();
   const rels = centerState.visibleRelationships.slice(0, 6);
 
   if (rels.length === 0) {
     return (
       <div className="py-4 text-xs text-[#9B988F] italic">
-        No recorded relationships revealed by this moment. Toggle Full Biography to view future ties.
+        {zh?'目前尚無已知關係，開啟完整傳記可查看後續關係。':'No recorded relationships revealed by this moment. Toggle Full Biography to view future ties.'}
       </div>
     );
   }
@@ -112,7 +114,7 @@ export function RelationshipGraph({
                 fontSize={9}
                 fontFamily="var(--font-sans)"
               >
-                {target.name.en}
+                {zh?target.name.zh:target.name.en}
               </text>
             </g>
           );

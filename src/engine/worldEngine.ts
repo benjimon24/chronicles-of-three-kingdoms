@@ -1,3 +1,5 @@
+import {guanduBorders} from '../data/guanduBorders';
+import { guanduScenes } from '../data/guanduScenes';
 import { ARMY_DISPOSITIONS_BY_MOMENT } from '../data/armyDispositions';
 import { CHARACTERS, CHARACTERS_BY_ID } from '../data/characters';
 import { CHAPTERS } from '../data/chapters';
@@ -236,6 +238,12 @@ export function resolveWorldState(
   const characterStates: Record<string, ResolvedCharacterState> = {};
   for (const ch of CHARACTERS) {
     const aff = resolveCharacterAffiliationAtYear(ch, year);
+    // The annual record cannot distinguish service at Baima from the later reunion.
+    if (chapter.id === 'ch04-guandu' && ch.id === 'guan-yu' && moment.order >= 8) {
+      aff.factionId = 'han';
+      aff.subFactionLabel = 'With Liu Bei under Yuan Shao / 隨劉備依附袁紹';
+      aff.title = 'General under Liu Bei';
+    }
     const filtered = filterDossierByMoment(ch, year, showFullBiography);
     characterStates[ch.id] = {
       character: ch,
@@ -327,4 +335,39 @@ export function filterCharacters(
       c.roleSummary.toLowerCase().includes(normalized)
     );
   });
+}
+
+/** Resolve directly by step, so scrubbing never depends on a previous frame. */
+export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
+  const scene = guanduScenes[world.moment.id]?.[order-1];
+  if (!scene) return world;
+  const clashes = world.moment.clashes?.filter(c => c.id === scene.clashId || scene.ongoing.some(active=>active.id===c.id));
+  const n=(world.moment.order-1)*5+order-1;
+  const keyLocationIds=world.moment.keyLocationIds.filter(id=>!(id==='wuchao'&&n<40 || id==='xuchang'&&n<3 || id==='guandu'&&n<9 || id==='yijing'&&n>6));
+  if(n===39)keyLocationIds.push('xuchang');
+  const characterStates={...world.characterStates},locationOwners={...world.locationOwners};
+  const cao:OwnershipSpan={startYear:world.year,endYear:world.year,factionId:'wei',ruler:{en:'Cao Cao',zh:'曹操'}};
+  const yuan:OwnershipSpan={startYear:world.year,endYear:world.year,factionId:'han',ruler:{en:'Yuan Shao',zh:'袁紹'}};
+  if(n>=9)locationOwners.guandu=cao;
+  if(n>=15)locationOwners.liyang=yuan;
+  locationOwners.yangwu=n>=35&&n<55?yuan:cao;
+  locationOwners.wuchao=n<40?null:n<53?yuan:{...cao,note:'The depot has burned.'};
+  if(n>=10&&n<13){
+    for(const id of ['liu-bei','guan-yu'])characterStates[id]={...characterStates[id],factionId:'shu',subFactionLabel:'Liu Bei in Xu Province',title:id==='liu-bei'?'Commander in Xu Province':'General under Liu Bei'};
+    for(const id of ['xiapi','xiaopei'])locationOwners[id]={startYear:199,endYear:200,factionId:'shu',ruler:{en:'Liu Bei',zh:'劉備'}};
+  }
+  if(n>=32&&n<=34)characterStates['guan-yu']={...characterStates['guan-yu'],factionId:n===34?'han':'shu',subFactionLabel:'With Liu Bei',title:'General under Liu Bei'};
+  return {
+    ...world, characterStates,locationOwners,territories:guanduBorders(world.chapter.territories,n), moment:{...world.moment,clashes,keyLocationIds},
+    activeArmies:scene.armies, activeRoutes:scene.routes,
+    highlightedRouteIds:new Set(scene.routes.map(r=>r.id)),
+  };
+}
+
+/** An advancing army needs its own marker until it reaches the engagement. */
+export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
+  const clashes = world.moment.clashes;
+  if (arrived || world.chapter.id !== 'ch04-guandu') return clashes;
+  return clashes?.filter(clash => !world.activeArmies.some(a =>
+    a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

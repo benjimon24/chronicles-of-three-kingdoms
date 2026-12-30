@@ -1,3 +1,7 @@
+import {useChinese} from '../data/reader';
+import { renderArmyCounterSvg } from './armyIcons';
+import { banners } from '../data/mapPalette';
+import { FACTIONS as realms } from '../data/factions';
 import { useState } from 'react';
 import {
   Compass,
@@ -47,6 +51,17 @@ const LAYER_ITEMS: { key: keyof LayerVisibility; label: string; desc: string }[]
   { key: 'modernReference', label: 'Modern Reference', desc: 'Today’s borders & post-1855 Yellow River' },
 ];
 
+const layersZh: Record<keyof LayerVisibility,[string,string]> = {
+ terrainAndRivers:['地形與河湖','地勢陰影、河流與湖泊'],
+ territories:['勢力版圖','實色為控制區，斜線為爭議區'],
+ showSecondaryTerritories:['其他勢力','顯示未參戰的勢力'],
+ armies:['軍隊','部隊位置、將領與作戰狀態'],
+ campaignRoutes:['行軍路線','行軍、突襲與水路'],
+ cities:['城市與都城','依縮放比例顯示聚落'],
+ passesAndLandmarks:['軍營、糧倉與關隘','顯示營地、糧倉、渡口與關隘'],
+ hanProvinces:['漢末十三州','漢代行政區劃'],
+ modernReference:['現代地圖對照','現代國界與 1855 年後的黃河'],
+};
 export function MapControlsOverlay({
   layers,
   onToggleLayer,
@@ -67,18 +82,19 @@ export function MapControlsOverlay({
   secondaryTerritoriesCount,
   secondaryTerritoryLabels,
 }: MapControlsOverlayProps) {
+  const zh=useChinese();
   const [layersOpen, setLayersOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [legendExpanded, setLegendExpanded] = useState(true);
+  const [legendExpanded, setLegendExpanded] = useState(false);
 
   const scaleTier =
-    zoomLevel < 5.2 ? 'National Scale' : zoomLevel < 6.8 ? 'Regional Scale' : 'Local Scale';
+    zh ? (zoomLevel < 5.2 ? '全國' : zoomLevel < 6.8 ? '區域' : '局部') : zoomLevel < 5.2 ? 'National Scale' : zoomLevel < 6.8 ? 'Regional Scale' : 'Local Scale';
 
   return (
     <>
       {/* Top-left floating toolbar */}
       <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex flex-wrap items-start justify-between gap-2">
-        <div className="pointer-events-auto flex flex-col gap-2">
+        <div data-map-obstacle="" className="map-tools pointer-events-auto flex flex-col gap-2">
           <div className="flex items-center gap-1.5 bg-[#0E141C]/90 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg p-1 shadow-xl">
             <button
               type="button"
@@ -95,7 +111,7 @@ export function MapControlsOverlay({
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              <span>Layers</span>
+              <span>{zh?'圖層':'Layers'}</span>
             </button>
 
             <button
@@ -115,8 +131,8 @@ export function MapControlsOverlay({
               <Filter className="w-3.5 h-3.5" />
               <span>
                 {factionFilter === 'all'
-                  ? 'Faction'
-                  : FACTION_FAMILIES.find((f) => f.id === factionFilter)?.label ?? 'Faction'}
+                  ? (zh?'勢力':'Faction')
+                  : FACTION_FAMILIES.find((f) => f.id === factionFilter)?.[zh?'zh':'label'] ?? 'Faction'}
               </span>
             </button>
 
@@ -131,12 +147,12 @@ export function MapControlsOverlay({
               {isFullChinaView ? (
                 <>
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Focus Chapter</span>
+                  <span>{zh?'本章範圍':'Focus Chapter'}</span>
                 </>
               ) : (
                 <>
                   <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Full China</span>
+                  <span>{zh?'全圖':'Full China'}</span>
                 </>
               )}
             </button>
@@ -144,16 +160,15 @@ export function MapControlsOverlay({
 
           {/* Active scale & chapter kicker + non-belligerent territory toggle */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <div className="px-2.5 py-1 rounded-md bg-[#0E141C]/78 backdrop-blur-sm border border-[var(--color-atlas-border)]/70 flex items-center gap-2 text-xs text-[#9B988F] w-fit">
-              <span className="text-[#EAE6DD] font-medium truncate max-w-[200px] sm:max-w-none">
+            <div className="px-2.5 py-1 rounded-md bg-[#0E141C]/78 backdrop-blur-sm border border-[var(--color-atlas-border)]/70 hidden sm:flex items-center gap-2 text-xs text-[#9B988F] w-fit">
+              <span className="sr-only">
                 {chapterLabel}
               </span>
-              <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">{scaleTier}</span>
               {followedCount > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#DBEAFE]">{followedCount} followed</span>
+                  <span className="text-[#DBEAFE]">{followedCount} {zh?'已關注':'followed'}</span>
                 </>
               )}
             </div>
@@ -169,7 +184,7 @@ export function MapControlsOverlay({
                     : 'bg-[#0E141C]/78 border-[var(--color-atlas-border)]/75 text-[#9B988F] hover:text-[#EAE6DD] hover:border-[#EAE6DD]/30'
                 }`}
               >
-                {layers.showSecondaryTerritories
+                {zh ? (layers.showSecondaryTerritories?'隱藏其他勢力':'其他勢力 +'+secondaryTerritoriesCount) : layers.showSecondaryTerritories
                   ? `Hide ${secondaryTerritoriesCount} neutral`
                   : `+${secondaryTerritoriesCount} neutral realms`}
               </button>
@@ -200,7 +215,7 @@ export function MapControlsOverlay({
                       className="w-2 h-2 rounded-sm shrink-0 border border-white/25"
                       style={{ backgroundColor: fig.color }}
                     />
-                    <span>{fig.name}</span>
+                    <span>{zh?fig.zh:fig.name}</span>
                     {fig.onMap && (
                       <span
                         className="w-1.5 h-1.5 rotate-45 bg-[#FDE68A]/90 shrink-0"
@@ -221,7 +236,7 @@ export function MapControlsOverlay({
               className="w-80 bg-[#111720]/96 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg shadow-2xl p-3 space-y-1.5"
             >
               <div className="flex items-center justify-between pb-1.5 border-b border-[var(--color-atlas-border)]">
-                <span className="text-[13px] font-semibold text-[#EAE6DD]">Atlas Layers</span>
+                <span className="text-[13px] font-semibold text-[#EAE6DD]">{zh?'地圖圖層':'Atlas Layers'}</span>
                 <button
                   type="button"
                   onClick={() => setLayersOpen(false)}
@@ -244,8 +259,8 @@ export function MapControlsOverlay({
                       className="mt-0.5 accent-[#1D4ED8] rounded cursor-pointer"
                     />
                     <span className="flex flex-col leading-tight">
-                      <span className="text-[13px] font-medium text-[#EAE6DD]">{item.label}</span>
-                      <span className="text-xs text-[#9B988F] mt-0.5">{item.desc}</span>
+                      <span className="text-[13px] font-medium text-[#EAE6DD]">{zh?layersZh[item.key][0]:item.label}</span>
+                      <span className="text-xs text-[#9B988F] mt-0.5">{zh?layersZh[item.key][1]:item.desc}</span>
                     </span>
                   </label>
                 );
@@ -261,7 +276,7 @@ export function MapControlsOverlay({
               className="w-60 bg-[#111720]/96 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg shadow-2xl p-2.5 space-y-1"
             >
               <div className="text-xs font-semibold text-[#EAE6DD] px-1.5 pb-1.5 border-b border-[var(--color-atlas-border)]">
-                Highlight Faction
+                {zh?'突出顯示勢力':'Highlight Faction'}
               </div>
               <button
                 type="button"
@@ -275,8 +290,8 @@ export function MapControlsOverlay({
                     : 'text-[#9B988F] hover:bg-white/5 hover:text-[#EAE6DD]'
                 }`}
               >
-                <span>All Factions</span>
-                {factionFilter === 'all' && <span className="text-[10px]">Active</span>}
+                <span>{zh?'全部勢力':'All Factions'}</span>
+                {factionFilter === 'all' && <span className="text-[10px]">{zh?'已選':'Active'}</span>}
               </button>
               {FACTION_FAMILIES.map((fam) => (
                 <button
@@ -311,7 +326,7 @@ export function MapControlsOverlay({
       </div>
 
       {/* Dedicated zoom navigation controls — top-right on desktop, clean bottom-right on mobile */}
-      <div className="pointer-events-auto absolute bottom-12 right-3 sm:bottom-auto sm:top-4 sm:right-4 z-20 flex flex-col gap-1 bg-[#0E141C]/90 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg p-1 shadow-xl">
+      <div data-map-obstacle="" className="pointer-events-auto absolute bottom-12 right-3 sm:bottom-auto sm:top-4 sm:right-4 z-20 flex flex-col gap-1 bg-[#0E141C]/90 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg p-1 shadow-xl">
         <button
           type="button"
           onClick={onZoomIn}
@@ -340,7 +355,7 @@ export function MapControlsOverlay({
       </div>
 
       {/* Bottom-left compact collapsible legend */}
-      <div className="pointer-events-auto absolute bottom-8 left-4 z-20 hidden sm:block">
+      <div data-map-obstacle="" className="pointer-events-auto absolute bottom-8 left-4 z-20 hidden sm:block">
         <div className="bg-[#0E141C]/88 backdrop-blur-md border border-[var(--color-atlas-border)] rounded-lg shadow-xl overflow-hidden">
           <button
             type="button"
@@ -348,7 +363,7 @@ export function MapControlsOverlay({
             aria-expanded={legendExpanded}
             className="w-full flex items-center justify-between gap-4 px-3 py-1.5 text-xs font-semibold text-[#EAE6DD] hover:bg-white/5 transition-colors cursor-pointer"
           >
-            <span>Atlas Key</span>
+            <span>{zh?'圖例':'Atlas Key'}</span>
             {legendExpanded ? (
               <ChevronDown className="w-3.5 h-3.5 text-[#9B988F]" />
             ) : (
@@ -358,7 +373,12 @@ export function MapControlsOverlay({
           {legendExpanded && (
             <div className="px-3 pb-2.5 pt-1.5 border-t border-[var(--color-atlas-border)] space-y-2 text-xs text-[#CFCBC1]">
               <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
-                {FACTION_FAMILIES.map((f) => (
+                {[...FACTION_FAMILIES,
+                  { id: "dong", label: "Dong Zhuo", zh: "董卓", color: banners.dong.color },
+                  { id: "yuan", label: "Yuan Shao", zh: "袁紹", color: banners.yuan.color },
+                  { id: "jin", label: "Western Jin", zh: "西晉", color: realms.jin.color },
+                  { id: "turban", label: "Yellow Turbans", zh: "黃巾", color: banners.turban.color },
+                ].map((f) => (
                   <div key={f.id} className="flex items-center gap-1.5 whitespace-nowrap">
                     <span
                       className="w-2.5 h-2.5 rounded-[2px] shrink-0"
@@ -372,12 +392,12 @@ export function MapControlsOverlay({
               </div>
               <div className="pt-1.5 border-t border-[var(--color-atlas-border)]/70 flex flex-col gap-1 text-[11px] text-[#9B988F]">
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-[3px] rounded-full bg-[#5CA9DC] ring-1 ring-[#06101B] shrink-0" aria-hidden="true" />
-                  <span>Solid blue: major river (incl. 200 CE Yellow River)</span>
+                  <span className="w-4 h-[3px] rounded-full bg-[#70D3CE] ring-1 ring-[#06101B] shrink-0" aria-hidden="true" />
+                  <span>{zh?'青色實線為主要河流，含漢末黃河':'Solid turquoise: major river (incl. 200 CE Yellow River)'}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-4 h-0 border-t-2 border-dashed border-[#7DC8EA] shrink-0" aria-hidden="true" />
-                  <span>Dashed cyan: Bian Canal (supply waterway)</span>
+                  <span className="w-4 h-0 border-t-2 border-dashed border-[#9CDBCB] shrink-0" aria-hidden="true" />
+                  <span>{zh?'青色虛線為汴渠糧運水道':'Dashed cyan: Bian Canal (supply waterway)'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
@@ -388,89 +408,43 @@ export function MapControlsOverlay({
                     }}
                     aria-hidden="true"
                   />
-                  <span>Hatched edge: contested frontier</span>
+                  <span>{zh?'斜線為爭奪中的邊境':'Hatched edge: contested frontier'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-4 h-0.5 bg-[#60A5FA] shrink-0" aria-hidden="true" />
-                  <span>Solid arrow: march · Dashed: raid / naval</span>
+                  <span>{zh?'實線箭頭為行軍，虛線為突襲或水路':'Solid arrows show marches · Dashes show raids or naval routes'}</span>
                 </div>
+                <p>{zh?'攻方 ⚔ 守方 · 點選姓名查看兵力':'Attacker ⚔ Defender · Select a name to inspect its forces.'}</p>
                 {layers.modernReference && (
                   <div className="flex items-center gap-2 text-[#CBD5E1]">
                     <span className="w-4 h-0 border-t-2 border-dotted border-[#CBD5E1] shrink-0" aria-hidden="true" />
-                    <span>Dotted gray: modern borders / post-1855 river</span>
+                    <span>{zh?'灰色點線為現代國界及 1855 年後的黃河':'Dotted gray: modern borders / post-1855 river'}</span>
                   </div>
                 )}
                 <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 pt-1.5 border-t border-[var(--color-atlas-border)]/50 text-[#CFCBC1]">
-                  <span className="inline-flex items-center gap-1">
-                    <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg('camp') }} />
-                    <span>Camp</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg('depot') }} />
-                    <span>Depot</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg('crossing') }} />
-                    <span>Ford</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg('pass') }} />
-                    <span>Pass</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg('battlefield') }} />
-                    <span>Battle</span>
-                  </span>
+                  {(['capital', 'city', 'fort', 'camp', 'depot', 'crossing', 'pass', 'battlefield'] as const).map(category => (
+                    <span key={category} className="inline-flex items-center gap-1 capitalize">
+                      <span dangerouslySetInnerHTML={{ __html: getLocationLegendSvg(category) }} />
+                      {category === 'crossing' ? 'ford' : category}
+                    </span>
+                  ))}
                 </div>
                 <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5 pt-1 text-[#CFCBC1]">
-                  <span className="inline-flex items-center gap-1">
-                    <svg width="17" height="12" viewBox="0 0 48 30" aria-hidden="true">
-                      <rect x="2" y="2" width="44" height="26" rx="4" fill="#1D4ED8" stroke="#EAE6DD" strokeOpacity="0.85" strokeWidth="2.4" />
-                      <line x1="33.5" y1="24.5" x2="33.5" y2="8.2" stroke="#F8F6F0" strokeWidth="2.2" strokeLinecap="round" />
-                      <path d="M33.5 4.2 L36.6 10.2 L33.5 9.0 L30.4 10.2 Z" fill="#F8F6F0" />
-                      <path d="M16.2 11.8 C16.2 7.8 18.7 5.8 22 5.8 C25.3 5.8 27.8 7.8 27.8 11.8 Z" fill="#F8F6F0" />
-                      <circle cx="22" cy="14.1" r="2.7" fill="#F8F6F0" />
-                      <path d="M13.2 24.8 C13.5 19.6 16.9 16.9 22 16.9 C27.1 16.9 30.5 19.6 30.8 24.8 Z" fill="#F8F6F0" />
-                    </svg>
-                    <span>Army</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <svg width="17" height="12" viewBox="0 0 48 30" aria-hidden="true">
-                      <rect x="2" y="2" width="44" height="26" rx="4" fill="#1D4ED8" stroke="#EAE6DD" strokeOpacity="0.85" strokeWidth="2.4" />
-                      <path d="M13.2 25.0 C12.4 19.8 14.0 13.8 18.8 9.2 L20.2 7.6 L21.4 4.5 L24.2 7.2 L26.0 5.0 L27.3 8.1 C31.0 9.6 33.8 12.6 36.2 16.2 C36.9 17.3 36.6 18.8 35.4 19.4 C34.1 20.0 32.1 19.4 30.2 18.4 C28.6 17.6 27.6 16.8 26.6 15.8 C25.6 18.6 26.6 22.0 29.0 25.0 Z" fill="#F8F6F0" />
-                      <circle cx="28.6" cy="11.5" r="1.4" fill="#1D4ED8" />
-                    </svg>
-                    <span>Cavalry</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <svg width="17" height="12" viewBox="0 0 48 30" aria-hidden="true">
-                      <rect x="2" y="2" width="44" height="26" rx="11" fill="#B91C1C" stroke="#EAE6DD" strokeOpacity="0.85" strokeWidth="2.4" />
-                      <path d="M9 19 L13 24 H35 L39 19 Z" fill="#F8F6F0" />
-                      <line x1="21" y1="7" x2="21" y2="19" stroke="#F8F6F0" strokeWidth="2" />
-                      <path d="M21 7 L31 16 H21 Z" fill="#F8F6F0" />
-                    </svg>
-                    <span>Fleet</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <svg width="16" height="11" viewBox="0 0 18 12" aria-hidden="true">
-                      <rect x="1" y="1" width="16" height="10" rx="1.5" fill="#B45309" stroke="#FBBF24" strokeDasharray="2.5 1.8" strokeWidth="1.2" />
-                      <path d="M5 6.5 L9 3 L13 6.5 V9.5 H5 Z" fill="none" stroke="#EAE6DD" strokeWidth="1" />
-                    </svg>
-                    <span>Depot</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[#FCA5A5]">
-                    <svg width="16" height="11" viewBox="0 0 18 12" aria-hidden="true" style={{ transform: 'rotate(-8deg)' }}>
-                      <rect x="1" y="1" width="16" height="10" rx="1.5" fill="#3B2326" stroke="#F87171" strokeDasharray="2.5 1.6" strokeWidth="1.2" />
-                      <path d="M7.5 1.5 L10 5.5 L8 8 L11 10.5" fill="none" stroke="#FCA5A5" strokeWidth="1.1" />
-                    </svg>
-                    <span>Routed</span>
-                  </span>
+                  {(['army', 'routed'] as const).map(kind => (
+                    <span key={kind} className="inline-flex items-center gap-1 capitalize">
+                      <span className="[&>svg]:w-7 [&>svg]:h-5" dangerouslySetInnerHTML={{ __html: renderArmyCounterSvg(
+                        'command', realms.wei.color, realms.wei.borderColor,
+                        kind === 'routed' ? 'routed' : 'marching', 1, false
+                      ) }} />
+                      {kind}
+                    </span>
+                  ))}
                   <span className="inline-flex items-center gap-1 text-[#FDBA74]">
                     <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
                       <circle cx="7" cy="7" r="6" fill="#2A140E" stroke="#F97316" strokeWidth="1.2" />
                       <path d="M4.2 4.2 L9.8 9.8 M9.8 4.2 L4.2 9.8" stroke="#FDE68A" strokeWidth="1.4" strokeLinecap="round" />
                     </svg>
-                    <span>Clash</span>
+                    <span>{zh?'交戰':'Clash'}</span>
                   </span>
                 </div>
               </div>

@@ -54,7 +54,7 @@ export type EvidenceType =
   | 'literary'
   | 'unknown';
 
-export type LocationCategory = 'capital' | 'city' | 'pass' | 'battlefield' | 'crossing' | 'camp' | 'depot';
+export type LocationCategory = 'fort' | 'capital' | 'city' | 'pass' | 'battlefield' | 'crossing' | 'camp' | 'depot';
 export type LocationTier = 'national' | 'regional' | 'local';
 
 export interface OwnershipSpan {
@@ -162,6 +162,7 @@ export type ArmyUnitStatus =
   | 'stationed';
 
 export interface ArmyUnit {
+  post?: string;
   id: string;
   name: BilingualName;
   factionId: FactionId;
@@ -239,6 +240,7 @@ export interface MomentStep {
 }
 
 export interface StoryMoment {
+  illustration?: { src: string; alt: string };
   id: string;
   order: number;
   dateLabel: string;

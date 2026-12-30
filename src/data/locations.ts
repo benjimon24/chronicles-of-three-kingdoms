@@ -1,6 +1,18 @@
 import type { MapLocation } from '../types/atlas';
 
 export const MAP_LOCATIONS: MapLocation[] = [
+  {
+    id:'yijing',name:{en:'Yijing',zh:'易京'},coordinates:[115.5,39.1],category:'fort',tier:'regional',
+    province:{en:'You',zh:'幽州'},strategicSignificance:'Gongsun Zan’s last stronghold in the north.',
+    ownershipHistory:[{startYear:199,endYear:202,factionId:'han',ruler:{en:'Yuan Shao',zh:'袁紹'}}],
+    keyBattles:[{year:199,title:'Fall of Yijing',chapterId:'ch04-guandu'}],associatedCharacterIds:['yuan-shao'],chapterIds:['ch04-guandu']
+  },
+  {
+    id:'xiaopei',name:{en:'Xiaopei',zh:'小沛'},coordinates:[116.94,34.72],category:'fort',tier:'regional',
+    province:{en:'Yu',zh:'豫州'},strategicSignificance:'Liu Bei’s western position on the approach to Xiapi.',
+    ownershipHistory:[{startYear:200,endYear:219,factionId:'wei',ruler:{en:'Cao Cao',zh:'曹操'}}],
+    keyBattles:[{year:200,title:'Eastern campaign',chapterId:'ch04-guandu'}],associatedCharacterIds:['liu-bei','cao-cao'],chapterIds:['ch04-guandu']
+  },
   // National Capitals & Major Centers
   {
     id: 'luoyang',
@@ -123,7 +135,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'xiangyang',
     name: { en: 'Xiangyang', zh: '襄陽' },
     coordinates: [112.14, 32.01],
-    category: 'city',
+    category: 'fort',
     tier: 'regional',
     province: { en: 'Jing', zh: '荊州' },
     strategicSignificance:
@@ -180,7 +192,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'hefei',
     name: { en: 'Hefei', zh: '合肥' },
     coordinates: [117.28, 31.86],
-    category: 'city',
+    category: 'fort',
     tier: 'regional',
     province: { en: 'Yang', zh: '揚州' },
     strategicSignificance:
@@ -197,7 +209,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'xiapi',
     name: { en: 'Xiapi', zh: '下邳' },
     coordinates: [117.95, 34.34],
-    category: 'city',
+    category: 'fort',
     tier: 'regional',
     province: { en: 'Xu', zh: '徐州' },
     strategicSignificance:
@@ -283,7 +295,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'xiangping',
     name: { en: 'Xiangping (Liaodong)', zh: '襄平' },
     coordinates: [123.17, 41.27],
-    category: 'city',
+    category: 'fort',
     tier: 'regional',
     province: { en: 'You', zh: '幽州' },
     strategicSignificance:
@@ -421,7 +433,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'guandu',
     name: { en: 'Guandu Camp', zh: '官渡' },
     coordinates: [114.08, 34.72],
-    category: 'battlefield',
+    category: 'camp',
     tier: 'local',
     province: { en: 'Yu', zh: '豫州' },
     strategicSignificance:
@@ -438,11 +450,11 @@ export const MAP_LOCATIONS: MapLocation[] = [
     id: 'wuchao',
     name: { en: 'Wuchao Depot', zh: '烏巢' },
     coordinates: [114.28, 35.09],
-    category: 'battlefield',
+    category: 'depot',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },
     strategicSignificance:
-      'Yuan Shao’s primary forward grain depot northeast of Guandu. Destroyed in Cao Cao’s decisive 5,000-man night cavalry raid during winter 200 CE.',
+      'Yuan Shao’s primary forward grain depot northeast of Guandu. Destroyed in Cao Cao’s decisive night raid with infantry and cavalry during winter 200 CE.',
     ownershipHistory: [
       { startYear: 184, endYear: 199, factionId: 'han' },
       { startYear: 200, endYear: 200, factionId: 'han', ruler: { en: 'Yuan Shao', zh: '袁紹' }, note: 'Burned in Cao Cao’s night raid' },
@@ -450,6 +462,19 @@ export const MAP_LOCATIONS: MapLocation[] = [
     ],
     keyBattles: [{ year: 200, title: 'Night Raid on Wuchao', chapterId: 'ch04-guandu' }],
     associatedCharacterIds: ['cao-cao', 'yuan-shao'],
+    chapterIds: ['ch04-guandu'],
+  },
+  {
+    id: 'liyang',
+    name: { en: 'Liyang', zh: '黎陽' },
+    coordinates: [114.51, 35.73],
+    category: 'city',
+    tier: 'local',
+    province: { en: 'Ji', zh: '冀州' },
+    strategicSignificance: 'Yuan Shao gathered his main army on the north bank here while his advance troops besieged Baima across the Yellow River.',
+    ownershipHistory: [{ startYear: 200, endYear: 200, factionId: 'han' }],
+    keyBattles: [],
+    associatedCharacterIds: ['yuan-shao'],
     chapterIds: ['ch04-guandu'],
   },
   {
@@ -477,7 +502,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },
     strategicSignificance:
-      'Western river crossing opposite Baima. Cao Cao used abandoned baggage wagons as a decoy here to ambush Yuan Shao’s pursuing cavalry under Wen Chou.',
+      'West of Baima, Cao Cao feigned a crossing here. Later his cavalry defeated Wen Chou south of the river.',
     ownershipHistory: [
       { startYear: 184, endYear: 199, factionId: 'han' },
       { startYear: 200, endYear: 280, factionId: 'wei' },

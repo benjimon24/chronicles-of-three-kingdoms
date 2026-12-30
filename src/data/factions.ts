@@ -6,7 +6,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     family: 'wei',
     name: { en: 'Cao Wei', zh: '曹魏' },
     shortName: 'Wei',
-    color: '#1D4ED8',
+    color: '#2361B2',
     softTint: '#DBEAFE',
     fillOpacity: 0.28,
     borderColor: '#60A5FA',
@@ -18,7 +18,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     family: 'shu',
     name: { en: 'Shu Han', zh: '蜀漢' },
     shortName: 'Shu',
-    color: '#15803D',
+    color: '#228449',
     softTint: '#DCFCE7',
     fillOpacity: 0.28,
     borderColor: '#4ADE80',
@@ -30,7 +30,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     family: 'wu',
     name: { en: 'Eastern Wu', zh: '東吳' },
     shortName: 'Wu',
-    color: '#B91C1C',
+    color: '#C53329',
     softTint: '#FEE2E2',
     fillOpacity: 0.28,
     borderColor: '#F87171',
@@ -42,7 +42,7 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     family: 'han',
     name: { en: 'Han & Warlords', zh: '漢室 / 群雄' },
     shortName: 'Han / Warlords',
-    color: '#B45309',
+    color: '#AD6033',
     softTint: '#FEF3C7',
     fillOpacity: 0.25,
     borderColor: '#FBBF24',
@@ -54,10 +54,10 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
     family: 'wei',
     name: { en: 'Western Jin', zh: '西晉' },
     shortName: 'Jin (ex-Wei)',
-    color: '#3730A3',
+    color: '#168CA4',
     softTint: '#E0E7FF',
     fillOpacity: 0.28,
-    borderColor: '#818CF8',
+    borderColor: '#70DFEB',
     description:
       'Successor state founded by the Sima clan after supplanting Cao Wei (265 CE), completing the reunification of China in 280 CE.',
   },
@@ -76,10 +76,10 @@ export const FACTIONS: Record<FactionId, FactionDef> = {
 };
 
 export const FACTION_FAMILIES: { id: FactionFamilyId; label: string; zh: string; color: string; tint: string }[] = [
-  { id: 'wei', label: 'Cao Wei', zh: '魏', color: '#1D4ED8', tint: '#DBEAFE' },
-  { id: 'shu', label: 'Shu Han', zh: '蜀漢', color: '#15803D', tint: '#DCFCE7' },
-  { id: 'wu', label: 'Eastern Wu', zh: '東吳', color: '#B91C1C', tint: '#FEE2E2' },
-  { id: 'han', label: 'Han & Early Warlords', zh: '漢室 / 群雄', color: '#B45309', tint: '#FEF3C7' },
+  { id: 'wei', label: 'Cao Wei', zh: '魏', color: '#2361B2', tint: '#DBEAFE' },
+  { id: 'shu', label: 'Shu Han', zh: '蜀漢', color: '#228449', tint: '#DCFCE7' },
+  { id: 'wu', label: 'Eastern Wu', zh: '東吳', color: '#C53329', tint: '#FEE2E2' },
+  { id: 'han', label: 'Han & Early Warlords', zh: '漢室 / 群雄', color: '#AD6033', tint: '#FEF3C7' },
 ];
 
 export const ERAS: EraDef[] = [

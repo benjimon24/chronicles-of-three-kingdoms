@@ -1,3 +1,4 @@
+import { counters } from './iconStandards';
 import type { ArmyUnitKind, ArmyUnitStatus } from '../types/atlas';
 
 export const ARMY_STATUS_LABELS: Record<ArmyUnitStatus, string> = {
@@ -59,22 +60,20 @@ export function formatCompactStrength(strengthLabel?: string): string | null {
 /**
  * Returns crisp tactical NATO/atlas formation counter dimensions (px) scaled by army echelon.
  */
-export function getCounterSize(kind: ArmyUnitKind, tier: 1 | 2 | 3): { w: number; h: number } {
-  if (kind === 'supply') return { w: 34, h: 24 };
-  if (kind === 'navy') return tier === 3 ? { w: 46, h: 26 } : { w: 40, h: 24 };
-  if (tier === 3) return { w: 48, h: 28 };
-  if (tier === 2) return { w: 42, h: 25 };
-  return { w: 36, h: 22 };
+export function getCounterSize(kind: ArmyUnitKind | 'command', tier: 1 | 2 | 3): { w: number; h: number } {
+  if (kind === 'supply') return counters.supply;
+  if (kind === 'navy') return tier === 3 ? counters.flagship : counters.fleet;
+  return counters.army[tier-1];
 }
 
 /**
  * Returns the crisp inner emblem SVG markup for a given unit kind inside a 48×30 counter box.
  */
-function renderCounterEmblem(kind: ArmyUnitKind, innerStroke: string, fill: string, isRouted: boolean): string {
+function renderCounterEmblem(kind: ArmyUnitKind | 'command', innerStroke: string, fill: string, isRouted: boolean): string {
   const op = isRouted ? 0.65 : 0.96;
   const subOp = isRouted ? 0.45 : 0.85;
 
-  if (kind === 'infantry') {
+  if (kind === 'infantry' || kind === 'command') {
     // Helmeted soldier bust with upright spear — unmistakable army/infantry silhouette
     return `
       <!-- Spear shaft & point -->
@@ -133,7 +132,7 @@ function renderCounterEmblem(kind: ArmyUnitKind, innerStroke: string, fill: stri
  * dashed granary for depots, and a cracked/tilted ash-crimson block for routed armies).
  */
 export function renderArmyCounterSvg(
-  kind: ArmyUnitKind,
+  kind: ArmyUnitKind | 'command',
   factionColor: string,
   borderColor: string,
   status: ArmyUnitStatus,
@@ -151,7 +150,7 @@ export function renderArmyCounterSvg(
     : kind === 'supply' || isRetreating
     ? 'stroke-dasharray="3.5 2"'
     : '';
-  const innerStroke = isRouted ? '#FCA5A5' : '#F8F6F0';
+  const innerStroke = isRouted ? '#FCA5A5' : factionColor === '#F0C326' ? '#38250A' : '#FFF4D6';
   const inner = renderCounterEmblem(kind, innerStroke, fill, isRouted);
 
   // Fracture crack overlay for routed/broken armies
@@ -179,14 +178,18 @@ export function renderArmyCounterSvg(
        <circle cx="-3" cy="13" r="1.1" fill="#FCA5A5" fill-opacity="0.48" />`
     : '';
 
-  const rectFillOpacity = isRouted ? 0.88 : 0.94;
-  const rx = kind === 'navy' ? 12 : 4;
+  const banner = kind === 'navy' ? 'M2 2H46L41 25L24 30L7 25Z'
+    : kind === 'supply' ? 'M6 2H42L46 6V24L42 28H6L2 24V6Z'
+    : 'M3 2H46L42 15L46 28H3Z';
 
-  return `<svg width="${w + 16}" height="${h + 14}" viewBox="-8 -8 64 40" overflow="visible" aria-hidden="true" style="filter:drop-shadow(0 2px 7px rgba(0,0,0,0.72));">
+  return `<svg width="${w + 16}" height="${h + 14}" viewBox="-8 -8 64 40" overflow="visible" aria-hidden="true" style="filter:drop-shadow(0 2px 3px #21180dcc);">
     ${remnantsSvg}
     ${echelonPips}
-    <rect x="2" y="2" width="44" height="26" rx="${rx}" fill="${fill}" fill-opacity="${rectFillOpacity}" stroke="${stroke}" stroke-width="${isSelected ? 2.8 : 2.1}" ${dashAttr} />
-    ${!isRouted ? `<rect x="4" y="4" width="40" height="5" rx="1.5" fill="#FFFFFF" fill-opacity="0.16" />` : ''}
+    <path d="${banner}" fill="${fill}" stroke="#271B12" stroke-width="4" stroke-linejoin="round"/>
+    <path d="${banner}" fill="none" stroke="${isSelected ? '#FFF5C4' : stroke}" stroke-width="${isSelected ? 3 : 1.6}" ${dashAttr}/>
+    <path d="M3 0V32" stroke="#422D18" stroke-width="4"/>
+    <path d="M3 0V32M6 5H41M6 25H41" stroke="#F9DA91" stroke-width="1.2" opacity=".85"/>
+    <path d="M3 -6L6 -1L3 1L0 -1Z" fill="#F9DA91" stroke="#39210D"/>
     ${inner}
     ${crackSvg}
     ${keyFigurePip}
@@ -197,7 +200,7 @@ export function renderArmyCounterSvg(
  * Compact formation block SVG used side-by-side in Battle Clash versus lockups on the map.
  */
 export function renderMiniClashCounterSvg(
-  kind: ArmyUnitKind,
+  kind: ArmyUnitKind | 'command',
   factionColor: string,
   borderColor: string,
   status: ArmyUnitStatus,
@@ -207,7 +210,7 @@ export function renderMiniClashCounterSvg(
   const fill = isRouted ? '#3B2326' : factionColor;
   const stroke = isRouted ? '#F87171' : borderColor;
   const dashAttr = isRouted ? 'stroke-dasharray="4 2.5"' : kind === 'supply' ? 'stroke-dasharray="3.5 2"' : '';
-  const innerStroke = isRouted ? '#FCA5A5' : '#F8F6F0';
+  const innerStroke = isRouted ? '#FCA5A5' : factionColor === '#F0C326' ? '#38250A' : '#FFF4D6';
   const rx = kind === 'navy' ? 11 : 4;
   const inner = renderCounterEmblem(kind, innerStroke, fill, isRouted);
   const crackSvg = isRouted
@@ -215,7 +218,7 @@ export function renderMiniClashCounterSvg(
     : '';
   const innerTransform = flipHorizontal && kind === 'cavalry' ? 'transform="translate(48 0) scale(-1 1)"' : '';
 
-  return `<svg width="34" height="23" viewBox="0 0 48 30" overflow="visible" aria-hidden="true" style="display:block;${isRouted ? 'transform:rotate(-8deg);' : ''}filter:drop-shadow(0 2px 5px rgba(0,0,0,0.75));">
+  return `<svg width="${counters.engaged.w}" height="${counters.engaged.h}" viewBox="0 0 48 30" overflow="visible" aria-hidden="true" style="display:block;${isRouted ? 'transform:rotate(-8deg);' : ''}filter:drop-shadow(0 2px 5px rgba(0,0,0,0.75));">
     <rect x="2" y="2" width="44" height="26" rx="${rx}" fill="${fill}" fill-opacity="0.95" stroke="${stroke}" stroke-width="2.4" ${dashAttr} />
     ${!isRouted ? `<rect x="4" y="4" width="40" height="5" rx="1.5" fill="#FFFFFF" fill-opacity="0.16" />` : ''}
     <g ${innerTransform}>

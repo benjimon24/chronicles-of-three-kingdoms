@@ -1,0 +1,518 @@
+{
+  "language": "en",
+  "runtimeSeconds": 445,
+  "moments": [
+    {
+      "moment": 1,
+      "title": "The Emperor’s Fate",
+      "date": "196",
+      "sources": [
+        "06",
+        "10",
+        "01"
+      ],
+      "note": "The accounts disagree about which advisers argued for taking in the emperor. The decision was Yuan Shao’s.",
+      "steps": [
+        {
+          "id": "guandu-1-1",
+          "start": 0,
+          "seconds": 7,
+          "caption": "Emperor Xian has returned to Luoyang. His capital lies in ruins, and his court needs food and protection."
+        },
+        {
+          "id": "guandu-1-2",
+          "start": 7,
+          "seconds": 7,
+          "caption": "North of the Yellow River, some of Yuan Shao’s advisers urge him to bring the emperor to his headquarters at Ye."
+        },
+        {
+          "id": "guandu-1-3",
+          "start": 14,
+          "seconds": 7,
+          "caption": "The invitation carries a risk. If the emperor gives an order Yuan Shao opposes, who will have the final say?"
+        },
+        {
+          "id": "guandu-1-4",
+          "start": 21,
+          "seconds": 7,
+          "caption": "Yuan Shao lets the opportunity pass. His former ally Cao Cao takes the emperor under his protection at Xu."
+        },
+        {
+          "id": "guandu-1-5",
+          "start": 28,
+          "seconds": 8,
+          "caption": "Yuan Shao asks him to move the court closer to Ye. Cao Cao refuses. He can now issue orders in the emperor’s name."
+        }
+      ]
+    },
+    {
+      "moment": 2,
+      "title": "Master of the North",
+      "date": "199",
+      "sources": [
+        "06",
+        "01"
+      ],
+      "note": "Xu was the seat of the Han court. Xu Province, farther east, was a separate territory.",
+      "steps": [
+        {
+          "id": "guandu-2-1",
+          "start": 36,
+          "seconds": 7,
+          "caption": "For years, Yuan Shao has fought Gongsun Zan for control of the north. At Yijing, he finally defeats him."
+        },
+        {
+          "id": "guandu-2-2",
+          "start": 43,
+          "seconds": 7,
+          "caption": "With four provinces behind him, Yuan Shao can turn south. Between him and the emperor stands Cao Cao."
+        },
+        {
+          "id": "guandu-2-3",
+          "start": 50,
+          "seconds": 8,
+          "caption": "His adviser Tian Feng wants to send raiding parties across the Yellow River, forcing Cao Cao to defend one town after another."
+        },
+        {
+          "id": "guandu-2-4",
+          "start": 58,
+          "seconds": 6,
+          "caption": "Yuan Shao wants to settle the contest in one campaign. He gathers his army for a march south."
+        },
+        {
+          "id": "guandu-2-5",
+          "start": 64,
+          "seconds": 7,
+          "caption": "Cao Cao orders fortifications built at Guandu, on the approach to Xu. Then an enemy strikes to his east."
+        }
+      ]
+    },
+    {
+      "moment": 3,
+      "title": "Cao Cao’s Gamble",
+      "date": "Late 199 to early 200",
+      "sources": [
+        "01",
+        "06",
+        "32"
+      ],
+      "note": "Yuan Shao’s biography gives his son’s illness as the reason he declined Tian Feng’s proposal.",
+      "steps": [
+        {
+          "id": "guandu-3-1",
+          "start": 71,
+          "seconds": 7,
+          "caption": "Liu Bei has turned against Cao Cao and taken control of Xu Province. Yuan Shao sends cavalry to help him."
+        },
+        {
+          "id": "guandu-3-2",
+          "start": 78,
+          "seconds": 8,
+          "caption": "Cao Cao faces a choice. If he marches east against Liu Bei, who will stop Yuan Shao from attacking the imperial court?"
+        },
+        {
+          "id": "guandu-3-3",
+          "start": 86,
+          "seconds": 6,
+          "caption": "He takes the risk and leads the army east himself. Tian Feng urges Yuan Shao to strike immediately."
+        },
+        {
+          "id": "guandu-3-4",
+          "start": 92,
+          "seconds": 7,
+          "caption": "Yuan Shao declines, citing his son’s illness. By the time Cao Cao turns back, he has already defeated Liu Bei."
+        },
+        {
+          "id": "guandu-3-5",
+          "start": 99,
+          "seconds": 8,
+          "caption": "Yuan Shao welcomes Liu Bei into his camp. Liu Bei’s closest general, Guan Yu, has fallen into Cao Cao’s hands."
+        }
+      ]
+    },
+    {
+      "moment": 4,
+      "title": "The Siege of Baima",
+      "date": "Spring 200",
+      "sources": [
+        "01",
+        "36"
+      ],
+      "note": "The annals distinguish the advance force from the main army. They do not identify the precise crossing point.",
+      "steps": [
+        {
+          "id": "guandu-4-1",
+          "start": 107,
+          "seconds": 7,
+          "caption": "Yuan Shao brings his army to Liyang on the north bank of the Yellow River. Across the water lies Baima."
+        },
+        {
+          "id": "guandu-4-2",
+          "start": 114,
+          "seconds": 7,
+          "caption": "His general Yan Liang crosses with the advance force. Yuan Shao stays at Liyang with the main army."
+        },
+        {
+          "id": "guandu-4-3",
+          "start": 121,
+          "seconds": 7,
+          "caption": "Inside Baima, Governor Liu Yan holds the town. The longer the siege lasts, the more time Cao Cao has to reach him."
+        },
+        {
+          "id": "guandu-4-4",
+          "start": 128,
+          "seconds": 7,
+          "caption": "Cao Cao’s adviser Xun You sees a problem. March straight to Baima and Yuan Shao can send more men across."
+        },
+        {
+          "id": "guandu-4-5",
+          "start": 135,
+          "seconds": 7,
+          "caption": "Xun You proposes a detour. Make Yuan Shao believe that Cao Cao is about to cross the river behind him."
+        }
+      ]
+    },
+    {
+      "moment": 5,
+      "title": "Guan Yu’s Debt",
+      "date": "Fourth lunar month, 200",
+      "sources": [
+        "01",
+        "36"
+      ],
+      "note": "The story of Zhang Liao’s fear for his friend comes from the Fu Zi, quoted in the commentary on Guan Yu’s biography.",
+      "steps": [
+        {
+          "id": "guandu-5-1",
+          "start": 142,
+          "seconds": 7,
+          "caption": "West of Baima, Cao Cao prepares to cross at Yanjin. Yuan Shao sends troops west to protect his rear."
+        },
+        {
+          "id": "guandu-5-2",
+          "start": 149,
+          "seconds": 7,
+          "caption": "Cao Cao stays on the south bank and races east. His advance guard has two commanders, Zhang Liao and Guan Yu."
+        },
+        {
+          "id": "guandu-5-3",
+          "start": 156,
+          "seconds": 8,
+          "caption": "Cao Cao has given his captive a command. Guan Yu has told Zhang Liao he will repay that kindness, then return to Liu Bei."
+        },
+        {
+          "id": "guandu-5-4",
+          "start": 164,
+          "seconds": 8,
+          "caption": "Zhang Liao fears for his friend’s life but tells Cao Cao what he heard. Cao Cao admires Guan Yu’s loyalty."
+        },
+        {
+          "id": "guandu-5-5",
+          "start": 172,
+          "seconds": 8,
+          "caption": "At Baima, Guan Yu spots Yan Liang’s canopy, rides through the ranks and kills him. The siege breaks. His debt is paid."
+        }
+      ]
+    },
+    {
+      "moment": 6,
+      "title": "The Pursuit at Yanjin",
+      "date": "Summer 200",
+      "sources": [
+        "01",
+        "10",
+        "32"
+      ],
+      "note": "Cao Cao’s annals name Liu Bei and Wen Chou as leaders of the pursuit. They do not identify the man who killed Wen Chou.",
+      "steps": [
+        {
+          "id": "guandu-6-1",
+          "start": 180,
+          "seconds": 8,
+          "caption": "Cao Cao leads Baima’s people west along the south bank. Only now does Yuan Shao cross the Yellow River with his main army."
+        },
+        {
+          "id": "guandu-6-2",
+          "start": 188,
+          "seconds": 7,
+          "caption": "Wen Chou and Liu Bei race ahead with thousands of horsemen. Liu Bei is chasing the man who drove him into exile."
+        },
+        {
+          "id": "guandu-6-3",
+          "start": 195,
+          "seconds": 8,
+          "caption": "South of Yanjin, Cao Cao has fewer than six hundred riders. As the scouts report more pursuers, he orders his men to unsaddle."
+        },
+        {
+          "id": "guandu-6-4",
+          "start": 203,
+          "seconds": 8,
+          "caption": "Baima’s baggage carts appear below the slope. The officers want to fall back. Xun You urges Cao Cao to leave the carts in sight."
+        },
+        {
+          "id": "guandu-6-5",
+          "start": 211,
+          "seconds": 8,
+          "caption": "Some pursuers break ranks to seize the baggage. Cao Cao orders his men back into the saddle. They charge. Wen Chou falls."
+        }
+      ]
+    },
+    {
+      "moment": 7,
+      "title": "A Promise Kept",
+      "date": "After Baima, 200",
+      "sources": [
+        "36",
+        "32",
+        "novel"
+      ],
+      "note": "The biographies give no exact reunion date. In Chapter 26 of the novel, Sun Qian reveals Liu Bei’s whereabouts and Chen Zhen delivers his letter. The novel also credits Guan Yu with killing Wen Chou.",
+      "steps": [
+        {
+          "id": "guandu-7-1",
+          "start": 219,
+          "seconds": 7,
+          "caption": "Liu Bei survives Yanjin. The man who once fought at his side has just rescued Baima for Cao Cao."
+        },
+        {
+          "id": "guandu-7-2",
+          "start": 226,
+          "seconds": 7,
+          "caption": "After Baima, Cao Cao rewards Guan Yu with a noble title and gifts. He knows what Guan Yu promised Zhang Liao."
+        },
+        {
+          "id": "guandu-7-3",
+          "start": 233,
+          "seconds": 6,
+          "caption": "Guan Yu seals up the gifts. He writes Cao Cao a farewell letter and leaves to find Liu Bei."
+        },
+        {
+          "id": "guandu-7-4",
+          "start": 239,
+          "seconds": 7,
+          "caption": "Cao Cao’s men want to pursue him. Cao Cao stops them. Guan Yu has a lord of his own to serve."
+        },
+        {
+          "id": "guandu-7-5",
+          "start": 246,
+          "seconds": 7,
+          "caption": "Guan Yu rejoins Liu Bei, who is fighting for Yuan Shao. Cao Cao has lost the general who lifted the siege."
+        }
+      ]
+    },
+    {
+      "moment": 8,
+      "title": "The Deadlock at Guandu",
+      "date": "Late summer and autumn, 200",
+      "sources": [
+        "06",
+        "10",
+        "01"
+      ],
+      "note": "Xun You devised the feint at Yanjin. Xun Yu advised Cao Cao from the imperial court. Xu You, introduced next, served Yuan Shao.",
+      "steps": [
+        {
+          "id": "guandu-8-1",
+          "start": 253,
+          "seconds": 7,
+          "caption": "Yuan Shao has lost two generals, but his main army is intact. Cao Cao falls back to Guandu to guard the road to Xu."
+        },
+        {
+          "id": "guandu-8-2",
+          "start": 260,
+          "seconds": 7,
+          "caption": "Yuan Shao builds towers. Arrows pour into the camp until Cao Cao’s men bring the towers down with stone throwers."
+        },
+        {
+          "id": "guandu-8-3",
+          "start": 267,
+          "seconds": 8,
+          "caption": "When Yuan Shao’s men dig tunnels, the defenders cut trenches across their path. Above ground, Cao Cao’s grain is running out."
+        },
+        {
+          "id": "guandu-8-4",
+          "start": 275,
+          "seconds": 7,
+          "caption": "Yuan Shao’s adviser Ju Shou urges patience. His side has the grain to wait. Cao Cao is already considering retreat."
+        },
+        {
+          "id": "guandu-8-5",
+          "start": 282,
+          "seconds": 8,
+          "caption": "Cao Cao writes to Xun Yu at the imperial court. Xun Yu urges him to hold on. Retreat now and Yuan Shao can follow him all the way to Xu."
+        }
+      ]
+    },
+    {
+      "moment": 9,
+      "title": "Xu You Changes Sides",
+      "date": "Tenth lunar month, 200",
+      "sources": [
+        "01",
+        "06",
+        "10"
+      ],
+      "note": "Accounts differ on why Xu You left. The barefoot greeting and the changing estimates of grain come from the Cao Man Zhuan, preserved in the commentary.",
+      "steps": [
+        {
+          "id": "guandu-9-1",
+          "start": 290,
+          "seconds": 7,
+          "caption": "A new grain convoy stops at Wuchao, north of Yuan Shao’s camp. Chunyu Qiong and four other officers guard it."
+        },
+        {
+          "id": "guandu-9-2",
+          "start": 297,
+          "seconds": 8,
+          "caption": "Ju Shou wants a second force outside the camp to intercept raiders. Yuan Shao declines. The escort will have to hold until help arrives."
+        },
+        {
+          "id": "guandu-9-3",
+          "start": 305,
+          "seconds": 9,
+          "caption": "Another adviser, Xu You, had urged Yuan Shao to attack the imperial court directly. Overruled, he now crosses the lines to see an old friend."
+        },
+        {
+          "id": "guandu-9-4",
+          "start": 314,
+          "seconds": 8,
+          "caption": "Cao Cao runs out barefoot to greet him. Xu You asks how long the grain will last. A year, Cao Cao claims."
+        },
+        {
+          "id": "guandu-9-5",
+          "start": 322,
+          "seconds": 9,
+          "caption": "Xu You presses him. Cao Cao admits he has just one month left. Xu You tells him where to find Yuan Shao’s grain and urges him to burn it."
+        }
+      ]
+    },
+    {
+      "moment": 10,
+      "title": "The Night Raid on Wuchao",
+      "date": "Tenth lunar month, 200",
+      "sources": [
+        "01",
+        "06",
+        "10"
+      ],
+      "note": "The annals describe the night march and arrival at dawn. The disguised approach comes from the Cao Man Zhuan.",
+      "steps": [
+        {
+          "id": "guandu-10-1",
+          "start": 331,
+          "seconds": 7,
+          "caption": "Can Cao Cao trust a man who just left Yuan Shao? Xun You and Jia Xu urge him to act before the wagons move."
+        },
+        {
+          "id": "guandu-10-2",
+          "start": 338,
+          "seconds": 7,
+          "caption": "Cao Cao picks five thousand men and leads them himself. He leaves Cao Hong to defend Guandu with the remaining troops."
+        },
+        {
+          "id": "guandu-10-3",
+          "start": 345,
+          "seconds": 8,
+          "caption": "The raiders carry bundles of kindling. To pass through enemy territory in the dark, they march under Yuan Shao’s banners."
+        },
+        {
+          "id": "guandu-10-4",
+          "start": 353,
+          "seconds": 7,
+          "caption": "At dawn, Chunyu Qiong sees how few men have come. He leads his troops out to fight. Cao Cao drives them back inside."
+        },
+        {
+          "id": "guandu-10-5",
+          "start": 360,
+          "seconds": 6,
+          "caption": "Word reaches Yuan Shao. His grain is under attack, but Cao Cao has left Guandu in Cao Hong’s hands."
+        }
+      ]
+    },
+    {
+      "moment": 11,
+      "title": "Zhang He’s Dilemma",
+      "date": "Wuchao and Guandu, the same morning",
+      "sources": [
+        "17",
+        "01"
+      ],
+      "note": "Cao Cao’s annals put the surrender before the rout. Zhang He’s biography reverses the order and says he feared an accusation from Guo Tu.",
+      "steps": [
+        {
+          "id": "guandu-11-1",
+          "start": 366,
+          "seconds": 8,
+          "caption": "General Zhang He urges Yuan Shao to send the main army to Wuchao. He warns that Guandu’s defenses are too strong to storm."
+        },
+        {
+          "id": "guandu-11-2",
+          "start": 374,
+          "seconds": 7,
+          "caption": "Guo Tu disagrees. Attack Guandu, he argues, and Cao Cao will have to abandon the raid to save his own camp."
+        },
+        {
+          "id": "guandu-11-3",
+          "start": 381,
+          "seconds": 8,
+          "caption": "Yuan Shao sends cavalry to the grain convoy. He orders Zhang He and Gao Lan to take the very camp Zhang He warned would hold."
+        },
+        {
+          "id": "guandu-11-4",
+          "start": 389,
+          "seconds": 8,
+          "caption": "At Wuchao, the relief riders close in. Cao Cao refuses to split his force. His men break through and set the grain alight."
+        },
+        {
+          "id": "guandu-11-5",
+          "start": 397,
+          "seconds": 8,
+          "caption": "At Guandu, Cao Hong holds the walls. With the convoy lost and the assault stalled, Zhang He and Gao Lan surrender to Cao Cao."
+        }
+      ]
+    },
+    {
+      "moment": 12,
+      "title": "The Letters in Yuan Shao’s Camp",
+      "date": "Late 200 and aftermath",
+      "sources": [
+        "01",
+        "06"
+      ],
+      "note": "The annals record the burning of the letters. The explanation attributed to Cao Cao comes from the Wei Shi Chun Qiu, quoted in the commentary.",
+      "steps": [
+        {
+          "id": "guandu-12-1",
+          "start": 405,
+          "seconds": 8,
+          "caption": "Yuan Shao’s army breaks. He and his son Yuan Tan flee north across the river he once crossed in pursuit of Cao Cao."
+        },
+        {
+          "id": "guandu-12-2",
+          "start": 413,
+          "seconds": 8,
+          "caption": "Ju Shou misses the crossing. Cao Cao takes him prisoner and later has him killed when he tries to return to the Yuan family."
+        },
+        {
+          "id": "guandu-12-3",
+          "start": 421,
+          "seconds": 7,
+          "caption": "Inside Yuan Shao’s camp, Cao Cao finds letters from people at the imperial court. Some came from his own men."
+        },
+        {
+          "id": "guandu-12-4",
+          "start": 428,
+          "seconds": 8,
+          "caption": "When Yuan Shao was strongest, even Cao Cao had doubted he could survive. He orders the letters burned."
+        },
+        {
+          "id": "guandu-12-5",
+          "start": 436,
+          "seconds": 9,
+          "caption": "The court at Xu is safe. Yuan Shao still holds much of the north. Only after his death in 202 will Cao Cao defeat his sons."
+        }
+      ]
+    }
+  ]
+}
+

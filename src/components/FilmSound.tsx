@@ -1,0 +1,78 @@
+import {useChinese,save,saved} from '../data/reader';
+import { useEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+import {shotStart} from '../engine/guanduFilm';
+import type {Playback} from '../engine/usePlayback';
+
+const sources=['score','battle','narration'] as const;
+type Channel=typeof sources[number];
+
+export function FilmSound({playback}:{playback:Playback}){
+  const zh=useChinese();
+  const {index,playing,speed,revision}=playback;
+  const refs=useRef<Partial<Record<Channel,HTMLAudioElement>>>({});
+  const [enabled,setEnabled]=useState(()=>({
+    score:saved('score',true), battle:saved('battle',true), narration:saved('guanduNarration',false)
+  }));
+  const [error,setError]=useState(false);
+  const [retry,setRetry]=useState(0);
+  const labels=zh?['音樂','戰場音效','英語旁白']:['Music','Battlefield sounds','English narration'];
+
+  useEffect(()=>{
+    save('score',enabled.score);
+    save('battle',enabled.battle);
+    save('guanduNarration',enabled.narration);
+  },[enabled]);
+
+  useEffect(()=>{
+    const tracks=Object.values(refs.current);
+    return ()=>tracks.forEach(track=>track.pause());
+  },[]);
+
+  useEffect(()=>{
+    if(index===null){
+      for(const track of Object.values(refs.current))track.pause();
+      return;
+    }
+    let active=true;
+    // All three mixes start at the same time and span the entire film.
+    const sync=(start:boolean)=>{
+      const t=shotStart[index]+playback.elapsed();
+      for(const channel of sources){
+        const track=refs.current[channel];
+        if(!track)continue;
+        if(!playing||!enabled[channel]){
+          if(!track.paused)track.pause();
+          continue;
+        }
+        track.volume=channel==='narration' ? 0.89 :
+          channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
+        track.playbackRate=speed;
+        track.preservesPitch=true;
+        if(!track.seeking && Math.abs(track.currentTime-t)>.14)track.currentTime=t;
+        if(start && track.paused)track.play().catch(e=>{
+          if(active && e.name!=='AbortError')setError(true);
+        });
+      }
+    };
+    sync(true);
+    const timer=playing?window.setInterval(()=>sync(false),300):undefined;
+    return ()=>{active=false;window.clearInterval(timer)};
+  },[index,playing,speed,revision,enabled,retry]);
+
+  return <details className="film-sound" data-film-action="">
+    <summary aria-label="Sound settings" title={zh?'音訊設定':'Music, effects and narration'}>
+      {error?'!':Object.values(enabled).some(Boolean)?<Volume2 size={16}/>:<VolumeX size={16}/>}
+    </summary>
+    <div>
+      {sources.map((channel,i)=><label key={channel}>
+        <input type="checkbox" checked={enabled[channel]}
+          onChange={()=>{setError(false);setEnabled(old=>({...old,[channel]:!old[channel]}))}}/>
+        {labels[i]}
+      </label>)}
+      {error&&<button onClick={()=>{setError(false);setRetry(n=>n+1)}}>{zh?'重試音訊':'Retry audio'}</button>}
+    </div>
+    {sources.map(channel=><audio key={channel} ref={el=>{if(el)refs.current[channel]=el}}
+      preload={enabled[channel]?'auto':'none'} src={'/audio/guandu-'+channel+'.mp3'}/>)}
+  </details>;
+}

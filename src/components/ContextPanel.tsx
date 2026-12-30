@@ -1,7 +1,13 @@
+import {introductions} from '../data/guanduStory';
+import {dateText} from '../data/reader';
+import {profileZh} from '../data/fieldZh';
+import {biographiesZh,titlesZh} from '../data/biographiesZh';
+import {useChinese, translated} from '../data/reader';
+import { FieldReport, type ForceRequest, type ForceSide } from './FieldReport';
+import { mapFaction } from '../data/mapPalette';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  BookOpen,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -37,7 +43,13 @@ import type {
 import { RelationshipGraph } from './RelationshipGraph';
 import { getArmyIconSvg, renderMiniClashCounterSvg } from './armyIcons';
 
+
+
 interface ContextPanelProps {
+  forceRequest:ForceRequest|null;
+  onOpenForces:(side:ForceSide,unit?:string)=>void;
+  onCloseForces:()=>void;
+  cinematic:boolean;
   world: WorldSnapshot;
   activeTab: ContextTab;
   onSelectTab: (tab: ContextTab) => void;
@@ -111,6 +123,7 @@ const EVIDENCE_LABEL: Record<EvidenceType, { text: string; color: string }> = {
 };
 
 export function ContextPanel({
+  forceRequest,onOpenForces,onCloseForces,cinematic,
   world,
   activeTab,
   onSelectTab,
@@ -145,17 +158,28 @@ export function ContextPanel({
     setMomentsListOpen(false);
   }, [world.chapter.id, world.moment.id]);
 
+  const zh=useChinese();
+  const guandu = world.chapter.id === 'ch04-guandu';
+  const jump = (key:string) => {
+    const body = bodyScrollRef.current;
+    const section = body?.querySelector<HTMLElement>('[data-reader="'+key+'"]');
+    if (body && section) body.scrollTop += section.getBoundingClientRect().top-body.getBoundingClientRect().top-12;
+  };
   useEffect(() => {
     if (bodyScrollRef.current) bodyScrollRef.current.scrollTop = 0;
-  }, [activeTab, world.chapter.id, world.moment.id]);
+  }, [activeTab,world.chapter.id,world.moment.id]);
+  useEffect(() => {
+    if (activeTab === 'index' && openIndexSection) jump(openIndexSection);
+  },[activeTab,openIndexSection,selectedLocationId,selectedCharacterId]);
+  useEffect(() => {
+    if (activeTab !== 'story') return;
+    if (forceRequest) jump('roster');
+    else if (guandu && (cinematic || activeStepOrder)) {
+      bodyScrollRef.current?.querySelector('[data-current-step]')?.scrollIntoView({block:'nearest'});
+    }
+  },[activeTab,forceRequest,activeStepOrder,world.moment.id,cinematic,guandu]);
 
   const momentIdx = world.chapter.moments.findIndex((m) => m.id === world.moment.id);
-  const prevMoment = momentIdx > 0 ? world.chapter.moments[momentIdx - 1] : null;
-  const nextMoment =
-    momentIdx >= 0 && momentIdx < world.chapter.moments.length - 1
-      ? world.chapter.moments[momentIdx + 1]
-      : null;
-
   const activePerspective =
     world.moment.perspectives.find((p) => p.id === perspectiveId) ??
     world.moment.perspectives[0];
@@ -165,11 +189,7 @@ export function ContextPanel({
     [figureFilter, figureQuery]
   );
 
-  const tabs: { id: ContextTab; label: string }[] = [
-    { id: 'story', label: 'Story' },
-    { id: 'context', label: 'Context' },
-    { id: 'index', label: 'Index' },
-  ];
+
 
   const selectedLocation = selectedLocationId ? LOCATIONS_BY_ID[selectedLocationId] : null;
   const selectedCharacterState = selectedCharacterId
@@ -211,7 +231,7 @@ export function ContextPanel({
               <span className="font-tc font-normal text-[#FDBA74]/85">{clash.label.zh}</span>
             )}
           </span>
-          <span className="text-[10px] font-medium text-[#FDBA74] shrink-0">Locate →</span>
+          <span className="text-[10px] font-medium text-[#FDBA74] shrink-0">{zh?'定位 →':'Locate →'}</span>
         </div>
         <div className="flex flex-col gap-1.5 rounded-md border border-[#F97316]/25 bg-[#130C0A]/75 px-2.5 py-2">
           <div className="flex items-center justify-center gap-2.5">
@@ -221,8 +241,8 @@ export function ContextPanel({
                 dangerouslySetInnerHTML={{
                   __html: renderMiniClashCounterSvg(
                     attackerUnit.kind,
-                    getFactionColor(attackerUnit.factionId),
-                    getFactionBorderColor(attackerUnit.factionId),
+                    mapFaction(attackerUnit.factionId,attackerUnit.id).color,
+                    mapFaction(attackerUnit.factionId,attackerUnit.id).borderColor,
                     attackerUnit.status,
                     false
                   ),
@@ -241,8 +261,8 @@ export function ContextPanel({
                 dangerouslySetInnerHTML={{
                   __html: renderMiniClashCounterSvg(
                     defenderUnit.kind,
-                    getFactionColor(defenderUnit.factionId),
-                    getFactionBorderColor(defenderUnit.factionId),
+                    mapFaction(defenderUnit.factionId,defenderUnit.id).color,
+                    mapFaction(defenderUnit.factionId,defenderUnit.id).borderColor,
                     defenderUnit.status,
                     true
                   ),
@@ -267,42 +287,22 @@ export function ContextPanel({
   return (
     <aside
       aria-label="Chronicle context and dossier panel"
-      className="h-full w-full lg:w-[392px] shrink-0 flex flex-col border-l border-[var(--color-atlas-border)] bg-[#0E141C] text-[#EAE6DD] overflow-hidden"
+      className="reader h-full w-full lg:w-[392px] shrink-0 flex flex-col border-l border-[var(--color-atlas-border)] bg-[#0E141C] text-[#EAE6DD] overflow-hidden"
     >
-      {/* Streamlined 3-tab switcher: Story · Context · Index */}
-      <div
-        role="tablist"
-        aria-label="Dossier view"
-        className="grid grid-cols-3 border-b border-[var(--color-atlas-border)] px-3 pt-2 shrink-0"
-      >
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => onSelectTab(tab.id)}
-              className={`py-2 text-xs font-medium text-center border-b-2 transition-colors cursor-pointer ${
-                isActive
-                  ? 'border-[#FDE68A] text-[#EAE6DD]'
-                  : 'border-transparent text-[#9B988F] hover:text-[#EAE6DD]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
+      <nav className="reader-links" aria-label="Dossier sections">
+        {(['story','context','index'] as const).map(id=>
+          <button key={id} aria-current={activeTab===id?'page':undefined} onClick={()=>{
+            if (id==='index') onSetIndexSection(null);
+            if (id==='story' && forceRequest) onCloseForces();
+            onSelectTab(id);
+            if(bodyScrollRef.current) bodyScrollRef.current.scrollTop=0;
+          }}>{(zh?{story:'概覽',context:'史料',index:'索引'}:{story:'Overview',context:'History',index:'Index'})[id]}</button>)}
+      </nav>
       {/* Scrollable panel body */}
       <div ref={bodyScrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-        {/* === TAB 1: STORY — UNIFIED BATTLE & MOMENT READER === */}
-        {activeTab === 'story' && (
-          <>
+          {activeTab === 'story' && <>
             {/* Compact integrated chapter moment progress & switcher */}
-            <div className="space-y-2 pb-3 border-b border-[var(--color-atlas-border)]">
+            <div className="moment-switcher space-y-2 pb-3 border-b border-[var(--color-atlas-border)]">
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <button
                   type="button"
@@ -311,16 +311,7 @@ export function ContextPanel({
                   aria-label="Toggle chapter moments list"
                   className="min-w-0 flex items-center gap-1.5 text-[#CFCBC1] hover:text-[#EAE6DD] transition-colors cursor-pointer"
                 >
-                  <span className="font-mono tabular-nums text-[#9B988F] shrink-0">
-                    Ch. {String(world.chapter.number).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true" className="text-[#9B988F]">·</span>
-                  <span className="truncate font-medium text-[#EAE6DD]">
-                    {world.chapter.title.en}
-                  </span>
-                  <span className="font-mono tabular-nums text-[#FDE68A] shrink-0 ml-1">
-                    {world.moment.order}/{world.chapter.moments.length}
-                  </span>
+                  <span className="font-medium text-[#FDE68A]">{zh?'第':'Moment'} {world.moment.order} {zh?'幕 /':'of'} {world.chapter.moments.length}</span>
                   {momentsListOpen ? (
                     <ChevronUp className="w-3.5 h-3.5 shrink-0 text-[#9B988F]" />
                   ) : (
@@ -345,36 +336,6 @@ export function ContextPanel({
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </div>
-
-              {/* Segmented clickable progress bar for all moments in this chapter */}
-              <div
-                className="flex items-center gap-1"
-                role="tablist"
-                aria-label={`${world.chapter.title.en} story moments`}
-              >
-                {world.chapter.moments.map((m, idx) => {
-                  const isActive = m.id === world.moment.id;
-                  const isPast = idx < momentIdx;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`${m.dateLabel} ${m.title.en}`}
-                      title={`${m.order}. ${m.title.en} (${m.dateLabel})`}
-                      onClick={() => onSelectMoment(m.id)}
-                      className={`h-1.5 flex-1 rounded-full transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#FDE68A]'
-                          : isPast
-                          ? 'bg-[#EAE6DD]/45 hover:bg-[#EAE6DD]/70'
-                          : 'bg-[#263140] hover:bg-[#3A4A60]'
-                      }`}
-                    />
-                  );
-                })}
               </div>
 
               {/* Expandable jump list for all moments in this chapter */}
@@ -404,9 +365,9 @@ export function ContextPanel({
                           {m.order}.
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate">{m.title.en}</span>
+                          <span className="block truncate">{zh?m.title.zh:m.title.en}</span>
                           <span className="block text-[10px] font-mono tabular-nums text-[#9B988F]">
-                            {m.dateLabel}
+                            {dateText(m.dateLabel,zh)}
                           </span>
                         </span>
                       </button>
@@ -416,54 +377,32 @@ export function ContextPanel({
               )}
             </div>
 
-            <header className="space-y-1.5">
-              <div className="flex items-center flex-wrap gap-1.5 text-[11px] text-[#9B988F]">
-                <span className="font-mono tabular-nums">{world.moment.dateLabel}</span>
-                {world.moment.novelRef && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{world.moment.novelRef}</span>
-                  </>
-                )}
-              </div>
-              <h1
-                className="text-2xl font-semibold leading-tight text-[#EAE6DD]"
-                style={{ fontFamily: 'var(--font-display)', textWrap: 'balance' }}
-              >
-                {world.moment.title.en}
-              </h1>
-              <div className="font-tc text-sm text-[#CFCBC1]">{world.moment.title.zh}</div>
-              <div className="flex items-center gap-2 text-[11px] pt-0.5">
-                <span
-                  className="font-medium"
-                  style={{ color: EVIDENCE_LABEL[world.moment.evidence].color }}
-                >
-                  {EVIDENCE_LABEL[world.moment.evidence].text}
-                </span>
-                <span aria-hidden="true" className="text-[#9B988F]">·</span>
-                <span className="text-[#9B988F]">{world.chapter.focusRegionLabel}</span>
-              </div>
+            <header className="story-heading" key={world.moment.id}>
+              <div className="overview-byline">{dateText(world.moment.dateLabel,zh)} <span lang="zh-Hant">{zh?world.moment.title.en:world.moment.title.zh}</span></div>
+              <h1>{zh?world.moment.title.zh:world.moment.title.en}</h1>
+              {world.moment.illustration && (
+                <img className="chapter-art" src={world.moment.illustration.src}
+                  alt={world.moment.illustration.alt} decoding="async" width={2172} height={724} />
+              )}
             </header>
 
-            <div className="space-y-2.5 text-[13.5px] leading-relaxed text-[#D8D3C9]">
+            {!guandu && <div className="story-summary">
               {world.moment.summary.split(/\n\n+/).map((para, i) => (
                 <p key={i}>{renderFormattedInline(para)}</p>
               ))}
-            </div>
+            </div>}
 
+            {guandu && <p className="overview-stakes">{introductions[world.moment.id]?.[zh?"zh":"en"]??(zh?translated(world.moment.id,1)[1]:world.moment.summary)}</p>}
             {/* Ordered sequential beats */}
             {world.moment.steps && world.moment.steps.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[var(--color-atlas-border)]">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#FDE68A]">What Happened (In Order)</span>
-                  <span className="text-[10px] text-[#9B988F]">Click a step to focus map</span>
-                </div>
-                <ol className="relative space-y-2 pl-0">
+
+                <ol className="story-beats relative space-y-2 pl-0">
                   {world.moment.steps.map((step, idx) => {
                     const isActive = activeStepOrder === step.order;
                     const isLast = idx === (world.moment.steps?.length ?? 0) - 1;
                     return (
-                      <li key={step.order} className="relative">
+                      <li key={step.order} className="relative" data-current-step={isActive || undefined}>
                         {!isLast && (
                           <span
                             aria-hidden="true"
@@ -491,13 +430,13 @@ export function ContextPanel({
                           </span>
                           <div className="min-w-0 space-y-0.5">
                             <div className="text-xs font-semibold text-[#EAE6DD]">
-                              {step.label}
+                              {zh&&guandu?translated(world.moment.id,step.order)[0]:step.label}
                             </div>
-                            <p className="text-[11.5px] leading-snug text-[#CFCBC1]">
-                              {renderFormattedInline(step.text)}
-                            </p>
+                            {!guandu && <p className="text-[11.5px] leading-snug text-[#CFCBC1]">{renderFormattedInline(step.text)}</p>}
                           </div>
                         </button>
+                        {guandu && isActive && <FieldReport world={world} order={step.order} request={forceRequest}
+                          onOpen={onOpenForces} onClose={onCloseForces} onFocus={onFocusArmy}/>}
                       </li>
                     );
                   })}
@@ -506,18 +445,18 @@ export function ContextPanel({
             )}
 
             {/* Key Battle Clashes callout */}
-            {world.moment.clashes && world.moment.clashes.length > 0 && (
+            {!guandu && world.moment.clashes && world.moment.clashes.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[var(--color-atlas-border)]">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-[#FDBA74]">
                   <Swords className="w-3.5 h-3.5" />
-                  <span>Decisive Clash</span>
+                  <span>{zh?'決戰':'Decisive Clash'}</span>
                 </div>
                 {world.moment.clashes.map((clash) => renderClashLockup(clash, false))}
               </div>
             )}
 
             {/* Compact Order of Battle summary directly in Story (zero duplicate paragraphs) */}
-            {world.activeArmies.length > 0 && (
+            {!guandu && world.activeArmies.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[var(--color-atlas-border)]">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-[#EAE6DD]">
@@ -533,7 +472,7 @@ export function ContextPanel({
                 </div>
                 <div className="divide-y divide-[var(--color-atlas-border)]/70 rounded-lg border border-[var(--color-atlas-border)] bg-[#111822]">
                   {world.activeArmies.map((army) => {
-                    const fDef = FACTIONS[army.factionId] ?? FACTIONS.han;
+                    const fDef = mapFaction(army.factionId, army.id, army.commanderId);
                     const st = ARMY_STATUS_META[army.status];
                     const isRouted = army.status === 'routed';
                     const isSelected = selectedArmyId === army.id;
@@ -586,52 +525,13 @@ export function ContextPanel({
               </div>
             )}
 
-            {/* Turn-the-page navigation */}
-            <div className="pt-3 border-t border-[var(--color-atlas-border)] flex items-stretch gap-2">
-              <button
-                type="button"
-                onClick={onStepPrev}
-                className="shrink-0 px-3 py-2 rounded-md border border-[var(--color-atlas-border)] bg-[#131A24] hover:bg-[#1B2533] text-xs text-[#CFCBC1] hover:text-[#EAE6DD] flex items-center gap-1 cursor-pointer transition-colors"
-                title={prevMoment ? prevMoment.title.en : 'Previous chapter'}
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-                <span>Prev</span>
-              </button>
-              <button
-                type="button"
-                onClick={onStepNext}
-                className="flex-1 min-w-0 px-3 py-2 rounded-md border border-[#FDE68A]/35 bg-[#1B1811] hover:bg-[#252014] text-left text-xs text-[#EAE6DD] flex items-center justify-between gap-2 cursor-pointer transition-colors"
-              >
-                <span className="min-w-0">
-                  <span className="block text-[10px] text-[#FDE68A]/85 uppercase tracking-wider">
-                    {nextMoment ? 'Next Moment' : 'Next Chapter'}
-                  </span>
-                  <span className="block truncate font-medium">
-                    {nextMoment ? nextMoment.title.en : 'Continue chronicle'}
-                  </span>
-                </span>
-                <ChevronRight className="w-4 h-4 shrink-0 text-[#FDE68A]" />
-              </button>
+          </>}
+          {activeTab === 'context' && <div data-reader="context" className="space-y-6">
+            <div className="story-meta">
+              <span>{world.moment.title.en}</span>
+              {world.moment.novelRef && <span>{world.moment.novelRef}</span>}
+              <span style={{color:EVIDENCE_LABEL[world.moment.evidence].color}}>{EVIDENCE_LABEL[world.moment.evidence].text}</span>
             </div>
-
-            {/* Subtle bridge to deeper historical context */}
-            <button
-              type="button"
-              onClick={() => onSelectTab('context')}
-              className="w-full py-2 px-3 rounded-md border border-[var(--color-atlas-border)] bg-[#131A24] hover:bg-[#1B2533] text-xs text-[#CFCBC1] hover:text-[#EAE6DD] flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <BookOpen className="w-3.5 h-3.5 text-[#9B988F]" />
-                <span>Perspectives & History vs. Romance</span>
-              </span>
-              <span aria-hidden="true" className="text-[#9B988F]">→</span>
-            </button>
-          </>
-        )}
-
-        {/* === TAB 2: CONTEXT — BATTLE BACKGROUND, PERSPECTIVES & HISTORY VS. ROMANCE === */}
-        {activeTab === 'context' && (
-          <div className="space-y-6">
             {/* Chapter Overview & Strategic Stakes */}
             <section className="space-y-2.5">
               <header className="space-y-1">
@@ -643,9 +543,9 @@ export function ContextPanel({
                   className="text-xl font-semibold text-[#EAE6DD] leading-snug"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  {world.chapter.title.en}
+                  {zh?world.chapter.title.zh:world.chapter.title.en}
                 </h2>
-                <div className="font-tc text-xs text-[#9B988F]">{world.chapter.title.zh}</div>
+                <div className="font-tc text-xs text-[#9B988F]">{zh?world.chapter.title.en:world.chapter.title.zh}</div>
               </header>
 
               <p className="text-[13px] leading-relaxed text-[#D8D3C9]">
@@ -653,7 +553,7 @@ export function ContextPanel({
               </p>
 
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10.5px] text-[#9B988F] mr-1">Region:</span>
+                <span className="text-[10.5px] text-[#9B988F] mr-1">{zh?'地區':'Region:'}</span>
                 <span className="text-[11px] text-[#EAE6DD] font-medium">
                   {world.chapter.focusRegionLabel}
                 </span>
@@ -677,15 +577,16 @@ export function ContextPanel({
               </div>
             </section>
 
+            {guandu && <p className="story-summary">{zh?introductions[world.moment.id]?.zh??translated(world.moment.id,1)[1]:world.moment.summary}</p>}
             {/* Selectable Narrative Perspectives for the active moment */}
             {world.moment.perspectives.length > 0 && (
               <section className="space-y-2.5 pt-4 border-t border-[var(--color-atlas-border)]">
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-[#EAE6DD]">How Each Side Saw It</h3>
+                  <h3 className="text-sm font-semibold text-[#EAE6DD]">{zh?'各方觀點':'How Each Side Saw It'}</h3>
                   <p className="text-[11px] text-[#9B988F]">
                     Perspectives for{' '}
                     <span className="text-[#CFCBC1]">{world.moment.title.en}</span> (
-                    {world.moment.dateLabel})
+                    {dateText(world.moment.dateLabel,zh)})
                   </p>
                 </div>
 
@@ -733,10 +634,9 @@ export function ContextPanel({
             {/* History vs. Romance Comparisons */}
             <section className="space-y-3 pt-4 border-t border-[var(--color-atlas-border)]">
               <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-[#EAE6DD]">History vs. Romance</h3>
+                <h3 className="text-sm font-semibold text-[#EAE6DD]">{zh?'正史與演義':'History vs. Romance'}</h3>
                 <p className="text-[11px] text-[#9B988F] leading-relaxed">
-                  The map follows the Romance story arc by default; notes below compare it against
-                  classical histories like the <em>Sanguozhi</em>.
+                  {zh?'演義與史實有何不同？':'Where does the novel depart from the historical accounts?'}
                 </p>
               </div>
 
@@ -752,7 +652,7 @@ export function ContextPanel({
                   </button>
                 </div>
               ) : (
-                world.chapter.comparisons.map((cmp) => {
+                world.chapter.comparisons.slice().sort((a,b)=>Number(b.momentId===world.moment.id)-Number(a.momentId===world.moment.id)).map((cmp) => {
                   const ev = EVIDENCE_LABEL[cmp.evidence];
                   const isOpen = !!expandedExcerpts[cmp.id];
                   return (
@@ -773,11 +673,11 @@ export function ContextPanel({
 
                       <div className="space-y-2 text-xs leading-relaxed">
                         <div>
-                          <span className="font-medium text-[#E879F9]">Romance: </span>
+                          <span className="font-medium text-[#E879F9]">{zh?'演義　':'Romance: '}</span>
                           <span className="text-[#D8D3C9]">{cmp.romanceAccount}</span>
                         </div>
                         <div>
-                          <span className="font-medium text-[#4ADE80]">History: </span>
+                          <span className="font-medium text-[#4ADE80]">{zh?'史實　':'History: '}</span>
                           <span className="text-[#D8D3C9]">{cmp.historicalAccount}</span>
                         </div>
                       </div>
@@ -819,12 +719,8 @@ export function ContextPanel({
                 })
               )}
             </section>
-          </div>
-        )}
-
-        {/* === TAB 3: INDEX — COLLAPSIBLE FORCES, FIGURES, PLACE & TERRITORIES === */}
-        {activeTab === 'index' && (
-          <div className="space-y-3">
+          </div>}
+          {activeTab === 'index' && <div data-reader="index" className="space-y-3">
             <header className="space-y-0.5 pb-1">
               <h2
                 className="text-lg font-semibold text-[#EAE6DD]"
@@ -838,7 +734,7 @@ export function ContextPanel({
             </header>
 
             {/* 1. COLLAPSIBLE: FORCES & MOVEMENTS */}
-            <section className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
+            <section data-reader="forces" className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleIndexSection('forces')}
@@ -847,7 +743,7 @@ export function ContextPanel({
               >
                 <span className="flex items-center gap-2 text-xs font-semibold text-[#EAE6DD]">
                   <Shield className="w-3.5 h-3.5 text-[#93C5FD]" />
-                  <span>Forces & Movements</span>
+                  <span>{zh?'兵力與動向':'Forces & Movements'}</span>
                   <span className="font-mono tabular-nums text-[10.5px] font-normal text-[#9B988F]">
                     ({world.activeArmies.length})
                   </span>
@@ -865,7 +761,7 @@ export function ContextPanel({
                     <div className="space-y-2">
                       <h3 className="text-[11px] font-medium text-[#FDBA74] flex items-center gap-1.5">
                         <Swords className="w-3.5 h-3.5" />
-                        <span>Active Clashes</span>
+                        <span>{zh?'交戰中':'Active Clashes'}</span>
                       </h3>
                       {world.moment.clashes.map((clash) => renderClashLockup(clash, true))}
                     </div>
@@ -877,7 +773,7 @@ export function ContextPanel({
                         Detailed Order of Battle
                       </h3>
                       {world.activeArmies.map((army) => {
-                        const fDef = FACTIONS[army.factionId] ?? FACTIONS.han;
+                        const fDef = mapFaction(army.factionId, army.id, army.commanderId);
                         const st = ARMY_STATUS_META[army.status];
                         const isSelected = selectedArmyId === army.id;
                         const isRouted = army.status === 'routed';
@@ -951,10 +847,10 @@ export function ContextPanel({
 
                   {world.activeRoutes.length > 0 && (
                     <div className="space-y-1.5 pt-2 border-t border-[var(--color-atlas-border)]/70">
-                      <h3 className="text-[11px] font-medium text-[#9B988F]">Campaign Routes</h3>
+                      <h3 className="text-[11px] font-medium text-[#9B988F]">{zh?'進軍路線':'Campaign Routes'}</h3>
                       <div className="divide-y divide-[var(--color-atlas-border)]/60">
                         {world.activeRoutes.map((route) => {
-                          const fDef = FACTIONS[route.factionId] ?? FACTIONS.han;
+                          const fDef = mapFaction(route.factionId,route.id,route.commanderIds?.[0]);
                           const highlighted = world.highlightedRouteIds.has(route.id);
                           return (
                             <div key={route.id} className="py-2 first:pt-1 space-y-1">
@@ -987,7 +883,7 @@ export function ContextPanel({
             </section>
 
             {/* 2. COLLAPSIBLE: FIGURES & ROSTER */}
-            <section className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
+            <section data-reader="figures" className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleIndexSection('figures')}
@@ -996,7 +892,7 @@ export function ContextPanel({
               >
                 <span className="flex items-center gap-2 text-xs font-semibold text-[#EAE6DD]">
                   <Users className="w-3.5 h-3.5 text-[#FDE68A]" />
-                  <span>Figures & Roster</span>
+                  <span>{zh?'人物名錄':'Figures & Roster'}</span>
                   <span className="font-mono tabular-nums text-[10.5px] font-normal text-[#9B988F]">
                     ({CHARACTERS.length})
                   </span>
@@ -1014,8 +910,8 @@ export function ContextPanel({
                   <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--color-atlas-border)]/70">
                     <div className="text-[11px] text-[#9B988F]">
                       {showFullBiography
-                        ? 'Showing full life story'
-                        : `Discovery mode · through ${world.year} CE`}
+                        ? (zh?'完整生平':'Showing full life story')
+                        : zh?`探索模式 · 截至 ${world.year} 年`:`Discovery mode · through ${world.year} CE`}
                     </div>
                     <button
                       type="button"
@@ -1026,12 +922,12 @@ export function ContextPanel({
                       {showFullBiography ? (
                         <>
                           <EyeOff className="w-3 h-3" />
-                          <span>Hide Spoilers</span>
+                          <span>{zh?'隱藏後續事跡':'Hide Spoilers'}</span>
                         </>
                       ) : (
                         <>
                           <Eye className="w-3 h-3" />
-                          <span>Full Biography</span>
+                          <span>{zh?'完整傳記':'Full Biography'}</span>
                         </>
                       )}
                     </button>
@@ -1045,7 +941,7 @@ export function ContextPanel({
                         className="inline-flex items-center gap-1 text-xs text-[#9B988F] hover:text-[#EAE6DD] cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
-                        <span>Back to Roster</span>
+                        <span>{zh?'返回名錄':'Back to Roster'}</span>
                       </button>
 
                       <header className="space-y-1.5">
@@ -1085,8 +981,8 @@ export function ContextPanel({
                             <Star className="w-3 h-3" />
                             <span>
                               {followedCharacterIds.includes(selectedCharacterState.character.id)
-                                ? 'Following'
-                                : 'Follow'}
+                                ? (zh?'已關注':'Following')
+                                : (zh?'關注':'Follow')}
                             </span>
                           </button>
                         </div>
@@ -1103,7 +999,7 @@ export function ContextPanel({
                               }}
                               aria-hidden="true"
                             />
-                            {selectedCharacterState.subFactionLabel ??
+                            {zh?(selectedCharacterState.subFactionLabel?.split(' / ').at(-1) ?? FACTIONS[selectedCharacterState.factionId].name.zh):selectedCharacterState.subFactionLabel ??
                               FACTIONS[selectedCharacterState.factionId].name.en}
                           </span>
                           <span aria-hidden="true" className="text-[#9B988F]">·</span>
@@ -1111,23 +1007,23 @@ export function ContextPanel({
                             {selectedCharacterState.character.lifespan}
                           </span>
                         </div>
-                        <div className="text-xs text-[#EAE6DD]">{selectedCharacterState.title}</div>
+                        <div className="text-xs text-[#EAE6DD]">{zh?titlesZh[selectedCharacterState.title] ?? selectedCharacterState.title:selectedCharacterState.title}</div>
                       </header>
 
                       <p className="text-xs leading-relaxed text-[#D8D3C9]">
-                        {selectedCharacterState.character.biography}
+                        {showFullBiography ? (zh?biographiesZh[selectedCharacterState.character.id]:selectedCharacterState.character.biography) : (zh?profileZh[selectedCharacterState.character.id]:selectedCharacterState.visibleMilestones.at(-1)?.summary ?? selectedCharacterState.title)}
                       </p>
 
                       <div className="text-xs space-y-1.5 border-t border-[var(--color-atlas-border)]/70 pt-3">
                         <div>
-                          <span className="font-medium text-[#9B988F]">Character: </span>
+                          <span className="font-medium text-[#9B988F]">{zh?'性格　':'Character: '}</span>
                           <span className="text-[#CFCBC1]">
                             {selectedCharacterState.character.personality}
                           </span>
                         </div>
                         {selectedCharacterState.character.literaryNote && (
                           <div>
-                            <span className="font-medium text-[#9B988F]">Literary note: </span>
+                            <span className="font-medium text-[#9B988F]">{zh?'文學記載　':'Literary note: '}</span>
                             <span className="text-[#CFCBC1]">
                               {selectedCharacterState.character.literaryNote}
                             </span>
@@ -1137,7 +1033,7 @@ export function ContextPanel({
 
                       <div className="space-y-2 border-t border-[var(--color-atlas-border)]/70 pt-3">
                         <div className="flex items-center justify-between text-xs">
-                          <h4 className="font-medium text-[#9B988F]">Chronicle Milestones</h4>
+                          <h4 className="font-medium text-[#9B988F]">{zh?'生平大事':'Chronicle Milestones'}</h4>
                           {selectedCharacterState.hiddenMilestonesCount > 0 && (
                             <span className="text-[11px] text-[#FBBF24]">
                               +{selectedCharacterState.hiddenMilestonesCount} future hidden
@@ -1153,7 +1049,7 @@ export function ContextPanel({
                             {selectedCharacterState.visibleMilestones.map((m, i) => (
                               <div key={`${m.year}-${i}`} className="text-xs flex gap-2.5">
                                 <span className="font-mono tabular-nums text-[#9B988F] shrink-0 w-16">
-                                  {m.dateLabel}
+                                  {dateText(m.dateLabel,zh)}
                                 </span>
                                 <span className="text-[#D8D3C9] leading-snug">{m.summary}</span>
                               </div>
@@ -1164,7 +1060,7 @@ export function ContextPanel({
 
                       <div className="space-y-2 border-t border-[var(--color-atlas-border)]/70 pt-3">
                         <h4 className="text-xs font-medium text-[#9B988F]">
-                          Relationships ({showFullBiography ? 'Full' : `as of ${world.year} CE`})
+                          {zh?'人物關係':'Relationships'} ({showFullBiography ? (zh?'全部':'Full') : zh?world.year : `as of ${world.year} CE`})
                         </h4>
                         <RelationshipGraph
                           centerState={selectedCharacterState}
@@ -1227,7 +1123,7 @@ export function ContextPanel({
                         world.moment.keyCharacterIds.length > 0 && (
                           <div className="space-y-1.5 pb-2.5 border-b border-[var(--color-atlas-border)]/70">
                             <h3 className="text-[11px] font-medium text-[#FDE68A]">
-                              In This Moment ({world.moment.dateLabel})
+                              {zh?'本幕':'In This Moment'} ({dateText(world.moment.dateLabel,zh)})
                             </h3>
                             <div className="flex flex-wrap gap-1.5">
                               {world.moment.keyCharacterIds.map((cid) => {
@@ -1285,7 +1181,7 @@ export function ContextPanel({
                                 )}
                               </div>
                               <div className="text-[11px] text-[#9B988F] mt-1 pl-[18px] line-clamp-1">
-                                {st?.title ?? ch.roleSummary}
+                                {zh?profileZh[ch.id]:st?.title ?? ch.roleSummary}
                               </div>
                             </button>
                           );
@@ -1298,7 +1194,7 @@ export function ContextPanel({
             </section>
 
             {/* 3. COLLAPSIBLE: PLACE & GEOGRAPHY */}
-            <section className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
+            <section data-reader="place" className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleIndexSection('place')}
@@ -1307,7 +1203,7 @@ export function ContextPanel({
               >
                 <span className="flex items-center gap-2 text-xs font-semibold text-[#EAE6DD]">
                   <MapPin className="w-3.5 h-3.5 text-[#86CAF5]" />
-                  <span>Place & Geography</span>
+                  <span>{zh?'地點與地理':'Place & Geography'}</span>
                   {selectedLocation && (
                     <span className="text-[10.5px] font-normal text-[#FDE68A] truncate">
                       · {selectedLocation.name.en}
@@ -1350,7 +1246,7 @@ export function ContextPanel({
                       </p>
 
                       <div className="space-y-1.5 border-t border-[var(--color-atlas-border)]/70 pt-3">
-                        <h4 className="text-xs font-medium text-[#9B988F]">Control History</h4>
+                        <h4 className="text-xs font-medium text-[#9B988F]">{zh?'歷代歸屬':'Control History'}</h4>
                         <div className="space-y-1">
                           {selectedLocation.ownershipHistory.map((span, idx) => {
                             const isNow =
@@ -1380,7 +1276,7 @@ export function ContextPanel({
 
                       {selectedLocation.keyBattles.length > 0 && (
                         <div className="space-y-1.5 border-t border-[var(--color-atlas-border)]/70 pt-3">
-                          <h4 className="text-xs font-medium text-[#9B988F]">Major Battles</h4>
+                          <h4 className="text-xs font-medium text-[#9B988F]">{zh?'主要戰役':'Major Battles'}</h4>
                           <div className="space-y-1.5">
                             {selectedLocation.keyBattles.map((b, i) => (
                               <button
@@ -1401,7 +1297,7 @@ export function ContextPanel({
 
                       {selectedLocation.associatedCharacterIds.length > 0 && (
                         <div className="space-y-1.5 border-t border-[var(--color-atlas-border)]/70 pt-3">
-                          <h4 className="text-xs font-medium text-[#9B988F]">Associated Figures</h4>
+                          <h4 className="text-xs font-medium text-[#9B988F]">{zh?'相關人物':'Associated Figures'}</h4>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedLocation.associatedCharacterIds.map((cid) => {
                               const c = CHARACTERS_BY_ID[cid];
@@ -1490,7 +1386,7 @@ export function ContextPanel({
             </section>
 
             {/* 4. COLLAPSIBLE: TERRITORIES & DATA TABLE */}
-            <section className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
+            <section data-reader="territories" className="rounded-lg border border-[var(--color-atlas-border)] bg-[#111822] overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleIndexSection('territories')}
@@ -1499,7 +1395,7 @@ export function ContextPanel({
               >
                 <span className="flex items-center gap-2 text-xs font-semibold text-[#EAE6DD]">
                   <MapIcon className="w-3.5 h-3.5 text-[#CFCBC1]" />
-                  <span>Territories & Data</span>
+                  <span>{zh?'勢力版圖與資料':'Territories & Data'}</span>
                   <span className="font-mono tabular-nums text-[10.5px] font-normal text-[#9B988F]">
                     ({world.territories.length})
                   </span>
@@ -1517,9 +1413,9 @@ export function ContextPanel({
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
                         <tr className="border-b border-[var(--color-atlas-border)] text-[#9B988F]">
-                          <th className="py-2 pr-2 font-medium">Territory</th>
-                          <th className="py-2 px-2 font-medium">Faction</th>
-                          <th className="py-2 pl-2 font-medium">Certainty</th>
+                          <th className="py-2 pr-2 font-medium">{zh?'領地':'Territory'}</th>
+                          <th className="py-2 px-2 font-medium">{zh?'勢力':'Faction'}</th>
+                          <th className="py-2 pl-2 font-medium">{zh?'可信度':'Certainty'}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--color-atlas-border)]/60">
@@ -1543,8 +1439,7 @@ export function ContextPanel({
                 </div>
               )}
             </section>
-          </div>
-        )}
+          </div>}
       </div>
     </aside>
   );

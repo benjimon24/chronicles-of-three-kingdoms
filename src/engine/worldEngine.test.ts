@@ -210,8 +210,8 @@ test('army unit tier scaling and compact strength labels map accurately', () => 
 test('routed armies appear in Guandu collapse and Red Cliffs fire attack moments', () => {
   const guanduM5 = resolveWorldState('ch04-guandu', 'guandu-m5');
   const guanduRouted = guanduM5.activeArmies.filter((a) => a.status === 'routed');
-  assert.ok(guanduRouted.length >= 2);
-  assert.ok(guanduRouted.some((a) => a.id === 'gm5-yuan-retreat'));
+  assert.ok(guanduRouted.length >= 1);
+  assert.ok(guanduM5.activeArmies.some((a) => a.status==='retreating' && a.id === 'gm5-yuan-retreat'));
 
   const chibiM2 = resolveWorldState('ch05-chibi', 'cb-m2');
   const chibiRouted = chibiM2.activeArmies.filter((a) => a.status === 'routed');
@@ -245,16 +245,16 @@ test('Chibi naval routes follow exact Yangtze River centerline waypoints', () =>
   assert.ok(Math.abs(chainedFleet.position[1] - 29.958) < 0.02);
 });
 
-test('Guandu has 8 moments with a dedicated Yanjin ambush clash for Wen Chou', () => {
+test('Guandu has 12 moments with a dedicated Yanjin ambush clash for Wen Chou', () => {
   const guandu = CHAPTERS.find((c) => c.id === 'ch04-guandu');
   assert.ok(guandu);
-  assert.equal(guandu.moments.length, 8);
+  assert.equal(guandu.moments.length, 12);
 
   const yanjinSnap = resolveWorldState('ch04-guandu', 'guandu-m2b-yanjin');
   assert.ok(yanjinSnap.moment.clashes && yanjinSnap.moment.clashes.length >= 1);
   const clash = yanjinSnap.moment.clashes[0];
   assert.match(clash.label.en, /Wen Chou/i);
-  assert.match(clash.attackerLabel, /Zhang Liao/i);
+  assert.match(clash.attackerLabel, /Cao Cao/i);
   assert.match(clash.attackerLabel, /Xu Huang/i);
   assert.ok(
     yanjinSnap.moment.summary.includes('\n\n') || (yanjinSnap.moment.steps?.length ?? 0) >= 3,
@@ -343,10 +343,10 @@ test('getClashedUnitIds marks armies inside Baima Ford, Yanjin, and Chibi clashe
   assert.ok(!chibiClashed.has('cb2-wei-retreat'), 'retreating column stays standalone');
 });
 
-test('all 8 Guandu moments define sequentially ordered steps referencing valid armies, clashes, and routes', () => {
+test('all 12 Guandu moments define sequentially ordered steps referencing valid armies, clashes, and routes', () => {
   const guandu = CHAPTERS.find((c) => c.id === 'ch04-guandu');
   assert.ok(guandu);
-  assert.equal(guandu.moments.length, 8);
+  assert.equal(guandu.moments.length, 12);
 
   for (const m of guandu.moments) {
     assert.ok(
@@ -395,4 +395,20 @@ test('splitModernYellowRiver separates post-1855 downstream Yellow River cleanly
   // Ensure the 200 CE course starts right at the upstream split point
   const hanStart = YELLOW_RIVER_HAN_COURSE_GEOJSON.features[0].geometry.coordinates[0];
   assert.ok(Math.abs(hanStart[0] - 113.546) < 0.01 && Math.abs(hanStart[1] - 34.976) < 0.02);
+});
+
+test('The main army stops at Liyang until the relief of Baima', () => {
+  const [siege, relief, pursuit] = ['guandu-m1','guandu-m2','guandu-m2b-yanjin']
+    .map(id => resolveWorldState('ch04-guandu', id));
+  const approach = siege.activeRoutes.find(r => r.id === 'yuan-south-advance')!;
+  assert.deepEqual(approach.waypoints.at(-1), [114.51,35.73]);
+  assert.ok(siege.activeRoutes.some(r => r.id === 'yan-liang-crossing'));
+  for (const phase of [siege, relief]) {
+    assert.ok(!phase.activeRoutes.some(r => r.id === 'yuan-pursuit'));
+    assert.ok(!phase.activeArmies.some(a => a.id.includes('wuchao')));
+  }
+  const crossing = pursuit.activeRoutes.find(r => r.id === 'yuan-pursuit')!;
+  assert.deepEqual(crossing.waypoints[0], approach.waypoints.at(-1));
+  assert.equal(pursuit.moment.steps![0].routeId, crossing.id);
+  assert.ok(pursuit.moment.clashes![0].position[1] < 35.19);
 });

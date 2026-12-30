@@ -1,6 +1,12 @@
+import {dateText} from './data/reader';
+import {Chinese,save,saved} from './data/reader';
+import {Library} from './components/Library';
+import type { ForceRequest, ForceSide } from './components/FieldReport';
+import { usePlayback } from './engine/usePlayback';
+import { ChronicleRail } from './components/ChronicleRail';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CHAPTERS } from './data/chapters';
-import { resolveWorldState, stepChronicle } from './engine/worldEngine';
+import { atStoryStep, resolveWorldState, stepChronicle } from './engine/worldEngine';
 import type { ContextTab, FactionFamilyId, IndexSection, LayerVisibility, MomentStep } from './types/atlas';
 import { TopBar } from './components/TopBar';
 import { ThreeKingdomsMap } from './components/ThreeKingdomsMap';
@@ -21,10 +27,21 @@ const INITIAL_LAYERS: LayerVisibility = {
 
 export default function App() {
   // Default launch: Flagship vertical slice — Chapter 04: Battle of Guandu (200 CE)
+  const [zh,setZh]=useState(()=>saved("zh",false));
   const [chapterId, setChapterId] = useState<string>('ch04-guandu');
-  const [momentId, setMomentId] = useState<string>('guandu-m1');
-  const [layers, setLayers] = useState<LayerVisibility>(INITIAL_LAYERS);
+  const [momentId, setMomentId] = useState<string>('guandu-court');
+  const [layers, setLayers] = useState<LayerVisibility>(()=>({...INITIAL_LAYERS,...saved("layers",{})}));
   const [factionFilter, setFactionFilter] = useState<FactionFamilyId | 'all'>('all');
+  const [forceRequest,setForceRequest] = useState<ForceRequest|null>(null);
+  const openForces = useCallback((side:ForceSide,unit?:string) => {
+    setSelectedArmyId(unit ?? null);
+    setSelectedLocationId(null);
+    setSelectedCharacterId(null);
+    setActiveTab('story');
+    setIsTimelineOpen(false);
+    setMobilePanelOpen(true);
+    setForceRequest({side,unit});
+  },[]);
   const [activeTab, setActiveTab] = useState<ContextTab>('story');
   const [openIndexSection, setOpenIndexSection] = useState<IndexSection | null>('forces');
   const [selectedLocationId, setSelectedLocationId] = useState<string | null>(null);
@@ -39,11 +56,12 @@ export default function App() {
   const [mobilePanelOpen, setMobilePanelOpen] = useState<boolean>(false);
   const [isTimelineOpen, setIsTimelineOpen] = useState<boolean>(false);
   const [viewTarget, setViewTarget] = useState<{ mode: 'chapter' | 'moment' | 'full'; seq: number }>({
-    mode: 'chapter',
+    mode: 'moment',
     seq: 0,
   });
 
-  const world = useMemo(
+  useEffect(()=>save("layers",layers),[layers]);
+  const overview = useMemo(
     () => resolveWorldState(chapterId, momentId, showFullBiography),
     [chapterId, momentId, showFullBiography]
   );
@@ -51,41 +69,77 @@ export default function App() {
   const handleSelectChapter = useCallback((nextChapterId: string) => {
     const ch = CHAPTERS.find((c) => c.id === nextChapterId);
     if (!ch) return;
+    setActiveTab('story');
     setChapterId(ch.id);
     setMomentId(ch.moments[0].id);
     setSelectedLocationId(null);
     setSelectedArmyId(null);
     setActiveStepOrder(null);
+    setFocusArmyTarget(null);
+    setFocusClashTarget(null);
+    setFocusCoordTarget(null);
     setIsTimelineOpen(false);
-    setViewTarget((prev) => ({ mode: 'chapter', seq: prev.seq + 1 }));
+    setViewTarget((prev) => ({ mode: ch.id === 'ch04-guandu' ? 'moment' : 'chapter', seq: prev.seq + 1 }));
   }, []);
 
   const handleSelectMoment = useCallback((nextMomentId: string) => {
     setMomentId(nextMomentId);
     setSelectedArmyId(null);
     setActiveStepOrder(null);
+    setFocusArmyTarget(null);
+    setFocusClashTarget(null);
+    setFocusCoordTarget(null);
     setViewTarget((prev) => ({ mode: 'moment', seq: prev.seq + 1 }));
   }, []);
 
   const handleStep = useCallback(
     (dir: 1 | -1) => {
-      const next = stepChronicle(world.chapter.id, world.moment.id, dir);
-      const changedChapter = next.chapterId !== world.chapter.id;
+      const next = stepChronicle(overview.chapter.id, overview.moment.id, dir);
+      const changedChapter = next.chapterId !== overview.chapter.id;
+      setActiveTab('story');
       setChapterId(next.chapterId);
       setMomentId(next.momentId);
+      setSelectedArmyId(null);
+      setSelectedLocationId(null);
       setActiveStepOrder(null);
+      setFocusArmyTarget(null);
+      setFocusClashTarget(null);
+      setFocusCoordTarget(null);
       setViewTarget((prev) => ({
-        mode: changedChapter ? 'chapter' : 'moment',
+        mode: changedChapter && next.chapterId !== 'ch04-guandu' ? 'chapter' : 'moment',
         seq: prev.seq + 1,
       }));
     },
-    [world.chapter.id, world.moment.id]
+    [overview.chapter.id, overview.moment.id]
   );
+
+  const playback = usePlayback(momentId, handleSelectMoment, handleStep, activeStepOrder);
+  const shot = playback.shot;
+  const currentOrder = shot?.step.order ?? activeStepOrder ?? (chapterId === 'ch04-guandu' ? 1 : null);
+  const world = useMemo(() => currentOrder ? atStoryStep(overview,currentOrder) : overview, [overview,currentOrder]);
+  useEffect(() => {setForceRequest(null);},[momentId,currentOrder]);
+  useEffect(() => {
+    if (!shot) return;
+    setForceRequest(null);
+    setActiveTab('story');
+    setMobilePanelOpen(false);
+    setIsTimelineOpen(false);
+    setSelectedLocationId(null);
+    setSelectedCharacterId(null);
+    setSelectedArmyId(null);
+    setActiveStepOrder(shot.step.order);
+    setViewTarget(prev=>prev.mode==='moment'?prev:{mode:'moment',seq:prev.seq+1});
+    setFocusArmyTarget(null);
+    setFocusClashTarget(null);
+    setFocusCoordTarget(null);
+  }, [shot]);
 
   // Keyboard navigation across timeline (ArrowLeft / ArrowRight) and Escape to close drawer
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
+        setMobilePanelOpen(false);
         setIsTimelineOpen(false);
         return;
       }
@@ -110,6 +164,7 @@ export default function App() {
   const handleSelectLocation = useCallback((locId: string) => {
     setSelectedLocationId(locId);
     setSelectedArmyId(null);
+    setForceRequest(null);
     setOpenIndexSection('place');
     setActiveTab('index');
     setMobilePanelOpen(true);
@@ -125,9 +180,11 @@ export default function App() {
   }, []);
 
   const handleFocusArmy = useCallback((armyId: string) => {
+    if (shot) playback.exit();
     setSelectedArmyId(armyId);
+    setForceRequest(prev=>prev ? {...prev,unit:armyId} : null);
     setFocusArmyTarget((prev) => ({ armyId, seq: (prev?.seq ?? 0) + 1 }));
-  }, []);
+  }, [shot,playback]);
 
   const handleFocusClash = useCallback((clashId: string) => {
     setFocusClashTarget((prev) => ({ clashId, seq: (prev?.seq ?? 0) + 1 }));
@@ -150,6 +207,7 @@ export default function App() {
   const handleSelectKeyFigure = useCallback(
     (charId: string) => {
       setSelectedCharacterId(charId);
+      setForceRequest(null);
       setOpenIndexSection('figures');
       setActiveTab('index');
       setMobilePanelOpen(true);
@@ -163,7 +221,14 @@ export default function App() {
   );
 
   const handleSelectStep = useCallback((step: MomentStep) => {
+    if (shot) playback.exit();
+    setActiveTab('story');
+    setForceRequest(null);
+    setFocusArmyTarget(null);
+    setFocusCoordTarget(null);
+    setFocusClashTarget(null);
     setActiveStepOrder(step.order);
+    setViewTarget(prev=>prev.mode==='moment'?prev:{mode:'moment',seq:prev.seq+1});
     if (step.armyId) {
       setSelectedArmyId(step.armyId);
     }
@@ -174,26 +239,31 @@ export default function App() {
     } else if (step.armyId) {
       setFocusArmyTarget((prev) => ({ armyId: step.armyId!, seq: (prev?.seq ?? 0) + 1 }));
     }
-  }, []);
+  }, [shot,playback]);
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#0B0F14] text-[#EAE6DD]">
+    <Chinese.Provider value={zh}><div lang={zh?"zh-Hant":"en"} className="chronicle-shell h-dvh w-screen flex flex-col overflow-hidden bg-[#0B0F14] text-[#EAE6DD]">
       <TopBar
         chapterNumber={world.chapter.number}
-        chapterTitle={world.chapter.title.en}
-        dateLabel={world.moment.dateLabel}
+        chapterTitle={zh?world.chapter.title.zh:world.chapter.title.en}
+        dateLabel={dateText(world.moment.dateLabel,zh)}
         isTimelineOpen={isTimelineOpen}
-        onToggleTimeline={() => setIsTimelineOpen((v) => !v)}
+        onToggleTimeline={() => { setMobilePanelOpen(false); setIsTimelineOpen(v => !v); }}
         onGoHome={() => {
           setIsTimelineOpen(false);
           setActiveTab('story');
           setMobilePanelOpen(true);
         }}
-        onTogglePanelMobile={() => setMobilePanelOpen((v) => !v)}
+        onTogglePanelMobile={() => { setIsTimelineOpen(false); setMobilePanelOpen(v => !v); }}
         isPanelOpen={mobilePanelOpen}
-      />
+      >
+        <Library moment={momentId} step={currentOrder??1}
+          language={()=>{save('zh',!zh);setZh(!zh)}}
+          jump={(c,m,n)=>{playback.exit();handleSelectChapter(c);handleSelectMoment(m);setActiveStepOrder(n);setMobilePanelOpen(false)}}
+          locate={(id,coord)=>{playback.exit();handleSelectLocation(id);setFocusCoordTarget(p=>({coord,seq:(p?.seq??0)+1}))}}/>
+      </TopBar>
 
-      <main className="relative flex-1 min-h-0 flex overflow-hidden">
+      <main className="relative flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         {isTimelineOpen && (
           <TimelineDock
             activeChapter={world.chapter}
@@ -204,6 +274,7 @@ export default function App() {
         )}
 
         <ThreeKingdomsMap
+          playback={playback}
           world={world}
           layers={layers}
           onToggleLayer={handleToggleLayer}
@@ -213,12 +284,16 @@ export default function App() {
           onSelectLocation={handleSelectLocation}
           selectedArmyId={selectedArmyId}
           onSelectArmy={handleSelectArmy}
+          onForces={openForces}
           focusArmyTarget={focusArmyTarget}
           focusClashTarget={focusClashTarget}
           focusCoordTarget={focusCoordTarget}
-          activeStepOrder={activeStepOrder}
+          activeStepOrder={currentOrder}
           selectedCharacterId={selectedCharacterId}
-          onSelectKeyFigure={handleSelectKeyFigure}
+          onSelectKeyFigure={id=>{
+            if (chapterId === 'ch04-guandu' && (id === 'yuan-shao' || id === 'cao-cao')) openForces(id === 'yuan-shao' ? 'han' : 'wei');
+            else handleSelectKeyFigure(id);
+          }}
           followedCharacterIds={followedCharacterIds}
           viewTarget={viewTarget}
           onRequestFullChina={handleRequestFullChina}
@@ -228,6 +303,10 @@ export default function App() {
         {/* Desktop persistent right dossier panel */}
         <div className="hidden lg:flex h-full shrink-0">
           <ContextPanel
+            forceRequest={forceRequest}
+            onOpenForces={openForces}
+            onCloseForces={()=>{setForceRequest(null);setSelectedArmyId(null);}}
+            cinematic={!!shot}
             world={world}
             activeTab={activeTab}
             onSelectTab={setActiveTab}
@@ -238,7 +317,7 @@ export default function App() {
             selectedArmyId={selectedArmyId}
             onFocusArmy={handleFocusArmy}
             onFocusClash={handleFocusClash}
-            activeStepOrder={activeStepOrder}
+            activeStepOrder={currentOrder}
             onSelectStep={handleSelectStep}
             selectedCharacterId={selectedCharacterId}
             onSelectCharacter={setSelectedCharacterId}
@@ -246,27 +325,22 @@ export default function App() {
             onToggleFollowCharacter={handleToggleFollow}
             showFullBiography={showFullBiography}
             onToggleFullBiography={() => setShowFullBiography((v) => !v)}
-            onJumpToChapter={handleSelectChapter}
-            onSelectMoment={handleSelectMoment}
-            onStepPrev={() => handleStep(-1)}
-            onStepNext={() => handleStep(1)}
+            onJumpToChapter={id=>{playback.exit();handleSelectChapter(id)}}
+            onSelectMoment={id=>{playback.exit();handleSelectMoment(id)}}
+            onStepPrev={()=>{playback.exit();handleStep(-1)}}
+            onStepNext={()=>{playback.exit();handleStep(1)}}
           />
         </div>
 
         {/* Mobile slide-over dossier drawer */}
         {mobilePanelOpen && (
-          <div className="lg:hidden fixed inset-0 top-14 z-40 flex flex-col bg-[#0E141C]">
-            <div className="flex justify-end px-4 py-2 border-b border-[var(--color-atlas-border)]">
-              <button
-                type="button"
-                onClick={() => setMobilePanelOpen(false)}
-                className="text-xs font-medium text-[#EAE6DD] px-2.5 py-1 rounded border border-[var(--color-atlas-border)] cursor-pointer"
-              >
-                Return to Map
-              </button>
-            </div>
+          <div className="mobile-reader lg:hidden shrink-0 h-[54%] z-40 flex flex-col bg-[#101918]">
             <div className="flex-1 min-h-0 overflow-hidden">
               <ContextPanel
+            forceRequest={forceRequest}
+            onOpenForces={openForces}
+            onCloseForces={()=>{setForceRequest(null);setSelectedArmyId(null);}}
+            cinematic={!!shot}
                 world={world}
                 activeTab={activeTab}
                 onSelectTab={setActiveTab}
@@ -283,11 +357,8 @@ export default function App() {
                   handleFocusClash(id);
                   setMobilePanelOpen(false);
                 }}
-                activeStepOrder={activeStepOrder}
-                onSelectStep={(step) => {
-                  handleSelectStep(step);
-                  setMobilePanelOpen(false);
-                }}
+                activeStepOrder={currentOrder}
+                onSelectStep={handleSelectStep}
                 selectedCharacterId={selectedCharacterId}
                 onSelectCharacter={setSelectedCharacterId}
                 followedCharacterIds={followedCharacterIds}
@@ -295,17 +366,20 @@ export default function App() {
                 showFullBiography={showFullBiography}
                 onToggleFullBiography={() => setShowFullBiography((v) => !v)}
                 onJumpToChapter={(id) => {
+                  playback.exit();
                   handleSelectChapter(id);
                   setMobilePanelOpen(false);
                 }}
-                onSelectMoment={handleSelectMoment}
-                onStepPrev={() => handleStep(-1)}
-                onStepNext={() => handleStep(1)}
+                onSelectMoment={id=>{playback.exit();handleSelectMoment(id)}}
+                onStepPrev={()=>{playback.exit();handleStep(-1)}}
+                onStepNext={()=>{playback.exit();handleStep(1)}}
               />
             </div>
           </div>
         )}
       </main>
-    </div>
+      <ChronicleRail playback={playback} chapter={world.chapter} moment={world.moment} onStep={handleStep}
+        onChapter={id => { handleSelectChapter(id); setActiveTab('story'); }} />
+    </div></Chinese.Provider>
   );
 }

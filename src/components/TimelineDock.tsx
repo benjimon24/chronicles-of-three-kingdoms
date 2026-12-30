@@ -1,3 +1,4 @@
+import {useChinese} from '../data/reader';
 import { X } from 'lucide-react';
 import { CHAPTERS } from '../data/chapters';
 import { ERAS, getFactionColor } from '../data/factions';
@@ -17,6 +18,7 @@ export function TimelineDock({
   onSelectChapter,
   onClose,
 }: TimelineDockProps) {
+  const zh=useChinese();
   const activePercent = yearToPercent(activeMoment.year);
 
   return (
@@ -36,7 +38,7 @@ export function TimelineDock({
         {/* Header row */}
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-[13px] min-w-0">
-            <span className="font-semibold text-[#EAE6DD]">Select Chapter</span>
+            <span className="font-semibold text-[#EAE6DD]">{zh?'選擇章節':'Select Chapter'}</span>
             <span aria-hidden="true" className="text-[#5C616B]">·</span>
             <span className="font-mono tabular-nums text-[#9B988F]">184–280 CE</span>
           </div>
@@ -46,7 +48,7 @@ export function TimelineDock({
             aria-label="Close chapter timeline"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--color-atlas-border)] text-xs text-[#CFCBC1] hover:text-[#EAE6DD] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
-            <span>Close</span>
+            <span>{zh?'關閉':'Close'}</span>
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -86,8 +88,8 @@ export function TimelineDock({
                   key={ch.id}
                   type="button"
                   onClick={() => onSelectChapter(ch.id)}
-                  title={`Ch. ${ch.number}: ${ch.title.en} (${ch.yearLabel})`}
-                  aria-label={`Chapter ${ch.number}: ${ch.title.en} (${ch.yearLabel})`}
+                  title={`Ch. ${ch.number}: ${zh?ch.title.zh:ch.title.en} (${ch.yearLabel})`}
+                  aria-label={`Chapter ${ch.number}: ${zh?ch.title.zh:ch.title.en} (${ch.yearLabel})`}
                   aria-current={isActive ? 'step' : undefined}
                   className="group absolute -translate-x-1/2 flex flex-col items-center cursor-pointer focus:outline-none"
                   style={{ left: `${left}%` }}
@@ -143,7 +145,7 @@ export function TimelineDock({
                     <span className="font-mono tabular-nums text-xs text-[#9B988F] mr-1.5">
                       {String(ch.number).padStart(2, '0')}
                     </span>
-                    {ch.title.en}
+                    {zh?ch.title.zh:ch.title.en}
                   </span>
                   <span className="block text-[11.5px] font-mono tabular-nums text-[#9B988F]">
                     {ch.yearLabel}
