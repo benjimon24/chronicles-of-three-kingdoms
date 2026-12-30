@@ -301,8 +301,8 @@ export const introductions:Record<string,{en:string;zh:string}> = {
     zh:"關羽欠曹操一份恩情，也對劉備有過承諾。白馬一戰，終於讓他兩全。"
   },
   "guandu-m1": {
-    "en": "Liu Yan has a river at his back and Yan Liang at his gates. Help is still at Guandu.",
-    "zh": "顏良兵臨城下，劉延背靠黃河，援軍還在官渡。"
+    "en": "Yan Liang is about to cross the river. Liu Yan has one town to hold, and help is still at Guandu.",
+    "zh": "顏良即將渡河，劉延孤守白馬，援軍還在官渡。"
   },
   "guandu-m2": {
     "en": "Cao Cao needs Guan Yu to save Baima. Success could cost him the very man he sends.",

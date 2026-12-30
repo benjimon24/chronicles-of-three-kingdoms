@@ -1,5 +1,5 @@
 import {createContext, useContext} from 'react';
-import {plan} from './guanduPlan';
+import {plan,cues} from './guanduPlan';
 
 export const Chinese = createContext(false);
 export const useChinese = () => useContext(Chinese);
@@ -20,10 +20,24 @@ export const sourceNotes = [
   ['延津之戰','Evacuation and pursuit at Yanjin','遂解白馬圍'],
   ['官渡相持','Siege works and grain shortages','紹連營稍前'],
   ['許攸來降','Xu You’s advice and the annotated account of his reception','紹謀臣許攸'],
-  ['烏巢之戰','The night march and destruction of the convoy','使淳于瓊等五人'],
+  ['烏巢之戰','The grain convoy and the raid on Wuchao','使淳于瓊等五人'],
   ['張郃、高覽歸降','The surrender of Zhang He and Gao Lan','乃使張郃、高覽攻曹洪'],
   ['袁紹敗退','The rout and captured correspondence','公收紹書']
 ];
+/** Passage links for a step, plus any listed Sanguozhi volumes they do not cover. */
+export function citations(moment:number,order:number) {
+  const beat=cues[(moment-1)*5+order-1]+1;
+  const id=moment+'.'+order;
+  // Guan Yu's promise is in his own biography, not the annals.
+  const promise=['5.1','5.2','5.3'].includes(id);
+  const passage=moment===7?2:id==='9.1'?5:Math.floor((beat-1)/4);
+  const annals=promise?undefined:sourceNotes[passage];
+  const guanYu=moment===7||[7,8,10].includes(beat);
+  const zhangHe=[23,25,26,27].includes(beat);
+  const linked=[...(annals?['01']:[]),...(promise?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[])];
+  const volumes=plan[moment-1].sources.filter(v=>/^\d+$/.test(v)&&!linked.includes(v));
+  return {beat,annals,promise,guanYu,zhangHe,volumes};
+}
 export const fieldChanges:Record<number,[string,string]>={
   2:['Guo Tu, Chunyu Qiong and Yan Liang are named in the attack. The map groups this advance force under Yan Liang.','郭圖、淳于瓊、顏良共同進攻。圖中以顏良代表先鋒。'],
   5:['A northern detachment moves west. Its size is unknown.','袁軍分兵西援，人數不詳。'],
@@ -86,4 +100,4 @@ export function dateText(label:string,zh:boolean) {
   return zh ? (datesZh[label] ?? label.replace(/(\d+) CE/g,'$1 年')) : label;
 }
 
-Object.assign(datesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','After Baima, 200':'200 年白馬戰後','Late summer and autumn, 200':'200 年夏末至秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});
+Object.assign(datesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','Spring to early summer 200':'200 年春夏之交','After Yanjin, 200':'200 年延津戰後','Autumn 200':'200 年秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});

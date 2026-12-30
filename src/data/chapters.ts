@@ -484,7 +484,7 @@ export const CHAPTERS: ChapterData[] = [
         id: 'dip-guandu-standoff',
         label: 'Cao Cao vs. Yuan Shao',
         from: [114.08, 34.72],
-        to: [113.97, 35.04],
+        to: [114.1, 34.98],
         kind: 'rivalry',
         factions: ['wei', 'han'],
         summary: 'Former childhood friends locked in a decisive contest for mastery of the Central Plains.',
@@ -560,7 +560,7 @@ export const CHAPTERS: ChapterData[] = [
           {
             id: 'clash-baima',
             label: { en: 'Guan Yu slays Yan Liang', zh: '斬顏良' },
-            position: [114.56, 35.55],
+            position: [114.66, 35.575],
             attackerId: 'gm2-guan-yu-charge',
             defenderId: 'gm2-yan-liang-routed',
             attackerLabel: 'Guan Yu & Zhang Liao (relief force)',
@@ -621,13 +621,13 @@ export const CHAPTERS: ChapterData[] = [
           {
             id: 'clash-yanjin',
             label: { en: 'Cao Cao counters Wen Chou', zh: '延津伏擊斬文醜' },
-            position: [114.25, 35.12],
-            attackerId: 'gm2b-zhang-xu-ambush',
+            position: [114.25, 35.185],
+            attackerId: 'gm1-cao-main',
             defenderId: 'gm2b-wen-chou',
             attackerLabel: 'Cao Cao’s cavalry, including Xu Huang',
             defenderLabel: 'Wen Chou & Liu Bei (pursuing cavalry)',
             outcome: 'Wen Chou killed; northern riders routed',
-            summary: 'Cao Cao waits until the pursuers scatter, then orders fewer than six hundred riders to mount and charge. Wen Chou falls in the rout.',
+            summary: 'Cao Cao waits until the pursuers scatter, then orders fewer than six hundred riders to mount and charge. They cut Wen Chou down in the rout.',
             evidence: 'documented',
             labelOffset: [-66, -12],
           },
@@ -786,7 +786,7 @@ export const CHAPTERS: ChapterData[] = [
           {
             id: 'clash-wuchao',
             label: { en: 'Cao Cao torches Chunyu Qiong’s depot', zh: '火燒烏巢' },
-            position: [114.28, 35.09],
+            position: [114.14, 35.075],
             attackerId: 'gm4-cao-raid',
             defenderId: 'gm3-wuchao-depot',
             attackerLabel: 'Cao Cao (5,000 infantry and cavalry)',
@@ -2432,7 +2432,7 @@ campaign.moments=plan.map((m,i)=>{
   return {...base,illustration:base?.illustration??{src:'/assets/guandu/'+m.id+'.png',alt:additionalArt[m.id]},id:m.id,order:i+1,year:i===0?196:i===1?199:200,dateLabel:m.date,
     title:{en:m.title,zh:m.zh},focusCenter:steps[0].focusCoord!,focusZoom:i<3?5.2:7,
     summary:m.steps[0].caption,evidence:'documented' as const,steps,clashes,territoryOverrides:undefined,
-    keyLocationIds:base?.keyLocationIds??[['luoyang','ye','xuchang'],['ye','yijing','guandu','xuchang'],['ye','xiaopei','xiapi','guandu','xuchang']][i]??['yanjin','baima'],
+    keyLocationIds:base?.keyLocationIds??[['luoyang','ye','xuchang'],['ye','yijing','guandu','xuchang'],['ye','xiaopei','xiapi','guandu','xuchang']][i]??['yanjin','yangwu','guandu'],
     keyCharacterIds:base?.keyCharacterIds??['yuan-shao','cao-cao',...(i===2||i===6?['liu-bei','guan-yu']:[])],
     perspectives:base?.perspectives??[]};
 });

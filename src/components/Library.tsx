@@ -26,6 +26,7 @@ const people = [
  ['Xun Yu','荀彧','Advised Cao Cao to continue holding Guandu when supplies ran low.','曹軍糧草將盡時，勸曹操堅守官渡。'],
  ['Guo Jia','郭嘉','Strategist in Cao Cao’s circle during the struggle with Yuan Shao.','曹操與袁紹爭雄時的謀士。']
 ];
+export const hasPortrait=(name:string)=>people.some(p=>p[0]===name);
 export function Portrait({name}:{name:string}) {
  const i=people.findIndex(p=>p[0]===name);
  return i<0?null:<span role="img" aria-label={name+' illustration'} className="portrait" style={{backgroundPosition:(i%4)*100/3+'% '+Math.floor(i/4)*100/3+'%'}}/>;

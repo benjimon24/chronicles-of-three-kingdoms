@@ -333,7 +333,7 @@ test('getClashedUnitIds marks armies inside Baima Ford, Yanjin, and Chibi clashe
 
   const yanjin = resolveWorldState('ch04-guandu', 'guandu-m2b-yanjin');
   const yanjinClashed = getClashedUnitIds(yanjin.moment.clashes, yanjin.activeArmies);
-  assert.ok(yanjinClashed.has('gm2b-zhang-xu-ambush'));
+  assert.ok(yanjinClashed.has('gm1-cao-main'));
   assert.ok(yanjinClashed.has('gm2b-wen-chou'));
 
   const chibi = resolveWorldState('ch05-chibi', 'cb-m2');
@@ -401,7 +401,7 @@ test('The main army stops at Liyang until the relief of Baima', () => {
   const [siege, relief, pursuit] = ['guandu-m1','guandu-m2','guandu-m2b-yanjin']
     .map(id => resolveWorldState('ch04-guandu', id));
   const approach = siege.activeRoutes.find(r => r.id === 'yuan-south-advance')!;
-  assert.deepEqual(approach.waypoints.at(-1), [114.51,35.73]);
+  assert.deepEqual(approach.waypoints.at(-1), [114.6,35.685]);
   assert.ok(siege.activeRoutes.some(r => r.id === 'yan-liang-crossing'));
   for (const phase of [siege, relief]) {
     assert.ok(!phase.activeRoutes.some(r => r.id === 'yuan-pursuit'));

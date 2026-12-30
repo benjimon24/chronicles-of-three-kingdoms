@@ -2,9 +2,10 @@
 import {summaryZh} from '../data/fieldZh';
 import { FilmPlate } from './FilmPlate';
 import { CampaignMap } from './CampaignMap';
-import {translated,useChinese} from '../data/reader';
+import {useChinese} from '../data/reader';
 import { clashResult, orderLabel, routeMarks } from '../engine/battlefield';
 import { cameraFrame, shots, travel } from '../engine/guanduFilm';
+import { FilmCaption } from './FilmCaption';
 import { movementProgress } from '../data/guanduScenes';
 import { siteZoom } from './iconStandards';
 import { battleEffects } from '../engine/battleEffects';
@@ -34,7 +35,7 @@ import {
   interpolatePointAlongArc,
   sliceArcByProgress,
 } from '../geo/geometry';
-import { clashesOnMap, getClashedUnitIds, type WorldSnapshot } from '../engine/worldEngine';
+import { beforeContact, clashesOnMap, getClashedUnitIds, type WorldSnapshot } from '../engine/worldEngine';
 import type {
   ArmyUnit,
   FactionFamilyId,
@@ -698,7 +699,7 @@ export function ThreeKingdomsMap({
         center: world.chapter.focusCenter,
         zoom: world.chapter.focusZoom,
         minZoom: 3.4,
-        maxZoom: 9.8,
+        maxZoom: 12,
         attributionControl: false,
         canvasContextAttributes: { preserveDrawingBuffer: true },
         dragRotate: false,
@@ -1020,7 +1021,7 @@ export function ThreeKingdomsMap({
   const [tracing, setTrace] = useState<{shot: typeof shot; ratio: number}>({shot: undefined, ratio: 1});
   const trace = tracing.shot === shot ? tracing.ratio : .025;
   useEffect(() => {
-    if (!shot?.step.routeId || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!(shot?.step.routeId || shot?.step.clashId) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTrace({shot, ratio: 1});
       return;
     }
@@ -1052,9 +1053,10 @@ export function ThreeKingdomsMap({
       });
     } else if (viewTarget.mode === 'moment') {
       const selected = shots.find(s=>s.step === activeStep);
+      const {clientWidth, clientHeight} = map.getContainer();
       map.flyTo({
-        center: selected?.center ?? world.moment.focusCenter,
-        zoom: selected ? selected.zoom - (map.getContainer().clientWidth < 580 ? .45 : 0) : world.moment.focusZoom,
+        ...(selected ? cameraFrame(selected, clientWidth, clientHeight)
+          : {center: world.moment.focusCenter, zoom: world.moment.focusZoom}),
         duration: prefersReduced ? 0 : 950,
         essential: true,
       });
@@ -1193,7 +1195,8 @@ export function ThreeKingdomsMap({
             en: loc.name.en,
             zh: loc.name.zh,
             category: loc.category,
-            iconKey: `loc-${loc.category}-${fDef.banner ?? fId}`,
+            // Wuchao is an ordinary place until the grain arrives.
+            iconKey: `loc-${loc.id === 'wuchao' && fId === 'wei' && !keyLocationIds.has('wuchao') ? 'city' : loc.category}-${fDef.banner ?? fId}`,
             factionId: fId,
             ownerLabel: owner?.ruler
               ? `${fDef.shortName} · ${owner.ruler.en} (${owner.ruler.zh})`
@@ -1446,6 +1449,7 @@ export function ThreeKingdomsMap({
   // Keep an approaching unit visible along its route until it reaches the defense.
   const arrived = (cinematic ? trace : routeProgress) >= 1;
   const visibleClashes = useMemo(() => clashesOnMap(world, arrived), [world, arrived]);
+  const fieldArmies = useMemo(() => beforeContact(world, arrived), [world, arrived]);
 
   const routeCoordsById = useMemo(() => {
     const map = new Map<string, [number, number][]>();
@@ -1466,10 +1470,9 @@ export function ThreeKingdomsMap({
     if (!layers.armies) return;
 
     const keyCharSet = new Set(world.moment.keyCharacterIds);
-    const clashedUnitIds = getClashedUnitIds(visibleClashes, world.activeArmies);
+    const clashedUnitIds = getClashedUnitIds(visibleClashes, fieldArmies);
 
-
-    for (const army of world.activeArmies) {
+    for (const army of fieldArmies) {
       // Avoid duplicate icons: armies actively engaged in a BattleClash render inside the side-by-side clash lockup
       if (clashedUnitIds.has(army.id)) continue;
 
@@ -1590,7 +1593,7 @@ export function ThreeKingdomsMap({
       armyMarkersRef.current.push({ marker, army, routeCoords });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, world.chapter.id, world.moment.id, visibleClashes, world.moment.keyCharacterIds, world.activeArmies, routeCoordsById, zh, layers.armies, factionFilter, selectedArmyId, selectedCharacterId]);
+  }, [mapReady, world.chapter.id, world.moment.id, visibleClashes, world.moment.keyCharacterIds, fieldArmies, routeCoordsById, zh, layers.armies, factionFilter, selectedArmyId, selectedCharacterId]);
 
   // Glide route-linked army markers smoothly as routeProgress animates (zero DOM recreation!)
   useLayoutEffect(() => {
@@ -1622,10 +1625,10 @@ export function ThreeKingdomsMap({
 
     for (const clash of clashes) {
       const attackerUnit = clash.attackerId
-        ? world.activeArmies.find((a) => a.id === clash.attackerId)
+        ? fieldArmies.find((a) => a.id === clash.attackerId)
         : undefined;
       const defenderUnit = clash.defenderId
-        ? world.activeArmies.find((a) => a.id === clash.defenderId)
+        ? fieldArmies.find((a) => a.id === clash.defenderId)
         : undefined;
 
       const atkSelected = Boolean(
@@ -1670,37 +1673,34 @@ export function ThreeKingdomsMap({
       container.style.opacity = familyMatch ? '1' : '0.26';
 
       container.dataset.priority = atkSelected || defSelected ? '6' : '4';
-      function sideName(unit:ArmyUnit, role:string) {
-        const color = mapFaction(unit.factionId,unit.id,unit.commanderId).borderColor;
-        return '<span class="clash-name" style="color:'+color+'"><b>'+(zh?unit.commanderLabel.zh:unit.commanderLabel.en)+'</b><small>'+(zh?(role==='Attacker'?'攻方':'守方'):role)+'</small></span>';
+      function sideName(unit:ArmyUnit) {
+        return '<span class="clash-name"><b>'+(zh?unit.commanderLabel.zh:unit.commanderLabel.en)+'</b></span>';
       }
       const atkRoutedBadge =
         attackerUnit?.status === 'routed'
-          ? `<span style="position:absolute;top:-9px;left:0;padding:0 3px;border-radius:2px;background:#450A0A;border:1px solid #EF4444CC;color:#FCA5A5;font-size:7.5px;letter-spacing:0.04em;font-weight:700;line-height:11px;white-space:nowrap;">${zh?'潰敗':'ROUTED'}</span>`
+          ? `<span style="position:absolute;top:-12px;left:0;padding:0 3px;border-radius:2px;background:#450A0A;border:1px solid #EF4444CC;color:#FCA5A5;font-size:7.5px;letter-spacing:0.04em;font-weight:700;line-height:11px;white-space:nowrap;">${zh?'潰敗':'ROUTED'}</span>`
           : '';
       const defRoutedBadge =
         defenderUnit?.status === 'routed'
-          ? `<span style="position:absolute;top:-9px;right:0;padding:0 3px;border-radius:2px;background:#450A0A;border:1px solid #EF4444CC;color:#FCA5A5;font-size:7.5px;letter-spacing:0.04em;font-weight:700;line-height:11px;white-space:nowrap;">${zh?'潰敗':'ROUTED'}</span>`
+          ? `<span style="position:absolute;top:-12px;right:0;padding:0 3px;border-radius:2px;background:#450A0A;border:1px solid #EF4444CC;color:#FCA5A5;font-size:7.5px;letter-spacing:0.04em;font-weight:700;line-height:11px;white-space:nowrap;">${zh?'潰敗':'ROUTED'}</span>`
           : '';
 
       container.innerHTML = `
         <div class="relative flex flex-col items-center">
           <div
-            class="clash-pair relative flex items-center gap-1 rounded-md px-1 py-0.5"
-            style="${attackerSvg || defenderSvg ? 'background:rgba(16,11,10,0.86);border:1px solid rgba(249,115,22,0.58);box-shadow:0 4px 16px rgba(0,0,0,0.75),0 0 12px rgba(249,115,22,0.24);backdrop-filter:blur(4px);' : ''}"
+            class="clash-pair relative flex items-start"
           >
             ${atkRoutedBadge}
             ${defRoutedBadge}
             ${
               attackerUnit
-                ? `<button type="button" data-clash-unit="${attackerUnit.id}" aria-label="${attackerUnit.name.en}, commanded by ${attackerUnit.commanderLabel.en}, ${ARMY_STATUS_LABELS[attackerUnit.status]}" class="relative shrink-0 cursor-pointer rounded focus:outline-none transition-transform hover:scale-110" style="${atkSelected ? 'box-shadow:0 0 0 1.8px #FDE68A;' : ''}">${attackerSvg}${sideName(attackerUnit,'Attacker')}</button>`
+                ? `<button type="button" data-clash-unit="${attackerUnit.id}" aria-label="${attackerUnit.name.en}, commanded by ${attackerUnit.commanderLabel.en}, ${ARMY_STATUS_LABELS[attackerUnit.status]}" class="relative shrink-0 cursor-pointer rounded focus:outline-none transition-transform hover:scale-110" style="${atkSelected ? 'box-shadow:0 0 0 1.8px #FDE68A;' : ''}">${attackerSvg}${sideName(attackerUnit)}</button>`
                 : ''
             }
             <button type="button" data-clash-center="${clash.id}" aria-label="Clash: ${clash.label.en} (${clash.label.zh}). ${clash.attackerLabel} vs ${clash.defenderLabel}. ${clash.outcome}" class="relative flex items-center justify-center shrink-0 cursor-pointer focus:outline-none transition-transform hover:scale-110">
-              <span class="attack-direction" aria-hidden="true">⟶</span>
               <span class="clash-pulse-ring pointer-events-none absolute inset-0 rounded-full" style="border:1.5px solid #F97316;"></span>
-              <div style="width:24px;height:24px;border-radius:9999px;background:#24110B;border:1.8px solid #F97316;box-shadow:0 0 10px rgba(249,115,22,0.55);display:flex;align-items:center;justify-content:center;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="clash-swords">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
                   <line x1="13" y1="19" x2="19" y2="13"/>
                   <line x1="16" y1="16" x2="20" y2="20"/>
@@ -1714,7 +1714,7 @@ export function ThreeKingdomsMap({
             </button>
             ${
               defenderUnit
-                ? `<button type="button" data-clash-unit="${defenderUnit.id}" aria-label="${defenderUnit.name.en}, commanded by ${defenderUnit.commanderLabel.en}, ${ARMY_STATUS_LABELS[defenderUnit.status]}" class="relative shrink-0 cursor-pointer rounded focus:outline-none transition-transform hover:scale-110" style="${defSelected ? 'box-shadow:0 0 0 1.8px #FDE68A;' : ''}">${defenderSvg}${sideName(defenderUnit,'Defender')}</button>`
+                ? `<button type="button" data-clash-unit="${defenderUnit.id}" aria-label="${defenderUnit.name.en}, commanded by ${defenderUnit.commanderLabel.en}, ${ARMY_STATUS_LABELS[defenderUnit.status]}" class="relative shrink-0 cursor-pointer rounded focus:outline-none transition-transform hover:scale-110" style="${defSelected ? 'box-shadow:0 0 0 1.8px #FDE68A;' : ''}">${defenderSvg}${sideName(defenderUnit)}</button>`
                 : ''
             }
           </div>
@@ -1813,7 +1813,7 @@ export function ThreeKingdomsMap({
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, world.moment.id, visibleClashes, zh, world.activeArmies, layers.armies, factionFilter, selectedArmyId, selectedCharacterId]);
+  }, [mapReady, world.moment.id, visibleClashes, zh, fieldArmies, layers.armies, factionFilter, selectedArmyId, selectedCharacterId]);
 
   // Fly smoothly to an army when clicked from the Order of Battle panel
   useEffect(() => {
@@ -1854,7 +1854,7 @@ export function ThreeKingdomsMap({
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     map.flyTo({
       center: clash.position,
-      zoom: Math.max(map.getZoom(), 8.3),
+      zoom: Math.max(map.getZoom(), 9.6),
       duration: prefersReduced ? 0 : 750,
       essential: true,
     });
@@ -1867,11 +1867,11 @@ export function ThreeKingdomsMap({
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const selected = world.chapter.id === 'ch04-guandu' ? shots.find(s=>s.step===activeStep) : undefined;
+    const {clientWidth, clientHeight} = map.getContainer();
     map.flyTo({
-      center: focusCoordTarget.coord,
-      zoom: world.chapter.id === 'ch04-guandu'
-        ? (shots.find(s=>s.step===activeStep)?.zoom ?? 7.4) - (map.getContainer().clientWidth < 580 ? .45 : 0)
-        : Math.max(map.getZoom(), 7.8),
+      ...(selected ? cameraFrame(selected, clientWidth, clientHeight)
+        : {center: focusCoordTarget.coord, zoom: world.chapter.id === 'ch04-guandu' ? 7.4 : Math.max(map.getZoom(), 7.8)}),
       duration: prefersReduced ? 0 : 750,
       essential: true,
     });
@@ -2020,12 +2020,7 @@ export function ThreeKingdomsMap({
       />
 
       {shot && !playback.finished && (
-        <div className="film-caption" data-map-obstacle="" key={shot.step.label}>
-          <div>{playback.finished ? (zh?'官渡之戰終':'End of Guandu') : zh?translated(shot.moment.id,shot.step.order)[0]:shot.step.label}
-            <span>{shot.moment.order} / 12 · {shot.step.order} / 5</span>
-          </div>
-          <p>{zh?translated(shot.moment.id,shot.step.order)[1]:shot.caption}</p>
-        </div>
+        <FilmCaption shot={shot} key={shot.step.label}/>
       )}
 
       {/* Controls Overlay */}
@@ -2138,8 +2133,9 @@ function shouldShowLocation(
     if (zoomLevel < 4.9) return false;
     return true;
   }
-  // On Guandu, hide inactive local landmarks (e.g. Wuchao Depot during Baima) so the battlefield breathes
-  if (chapterId === 'ch04-guandu' && loc.chapterIds?.includes(chapterId)) return false;
+  // Every Guandu battle site shows once the camera is close enough to tell them apart.
+  // Chenliu plays no part in the story.
+  if (chapterId === 'ch04-guandu' && loc.chapterIds?.includes(chapterId)) return loc.id !== 'chenliu' && zoomLevel >= 7.4;
   if (loc.chapterIds?.includes(chapterId)) return zoomLevel >= 6.1;
   return zoomLevel >= 6.8;
 }

@@ -219,7 +219,7 @@ export const ARMY_DISPOSITIONS_BY_MOMENT: Record<string, ArmyUnit[]> = {
       commanderLabel: { en: 'Liu Bei, Guan Yu & Zhang Fei', zh: '劉備 / 關羽 / 張飛' },
       strengthLabel: 'Volunteer band',
       status: 'marching',
-      position: [113.65, 35.02],
+      position: [113.65, 35.06],
       labelOffset: [48, -14],
       summary: 'Serving under Gongsun Zan’s banner in northern campaigns; famed in Romance for dueling Lu Bu at Hulao.',
       evidence: 'literary',

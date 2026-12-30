@@ -6,6 +6,8 @@ Stages A through E covered story, map reconstruction, illustrations, cinematic p
 
 ## F — Review the Guandu story and map (M5)
 
+In progress. The [review log](guandu-review.md) records the first pass over all 60 shots and the open issues.
+
 - [ ] Record issues by moment, shot and timestamp. Compare the caption, illustration, narration, army positions and territories at the start and end of each shot.
 - [ ] Trace Yuan Shao’s main force from Liyang across the Yellow River. Distinguish the advance force at Baima from the later crossing. Check that the final retreat reverses the journey clearly.
 - [ ] Follow Liu Bei and Guan Yu separately. Show who each serves, what each knows and why Guan Yu leaves Cao Cao. Separate documented events from Romance episodes.

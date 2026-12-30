@@ -284,7 +284,7 @@ export const CHARACTERS: HistoricalCharacter[] = [
       { startYear: 220, endYear: 280, factionId: 'shu', title: 'Deceased (219 CE)', status: 'deceased' },
     ],
     milestones: [
-      { year: 200, dateLabel: '200 CE', summary: 'Slays Yan Liang in single charge at Baima Ford, then rejoins Liu Bei.', evidence: 'documented', locationId: 'baima', chapterId: 'ch04-guandu' },
+      { year: 200, dateLabel: '200 CE', summary: 'Slays Yan Liang in single charge at Baima, then rejoins Liu Bei.', evidence: 'documented', locationId: 'baima', chapterId: 'ch04-guandu' },
       { year: 219, dateLabel: '219 CE', summary: 'Floods Wei’s seven armies at Fancheng; later captured and executed by Wu.', evidence: 'documented', locationId: 'xiangyang', chapterId: 'ch07-hanzhong-jing' },
     ],
     relationships: [

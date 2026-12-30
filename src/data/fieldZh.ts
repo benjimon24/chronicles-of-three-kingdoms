@@ -67,7 +67,7 @@ export const summaryZh: Record<string,string> = {
   "Xu Huang is among the riders waiting for Cao Cao’s signal.": "徐晃與眾騎等待曹操號令。",
   "Part of the cavalry breaks away to seize the carts.": "部分騎兵離隊搶奪輜重。",
   "Xu Huang participates in Cao Cao’s counterattack.": "徐晃參與曹軍反擊。",
-  "Wen Chou falls and the pursuit collapses.": "文醜戰死，追兵潰散。",
+  "Cao Cao’s riders cut Wen Chou down and the pursuit collapses.": "曹軍斬殺文醜，追兵潰散。",
   "Cao Cao leads fewer than six hundred riders into the pursuing cavalry.": "曹操率不足六百騎反擊追兵。",
   "Cao Cao returns to Guandu after Yanjin.": "延津戰後，曹操返回官渡。",
   "Yuan Shao takes up a position at Yangwu.": "袁紹進駐陽武。",
@@ -185,9 +185,23 @@ Object.assign(summaryZh,{
   "Cao Cao drives the escort back inside the depot.": "曹操將守軍逼回糧營。"
 });
 
-postZh['Relief column at Baima']='白馬城外';
+Object.assign(postZh,{'Relief column at Baima':'白馬城外','Vanguard camp':'先鋒營','Yangwu headquarters':'陽武中軍'});
+routeZh['Back behind the walls']='退回營壘';
+Object.assign(summaryZh,{
+  'Guan Yu and Zhang Liao wait with Cao Cao’s vanguard at Yanjin.':'關羽與張遼隨曹軍先鋒駐於延津。',
+  'Ju Shou urges Yuan Shao to wait until Cao Cao runs out of food.':'沮授勸袁紹持久，待曹軍糧盡。',
+  'Cao Cao loses the battle outside Guandu and goes back behind his walls.':'曹操在官渡外交戰失利，退回營壘。',
+});
 routeZh['Charge at Baima']='突入白馬';
 
 summaryZh['Ju Shou is left behind as Yuan Shao flees.']='袁紹北逃，沮授未能渡河。';
 
 roleZh['Central army']='曹軍主力';
+
+Object.assign(postZh,{'Guan Yu’s quarters':'關羽營帳','Liu Bei’s camp':'劉備營地','Edge of Liu Bei’s camp':'劉備營外'});
+Object.assign(summaryZh,{
+  'Cao Cao rewards Guan Yu after Baima.':'白馬戰後，曹操厚賞關羽。',
+  'Liu Bei serves with Yuan Shao’s army.':'劉備在袁紹軍中效力。',
+  'Guan Yu has returned to Liu Bei.':'關羽回到劉備身邊。',
+  'Yuan Shao is back at Ye and still holds the north.':'袁紹返回鄴城，仍據有河北。',
+});

@@ -1,10 +1,12 @@
 import {useChinese,save,saved} from '../data/reader';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import {shotStart} from '../engine/guanduFilm';
+import {battleStart,shotStart} from '../engine/guanduFilm';
 import type {Playback} from '../engine/usePlayback';
+import {canNarrate,narrate} from '../engine/narration';
 
-const sources=['score','battle','narration'] as const;
+const sources=['score','battle'] as const;
+const channels=[...sources,'narration'] as const;
 type Channel=typeof sources[number];
 
 export function FilmSound({playback}:{playback:Playback}){
@@ -16,7 +18,7 @@ export function FilmSound({playback}:{playback:Playback}){
   }));
   const [error,setError]=useState(false);
   const [retry,setRetry]=useState(0);
-  const labels=zh?['音樂','戰場音效','英語旁白']:['Music','Battlefield sounds','English narration'];
+  const labels=zh?['音樂','戰場音效','旁白']:['Music','Battlefield sounds','Narration'];
 
   useEffect(()=>{
     save('score',enabled.score);
@@ -35,18 +37,17 @@ export function FilmSound({playback}:{playback:Playback}){
       return;
     }
     let active=true;
-    // All three mixes start at the same time and span the entire film.
+    // Both mixes span the entire film.
     const sync=(start:boolean)=>{
-      const t=shotStart[index]+playback.elapsed();
       for(const channel of sources){
         const track=refs.current[channel];
         if(!track)continue;
+        const t=(channel==='battle'?battleStart(index):shotStart[index])+playback.elapsed();
         if(!playing||!enabled[channel]){
           if(!track.paused)track.pause();
           continue;
         }
-        track.volume=channel==='narration' ? 0.89 :
-          channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
+        track.volume=channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
         track.playbackRate=speed;
         track.preservesPitch=true;
         if(!track.seeking && Math.abs(track.currentTime-t)>.14)track.currentTime=t;
@@ -60,12 +61,17 @@ export function FilmSound({playback}:{playback:Playback}){
     return ()=>{active=false;window.clearInterval(timer)};
   },[index,playing,speed,revision,enabled,retry]);
 
+  useEffect(()=>{
+    if(index===null||!playing||!enabled.narration)return;
+    return narrate(playback,zh);
+  },[index,playing,speed,revision,enabled.narration,zh]);
+
   return <details className="film-sound" data-film-action="">
     <summary aria-label="Sound settings" title={zh?'音訊設定':'Music, effects and narration'}>
       {error?'!':Object.values(enabled).some(Boolean)?<Volume2 size={16}/>:<VolumeX size={16}/>}
     </summary>
     <div>
-      {sources.map((channel,i)=><label key={channel}>
+      {channels.map((channel,i)=>(channel!=='narration'||canNarrate())&&<label key={channel}>
         <input type="checkbox" checked={enabled[channel]}
           onChange={()=>{setError(false);setEnabled(old=>({...old,[channel]:!old[channel]}))}}/>
         {labels[i]}

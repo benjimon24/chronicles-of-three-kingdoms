@@ -7,6 +7,8 @@ import type { GeoFeatureCollection, GeoLineString, GeoPoint } from '../../types/
 
 // Historical Eastern Han / Three Kingdoms (200 CE) Yellow River northern channel
 // flowing past Yangwu, Yanjin & Baima north of Shandong into the Bohai Sea
+// Between Xingyang and Baima it runs north of the Han seats of Juan, Yuanwu, Suanzao and Yan,
+// and south of Huojia and Ji (CHGIS hvd_82523, 82531, 82282, 82289, 82260, 82254).
 // (seamless join at [113.546, 34.976] with upstream Natural Earth Yellow River).
 export const YELLOW_RIVER_HAN_COURSE_GEOJSON: GeoFeatureCollection<GeoLineString> = {
   type: 'FeatureCollection',
@@ -24,13 +26,13 @@ export const YELLOW_RIVER_HAN_COURSE_GEOJSON: GeoFeatureCollection<GeoLineString
         type: 'LineString',
         coordinates: [
           [113.546, 34.976], // Joins Natural Earth upstream Yellow River near Xingyang
-          [113.72, 34.98],
-          [113.88, 35.02],
-          [114.04, 35.10],
-          [114.20, 35.19], // Yanjin Crossing
-          [114.34, 35.34],
+          [113.72, 35.07],
+          [113.88, 35.115],
+          [114.04, 35.175],
+          [114.20, 35.265], // Yanjin Crossing
+          [114.34, 35.375],
           [114.48, 35.51],
-          [114.62, 35.63], // Baima Ford
+          [114.62, 35.63], // Ford between Liyang and Baima
           [114.88, 35.75],
           [115.22, 35.94],
           [115.65, 36.22], // North of Shandong
@@ -62,7 +64,7 @@ export const HISTORICAL_CANALS_GEOJSON: GeoFeatureCollection<GeoLineString> = {
       geometry: {
         type: 'LineString',
         coordinates: [
-          [113.62, 34.96], // Branches off Yellow River east of Xingyang
+          [113.62, 35.016], // Branches off Yellow River east of Xingyang
           [113.86, 34.83],
           [114.08, 34.72], // Guandu Camp / Zhongmu
           [114.35, 34.78], // Chenliu

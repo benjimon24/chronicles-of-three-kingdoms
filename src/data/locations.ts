@@ -448,13 +448,13 @@ export const MAP_LOCATIONS: MapLocation[] = [
   },
   {
     id: 'wuchao',
-    name: { en: 'Wuchao Depot', zh: '烏巢' },
-    coordinates: [114.28, 35.09],
+    name: { en: 'Wuchao', zh: '烏巢' },
+    coordinates: [114.14, 35.04],
     category: 'depot',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },
     strategicSignificance:
-      'Yuan Shao’s primary forward grain depot northeast of Guandu. Destroyed in Cao Cao’s decisive night raid with infantry and cavalry during winter 200 CE.',
+      'Yuan Shao’s primary forward grain depot, forty li north of his main camp and southeast of Suanzao. Destroyed in Cao Cao’s decisive night raid with infantry and cavalry during winter 200 CE.',
     ownershipHistory: [
       { startYear: 184, endYear: 199, factionId: 'han' },
       { startYear: 200, endYear: 200, factionId: 'han', ruler: { en: 'Yuan Shao', zh: '袁紹' }, note: 'Burned in Cao Cao’s night raid' },
@@ -467,7 +467,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'liyang',
     name: { en: 'Liyang', zh: '黎陽' },
-    coordinates: [114.51, 35.73],
+    coordinates: [114.6, 35.685],
     category: 'city',
     tier: 'local',
     province: { en: 'Ji', zh: '冀州' },
@@ -479,13 +479,13 @@ export const MAP_LOCATIONS: MapLocation[] = [
   },
   {
     id: 'baima',
-    name: { en: 'Baima Ford', zh: '白馬' },
-    coordinates: [114.54, 35.58],
-    category: 'crossing',
+    name: { en: 'Baima', zh: '白馬' },
+    coordinates: [114.71, 35.535],
+    category: 'city',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },
     strategicSignificance:
-      'Key eastern ford along the Han-era Yellow River. Site where Guan Yu, temporarily serving under Cao Cao, slew Yuan Shao’s vanguard general Yan Liang.',
+      'Walled county seat south of the Yellow River, near the ford opposite Liyang. Site where Guan Yu, temporarily serving under Cao Cao, slew Yuan Shao’s vanguard general Yan Liang.',
     ownershipHistory: [
       { startYear: 184, endYear: 199, factionId: 'han' },
       { startYear: 200, endYear: 280, factionId: 'wei' },
@@ -497,7 +497,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'yanjin',
     name: { en: 'Yanjin Crossing', zh: '延津' },
-    coordinates: [114.22, 35.19],
+    coordinates: [114.22, 35.265],
     category: 'crossing',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },
@@ -514,7 +514,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'yangwu',
     name: { en: 'Yangwu', zh: '陽武' },
-    coordinates: [113.97, 35.04],
+    coordinates: [114.1, 34.98],
     category: 'city',
     tier: 'local',
     province: { en: 'Yan', zh: '兗州' },

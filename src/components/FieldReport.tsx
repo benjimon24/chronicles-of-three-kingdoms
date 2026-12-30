@@ -1,7 +1,7 @@
-import {plan,cues} from '../data/guanduPlan';
+import {plan} from '../data/guanduPlan';
 import {postZh,summaryZh,detailZh} from '../data/fieldZh';
 import {Portrait} from './Library';
-import {contextZh,fieldChanges,translated,sourceNotes,useChinese} from '../data/reader';
+import {contextZh,fieldChanges,translated,citations,useChinese} from '../data/reader';
 import {guanduScenes} from '../data/guanduScenes';
 import {guandu} from '../engine/guanduFilm';
 import type { WorldSnapshot } from '../engine/worldEngine';
@@ -61,8 +61,7 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
   const zh=useChinese();
   const leaders=zh?{han:'袁紹',wei:'曹操',shu:'劉備',court:'漢廷'}:leadersEn;
   const chapter=plan[world.moment.order-1];
-  const beat=cues[(world.moment.order-1)*5+order-1]+1;
-  const source=sourceNotes[Math.floor((beat-1)/4)];
+  const {beat,annals:source,promise,guanYu,zhangHe,volumes}=citations(world.moment.order,order);
   const bySide = (side:Command) => world.activeArmies.filter(a=>(a.id==='court'?'court':a.factionId)===side);
   const sides = (['han','wei','shu','court'] as const).filter(s=>bySide(s).length||request?.side===s);
 
@@ -86,15 +85,16 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
       {source&&<a className="source-note" target="_blank" rel="noreferrer" href={'https://zh.wikisource.org/wiki/三國志/卷01#:~:text='+encodeURIComponent(source[2])}>
         {zh?source[0]:source[1]} · 三國志 卷一 ↗
       </a>}
-      <p>{zh?contextZh[beat-1]??chapter.steps[0].zh:chapter.note??context[world.moment.id]?.[order-1]}</p>
-      {!source&&chapter.sources.filter(v=>/^\d+$/.test(v)).map(v=><a key={v} className="source-note" href={'https://zh.wikisource.org/wiki/三國志/卷'+v}>三國志 卷{v} ↗ </a>)}
-      {(chapter.moment===7 || [7,8,10].includes(beat))&&<>
+      <p>{zh?(promise?'本傳以「初」字追述此事，未載年月。張遼擔心好友安危一節，出自裴注所引《傅子》。':contextZh[beat-1])??chapter.steps[0].zh:chapter.note??context[world.moment.id]?.[order-1]}</p>
+      {promise&&<a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷36#:~:text=吾極知曹公待我厚">{zh?'關羽的承諾':'Guan Yu’s promise to Zhang Liao'} · 三國志 卷三十六 ↗</a>}
+      {volumes.map(v=><a key={v} className="source-note" target="_blank" rel="noreferrer" href={'https://zh.wikisource.org/wiki/三國志/卷'+v}>三國志 卷{v} ↗ </a>)}
+      {guanYu&&<>
         <p>{zh?'《三國演義》第二十六回寫孫乾告訴關羽，劉備正在袁紹處，陳震又送來劉備的信。正史記載關羽早已向張遼表明去意，並未交代他何時得知劉備的下落。':'In the novel, Sun Qian tells Guan Yu where Liu Bei is, and Chen Zhen brings a letter. The historical biography records Guan Yu’s earlier promise to Zhang Liao but never says when he learned Liu Bei’s whereabouts.'}</p>
         <a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷36#:~:text=羽盡封其所賜">{zh?'關羽傳':'Guan Yu’s biography'} · 三國志 卷三十六 ↗</a>
         <a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷32#:~:text=關羽亡歸先主">{zh?'先主傳':'Liu Bei’s biography'} · 三國志 卷三十二 ↗</a>
         <a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國演義/第026回#:~:text=近聞玄德公在袁紹處">{zh?'孫乾報信':'Sun Qian brings news'} · 三國演義 第二十六回 ↗</a>
       </>}
-      {[23,25,26,27].includes(beat)&&<a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷17#:~:text=郭圖曰">{zh?'張郃傳':'Zhang He’s biography'} · 三國志 卷十七 ↗</a>}
+      {zhangHe&&<a className="source-note" target="_blank" rel="noreferrer" href="https://zh.wikisource.org/wiki/三國志/卷17#:~:text=郭圖曰">{zh?'張郃傳':'Zhang He’s biography'} · 三國志 卷十七 ↗</a>}
       {world.moment.clashes?.map(clash=><p key={clash.id} className="meeting">{clash.attackerLabel} ⚔ {clash.defenderLabel}</p>)}
     </details>
     <div data-force-panel="" data-reader="roster">

@@ -350,8 +350,8 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
   const yuan:OwnershipSpan={startYear:world.year,endYear:world.year,factionId:'han',ruler:{en:'Yuan Shao',zh:'袁紹'}};
   if(n>=9)locationOwners.guandu=cao;
   if(n>=15)locationOwners.liyang=yuan;
-  locationOwners.yangwu=n>=35&&n<55?yuan:cao;
-  locationOwners.wuchao=n<40?null:n<53?yuan:{...cao,note:'The depot has burned.'};
+  locationOwners.yangwu=n>=30&&n<55?yuan:cao;
+  locationOwners.wuchao=n<40?cao:n<53?yuan:{...cao,note:'The depot has burned.'};
   if(n>=10&&n<13){
     for(const id of ['liu-bei','guan-yu'])characterStates[id]={...characterStates[id],factionId:'shu',subFactionLabel:'Liu Bei in Xu Province',title:id==='liu-bei'?'Commander in Xu Province':'General under Liu Bei'};
     for(const id of ['xiapi','xiaopei'])locationOwners[id]={startYear:199,endYear:200,factionId:'shu',ruler:{en:'Liu Bei',zh:'劉備'}};
@@ -370,4 +370,11 @@ export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   if (arrived || world.chapter.id !== 'ch04-guandu') return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
+}
+
+/** An army is not shown as beaten until the blow lands. */
+export function beforeContact(world:WorldSnapshot, arrived:boolean) {
+  if (arrived) return world.activeArmies;
+  return world.activeArmies.map(a => a.status==='routed' &&
+    world.moment.clashes?.some(c=>c.attackerId===a.id || c.defenderId===a.id) ? {...a,status:'holding' as const} : a);
 }

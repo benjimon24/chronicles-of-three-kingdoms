@@ -25,6 +25,8 @@ test('all Guandu troops, posts and route labels have translations',()=>{
 });
 
 test('supply loss, rout and occupation are distinct, including on rewind',()=>{
+  assert.equal(campaignState(35).camp,null);
+  assert.equal(campaignState(36).camp,'yuan');
   assert.equal(campaignState(39).supply,false);
   assert.equal(campaignState(40).supply,true);
   assert.equal(campaignState(52).burned,false);

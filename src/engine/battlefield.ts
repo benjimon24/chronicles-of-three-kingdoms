@@ -17,8 +17,8 @@ export function orderLabel(unit: ArmyUnit, route?: CampaignRoute) {
 
 export const clashResult: Record<string,string> = {
   'clash-baima-siege':'Liu Yan holds Baima',
-  'clash-baima':'Yan Liang falls · Siege lifted',
-  'clash-yanjin':'Wen Chou falls · Cavalry flees',
+  'clash-baima':'Yan Liang killed · Siege lifted',
+  'clash-yanjin':'Wen Chou cut down · Cavalry flees',
   'clash-guandu-trench':'Stalemate at Guandu',
   'clash-guandu-walls':'Guandu under attack',
   'clash-guandu-assault':'Cao Hong repels the assault',

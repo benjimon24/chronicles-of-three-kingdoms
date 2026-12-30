@@ -14,7 +14,7 @@ const roads:Point[][]=[
   [location('luoyang'),location('hulao-pass'),[113.66,34.76],p.Guandu],
   [location('xuchang'),[113.94,34.36],p.Guandu],
   [p.Ye,p.Liyang],
-  [p.Guandu,p['Yanjin ford'],...eastRoad,p.Baima],
+  [p.Guandu,p['Yanjin ford'],...eastRoad,p['Baima walls']],
   [p.Yangwu,p['Northern camp'],p['Siege lines'],p['Guandu walls'],p.Guandu],
 ];
 const grain:Point[]=[p['Supply road'],p.Wuchao,p['Northern camp']];
@@ -52,10 +52,10 @@ export function CampaignMap({map,beat,terrain,routes,control,film}:{map:AtlasMap
  return <>
  {createPortal(<svg ref={overlay} className="campaign-paths" aria-hidden="true" fill="none">
  {terrain&&roads.map((_,i)=><polyline key={i} data-route={i} stroke="#342611" strokeWidth="1.5" strokeOpacity=".52" strokeDasharray="2 4"/>)}
- {control&&advance&&<polyline key={advance} data-route="front" className="front-line" pathLength="100" stroke={advance==='yuan'?'#e8ad35':'#468bd6'} strokeWidth="17" strokeLinecap="round" strokeOpacity=".36" strokeDasharray={advance==='yuan'?'0 38 62':'100'}/>}
+ {control&&advance&&<polyline key={'front-'+advance} data-route="front" className="front-line" pathLength="100" stroke={advance==='yuan'?'#e8ad35':'#468bd6'} strokeWidth="17" strokeLinecap="round" strokeOpacity=".36" strokeDasharray={advance==='yuan'?'0 38 62':'100'}/>}
  {routes&&supply&&<polyline data-route="grain" stroke={burned?'#862e20':'#fff0bd'} strokeWidth="3" strokeDasharray={burned?'3 12':'9 5'} className={burned?'':'grain-road'}/>}
- {control&&beat>=40&&<circle data-camp="stores" key={String(burned)} r="38" className="control-ring" stroke={burned?'#fb9b64':'#fff1ac'} fill={burned?'#98341c63':'#cd962b47'}/>}
- {control&&beat>=36&&<circle data-camp="north" key={camp} r="40" className="control-ring" stroke={camp==='cao'?'#badaff':camp==='abandoned'?'#cabca9':'#fff1ac'} fill={camp==='cao'?'#2861a358':camp==='abandoned'?'#31281e50':'#cd962b47'}/>}
+ {control&&beat>=40&&<circle data-camp="stores" key={'stores-'+burned} r="38" className="control-ring" stroke={burned?'#fb9b64':'#fff1ac'} fill={burned?'#98341c63':'#cd962b47'}/>}
+ {control&&beat>=36&&<circle data-camp="north" key={'camp-'+camp} r="40" className="control-ring" stroke={camp==='cao'?'#badaff':camp==='abandoned'?'#cabca9':'#fff1ac'} fill={camp==='cao'?'#2861a358':camp==='abandoned'?'#31281e50':'#cd962b47'}/>}
  </svg>,map.getCanvasContainer())}
  {film&&<aside className="campaign-mini" data-map-obstacle="" aria-label="Guandu campaign overview">
  <svg viewBox="0 0 150 150">
@@ -64,8 +64,7 @@ export function CampaignMap({map,beat,terrain,routes,control,film}:{map:AtlasMap
  {routes&&supply&&<polyline points={route(grain,inset)} stroke={burned?'#f97d54':'#ffda84'} strokeWidth="2" strokeDasharray={burned?'2 3':undefined} fill="none"/>}
  {control&&advance&&<polyline points={route(advance==='yuan'?front.slice(2):front,inset)} stroke={advance==='yuan'?'#e8ad35':'#69a8ec'} strokeWidth="4" fill="none"/>}
  {control&&beat>=36&&<circle cx={inset(p['Northern camp'])[0]} cy={inset(p['Northern camp'])[1]} r="3" fill={camp==='cao'?'#69a8ec':camp==='abandoned'?'#a89f93':'#e8ad35'}/>}
- {([[...p.Ye,'Ye','鄴'],[...p.Baima,'Baima','白馬'],[...p.Guandu,'Guandu','官渡'],[...p.Wuchao,'Wuchao','烏巢']] as const).map(([lon,lat,en,cn])=>{
- if(en==="Wuchao"&&beat<40)return null;
+ {([[...p.Ye,'Ye','鄴'],[...p['Baima walls'],'Baima','白馬'],[...p.Guandu,'Guandu','官渡'],[...p.Wuchao,'Wuchao','烏巢']] as const).map(([lon,lat,en,cn])=>{
  const [x,y]=inset([lon,lat]);return <g key={en}><circle cx={x} cy={y} r="2" fill="#f1ce88"/><text x={x-5} y={y+3} textAnchor="end" fontSize="10" fill="#fff4df">{zh?cn:en}</text></g>})}
  <rect ref={mini} fill="#ffdd991c" stroke="#ffdb86"/>
  </svg>

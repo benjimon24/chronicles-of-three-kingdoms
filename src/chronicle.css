@@ -143,8 +143,8 @@
   border-block:1px solid #cea86da6; box-shadow:0 5px 20px #17100544;
   pointer-events:none;
 }
-.film-caption div { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#f2cc87; font-weight:600; }
-.film-caption span { white-space:nowrap; font:11px var(--font-mono); }
+.film-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#f2cc87; font-weight:600; }
+.film-head span { white-space:nowrap; font:11px var(--font-mono); }
 .film-caption p { margin-top:4px; font:17px/1.4 Georgia,serif; }
 [data-cinema] .map-tools, [data-cinema] [data-map-obstacle]:not(.film-caption), [data-cinema] .maplibregl-ctrl-scale { display:none; }
 [data-cinema] [data-featured] { filter:drop-shadow(0 0 4px #ffda82) drop-shadow(0 0 9px #ffcf66); }
@@ -162,7 +162,7 @@
 .film-art { display:none; }
 @media(max-width:1023px) and (min-height:580px) {
   .film-art { display:block; width:min(100%,315px); height:auto; aspect-ratio:3; margin:0 auto 9px; }
-  .film-caption { width:min(460px,calc(100% - 20px)); }
+  .film-caption { width:min(560px,calc(100% - 20px)); }
 }
 @media(max-width:1023px) and (min-width:610px) and (min-height:580px) {
   .film-caption { width:min(740px,calc(100% - 40px)); }
@@ -212,12 +212,7 @@
 button[data-force-side] { pointer-events:auto; cursor:pointer; border-bottom:1px dotted var(--side); padding:4px; }
 button[data-force-side]:hover { background:#121e1fd9; border-color:var(--side); }
 button[data-force-side] small { color:var(--side); }
-.clash-pair { background:#100e0ced; box-shadow:0 4px 16px #0009; }
-.clash-pair [data-clash-unit] { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px; min-width:66px; max-width:104px; }
-.clash-name { display:flex; flex-direction:column; font:600 11.5px/1.15 system-ui; text-align:center; text-wrap:balance; }
-.clash-name small { font:9px/1.6 system-ui; color:#ded4bd; text-transform:uppercase; letter-spacing:.08em; }
 .clash-pair button:focus-visible { outline:2px solid var(--bronze); }
-@media(max-width:540px){.clash-pair [data-clash-unit]{max-width:86px;min-width:60px}.clash-name {font-size:11px}}
 
 @media(max-width:1023px) {
   main:has(.mobile-reader) [data-cinema] .film-caption { display:none; }
@@ -280,8 +275,6 @@ button[data-force-side] small { color:var(--side); }
   border:1px solid #bc713f; border-top:0; border-radius:0 0 5px 5px;
   font:600 11px/1.25 system-ui; text-align:center; text-wrap:balance;
 }
-.attack-direction { position:absolute; top:100%; color:#ffb45e; font:700 19px/1 system-ui; }
-.clash-pair [data-clash-center] { margin-bottom:12px; }
 
 .atlas-masthead > div > button { cursor:pointer; padding:7px; color:var(--bronze); font-size:13px; }
 .atlas-library {
@@ -402,3 +395,35 @@ button[data-force-side] small { color:var(--side); }
 .transport .film-sound summary {cursor:pointer}
 .transport .film-sound button {width:auto;border-radius:3px}
 .transport .film-sound input{accent-color:#dbb97b}
+
+/* Two armies meeting: flags and names only, so the ground beneath stays visible. */
+.clash-pair [data-clash-unit] {display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:82px}
+.clash-pair [data-clash-unit]:has(+ [data-clash-center]) {align-items:flex-end}
+.clash-pair [data-clash-unit]:has(+ [data-clash-center]) .clash-name {text-align:right}
+.clash-name {color:#fff3d8;font:600 11.5px/1.15 system-ui;text-align:left;text-wrap:balance;text-shadow:0 0 3px #0b0f0f,0 0 3px #0b0f0f,0 1px 5px #0b0f0f}
+.clash-pair [data-clash-center] {margin:1px -4px 0;z-index:1}
+.clash-swords {width:20px;height:20px;border-radius:50%;background:#24110b;border:1.5px solid #f08a3c;display:grid;place-items:center}
+.atlas-clash .clash-result {position:absolute;top:100%;margin-top:4px;width:max-content;border-top:1px solid #bc713f;border-radius:4px;opacity:0;pointer-events:none}
+.atlas-clash:is(:hover,:focus-within) .clash-result {opacity:1}
+
+/* The people acting in a shot face each other across the caption. */
+.film-caption {display:flex;align-items:stretch;gap:18px;width:min(960px,calc(100% - 32px));padding:0;min-height:118px}
+.film-line {flex:1;min-width:0;align-self:center;padding:13px 0}
+.film-figure:only-of-type ~ .film-line {padding-right:22px}
+.film-figure {position:relative;flex:none;width:118px;margin:0;overflow:hidden;background:#1b2421;border-inline:3px solid var(--side)}
+.film-figure .portrait {position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:0}
+.film-figure:last-child .portrait {transform:scaleX(-1)}
+.film-figure figcaption {position:absolute;inset:auto 0 0;padding:18px 7px 6px;background:linear-gradient(transparent,#0a1110e8 45%);font:11px/1.25 system-ui;color:#d9d3c4}
+.film-figure figcaption strong {display:block;font-size:13px;color:var(--side)}
+.film-figure figcaption span {display:block}
+.figure-seal {position:absolute;inset:10px 0 auto;margin:auto;width:max-content;padding:6px 5px;writing-mode:vertical-rl;border:1px solid var(--side);color:var(--side);font:600 17px/1 'Noto Serif TC',serif;letter-spacing:.08em}
+@media(max-width:767px) {
+  .film-caption {gap:10px;min-height:96px}
+  .film-figure {width:74px;border-inline-width:2px}
+  .film-figure figcaption {padding:12px 4px 4px}
+  .film-figure figcaption strong {font-size:11px}
+  .film-figure figcaption span {display:none}
+  .film-line {padding:8px 0}
+}
+@media(max-width:767px) and (min-width:0) {.film-head span {display:none}}
+@media(max-height:500px) {.film-caption {min-height:70px}.film-figure {width:70px}.film-figure figcaption span {display:none}.figure-seal {font-size:12px;inset:4px 0 auto}}

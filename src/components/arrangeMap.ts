@@ -159,9 +159,11 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
 
   for (const counter of counters) if (!counter.item.el.dataset.stackCount) placeCounter(counter);
   for (const {el, origin, priority} of sites) {
+    // A battle on top of a place would otherwise hide its name, so try again just outside the marker.
+    const near = el.dataset.site ? siteBounds(el,origin) : origin;
     const pos = inView(origin) && (el.dataset.site
-      ? (zoom >= 5 || priority >= 2) && position("site:"+el.dataset.site, siteBounds(el,origin), origin,
-        {x:0, y:-24})
+      ? (zoom >= 5 || priority >= 2) && (position("site:"+el.dataset.site, near, origin, {x:0, y:-24})
+        || filming && placeLabel({...near, w:near.w+76, h:near.h+52}, origin, occupied, width, height, {x:0, y:-24}))
       : fits(origin, occupied, width, height) && origin);
     show(el, !!pos);
     if (!pos) continue;

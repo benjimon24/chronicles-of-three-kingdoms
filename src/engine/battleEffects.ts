@@ -1,5 +1,5 @@
 import {interpolatePointAlongArc} from '../geo/geometry';
-import {movementProgress} from '../data/guanduScenes';
+import {movementProgress,places} from '../data/guanduScenes';
 import { sliceArcByProgress } from '../geo/geometry';
 import type { Map } from 'maplibre-gl';
 import { guandu,travel } from './guanduFilm';
@@ -10,11 +10,11 @@ const cues = [
   '', '', '', 'dust', '',
   'smoke', '', '', '', '',
   'dust', '', 'dust', 'rout', 'dust',
-  'dust','water','dust','','',
-  'water','relief','','','clash',
+  'dust','water','dust','','water',
+  '','','','relief','clash',
   'water','dust','','dust','clash',
-  '', '', '', '', '',
-  'dust','stones','dust','','',
+  'dust', '', '', '', '',
+  '','dust','stones','dust','',
   'dust','dusk','messenger','','dusk',
   'dusk','dusk','raid','clash','smoke',
   '', '', 'siege','fire','surrender',
@@ -36,9 +36,9 @@ export function battleEffects(map: Map, playback: Playback, routes: {route:{kind
   const seed = (i:number) => (Math.sin(i * 173.19) * 43758.5453 % 1 + 1) % 1;
   const night = ['dusk','messenger','raid'].includes(cue);
   const water: Record<number,[number,number]> = {
-    16:[114.625,35.63],20:[114.22,35.21],25:[114.55,35.57],55:[114.22,35.21]
+    16:[114.625,35.63],19:[114.22,35.275],25:[114.54,35.562],55:[114.11,35.21]
   };
-  const fallback = water[beat] ?? ([48,49,53].includes(beat) ? [114.28,35.09] : beat===52?[114.06,34.76]:shot.step.focusCoord!);
+  const fallback = water[beat] ?? ([48,49,53].includes(beat) ? places.Wuchao : beat===52?places['Guandu walls']:shot.step.focusCoord!);
   let frame = 0;
   function draw() {
     const t = playback.elapsed();

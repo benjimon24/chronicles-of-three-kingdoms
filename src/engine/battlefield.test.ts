@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {routeMarks} from './battlefield';
 import {shots,guandu} from './guanduFilm';
-import {translated,contextZh,sourceNotes} from '../data/reader';
+import {translated,contextZh,sourceNotes,citations} from '../data/reader';
 
 const project = ([x,y]:[number,number])=>({x,y});
 
@@ -23,5 +23,14 @@ test('every Guandu step has a Chinese title, caption, context and moment source'
     for (const text of [title,caption,plan[moment.order-1].zh]) {
       assert.match(text,/\p{Script=Han}/u);
     }
+  }
+});
+
+test('every source listed for a moment is linked once from each of its steps',()=>{
+  for(const [i,m] of plan.entries())for(const [j,s] of m.steps.entries()){
+    const {annals,promise,guanYu,zhangHe,volumes}=citations(i+1,j+1);
+    const linked=[...(annals?['01']:[]),...(promise?['36']:[]),...(guanYu?['36','32']:[]),...(zhangHe?['17']:[]),...volumes];
+    assert.equal(new Set(linked).size,linked.length,s.id);
+    for(const v of m.sources)if(v!=='novel')assert.ok(linked.includes(v),s.id+' omits '+v);
   }
 });
