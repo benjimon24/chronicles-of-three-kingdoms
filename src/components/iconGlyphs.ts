@@ -1,7 +1,7 @@
 /**
  * The one set of drawings behind every map symbol. Rules:
  * solid shapes on a 24-unit grid, one color each, parts separated by gaps rather than lines.
- * Flags, seals, the map key and the side panel all reuse these, so a boat is always the same boat.
+ * Army blocks, seals, the map key and the side panel all reuse these, so a boat is always the same boat.
  * Scenery is not a symbol: terrainIcons.ts paints it into the ground.
  */
 export const INK = '#1D1611';
@@ -11,7 +11,7 @@ export const OUTLINE = 4.8;
 export const RIM = 2.4;
 
 export const glyphs = {
-  soldier: 'M9.8 2H11.2V4.5H9.8ZM4.5 10Q4.5 4.8 10.5 4.8T16.5 10ZM7 11.2H14V12.3A3.5 3.5 0 0 1 7 12.3ZM3.5 21.5Q3.5 17 8.3 17H12.7Q17.5 17 17.5 21.5ZM18.9 8.5H20.5V21.5H18.9ZM19.7 2L22 7.6H17.4Z',
+  soldier: 'M19.6 6.5H21.6V22.3H19.6ZM20.6 1.7L23.7 7.7L20.6 6.5L17.5 7.7ZM8.9 1.9C10.3 1.9 11.5 2.7 12 4L6.2 4C6.7 2.7 7.7 1.9 8.9 1.9ZM3.3 9.3C3.3 5.3 5.8 3.3 9.1 3.3C12.4 3.3 14.9 5.3 14.9 9.3ZM2.3 8.2H15.9V9.8H2.3ZM0.3 22.3C0.6 17.1 4 14.4 9.1 14.4C14.2 14.4 17.6 17.1 17.9 22.3ZM6.4 11.6A2.7 2.7 0 1 1 11.8 11.6A2.7 2.7 0 1 1 6.4 11.6Z',
   horse: 'M3.9 20.7C3.3 15.9 4.8 10.5 8.9 6.8L10.4 5.4L11.3 2.7L13.7 5.1L15.5 3.2L16.4 5.9C19.2 7.2 21 9.8 22.2 12.9C22.7 14.1 22.2 15.3 21 15.8C19.8 16.2 18.2 15.5 16.7 14.4C15.5 13.5 14.4 12.6 13.5 11.6C12.3 14.6 13.2 17.9 15.3 20.7ZM15.3 9A1.1 1.1 0 1 0 17.5 9A1.1 1.1 0 1 0 15.3 9Z',
   boat: 'M2.5 14.5H21.5L18 20H6ZM11.2 3.5V13H4.5Q9.5 9.5 11.2 3.5ZM12.8 3Q14.5 9 20 13H12.8Z',
   fort: 'M3 20V5H7V8H10V5H14V8H17V5H21V20H14.6V16.2A2.6 2.6 0 0 0 9.4 16.2V20Z',

@@ -12,5 +12,5 @@ export function siteScale(zoom:number) {
   const {min,full,scale} = siteZoom;
   return scale + (1-scale)*Math.max(0,Math.min(1,(zoom-min)/(full-min)));
 }
-/** One flag size, marching or fighting. The label gives an army's strength. */
-export const counters = { flag: {w:45,h:35}, emperor: 42, legend: 20 };
+/** One army size, marching or fighting. The label gives an army's strength. */
+export const counters = { army: {w:45,h:29}, emperor: 42, legend: 20 };

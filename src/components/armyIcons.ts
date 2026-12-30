@@ -30,12 +30,11 @@ export function formatCompactStrength(strengthLabel?: string): string | null {
 const emblems: Record<ArmyUnitKind | 'command', Glyph> = {
   command: 'soldier', infantry: 'soldier', cavalry: 'horse', navy: 'boat', garrison: 'fort', supply: 'cart',
 };
-const FLAG = 'M3 2H47L43 15L47 28H3Z';
-const POLE = 'M3 -3V33';
-// The flag is drawn on a 53-unit wide box.
-const px = 53 / counters.flag.w;
+const BLOCK = 'x="2" y="2" width="44" height="26" rx="4"';
+// The block is drawn on a 50-unit wide box.
+const px = 50 / counters.army.w;
 
-/** The emperor commands no army: a round ivory seal with his beaded crown, never a flag. */
+/** The emperor commands no army: a round ivory seal with his beaded crown, never an army block. */
 export function renderEmperorSvg(size = counters.emperor, selected = false): string {
   const unit = 24 / size;
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="display:block">
@@ -46,8 +45,8 @@ export function renderEmperorSvg(size = counters.emperor, selected = false): str
 }
 
 /**
- * Every army flies this flag, alone or in battle. Its color shows the side and its emblem the kind of force.
- * A dashed rim means the army is pulling back. A dark, torn flag means it is beaten.
+ * Every army is this block, alone or in battle. Its color shows the side and its emblem the kind of force.
+ * A dashed rim means the army is pulling back. A dark, cracked block means it is beaten.
  */
 export function renderArmyCounterSvg(
   kind: ArmyUnitKind | 'command',
@@ -57,26 +56,22 @@ export function renderArmyCounterSvg(
   isSelected = false,
   facesLeft = false
 ): string {
-  const { w, h } = counters.flag;
+  const { w, h } = counters.army;
   const isRouted = status === 'routed';
   const fill = isRouted ? '#3B2326' : factionColor;
   const rim = isSelected ? '#FDE68A' : isRouted ? '#F87171' : status === 'retreating' ? '#FDBA74' : borderColor;
   const dash = isRouted || status === 'retreating' ? 'stroke-dasharray="4 2.5"' : '';
   const ink = isRouted ? '#FCA5A5' : factionColor === '#F0C326' ? INK : IVORY;
-  const mirror = facesLeft ? 'transform="translate(49 0) scale(-1 1)"' : '';
   // People keep their spear hand. A horse turns to face the enemy.
   const emblem = facesLeft && kind === 'cavalry'
-    ? 'transform="translate(38 2.7) scale(-1 1) scale(1.03)"'
-    : `transform="translate(${facesLeft ? 13.6 : 10.8} 2.7) scale(1.03)"`;
-  return `<svg width="${w}" height="${h}" viewBox="-2 -5.6 53 41.2" aria-hidden="true" style="display:block">
-    <g ${mirror} fill="none" stroke-linejoin="round" stroke-linecap="round">
-      <path d="${POLE}" stroke="${INK}" stroke-width="${OUTLINE * px}"/>
-      <path d="${FLAG}" fill="${fill}" stroke="${INK}" stroke-width="${OUTLINE * px}"/>
-      <path d="${FLAG}" stroke="${rim}" stroke-width="${RIM * px}" stroke-linecap="butt" ${dash}/>
-      <path d="${POLE}" stroke="${IVORY}" stroke-width="${RIM * px}"/>
-    </g>
+    ? 'transform="translate(36 3) scale(-1 1)"'
+    : 'transform="translate(12 3)"';
+  return `<svg width="${w}" height="${h}" viewBox="-1 -1 50 32" aria-hidden="true" style="display:block">
+    <rect ${BLOCK} fill="none" stroke="${INK}" stroke-width="${OUTLINE * px}"/>
+    <rect ${BLOCK} fill="${fill}" stroke="${rim}" stroke-width="${RIM * px}" ${dash}/>
+    ${isRouted ? '' : '<rect x="4" y="4" width="40" height="5" rx="1.5" fill="#FFFFFF" fill-opacity=".16"/>'}
     <path ${emblem} d="${glyphs[emblems[kind]]}" fill="${ink}"/>
-    ${isRouted ? `<path d="M20 2L26 11L22 17L29 28" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>` : ''}
+    ${isRouted ? `<path d="M19 3L25 11L21 17L28 27" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>` : ''}
   </svg>`;
 }
 
