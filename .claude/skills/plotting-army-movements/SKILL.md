@@ -45,6 +45,7 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 
 **Status**
 - A force becomes `routed` or `retreating` at the end of the shot in which it is beaten, never at the start.
+- A retreat heads away from the enemy. If someone rides out, loses and runs in one shot, start them where they fight and draw only the flight, or the map labels their charge "Retreat".
 - A dead or captured commander leaves the map after that shot. Their troops continue under someone else or scatter.
 - When someone changes sides, their faction changes in the shot that shows it.
 
@@ -54,6 +55,10 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - Neighbors share one border, using the same points. Place it just outside the last pass or city the defender holds.
 - When a side loses a city, redraw its land in the same shot, back to the front line the records give. When an alliance breaks up, its shared land goes too.
 - Test it: name one city or camp per side, and check who holds it before and after each change.
+- When a revolt or a following spreads, show it growing across the map, region by region, in the order the sources give. Draw land where people only sympathize as a pale wash (`influence`), and land they have taken in full color. Take each region back in the scene where its army is beaten.
+
+**Fire and smoke**
+- Put them on the place the caption says is burning. They default to where the scene's lead ends up, so set the site when the lead is elsewhere. Name on the map wherever the lead is headed, so nobody seems to run into the flames.
 
 **Duels and heroic deeds**
 - Give the hero a marker and route of their own, starting from their army, so the viewer sees them ride out alone. Leave their army holding behind them.

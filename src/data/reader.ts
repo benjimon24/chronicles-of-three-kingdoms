@@ -1,6 +1,6 @@
 import {createContext, useContext} from 'react';
 import {plan,cues} from './guanduPlan';
-import {dongZhuoDatesZh,sceneText} from './dongZhuoScenes';
+import {sceneText,storyDatesZh} from './storyScenes';
 
 export const Chinese = createContext(false);
 export const useChinese = () => useContext(Chinese);
@@ -105,4 +105,4 @@ export function dateText(label:string,zh:boolean) {
   return zh ? (datesZh[label] ?? label.replace(/(\d+) CE/g,'$1 年')) : label;
 }
 
-Object.assign(datesZh,dongZhuoDatesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','Spring to early summer 200':'200 年春夏之交','After Yanjin, 200':'200 年延津戰後','Autumn 200':'200 年秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});
+Object.assign(datesZh,storyDatesZh,{'196':'196 年','199':'199 年','Late 199 to early 200':'199 年末至 200 年初','Spring 200':'200 年春','Fourth lunar month, 200':'建安五年四月','Summer 200':'200 年夏','Spring to early summer 200':'200 年春夏之交','After Yanjin, 200':'200 年延津戰後','Autumn 200':'200 年秋','Tenth lunar month, 200':'建安五年十月','Wuchao and Guandu, the same morning':'同日清晨，烏巢與官渡','Late 200 and aftermath':'200 年末及戰後'});

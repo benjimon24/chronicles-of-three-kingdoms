@@ -1073,8 +1073,58 @@
       ]
     },
     {
-      "id": "capital-guarded",
+      "id": "revolt-spreads",
       "order": 180,
+      "date": {
+        "label": "中平元年二月至四月",
+        "western": "184, second to fourth month",
+        "certainty": "approximate"
+      },
+      "place": "Nanyang, Runan, Chen, Dong commandery and Guangyang",
+      "people": [
+        "zhang-mancheng",
+        "peng-tuo",
+        "bu-ji"
+      ],
+      "summary": "The rising spreads within days. Rebels take up arms in Nanyang, Runan, Chen, Dong commandery and Guangyang, and the capital is shaken.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-71",
+          "passage": "旬日之閒，天下向應，京師震動",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-08",
+          "passage": "南陽黃巾張曼成攻殺郡守褚貢",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-08",
+          "passage": "汝南黃巾敗太守趙謙於邵陵",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-08",
+          "passage": "廣陽黃巾殺幽州刺史郭勳及太守劉衞",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-71",
+          "passage": "擊彭脫於西華，並破之",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-71",
+          "passage": "又進擊東郡黃巾卜己於倉亭",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "capital-guarded",
+      "order": 190,
       "date": {
         "label": "中平元年三月戊申",
         "western": "184, third month",
@@ -1097,7 +1147,7 @@
     },
     {
       "id": "amnesty",
-      "order": 190,
+      "order": 200,
       "date": {
         "label": "中平元年三月壬子",
         "western": "184, third month",
@@ -1132,7 +1182,7 @@
     },
     {
       "id": "eunuchs-rebuked",
-      "order": 200,
+      "order": 210,
       "date": {
         "label": "中平元年（封諝、徐奉事發後）",
         "western": "184, spring",
@@ -1164,7 +1214,7 @@
     },
     {
       "id": "armies-sent",
-      "order": 210,
+      "order": 220,
       "date": {
         "label": "中平元年三月",
         "western": "184, third month",
@@ -1194,7 +1244,7 @@
     },
     {
       "id": "zhang-jun-memorial",
-      "order": 220,
+      "order": 230,
       "date": {
         "label": "中平元年四月（資治通鑑繫於三月）",
         "western": "184, third or fourth month",
@@ -1234,7 +1284,7 @@
     },
     {
       "id": "liu-bei-background",
-      "order": 230,
+      "order": 240,
       "date": {
         "label": "起事前",
         "western": "before 184",
@@ -1275,7 +1325,7 @@
     },
     {
       "id": "three-meet",
-      "order": 240,
+      "order": 250,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1305,7 +1355,7 @@
     },
     {
       "id": "peach-oath",
-      "order": 250,
+      "order": 260,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1335,7 +1385,7 @@
     },
     {
       "id": "weapons-forged",
-      "order": 260,
+      "order": 270,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1367,7 +1417,7 @@
     },
     {
       "id": "daxing-hill",
-      "order": 270,
+      "order": 280,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1400,7 +1450,7 @@
     },
     {
       "id": "qingzhou-ambush",
-      "order": 280,
+      "order": 290,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, spring",
@@ -1431,7 +1481,7 @@
     },
     {
       "id": "liu-bei-service",
-      "order": 290,
+      "order": 300,
       "date": {
         "label": "靈帝末",
         "western": "184 or soon after",
@@ -1455,7 +1505,7 @@
     },
     {
       "id": "you-inspector-killed",
-      "order": 300,
+      "order": 310,
       "date": {
         "label": "中平元年四月",
         "western": "184, fourth month",
@@ -1476,7 +1526,7 @@
     },
     {
       "id": "zhu-jun-beaten",
-      "order": 310,
+      "order": 320,
       "date": {
         "label": "中平元年四月",
         "western": "184, fourth month",
@@ -1506,7 +1556,7 @@
     },
     {
       "id": "changshe-fire",
-      "order": 320,
+      "order": 330,
       "date": {
         "label": "中平元年五月",
         "western": "184, fifth month",
@@ -1545,7 +1595,7 @@
     },
     {
       "id": "cao-cao-arrives",
-      "order": 330,
+      "order": 340,
       "date": {
         "label": "中平元年五月",
         "western": "184, fifth month",
@@ -1580,7 +1630,7 @@
     },
     {
       "id": "yingchuan-cleared",
-      "order": 340,
+      "order": 350,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1616,7 +1666,7 @@
     },
     {
       "id": "sun-jian-horse",
-      "order": 350,
+      "order": 360,
       "date": {
         "label": "中平元年夏",
         "western": "184, summer",
@@ -1639,7 +1689,7 @@
     },
     {
       "id": "mancheng-killed",
-      "order": 360,
+      "order": 370,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1674,7 +1724,7 @@
     },
     {
       "id": "guangzong-siege",
-      "order": 370,
+      "order": 380,
       "date": {
         "label": "中平元年春至六月",
         "western": "184, spring to sixth month",
@@ -1698,7 +1748,7 @@
     },
     {
       "id": "liu-bei-joins-lu-zhi",
-      "order": 380,
+      "order": 390,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1729,7 +1779,7 @@
     },
     {
       "id": "lu-zhi-bribe",
-      "order": 390,
+      "order": 400,
       "date": {
         "label": "中平元年六月",
         "western": "184, sixth month",
@@ -1764,7 +1814,7 @@
     },
     {
       "id": "cage-on-road",
-      "order": 400,
+      "order": 410,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1795,7 +1845,7 @@
     },
     {
       "id": "dong-zhuo-fails",
-      "order": 410,
+      "order": 420,
       "date": {
         "label": "中平元年六月至八月",
         "western": "184, sixth to eighth month",
@@ -1829,7 +1879,7 @@
     },
     {
       "id": "dong-zhuo-rescued",
-      "order": 420,
+      "order": 430,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, summer",
@@ -1876,7 +1926,7 @@
     },
     {
       "id": "sorcery-battle",
-      "order": 430,
+      "order": 440,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, autumn",
@@ -1908,7 +1958,7 @@
     },
     {
       "id": "cangting",
-      "order": 440,
+      "order": 450,
       "date": {
         "label": "中平元年八月",
         "western": "184, eighth month",
@@ -1938,7 +1988,7 @@
     },
     {
       "id": "song-sent-north",
-      "order": 450,
+      "order": 460,
       "date": {
         "label": "中平元年八月乙巳（資治通鑑作己巳）",
         "western": "184, eighth month",
@@ -1966,7 +2016,7 @@
     },
     {
       "id": "zhang-jue-dies",
-      "order": 460,
+      "order": 470,
       "date": {
         "label": "中平元年十月以前",
         "western": "184, before the tenth month",
@@ -1994,7 +2044,7 @@
     },
     {
       "id": "guangzong-falls",
-      "order": 470,
+      "order": 480,
       "date": {
         "label": "中平元年十月",
         "western": "184, tenth month",
@@ -2029,7 +2079,7 @@
     },
     {
       "id": "xiaquyang",
-      "order": 480,
+      "order": 490,
       "date": {
         "label": "中平元年十一月",
         "western": "184, eleventh month",
@@ -2059,7 +2109,7 @@
     },
     {
       "id": "yan-zheng-betrays",
-      "order": 490,
+      "order": 500,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, winter",
@@ -2084,7 +2134,7 @@
     },
     {
       "id": "wan-siege",
-      "order": 500,
+      "order": 510,
       "date": {
         "label": "中平元年六月至十一月",
         "western": "184, sixth to eleventh month",
@@ -2120,7 +2170,7 @@
     },
     {
       "id": "liu-bei-at-wan",
-      "order": 510,
+      "order": 520,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, autumn",
@@ -2146,7 +2196,7 @@
     },
     {
       "id": "wan-novel",
-      "order": 520,
+      "order": 530,
       "date": {
         "label": "中平元年（小說）",
         "western": "184, winter",
@@ -2188,7 +2238,7 @@
     },
     {
       "id": "wan-falls",
-      "order": 530,
+      "order": 540,
       "date": {
         "label": "中平元年十一月癸巳",
         "western": "184, eleventh month (possibly January 185)",
@@ -2228,7 +2278,7 @@
     },
     {
       "id": "song-beloved",
-      "order": 540,
+      "order": 550,
       "date": {
         "label": "中平元年末",
         "western": "winter 184–185",
@@ -2256,7 +2306,7 @@
     },
     {
       "id": "throne-offered",
-      "order": 550,
+      "order": 560,
       "date": {
         "label": "中平元年末至二年初",
         "western": "winter 184–185",
@@ -2285,7 +2335,7 @@
     },
     {
       "id": "era-changed",
-      "order": 560,
+      "order": 570,
       "date": {
         "label": "中平元年十二月己巳",
         "western": "184, twelfth month (probably early 185)",
@@ -2308,7 +2358,7 @@
     },
     {
       "id": "cao-cao-jinan",
-      "order": 570,
+      "order": 580,
       "date": {
         "label": "光和末以後",
         "western": "c. 184–185",
@@ -2331,7 +2381,7 @@
     },
     {
       "id": "song-stripped",
-      "order": 580,
+      "order": 590,
       "date": {
         "label": "中平二年秋",
         "western": "185, autumn",
@@ -2366,7 +2416,7 @@
     },
     {
       "id": "liu-bei-passed-over",
-      "order": 590,
+      "order": 600,
       "date": {
         "label": "中平二年（小說）",
         "western": "c. 185",
@@ -2401,7 +2451,7 @@
     },
     {
       "id": "inspector-beaten",
-      "order": 600,
+      "order": 610,
       "date": {
         "label": "不詳（靈帝末）",
         "western": "c. 185–188",
@@ -2430,7 +2480,7 @@
     },
     {
       "id": "inspector-beaten-novel",
-      "order": 610,
+      "order": 620,
       "date": {
         "label": "安喜到任後四月內（小說）",
         "western": "c. 185",
@@ -2471,7 +2521,7 @@
     },
     {
       "id": "governors-created",
-      "order": 620,
+      "order": 630,
       "date": {
         "label": "中平五年",
         "western": "188",
@@ -2499,7 +2549,7 @@
     },
     {
       "id": "west-garden-army",
-      "order": 630,
+      "order": 640,
       "date": {
         "label": "中平五年八月",
         "western": "188, eighth month",
@@ -2530,7 +2580,7 @@
     },
     {
       "id": "ling-dies",
-      "order": 640,
+      "order": 650,
       "date": {
         "label": "中平六年四月丙辰",
         "western": "189, fourth month",
@@ -2560,7 +2610,7 @@
     },
     {
       "id": "pan-yin-warns",
-      "order": 650,
+      "order": 660,
       "date": {
         "label": "中平六年四月",
         "western": "189, fourth month",
@@ -2590,7 +2640,7 @@
     },
     {
       "id": "bian-enthroned",
-      "order": 660,
+      "order": 670,
       "date": {
         "label": "中平六年四月戊午",
         "western": "189, fourth month",
@@ -2622,7 +2672,7 @@
     },
     {
       "id": "jian-shuo-killed",
-      "order": 670,
+      "order": 680,
       "date": {
         "label": "中平六年四月庚午",
         "western": "189, fourth month",
@@ -2652,7 +2702,7 @@
     },
     {
       "id": "dowager-dong-falls",
-      "order": 680,
+      "order": 690,
       "date": {
         "label": "中平六年五月辛巳至六月辛亥",
         "western": "189, fifth to sixth month",
@@ -2693,7 +2743,7 @@
     },
     {
       "id": "purge-refused",
-      "order": 690,
+      "order": 700,
       "date": {
         "label": "中平六年六月至八月前",
         "western": "189, summer",
@@ -3462,7 +3512,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                112.535,
+                33.002
+              ]
+            ]
           }
         },
         {
@@ -3539,7 +3607,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                112.535,
+                33.002
+              ]
+            ]
           }
         },
         {
@@ -3592,7 +3678,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                112.535,
+                33.002
+              ]
+            ]
           }
         },
         {
@@ -3644,7 +3748,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                112.535,
+                33.002
+              ]
+            ]
           }
         },
         {
@@ -3694,7 +3816,30 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                115.968,
+                39.487
+              ],
+              [
+                113.5,
+                28.6
+              ]
+            ],
+            "newView": true
           }
         },
         {
@@ -3705,8 +3850,8 @@
             "zh": "張角暗編三十六方"
           },
           "caption": {
-            "en": "Zhang Jue sends eight disciples across the empire. In ten years he has hundreds of thousands of followers, organized like an army.",
-            "zh": "張角派八名弟子走遍天下。十餘年間，徒眾數十萬，編為三十六方，各立首領，儼然一支大軍。"
+            "en": "Zhang Jue sends out eight disciples. In ten years he has hundreds of thousands of followers in eight provinces, organized like an army.",
+            "zh": "張角派八名弟子走遍天下。十餘年間，徒眾數十萬，遍及八州，編為三十六方，各立首領，儼然一支大軍。"
           },
           "seconds": 9,
           "eventIds": [
@@ -4069,27 +4214,29 @@
             ],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                115.968,
+                39.487
+              ],
+              [
+                113.5,
+                28.6
+              ]
+            ],
             "places": [
-              {
-                "name": {
-                  "en": "Guangzong",
-                  "zh": "廣宗"
-                },
-                "coordinates": [
-                  115.433,
-                  36.966
-                ]
-              },
-              {
-                "name": {
-                  "en": "Changshe",
-                  "zh": "長社"
-                },
-                "coordinates": [
-                  113.85,
-                  34.23
-                ]
-              },
               {
                 "name": {
                   "en": "Yangdi",
@@ -4122,16 +4269,6 @@
               },
               {
                 "name": {
-                  "en": "Xindu",
-                  "zh": "信都"
-                },
-                "coordinates": [
-                  115.564,
-                  37.566
-                ]
-              },
-              {
-                "name": {
                   "en": "Zhuo",
                   "zh": "涿縣"
                 },
@@ -4142,7 +4279,7 @@
               }
             ]
           },
-          "note": "He sent eight disciples. Four roads are drawn, and their ends are ours: the records name the provinces only."
+          "note": "He sent eight disciples. Four roads are drawn, and their ends are ours: the records name the provinces only. The pale land shows those eight provinces, with rough outlines."
         },
         {
           "id": "zj-6",
@@ -4234,7 +4371,8 @@
                 112.535,
                 33.002
               ]
-            ]
+            ],
+            "newView": true
           }
         },
         {
@@ -5300,26 +5438,6 @@
             "places": [
               {
                 "name": {
-                  "en": "Guangzong",
-                  "zh": "廣宗"
-                },
-                "coordinates": [
-                  115.433,
-                  36.966
-                ]
-              },
-              {
-                "name": {
-                  "en": "Changshe",
-                  "zh": "長社"
-                },
-                "coordinates": [
-                  113.85,
-                  34.23
-                ]
-              },
-              {
-                "name": {
                   "en": "Yangdi",
                   "zh": "陽翟"
                 },
@@ -5458,54 +5576,6 @@
                 "evidence": "documented"
               },
               {
-                "id": "turban:anping",
-                "commanders": [],
-                "factionId": "contested",
-                "kind": "infantry",
-                "start": {
-                  "place": "Xindu, Anping",
-                  "coordinates": [
-                    115.564,
-                    37.566
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "Xindu, Anping",
-                  "coordinates": [
-                    115.564,
-                    37.566
-                  ],
-                  "status": "raiding"
-                },
-                "evidence": "documented",
-                "unnamedLeader": "The people of Anping seized their prince. No leader is named."
-              },
-              {
-                "id": "turban:ganling",
-                "commanders": [],
-                "factionId": "contested",
-                "kind": "infantry",
-                "start": {
-                  "place": "Ganling",
-                  "coordinates": [
-                    115.732,
-                    36.761
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "Ganling",
-                  "coordinates": [
-                    115.732,
-                    36.761
-                  ],
-                  "status": "raiding"
-                },
-                "evidence": "documented",
-                "unnamedLeader": "The people of Ganling seized their prince. No leader is named."
-              },
-              {
                 "id": "turban:yingchuan",
                 "commanders": [],
                 "factionId": "contested",
@@ -5528,6 +5598,166 @@
                 },
                 "evidence": "reconstructed",
                 "unnamedLeader": "The records name none of the men who led believers here."
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": [
+              {
+                "area": "Julu, Anping, Ganling and Yingchuan",
+                "to": "contested",
+                "eventId": "rising"
+              }
+            ],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                113.467,
+                34.162
+              ],
+              [
+                115.968,
+                39.487
+              ]
+            ],
+            "newView": true,
+            "places": [
+              {
+                "name": {
+                  "en": "Yangdi",
+                  "zh": "陽翟"
+                },
+                "coordinates": [
+                  113.467,
+                  34.162
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ri-answer",
+          "focus": "zhang-jue",
+          "label": {
+            "en": "The whole country answers Zhang Jue",
+            "zh": "天下響應張角"
+          },
+          "caption": {
+            "en": "Within ten days the whole country answers Zhang Jue. Rebels rise from the northern frontier down to Nanyang. The capital shakes.",
+            "zh": "旬日之間，天下響應。北起幽州，南到南陽，處處是頭裹黃巾的人，京師為之震動。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "revolt-spreads"
+          ],
+          "evidence": "documented",
+          "map": {
+            "forces": [
+              {
+                "id": "turban:zhang-jue",
+                "commanders": [
+                  "zhang-jue"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Julu",
+                  "coordinates": [
+                    115.04,
+                    37.22
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "turban:guangyang",
+                "commanders": [],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Ji, seat of Guangyang",
+                  "coordinates": [
+                    116.39,
+                    39.9
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Ji, seat of Guangyang",
+                  "coordinates": [
+                    116.39,
+                    39.9
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed",
+                "unnamedLeader": "The records name the officials these rebels killed and not their leader."
+              },
+              {
+                "id": "turban:bu-ji",
+                "commanders": [
+                  "bu-ji"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Cangting",
+                  "coordinates": [
+                    115.75,
+                    36.12
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
+              },
+              {
+                "id": "turban:peng-tuo",
+                "commanders": [
+                  "peng-tuo"
+                ],
+                "factionId": "contested",
+                "kind": "infantry",
+                "start": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xihua",
+                  "coordinates": [
+                    114.352,
+                    33.682
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "reconstructed"
               },
               {
                 "id": "turban:nanyang",
@@ -5553,39 +5783,15 @@
                   "status": "raiding"
                 },
                 "evidence": "documented"
-              },
-              {
-                "id": "turban:qing",
-                "commanders": [],
-                "factionId": "contested",
-                "kind": "infantry",
-                "start": {
-                  "place": "Linzi",
-                  "coordinates": [
-                    118.37,
-                    36.864
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Linzi",
-                  "coordinates": [
-                    118.37,
-                    36.864
-                  ],
-                  "status": "raiding"
-                },
-                "evidence": "reconstructed",
-                "unnamedLeader": "The records name none of the men who led believers here."
               }
             ],
             "routes": [],
             "clashes": [],
             "territory": [
               {
-                "area": "Julu, Anping, Ganling, Yingchuan and Nanyang",
+                "area": "Nanyang, Runan, Chen, Dong commandery and Guangyang",
                 "to": "contested",
-                "eventId": "rising"
+                "eventId": "revolt-spreads"
               }
             ],
             "frame": [
@@ -5602,21 +5808,20 @@
                 36.864
               ],
               [
+                115.968,
+                39.487
+              ],
+              [
                 112.535,
                 33.002
+              ],
+              [
+                113.5,
+                31.2
               ]
             ],
+            "newView": true,
             "places": [
-              {
-                "name": {
-                  "en": "Yangdi",
-                  "zh": "陽翟"
-                },
-                "coordinates": [
-                  113.467,
-                  34.162
-                ]
-              },
               {
                 "name": {
                   "en": "Wan",
@@ -5626,39 +5831,10 @@
                   112.535,
                   33.002
                 ]
-              },
-              {
-                "name": {
-                  "en": "Linzi",
-                  "zh": "臨菑"
-                },
-                "coordinates": [
-                  118.37,
-                  36.864
-                ]
-              },
-              {
-                "name": {
-                  "en": "Xindu",
-                  "zh": "信都"
-                },
-                "coordinates": [
-                  115.564,
-                  37.566
-                ]
-              },
-              {
-                "name": {
-                  "en": "Ganling",
-                  "zh": "甘陵"
-                },
-                "coordinates": [
-                  115.732,
-                  36.761
-                ]
               }
             ]
-          }
+          },
+          "note": "後漢書 says ten days, and 資治通鑑 weeks. The records date the fighting in Runan and Guangyang to the fourth month. The map shows it here with the first wave. The outlines are rough."
         },
         {
           "id": "ri-4",
@@ -5748,8 +5924,16 @@
                 36.864
               ],
               [
+                115.968,
+                39.487
+              ],
+              [
                 112.535,
                 33.002
+              ],
+              [
+                113.5,
+                31.2
               ]
             ]
           }
@@ -6011,21 +6195,17 @@
                 36.864
               ],
               [
+                115.968,
+                39.487
+              ],
+              [
                 112.535,
                 33.002
+              ],
+              [
+                113.5,
+                31.2
               ]
-            ],
-            "places": [
-              {
-                "name": {
-                  "en": "Yangcheng",
-                  "zh": "陽城"
-                },
-                "coordinates": [
-                  113.147,
-                  34.4
-                ]
-              }
             ]
           },
           "note": "No source gives the armies’ routes."
@@ -6143,8 +6323,16 @@
                 36.864
               ],
               [
+                115.968,
+                39.487
+              ],
+              [
                 112.535,
                 33.002
+              ],
+              [
+                113.5,
+                31.2
               ]
             ]
           }
@@ -6240,6 +6428,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6328,6 +6526,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6418,6 +6626,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6550,6 +6768,16 @@
             ],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6614,6 +6842,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6679,6 +6917,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -6743,6 +6991,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.2,
+                39.45
+              ],
+              [
+                116.9,
+                39.2
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -7246,6 +7504,10 @@
               [
                 113.467,
                 34.162
+              ],
+              [
+                112.7,
+                34.6
               ]
             ],
             "places": [
@@ -7895,6 +8157,10 @@
               [
                 113.85,
                 34.23
+              ],
+              [
+                111.9,
+                34.8
               ]
             ]
           }
@@ -7937,8 +8203,8 @@
                 "end": {
                   "place": "Across the rebels’ road",
                   "coordinates": [
-                    113.755,
-                    34.225
+                    113.76,
+                    34.226
                   ],
                   "status": "raiding"
                 },
@@ -8035,8 +8301,8 @@
                     34.23
                   ],
                   [
-                    113.755,
-                    34.225
+                    113.76,
+                    34.226
                   ]
                 ],
                 "basis": "reconstructed"
@@ -8132,16 +8398,16 @@
                 "start": {
                   "place": "Across the rebels’ road",
                   "coordinates": [
-                    113.755,
-                    34.225
+                    113.76,
+                    34.226
                   ],
                   "status": "raiding"
                 },
                 "end": {
                   "place": "Across the rebels’ road",
                   "coordinates": [
-                    113.755,
-                    34.225
+                    113.76,
+                    34.226
                   ],
                   "status": "raiding"
                 },
@@ -8290,7 +8556,7 @@
             ],
             "territory": [
               {
-                "area": "Yingchuan",
+                "area": "Yingchuan, Runan and Chen",
                 "to": "han",
                 "eventId": "yingchuan-cleared"
               }
@@ -8318,7 +8584,7 @@
               }
             ]
           },
-          "note": "Huangfu Song and Zhu Jun then beat Bo Cai again at Yangdi, and cleared Yingchuan by the sixth month. Cao Cao is not named in that pursuit."
+          "note": "The three commanderies are Yingchuan, Runan and Chen. Huangfu Song and Zhu Jun then beat Bo Cai again at Yangdi, and cleared Yingchuan by the sixth month. Cao Cao is not named in that pursuit."
         }
       ]
     },
@@ -8745,22 +9011,22 @@
                 "factionId": "han",
                 "kind": "garrison",
                 "start": {
-                  "place": "Siege camp outside Guangzong",
+                  "place": "Behind the siege camp",
                   "coordinates": [
-                    115.385,
-                    36.925
+                    115.36,
+                    36.9
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Siege camp outside Guangzong",
+                  "place": "Behind the siege camp",
                   "coordinates": [
-                    115.385,
-                    36.925
+                    115.36,
+                    36.9
                   ],
                   "status": "stationed"
                 },
-                "evidence": "documented"
+                "evidence": "reconstructed"
               },
               {
                 "id": "turban:zhang-jue",
@@ -8914,6 +9180,12 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                112.6,
+                33
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -9297,6 +9569,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                115.433,
+                36.966
+              ],
+              [
+                116.4,
+                36.9
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -9835,6 +10117,12 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.45,
+                35.9
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -9925,6 +10213,12 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.45,
+                35.9
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -10015,6 +10309,12 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.45,
+                35.9
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -10121,6 +10421,12 @@
             ],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.45,
+                35.9
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -10188,11 +10494,12 @@
           },
           "seconds": 9,
           "eventIds": [
+            "cangting",
             "song-sent-north",
             "zhang-jue-dies"
           ],
           "evidence": "documented",
-          "note": "The sources don’t give the day Zhang Jue died, only that it was before the battle. 後漢書 says Huangfu Song’s road passed through Ye. The rest of the road is ours.",
+          "note": "The sources don’t give the day Zhang Jue died, only that it was before the battle. On the way he beat the rebels of Dong commandery at Cangting, so their land goes here. 後漢書 says Huangfu Song’s road passed through Ye. The rest of the road is ours.",
           "map": {
             "forces": [
               {
@@ -10290,7 +10597,13 @@
               }
             ],
             "clashes": [],
-            "territory": [],
+            "territory": [
+              {
+                "area": "Dong commandery",
+                "to": "han",
+                "eventId": "cangting"
+              }
+            ],
             "places": [
               {
                 "name": {
@@ -10722,7 +11035,7 @@
             }
           ],
           "evidence": "documented",
-          "note": "The novel has Zhang Bao’s own officer kill him at Yangcheng, far to the south. We follow the records. Xiaquyang is placed by us, near modern Jinzhou.",
+          "note": "The novel has Zhang Bao’s own officer kill him at Yangcheng, far to the south. We follow the records. Xiaquyang is placed by us, near modern Jinzhou. No source says when the court won back Guangyang. We clear it with the last northern army.",
           "map": {
             "forces": [
               {
@@ -10812,7 +11125,7 @@
             ],
             "territory": [
               {
-                "area": "Julu and Anping",
+                "area": "Julu, Anping, Ganling and Guangyang",
                 "to": "han",
                 "eventId": "xiaquyang"
               }
@@ -11057,6 +11370,10 @@
               [
                 112.535,
                 33.002
+              ],
+              [
+                115.7,
+                33.7
               ]
             ],
             "places": [
@@ -11730,6 +12047,24 @@
                 "to": "han",
                 "eventId": "wan-falls"
               }
+            ],
+            "frame": [
+              [
+                112.596,
+                34.732
+              ],
+              [
+                115.04,
+                37.22
+              ],
+              [
+                118.37,
+                36.864
+              ],
+              [
+                115.968,
+                39.487
+              ]
             ],
             "places": [
               {
@@ -12405,6 +12740,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.55,
+                38.471
+              ],
+              [
+                115.7,
+                38.471
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -12493,6 +12838,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.55,
+                38.471
+              ],
+              [
+                115.7,
+                38.471
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -12582,6 +12937,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.55,
+                38.471
+              ],
+              [
+                115.7,
+                38.471
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -12669,6 +13034,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.55,
+                38.471
+              ],
+              [
+                115.7,
+                38.471
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -12783,6 +13158,16 @@
             "routes": [],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                114.55,
+                38.471
+              ],
+              [
+                115.7,
+                38.471
+              ]
+            ],
             "places": [
               {
                 "name": {
@@ -12890,6 +13275,16 @@
             ],
             "clashes": [],
             "territory": [],
+            "frame": [
+              [
+                113.3,
+                39.2
+              ],
+              [
+                116.4,
+                38
+              ]
+            ],
             "places": [
               {
                 "name": {

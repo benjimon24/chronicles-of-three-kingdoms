@@ -131,6 +131,10 @@ export interface TerritoryZone {
   certainty: 'defined' | 'uncertain' | 'disputed';
   note: string;
   coordinates: [number, number][][]; // GeoJSON Polygon rings
+  /** People here follow a cause that does not rule the land yet, so it is drawn as a pale wash. */
+  influence?: true;
+  /** Grows from a point, or draws back to one, between two moments of the scene (0 is its start, 1 its end). */
+  change?: { kind: 'spreads' | 'falls'; at: [number, number]; from: number; to: number };
 }
 
 export type RouteKind = 'march' | 'raid' | 'naval' | 'retreat' | 'flank';

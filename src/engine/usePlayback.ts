@@ -61,6 +61,7 @@ export function usePlayback(momentId: string, select: (id:string) => void, step:
       image.fetchPriority = 'low';
       image.src = next.src;
     }
+    for (const s of shots) if (s.moment === shot.moment && s.art) new Image().src = s.art.src;
   }, [shot?.moment]);
 
   useLayoutEffect(() => {

@@ -15,6 +15,7 @@ import { battleEffects } from '../engine/battleEffects';
 import type { Playback } from '../engine/usePlayback';
 import { arrangeMap } from './arrangeMap';
 import { refineBorders } from '../geo/refineBorders';
+import { outlineAt } from '../geo/spread';
 import { banners, mapFaction } from '../data/mapPalette';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
@@ -1129,7 +1130,8 @@ export function ThreeKingdomsMap({
   const [tracing, setTrace] = useState<{shot: typeof shot; ratio: number}>({shot: undefined, ratio: 1});
   const trace = tracing.shot === shot ? tracing.ratio : .025;
   useEffect(() => {
-    if (!(shot?.step.routeId || shot?.step.clashId) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const landChanges = world.territories.some((t) => t.change);
+    if (!shot || !(shot.step.routeId || shot.step.clashId || landChanges) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTrace({shot, ratio: 1});
       return;
     }
@@ -1143,7 +1145,7 @@ export function ThreeKingdomsMap({
     if (!playing) window.clearInterval(timer);
     tick();
     return () => window.clearInterval(timer);
-  }, [shot, playing, speed, playback.revision]);
+  }, [shot, playing, speed, playback.revision, world.territories]);
 
   // Fly camera when chapter/moment/full-china target changes
   useEffect(() => {
@@ -1190,11 +1192,13 @@ export function ThreeKingdomsMap({
       const visibleTerritories = world.territories.filter(
         (tz) => layers.showSecondaryTerritories || !world.secondaryTerritoryIds.has(tz.id)
       );
-      const features: GeoFeature<GeoPolygon>[] = visibleTerritories.map((tz) => {
+      const features: GeoFeature<GeoPolygon>[] = visibleTerritories.flatMap((tz) => {
+        const coordinates = outlineAt(borders.get(tz.id) ?? tz.coordinates, tz.change, cinematic ? trace : routeProgress);
+        if (!coordinates) return [];
         const fDef = mapFaction(tz.factionId, tz.id);
         const isSecondary = world.secondaryTerritoryIds.has(tz.id);
         const familyMatch = factionFilter === 'all' || fDef.family === factionFilter;
-        const opacityScale = (familyMatch ? 1 : 0.2) * (isSecondary ? 0.58 : 1);
+        const opacityScale = (familyMatch ? 1 : 0.2) * (isSecondary ? 0.58 : 1) * (tz.influence ? 0.42 : 1);
         return {
           type: 'Feature',
           properties: {
@@ -1204,7 +1208,7 @@ export function ThreeKingdomsMap({
             factionId: tz.factionId,
             certainty: tz.certainty,
             note: isSecondary ? `${tz.note} (Not directly engaged in this chapter.)` : tz.note,
-            color: fDef.color,
+            color: 'landColor' in fDef ? fDef.landColor : fDef.color,
             borderColor: fDef.borderColor,
             fillOpacity:
               (tz.certainty === 'defined' ? Math.min(0.70, fDef.fillOpacity * 2.5) : fDef.fillOpacity * 0.52) *
@@ -1215,7 +1219,7 @@ export function ThreeKingdomsMap({
           },
           geometry: {
             type: 'Polygon',
-            coordinates: borders.get(tz.id) ?? tz.coordinates,
+            coordinates,
           },
         };
       });

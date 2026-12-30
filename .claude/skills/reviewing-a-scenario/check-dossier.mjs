@@ -212,6 +212,10 @@ export function check(d,{final=false,texts}={}){
       const a=forces.get(c.attackerId),b=forces.get(c.defenderId);
       if(!a||!b)error(s.id,'a clash names a force that is not on the map');
       else if(a.factionId===b.factionId&&!c.sameFactionReason)error(s.id,`${a.id} and ${b.id} fight but share a faction; set sameFactionReason if that is right`);
+      if(a&&b)for(const [f,foe] of [[a,b],[b,a]]){
+        const at=[f.start,f.end,foe.start].map(x=>x?.coordinates);
+        if(routes.get(f.routeId)?.kind==='retreat'&&at.every(Boolean)&&distanceKm([at[1],at[2]])<distanceKm([at[0],at[2]]))warn(`${s.id} ${f.id}`,`retreats toward ${foe.id}; start the retreat where they fought, or show the ride out as its own shot`);
+      }
     }
     for(const t of s.map.territory??[]){
       if(known(s.id,events,t.eventId,'event')&&!happened.has(t.eventId))error(s.id,`${t.area} changes hands before event ${t.eventId}`);

@@ -16,13 +16,80 @@ export const POLY_HAN_EMPIRE_BASE: TerritoryZone = {
   coordinates: [[[94.8,40.4],[97.4,40.1],[99.8,39.5],[101.8,38.8],[103.8,38.5],[105.6,39.3],[107.4,40.6],[109.6,40.9],[112.2,41],[114.8,41.1],[117.6,41.1],[120.2,41.1],[122.4,41.6],[124.2,41.1],[124.45,40.1],[123.5,39.3],[121.6,38.6],[119.5,38.6],[120.5,38],[123,37.55],[122.8,36.2],[121.4,34.9],[121,33.4],[122,32.1],[122.2,31.48],[122.6,30.2],[122.1,28.5],[120.6,26.2],[118.4,24.1],[115.8,22.4],[112.5,21.3],[109.9,20.4],[107.6,20.9],[106,19.6],[104.6,22],[102.2,22.8],[99.8,24.4],[99.5,26.8],[101.2,28.6],[101.4,28.4],[101.5,30.2],[102.2,32],[103.1,33.4],[102.8,34.6],[102.8,35.8],[101.6,37],[99.6,37.9],[97.4,38.6],[95.4,39.2],[94.8,40.4]]],
 };
 
-export const POLY_YELLOW_TURBAN_184: TerritoryZone = {
-  id: 'yellow-turban-hotspots',
-  name: { en: 'Yellow Turban Uprising Zones', zh: '黃巾軍起義區' },
+// The records name the commanderies that rose. Their outlines here are approximate.
+export const POLY_TURBAN_NORTH: TerritoryZone = {
+  id: 'turban:north',
+  name: { en: 'Rising in Julu, Anping and Ganling', zh: '鉅鹿、安平、甘陵黃巾' },
   factionId: 'contested',
   certainty: 'disputed',
-  note: 'Fluid peasant rebellion centers spanning Julu, Yingchuan, and Qingzhou.',
-  coordinates: [[[113.2,34.5],[113.6,35.2],[114.6,37.6],[115.8,38],[117.6,37.5],[118.6,36.8],[118,35.2],[116.8,34.2],[115.2,33.6],[113.7,33.6],[113.2,34.5]]],
+  note: 'Zhang Jue’s home region. The rebels here seized the princes of Anping and Ganling.',
+  coordinates: [[[114.5,36.75],[114.45,37.4],[114.6,38],[114.85,38.45],[115.6,38.5],[116.2,38.15],[116.5,37.6],[116.45,36.95],[116.1,36.5],[115.4,36.45],[114.95,36.5],[114.5,36.75]]],
+};
+
+export const POLY_TURBAN_YINGCHUAN: TerritoryZone = {
+  id: 'turban:yingchuan',
+  name: { en: 'Rising in Yingchuan', zh: '潁川黃巾' },
+  factionId: 'contested',
+  certainty: 'disputed',
+  note: 'Bo Cai’s rebels, southeast of Luoyang.',
+  coordinates: [[[112.95,34.25],[113.3,34.5],[113.85,34.55],[114.3,34.35],[114.4,33.95],[114.05,33.55],[113.5,33.45],[113.05,33.75],[112.95,34.25]]],
+};
+
+export const POLY_TURBAN_RUNAN: TerritoryZone = {
+  id: 'turban:runan',
+  name: { en: 'Rising in Runan and Chen', zh: '汝南、陳國黃巾' },
+  factionId: 'contested',
+  certainty: 'disputed',
+  note: 'Peng Tuo’s rebels. They beat the grand administrator of Runan at Shaoling.',
+  coordinates: [[[114.05,33.55],[114.4,33.95],[114.9,34.2],[115.5,33.95],[115.8,33.3],[115.7,32.7],[115.1,32.35],[114.3,32.35],[113.8,32.85],[114.05,33.55]]],
+};
+
+export const POLY_TURBAN_DONG: TerritoryZone = {
+  id: 'turban:dong-commandery',
+  name: { en: 'Rising in Dong commandery', zh: '東郡黃巾' },
+  factionId: 'contested',
+  certainty: 'disputed',
+  note: 'Bu Ji’s rebels on the Yellow River.',
+  coordinates: [[[114.6,35.5],[115.1,36],[115.6,36.4],[116.3,36.4],[116.45,35.95],[115.9,35.45],[115.1,35.2],[114.6,35.5]]],
+};
+
+export const POLY_TURBAN_GUANGYANG: TerritoryZone = {
+  id: 'turban:guangyang',
+  name: { en: 'Rising in Guangyang', zh: '廣陽黃巾' },
+  factionId: 'contested',
+  certainty: 'disputed',
+  note: 'Rebels here killed the inspector of You province and the grand administrator.',
+  coordinates: [[[116.05,39.75],[115.95,40.3],[116.6,40.6],[117.3,40.35],[117.25,39.8],[116.6,39.45],[116.05,39.75]]],
+};
+
+export const POLY_TURBAN_NANYANG: TerritoryZone = {
+  id: 'turban:nanyang',
+  name: { en: 'Rising in Nanyang', zh: '南陽黃巾' },
+  factionId: 'contested',
+  certainty: 'disputed',
+  note: 'Rebels under Zhang Mancheng, then Zhao Hong, based at Wan.',
+  coordinates: [[[111.05,33.15],[111.6,33.6],[112.4,33.7],[113,33.5],[113.5,33.1],[113.55,32.5],[113,32.1],[112.2,32.05],[111.4,32.25],[111.05,32.65],[111.05,33.15]]],
+};
+
+// The eight provinces where the records say Zhang Jue had followers (後漢書 卷71). Neighbors share their border points.
+const following = (id: string, en: string, zh: string, ring: [number, number][]): TerritoryZone => ({
+  id: 'turban:' + id,
+  name: { en: 'Followers in ' + en + ' province', zh: zh + '信眾' },
+  factionId: 'contested',
+  certainty: 'uncertain',
+  influence: true,
+  note: 'Zhang Jue had followers here before the rising. The outline is approximate.',
+  coordinates: [[...ring, ring[0]]],
+});
+export const FOLLOWING_184 = {
+  you: following('you', 'You', '幽州', [[113.3,40.6],[115.5,41.3],[118,41.2],[120.5,41],[121.8,40.9],[121.5,40.2],[119.5,39],[117.9,38.7],[117,38.95],[115.9,39],[114.6,39.5]]),
+  ji: following('ji', 'Ji', '冀州', [[113.7,38.4],[114.3,39.1],[114.6,39.5],[115.9,39],[117,38.95],[117.9,38.7],[118.6,38.1],[117.6,37.5],[116.7,37.1],[116.3,36.6],[115.5,36.1],[114.9,35.75],[114.1,35.9],[113.6,36.6],[113.5,37.5]]),
+  qing: following('qing', 'Qing', '青州', [[118.6,38.1],[119.6,37.6],[121,38.3],[123.2,37.6],[122.8,36.6],[120.9,35.9],[119.6,35.9],[118.3,36.1],[117.2,36.3],[116.3,36.6],[116.7,37.1],[117.6,37.5]]),
+  yan: following('yan', 'Yan', '兗州', [[114.9,35.75],[115.5,36.1],[116.3,36.6],[117.2,36.3],[118.3,36.1],[117.7,35.4],[117,34.9],[116.2,34.7],[115.2,34.5],[114.2,34.5],[113.9,35],[114.3,35.5]]),
+  xu: following('xu', 'Xu', '徐州', [[118.3,36.1],[119.6,35.9],[120.5,35.2],[121.2,34],[122.2,32.4],[121.2,31.9],[119.5,32.1],[118.6,32.4],[118,33.3],[117.1,33.9],[116.6,34.4],[117,34.9],[117.7,35.4]]),
+  yu: following('yu', 'Yu', '豫州', [[113,34.3],[113.6,34.6],[114.2,34.5],[115.2,34.5],[116.2,34.7],[117,34.9],[116.6,34.4],[117.1,33.9],[116.9,33.2],[116.4,32.7],[115.4,32.4],[114.3,32.3],[113.8,32.8],[113.4,33.4],[113,33.8]]),
+  jing: following('jing', 'Jing', '荊州', [[113,33.8],[113.4,33.4],[113.8,32.8],[114.3,32.3],[114.8,31.4],[115.4,30.3],[115,29.4],[114.2,28.6],[113.9,27],[113.4,25.3],[112,24.9],[110.6,25.6],[109.6,27.3],[109.3,29.2],[110,30.8],[110.2,32.2],[110.7,33.2],[111.8,33.7]]),
+  yang: following('yang', 'Yang', '揚州', [[114.3,32.3],[115.4,32.4],[116.4,32.7],[116.9,33.2],[117.1,33.9],[118,33.3],[118.6,32.4],[119.5,32.1],[121.2,31.9],[122.2,31.2],[122.4,29.5],[121,27.5],[119.8,25.5],[117.5,24.6],[115.8,24.8],[114.3,25.3],[113.4,25.3],[113.9,27],[114.2,28.6],[115,29.4],[115.4,30.3],[114.8,31.4]]),
 };
 
 export const POLY_NORTHERN_STEPPES: TerritoryZone = {

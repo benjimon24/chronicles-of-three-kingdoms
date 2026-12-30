@@ -1,0 +1,43 @@
+import {CLOSE_ZOOM,type StoryShot,type buildStory} from '../data/dossierScenes';
+import type {Duel} from '../data/duels';
+import type {Figure} from '../data/filmCast';
+import type {ChapterData} from '../types/atlas';
+import {scenePainting} from '../data/paintings';
+import {cameraMove,middleOf,type Shot} from './film';
+
+interface Staging {
+  chapter:ChapterData;
+  story:ReturnType<typeof buildStory>;
+  cast:(index:number)=>Figure[];
+  duelOf:(entry:StoryShot)=>Duel|undefined;
+  /** Fire, smoke and darkness by shot ID. Other shots take their effect from what moves on the map. */
+  effects:Record<string,string>;
+  /** Where something burns, when that is not where the scene's lead ends up. */
+  effectSites?:Record<string,[number,number]>;
+}
+/** Film shots for a chapter told from a dossier. */
+export function storyShots({chapter,story,cast,duelOf,effects,effectSites={}}:Staging):Shot[] {
+  const shots=story.shots.map((entry,i):Shot=>{
+    const {shot,momentId,order}=entry;
+    const moment=chapter.moments.find(m=>m.id===momentId)!;
+    const scene=story.scenes[momentId][order-1];
+    const step=moment.steps![order-1];
+    const art=scenePainting(momentId.split('-')[0]+'-'+shot.id);
+    return {
+      moment,step,center:middleOf(scene.points),points:scene.points,zoom:CLOSE_ZOOM,places:scene.places,
+      seconds:shot.seconds,caption:shot.caption.en,intro:order===1?2.25:0,illustration:!!art,art,
+      duel:duelOf(entry),cast:cast(i),introduction:!!shot.introduces,
+      effect:effects[shot.id]??(scene.clashes.length?'clash':scene.routes.length?'dust':''),
+      land:scene.territories.some(t=>t.change),
+      pinned:['fire','smoke'].includes(effects[shot.id]),
+      effectAt:effectSites[shot.id]??scene.clashes[0]?.position??step.focusCoord!,
+    };
+  });
+  // Give the viewer time to follow the camera across the map before anyone marches.
+  shots.forEach((shot,i)=>{
+    if(!i||shot.intro)return;
+    const {screens,zoom}=cameraMove(shots[i-1],shot);
+    shot.settle=Math.min(2.4,.85+screens*.7+zoom*.45);
+  });
+  return shots;
+}

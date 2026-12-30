@@ -1,6 +1,6 @@
 import {guanduBorders} from '../data/guanduBorders';
 import { guanduScenes } from '../data/guanduScenes';
-import { dongZhuoScenes } from '../data/dongZhuoScenes';
+import { storyScenes } from '../data/storyScenes';
 import { ARMY_DISPOSITIONS_BY_MOMENT } from '../data/armyDispositions';
 import { CHARACTERS, CHARACTERS_BY_ID } from '../data/characters';
 import { CHAPTERS } from '../data/chapters';
@@ -190,7 +190,6 @@ export function resolveLocationOwnerAtYear(
 }
 
 const SECONDARY_TERRITORIES_BY_CHAPTER: Record<string, string[]> = {
-  'ch01-yellow-turbans': ['northern-steppes'],
   'ch04-guandu': ['wu-jiangdong-200', 'jing-liu-biao'],
   'ch05-chibi': ['yi-liu-zhang'],
   'ch06-yi-province': ['wei-north-208', 'wu-tripartite'],
@@ -340,7 +339,7 @@ export function filterCharacters(
 
 /** Resolve directly by step, so scrubbing never depends on a previous frame. */
 export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
-  const told = dongZhuoScenes[world.moment.id]?.[order-1];
+  const told = storyScenes[world.moment.id]?.[order-1];
   if (told) return {
     ...world, territories:told.territories, locationOwners:{...world.locationOwners,...told.owners},
     moment:{...world.moment,clashes:told.clashes}, activeArmies:told.armies, activeRoutes:told.routes,
@@ -374,7 +373,7 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
 /** An advancing army needs its own marker until it reaches the engagement. */
 export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   const clashes = world.moment.clashes;
-  if (arrived || !['ch02-dong-zhuo','ch04-guandu'].includes(world.chapter.id)) return clashes;
+  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch04-guandu'].includes(world.chapter.id)) return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

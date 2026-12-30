@@ -46,7 +46,8 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
     if (pos) previous?.set(id, {x:pos.x-anchor.x, y:pos.y-anchor.y});
     return pos;
   }
-  root.parentElement?.querySelectorAll<HTMLElement>('[data-map-obstacle], .maplibregl-ctrl-scale').forEach(el => {
+  // Story panels stay on the page while they fade out. They no longer block the map.
+  root.parentElement?.querySelectorAll<HTMLElement>('[data-map-obstacle]:not([data-leaving] *, [data-age="3"] *), .maplibregl-ctrl-scale').forEach(el => {
     const r = el.getBoundingClientRect();
     if (r.width && r.height) occupied.push({x:r.left - bounds.left + r.width/2,
       y:r.top - bounds.top + r.height/2, w:r.width, h:r.height});
@@ -129,7 +130,8 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
       data.stackCount = String(names.length);
       data.stackNames = roster;
       const text = front.label?.querySelector<HTMLElement>('[data-stack-label]');
-      if (text) text.replaceChildren(...members.map(member=>{
+      // Bands with the same name share one line.
+      if (text) text.replaceChildren(...members.filter((_,i)=>names.indexOf(names[i])===i).map(member=>{
         const button = text.ownerDocument.createElement('button');
         button.type = 'button';
         button.dataset.member = member.dataset.armyId!;
@@ -155,8 +157,13 @@ export function arrangeMap(map: AtlasMap, armies: Marker[], labels: Marker[]) {
     }
     const id = el.dataset.armyId ?? el.dataset.clashId ?? el.id;
     const stack = !!el.dataset.stackCount;
-    const eligible = stack || zoom >= 5.2 || (zoom >= 4.8 && priority >= 3) || priority >= 5;
-    const pos = eligible && position(stack ? 'stack:'+id : id, anchor, size, preferred, stack);
+    // A film scene shows few armies and names only those in the story, even from far away.
+    const eligible = stack || filming || zoom >= 5.2 || (zoom >= 4.8 && priority >= 3) || priority >= 5;
+    // Towns under or around the flag can leave no room right beside it, so try again a little farther out.
+    const farther = () => [20, 44, 72].reduce<ReturnType<typeof placeLabel>>((found, extra) =>
+      found || placeLabel({...anchor, h:anchor.h+extra}, size, occupied, width, height, preferred), undefined);
+    const pos = eligible && (position(stack ? 'stack:'+id : id, anchor, size, preferred, stack)
+      || filming && farther());
     show(label, !!pos);
     if (pos) {
       move(label, pos.x-anchor.x, pos.y-anchor.y);

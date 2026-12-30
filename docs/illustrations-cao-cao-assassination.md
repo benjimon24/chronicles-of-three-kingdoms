@@ -56,51 +56,7 @@ The blade is a short knife, not a long sword. The records have no such plot, and
 
 ## Show them in the film
 
-The app can show a picture over the map, but only one for each moment. These steps let a shot have its own.
-
-1. In `src/engine/film.ts`, add to `Shot`:
-
-```ts
-  /** A painting shown instead of the map, for scenes that happen indoors. */
-  art?:{src:string;alt:string};
-```
-
-2. In `src/engine/dongZhuoFilm.ts`, add this above `const shots`:
-
-```ts
-// Scenes that happen indoors, where the map has nothing to show.
-const paintings:Record<string,string>={
-  'kn-1':'Cao Cao laughs while Wang Yun and the ministers weep at a banquet.',
-  'kn-2':'Wang Yun hands Cao Cao a short jeweled blade.',
-  'kn-3':'Cao Cao draws the blade behind Dong Zhuo, who lies facing the wall.',
-  'kn-4':'Dong Zhuo sees Cao Cao’s raised blade in a bronze mirror and turns on him.',
-};
-```
-
-   In the object `shots` returns, replace `illustration:false,` with:
-
-```ts
-    illustration:shot.id in paintings,
-    ...(shot.id in paintings&&{art:{src:`/assets/dong-zhuo/${shot.id}.png`,alt:paintings[shot.id]}}),
-```
-
-3. In `src/components/FilmPlate.tsx`, use the shot's picture first:
-
-```ts
-  const art=shot.art??moment.illustration, word=zh?'zh':'en';
-```
-
-4. In `src/engine/usePlayback.ts`, load the pictures early so none appears late. Add this below the effect that loads the next moment's illustration:
-
-```ts
-  useEffect(() => {
-    for (const s of film?.shots ?? []) if (s.moment === shot?.moment && s.art) new Image().src = s.art.src;
-  }, [shot?.moment]);
-```
-
-5. Add a test to `src/engine/dongZhuoFilm.test.ts` that every `art.src` exists under `public`, is a PNG at least 2.5 times as wide as it is high, and has alt text.
-
-List only pictures that exist. A shot listed without its file shows a dark screen.
+The app is already set up for these four. Save the files, then set `ready:true` for `dz-kn-1` to `dz-kn-4` in `src/data/paintings.ts`. [illustrations.md](illustrations.md) explains the steps and lists the pictures the other sections need.
 
 ## Check before handing back
 

@@ -1,9 +1,7 @@
 import {campOf,dongZhuoShots,personName,shotIndex} from './dongZhuoScenes';
-import type {FactionId} from '../types/atlas';
-import type {Figure} from './filmCast';
+import {buildCast,type Role} from './dossierCast';
 
 // How each person is introduced on screen. Roles say what the viewer needs in order to follow the scene.
-type Role=[en:string,zh:string];
 const roles:Record<string,Role>={
   'he-jin':['General, the empress’s brother','大將軍，太后之兄'],
   'cao-cao':['Young officer at court','朝中青年校尉'],
@@ -71,33 +69,14 @@ const changes:[from:string,person:string,role:Role][]=[
 const houses:Record<string,'wei'|'shu'|'wu'>={
   'cao-cao':'wei','cao-hong':'wei','xiahou-dun':'wei','liu-bei':'shu','guan-yu':'shu','zhang-fei':'shu','sun-jian':'wu','zu-mao':'wu','cheng-pu':'wu',
 };
-const idOf=new Map(Object.keys(roles).map(id=>[personName(id).en,id]));
-
-export function dongZhuoFigure(name:string,index:number):Figure {
-  const id=idOf.get(name);
-  if(!id)throw new Error('no role written for '+name);
-  const [role,roleZh]=changes.reduce<Role>((now,[from,who,next])=>who===id&&index>=shotIndex(from)?next:now,roles[id]);
-  const factionId:FactionId=houses[id]??'han';
-  const camp=campOf({commanders:[id],factionId},index);
-  const side=camp==='yuan'?'han':camp??(houses[id]??'lord');
-  return {name,role,zh:personName(id).zh,roleZh,side};
-}
 
 // Shots whose pair is not simply the acting person and the first other name in the caption.
 const pairs:Record<string,string>={
   'hj-5':'yuan-shao dong-zhuo','lb-2':'lu-bu dong-zhuo','ys-3':'yuan-shao yuan-wei','ys-4':'dong-zhuo liu-xie','kn-2':'cao-cao wang-yun','kn-3':'cao-cao dong-zhuo',
   'kn-5':'cao-cao dong-zhuo','lu-1':'chen-gong cao-cao','lu-2':'chen-gong cao-cao','lu-4':'cao-cao lu-household','ld-1':'cao-cao yuan-shao',
   'sj-4':'zu-mao hua-xiong','ww-4':'guan-yu hua-xiong','ww-6':'zhang-fei yuan-shu','hl-1':'lu-bu wang-kuang','hl-3':'zhang-fei lu-bu',
-  'hl-4':'guan-yu lu-bu','bl-4':'dong-zhuo lu-bu','sl-1':'sun-jian lu-bu','sl-3':'sun-jian li-jue','dc-1':'lu-bu dong-zhuo',
+  'hl-4':'guan-yu lu-bu','bl-4':'dong-zhuo lu-bu','ch-2':'xu-rong cao-cao','sl-1':'sun-jian lu-bu','sl-3':'sun-jian li-jue','dc-1':'lu-bu dong-zhuo',
   'dc-3':'diaochan wang-yun','dc-5':'diaochan lu-bu','kd-1':'dong-zhuo diaochan','kd-4':'li-su dong-zhuo','kd-8':'wang-yun li-jue',
   'wy-4':'li-jue lu-bu','wy-6':'wang-yun lu-bu','wy-7':'lu-bu wang-yun','wy-8':'li-jue liu-xie','wy-9':'wang-yun liu-xie','wy-10':'wang-yun li-jue','wy-11':'zhao-jian wang-yun',
 };
-export function dongZhuoCast(index:number):Figure[] {
-  const {shot}=dongZhuoShots[index];
-  if(shot.introduces)return shot.introduces.map(id=>dongZhuoFigure(personName(id).en,index));
-  const {en}=shot.caption;
-  const mentioned=[...idOf].filter(([name,id])=>id!==shot.focus&&en.includes(name)).sort(([a],[b])=>en.indexOf(a)-en.indexOf(b));
-  const other=shot.kills?.find(k=>k.killer===shot.focus)?.victim??mentioned[0]?.[1];
-  const ids=pairs[shot.id]?.split(' ')??(other?[shot.focus,other]:[shot.focus]);
-  return ids.map(id=>dongZhuoFigure(personName(id).en,index));
-}
+export const {figure:dongZhuoFigure,cast:dongZhuoCast}=buildCast(dongZhuoShots,{personName,shotIndex,campOf,roles,changes,houses,pairs});

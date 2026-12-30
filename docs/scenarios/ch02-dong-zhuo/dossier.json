@@ -7785,6 +7785,12 @@
                   34.732
                 ]
               }
+            ],
+            "frame": [
+              [
+                113.75,
+                34.8
+              ]
             ]
           }
         },
@@ -8802,7 +8808,13 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "frame": [
+              [
+                114.6,
+                33.9
+              ]
+            ]
           }
         },
         {
@@ -10344,12 +10356,12 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lords’ line",
+                  "place": "Out before the pass",
                   "coordinates": [
-                    113.345,
-                    34.862
+                    113.285,
+                    34.853
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
                 "end": {
                   "place": "In front of the lords",
@@ -10438,12 +10450,8 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.345,
-                    34.862
-                  ],
-                  [
-                    113.325,
-                    34.857
+                    113.285,
+                    34.853
                   ],
                   [
                     113.329,
@@ -11917,7 +11925,19 @@
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Imperial tombs",
+                  "zh": "皇陵"
+                },
+                "coordinates": [
+                  112.66,
+                  34.65
+                ]
+              }
+            ]
           }
         },
         {
@@ -12101,10 +12121,10 @@
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Near Xingyang",
+                  "place": "East of Xingyang",
                   "coordinates": [
-                    113.6,
-                    34.862
+                    113.61,
+                    34.865
                   ],
                   "status": "marching"
                 },
@@ -12149,16 +12169,16 @@
                     35.139
                   ],
                   [
-                    113.876,
-                    35.001
+                    113.885,
+                    34.985
                   ],
                   [
-                    113.777,
-                    34.965
+                    113.74,
+                    34.923
                   ],
                   [
-                    113.6,
-                    34.862
+                    113.61,
+                    34.865
                   ]
                 ],
                 "basis": "reconstructed"
@@ -12175,6 +12195,26 @@
                 "coordinates": [
                   114.066,
                   35.139
+                ]
+              },
+              {
+                "name": {
+                  "en": "Bian River",
+                  "zh": "汴水"
+                },
+                "coordinates": [
+                  113.74,
+                  34.923
+                ]
+              },
+              {
+                "name": {
+                  "en": "Xingyang",
+                  "zh": "滎陽"
+                },
+                "coordinates": [
+                  113.534,
+                  34.874
                 ]
               }
             ]
@@ -12207,18 +12247,18 @@
                 "factionId": "wei",
                 "kind": "infantry",
                 "start": {
-                  "place": "Near Xingyang",
+                  "place": "East of Xingyang",
                   "coordinates": [
-                    113.6,
-                    34.862
+                    113.61,
+                    34.865
                   ],
                   "status": "holding"
                 },
                 "end": {
                   "place": "Foot of a bare hill",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   "status": "routed"
                 },
@@ -12233,18 +12273,18 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Near Xingyang",
+                  "place": "Xingyang",
                   "coordinates": [
-                    113.6,
-                    34.862
+                    113.534,
+                    34.874
                   ],
                   "status": "holding"
                 },
                 "end": {
                   "place": "Foot of a bare hill",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   "status": "raiding"
                 },
@@ -12258,12 +12298,12 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.6,
-                    34.862
+                    113.61,
+                    34.865
                   ],
                   [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ]
                 ],
                 "basis": "literary"
@@ -12273,12 +12313,16 @@
                 "kind": "raid",
                 "waypoints": [
                   [
-                    113.6,
-                    34.862
+                    113.534,
+                    34.874
                   ],
                   [
-                    113.65,
-                    34.87
+                    113.61,
+                    34.865
+                  ],
+                  [
+                    113.66,
+                    34.88
                   ]
                 ],
                 "basis": "reconstructed"
@@ -12291,7 +12335,29 @@
                 "place": "Near Xingyang"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Xingyang",
+                  "zh": "滎陽"
+                },
+                "coordinates": [
+                  113.534,
+                  34.874
+                ]
+              },
+              {
+                "name": {
+                  "en": "Bian River",
+                  "zh": "汴水"
+                },
+                "coordinates": [
+                  113.74,
+                  34.923
+                ]
+              }
+            ]
           }
         },
         {
@@ -12325,16 +12391,16 @@
                 "start": {
                   "place": "Foot of a bare hill",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   "status": "routed"
                 },
                 "end": {
                   "place": "Foot of a bare hill",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   "status": "routed"
                 },
@@ -12348,27 +12414,40 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Foot of a bare hill",
+                  "place": "Behind Cao Cao",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.635,
+                    34.872
                   ],
                   "status": "raiding"
                 },
                 "end": {
-                  "place": "Foot of a bare hill",
+                  "place": "Behind Cao Cao",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.635,
+                    34.872
                   ],
                   "status": "raiding"
                 },
-                "evidence": "documented"
+                "evidence": "documented",
+                "movedOffscreen": "The two soldiers struck ahead of him. He is still coming up behind."
               }
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Bian River",
+                  "zh": "汴水"
+                },
+                "coordinates": [
+                  113.74,
+                  34.923
+                ]
+              }
+            ]
           }
         },
         {
@@ -12401,16 +12480,16 @@
                 "start": {
                   "place": "Foot of a bare hill",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   "status": "routed"
                 },
                 "end": {
                   "place": "East bank of the Bian",
                   "coordinates": [
-                    113.72,
-                    34.89
+                    113.765,
+                    34.94
                   ],
                   "status": "routed"
                 },
@@ -12425,18 +12504,18 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Foot of a bare hill",
+                  "place": "Behind Cao Cao",
                   "coordinates": [
-                    113.65,
-                    34.87
+                    113.635,
+                    34.872
                   ],
                   "status": "raiding"
                 },
                 "end": {
                   "place": "West bank of the Bian",
                   "coordinates": [
-                    113.7,
-                    34.885
+                    113.715,
+                    34.905
                   ],
                   "status": "raiding"
                 },
@@ -12450,16 +12529,16 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.65,
-                    34.87
+                    113.66,
+                    34.88
                   ],
                   [
-                    113.7,
-                    34.885
+                    113.74,
+                    34.923
                   ],
                   [
-                    113.72,
-                    34.89
+                    113.765,
+                    34.94
                   ]
                 ],
                 "basis": "literary"
@@ -12469,19 +12548,35 @@
                 "kind": "raid",
                 "waypoints": [
                   [
-                    113.65,
-                    34.87
+                    113.635,
+                    34.872
                   ],
                   [
-                    113.7,
-                    34.885
+                    113.66,
+                    34.88
+                  ],
+                  [
+                    113.715,
+                    34.905
                   ]
                 ],
                 "basis": "literary"
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Bian River",
+                  "zh": "汴水"
+                },
+                "coordinates": [
+                  113.74,
+                  34.923
+                ]
+              }
+            ]
           }
         },
         {
@@ -12507,7 +12602,7 @@
               "basis": "novel"
             }
           ],
-          "note": "From the novel. In the records Xu Rong turns back after a day’s hard fighting and dies two years later in another battle.",
+          "note": "From the novel, which does not say where Xiahou Dun rides in from: his path is ours. In the records Xu Rong turns back after a day’s hard fighting and dies two years later in another battle.",
           "map": {
             "forces": [
               {
@@ -12521,16 +12616,16 @@
                 "start": {
                   "place": "East bank of the Bian",
                   "coordinates": [
-                    113.72,
-                    34.89
+                    113.765,
+                    34.94
                   ],
                   "status": "routed"
                 },
                 "end": {
                   "place": "Ridge thirty li on",
                   "coordinates": [
-                    113.86,
-                    34.95
+                    113.885,
+                    34.985
                   ],
                   "status": "routed"
                 },
@@ -12547,16 +12642,16 @@
                 "start": {
                   "place": "West bank of the Bian",
                   "coordinates": [
-                    113.7,
-                    34.885
+                    113.715,
+                    34.905
                   ],
                   "status": "raiding"
                 },
                 "end": {
-                  "place": "Ridge thirty li on",
+                  "place": "Below the ridge",
                   "coordinates": [
-                    113.86,
-                    34.95
+                    113.855,
+                    34.975
                   ],
                   "status": "raiding"
                 },
@@ -12571,22 +12666,23 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Ridge thirty li on",
+                  "place": "Searching for Cao Cao",
                   "coordinates": [
-                    113.86,
-                    34.95
+                    113.9,
+                    34.915
                   ],
-                  "status": "raiding"
+                  "status": "marching"
                 },
                 "end": {
-                  "place": "Ridge thirty li on",
+                  "place": "Below the ridge",
                   "coordinates": [
-                    113.86,
-                    34.95
+                    113.855,
+                    34.975
                   ],
                   "status": "raiding"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "routeId": "r-xiahou-dun"
               }
             ],
             "routes": [
@@ -12595,12 +12691,12 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.72,
-                    34.89
+                    113.765,
+                    34.94
                   ],
                   [
-                    113.86,
-                    34.95
+                    113.885,
+                    34.985
                   ]
                 ],
                 "basis": "literary"
@@ -12610,16 +12706,31 @@
                 "kind": "raid",
                 "waypoints": [
                   [
-                    113.7,
-                    34.885
+                    113.715,
+                    34.905
                   ],
                   [
                     113.69,
-                    34.85
+                    34.962
                   ],
                   [
-                    113.86,
-                    34.95
+                    113.855,
+                    34.975
+                  ]
+                ],
+                "basis": "literary"
+              },
+              {
+                "id": "r-xiahou-dun",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    113.9,
+                    34.915
+                  ],
+                  [
+                    113.855,
+                    34.975
                   ]
                 ],
                 "basis": "literary"
@@ -12632,7 +12743,19 @@
                 "place": "East of the Bian River"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Bian River",
+                  "zh": "汴水"
+                },
+                "coordinates": [
+                  113.74,
+                  34.923
+                ]
+              }
+            ]
           }
         },
         {
@@ -12652,7 +12775,7 @@
           ],
           "evidence": "documented",
           "quoteId": "ashamed",
-          "note": "The feasting and the rebuke are documented at Suanzao. The five hundred men are the novel’s count.",
+          "note": "The feasting and the rebuke are documented at Suanzao. The five hundred men are the novel’s count, and it sends him back to Henei instead.",
           "map": {
             "forces": [
               {
@@ -12667,8 +12790,8 @@
                 "start": {
                   "place": "Ridge thirty li on",
                   "coordinates": [
-                    113.86,
-                    34.95
+                    113.885,
+                    34.985
                   ],
                   "status": "routed"
                 },
@@ -12713,11 +12836,11 @@
             "routes": [
               {
                 "id": "r-cao-cao",
-                "kind": "retreat",
+                "kind": "march",
                 "waypoints": [
                   [
-                    113.86,
-                    34.95
+                    113.885,
+                    34.985
                   ],
                   [
                     114.066,

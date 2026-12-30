@@ -397,6 +397,7 @@ button[data-force-side] small { color:var(--side); }
 .film-caption .figure-seal[data-long=very]{font-size:11px}
 [data-side=wu]{--side:#f08a80}
 [data-side=dong]{--side:#d0a0f2}
+[data-side=turban]{--side:#ffcf58}
 [data-side=lord]{--side:#e0a27e}
 
 

@@ -5,7 +5,8 @@ import type { FactionId } from '../types/atlas';
 export const banners = {
   dong: { color: '#803AAF', borderColor: '#DCA7FF' },
   yuan: { color: '#F0C326', borderColor: '#FFE581' },
-  turban: { color: '#D99716', borderColor: '#FFCF58' },
+  // The rebels hold land only as disputed ground, which is drawn faintly, so theirs is stronger, and bright against the tan plain.
+  turban: { color: '#D99716', borderColor: '#FFCF58', fillOpacity: 1.15, landColor: '#F5B700' },
   biao: { color: '#358780', borderColor: '#97DED0' },
   // The emperor belongs to no warlord, so his ivory matches none of them.
   court: { color: '#F6EBD3', borderColor: '#FFFFFF' },
@@ -18,7 +19,7 @@ const ids: Record<string, Banner> = {
   'yuan-pursuit': 'yuan', 'yan-liang-crossing': 'yuan',
   'yuan-collapse-retreat': 'yuan', 'coalition-advance': 'yuan', 'coalition-east': 'yuan',
   'court': 'court', 'court-xu': 'court', 'court-luoyang': 'court',
-  'yellow-turban-hotspots': 'turban', 'zhang-jue': 'turban',
+  'yellow-turbans': 'turban', 'zhang-jue': 'turban',
   'jing-liu-biao': 'biao', 'liu-biao': 'biao',
   'yi-liu-zhang': 'zhang', 'liu-zhang': 'zhang',
 };

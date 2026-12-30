@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {sceneText,shotIndex} from '../data/dongZhuoScenes';
+import {shotIndex} from '../data/dongZhuoScenes';
+import {sceneText} from '../data/storyScenes';
 import {mapFaction} from '../data/mapPalette';
 import {translated} from '../data/reader';
 import {cameraFrame,locateTime,travel} from './film';
@@ -127,6 +128,30 @@ test('nobody is hidden behind the duel marker',()=>{
       assert.ok(apart>=70,s.step.label+': '+a.id+' is '+apart.toFixed(0)+' px from the duel');
     }
   });
+});
+
+test('Cao Hong carries Cao Cao across the river while Xu Rong is left on the near bank',()=>{
+  // West of the Bian where it crosses their path, or east of it.
+  const bank=(n:number,id:string)=>{
+    const [x,y]=frame(at('dz-ch',n)).activeArmies.find(a=>a.id.endsWith(id))!.position;
+    return Math.sign((x-113.62)*(35.016-34.83)+(y-35.016)*(113.86-113.62));
+  };
+  assert.equal(bank(3,'cao-cao'),-1);
+  assert.equal(bank(4,'cao-cao'),1);
+  assert.equal(bank(4,'xu-rong'),-1);
+  assert.equal(bank(5,'xu-rong'),1);
+});
+
+test('the city burns, not the tombs Lu Bu is robbing',()=>{
+  assert.deepEqual(film.shots[at('dz-bl',4)].effectAt,[112.596,34.732]);
+  assert.ok(film.shots[at('dz-bl',4)].pinned);
+});
+
+test('whoever flees a duel is shown on the side they run to',()=>{
+  const x=(m:string,n:number,id:string)=>frame(at(m,n)).activeArmies.find(a=>a.id.endsWith(id))!.position[0];
+  for(const n of [2,3])assert.ok(x('dz-hl',n,'gongsun-zan')>x('dz-hl',n,'lu-bu'),'Gongsun Zan runs east, away from Lu Bu');
+  assert.ok(x('dz-hl',3,'gongsun-zan')>x('dz-hl',3,'brothers'),'and reaches safety behind the brothers');
+  assert.ok(x('dz-sj',4,'sun-jian')>x('dz-sj',4,'hua-xiong'),'Sun Jian escapes east, away from Hua Xiong');
 });
 
 test('the brothers chase Lu Bu back to Dong Zhuo, and nobody overtakes him',()=>{

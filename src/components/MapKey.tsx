@@ -1,5 +1,5 @@
 import {useChinese} from '../data/reader';
-import {mapFaction} from '../data/mapPalette';
+import {banners,mapFaction} from '../data/mapPalette';
 import type {WorldSnapshot} from '../engine/worldEngine';
 import type {LocationCategory} from '../types/atlas';
 import {renderArmyCounterSvg,renderEmperorSvg} from './armyIcons';
@@ -19,17 +19,19 @@ const rulers:Record<string,[until:number,before:[string,string],after:[string,st
 /** Everyone whose color is on the map right now, in a fixed order. */
 export function sidesOnMap(world:WorldSnapshot,secondary:boolean,others=false):Side[] {
   const found=new Map<string,Side>();
+  // Nobody wears the yellow scarf until the rising.
+  const risen=world.territories.some(t=>!t.influence&&mapFaction(t.factionId,t.id).banner==='turban')||world.moment.order>3;
   const add=(style:ReturnType<typeof mapFaction>)=>{
     const key=style.banner??style.id;
     if(key==='contested'||found.has(key))return;
     const ruler=rulers[key];
-    const told=world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):undefined;
+    const told=world.chapter.id==='ch01-yellow-turbans'?(key==='han'?['Han court and its generals','漢廷與官軍']:key==='shu'?['Liu Bei and his brothers','劉備三兄弟']:key==='wu'?['Sun Jian','孫堅']:key==='turban'&&!risen?['Zhang Jue and his followers','張角與信眾']:undefined):world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):undefined;
     const [en,zh]=told??(ruler?(world.year<ruler[0]?ruler[1]:ruler[2]):names[key]);
     found.set(key,{key,color:style.color,en,zh});
   };
-  // Two emperors reign in the Dong Zhuo chapter, so the key names the one on the map.
+  // Two emperors reign in each of the first two chapters, so the key names the one on the map.
   const emperor=world.activeArmies.find(a=>a.id==='court');
-  if(emperor&&world.chapter.id==='ch02-dong-zhuo')found.set('court',{key:'court',color:mapFaction('han','court').color,en:'The emperor',zh:'天子'});
+  if(emperor&&['ch01-yellow-turbans','ch02-dong-zhuo'].includes(world.chapter.id))found.set('court',{key:'court',color:mapFaction('han','court').color,en:'The emperor',zh:'天子'});
   for(const a of world.activeArmies)add(mapFaction(a.factionId,a.id,a.commanderId));
   for(const t of world.territories)if(secondary||!world.secondaryTerritoryIds.has(t.id))add(mapFaction(t.factionId,t.id));
   if(others)add(mapFaction('han',''));
@@ -41,7 +43,8 @@ export function SideKey({world,secondary,others}:{world:WorldSnapshot;secondary:
   const zh=useChinese();
   return <ul className="side-key" aria-label={zh?'各方顏色':'Who each color stands for'}>
     {sidesOnMap(world,secondary,others).map(s=><li key={s.key}><i style={{background:s.color}}/>{zh?s.zh:s.en}</li>)}
-    {world.territories.some(t=>t.factionId==='contested')&&<li><i className="contested"/>{zh?'交戰地帶':'Fought over'}</li>}
+    {world.territories.some(t=>t.influence)&&<li><i className="influence" style={{background:banners.turban.landColor}}/>{zh?'張角信眾所在':'Where Zhang Jue has followers'}</li>}
+    {world.territories.some(t=>t.factionId==='contested'&&!mapFaction(t.factionId,t.id).banner)&&<li><i className="contested"/>{zh?'交戰地帶':'Fought over'}</li>}
   </ul>;
 }
 

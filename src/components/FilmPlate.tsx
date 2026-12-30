@@ -24,7 +24,7 @@ export function FilmPlate({playback}:{playback:Playback}){
   },[shot,playing,finished,revision,speed]);
   if(!film||!shot||!(finished||shot.intro||shot.illustration))return null;
   const {moment}=shot;
-  const art=moment.illustration, word=zh?'zh':'en';
+  const art=shot.art??moment.illustration, word=zh?'zh':'en';
   return <section className={'film-plate'+(finished?' end':'')} ref={plate} key={finished?'end':moment.id}>
     {art&&<img src={art.src} alt={art.alt}/>}
     {!shot.illustration&&<div>

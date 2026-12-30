@@ -1,4 +1,4 @@
-import {sceneText} from '../data/dongZhuoScenes';
+import {sceneText} from '../data/storyScenes';
 import {useChinese} from '../data/reader';
 
 const basis={

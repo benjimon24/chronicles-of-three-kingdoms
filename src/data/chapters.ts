@@ -1,5 +1,6 @@
 import {plan} from './guanduPlan';
 import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
+import { yellowTurbanMoments, yellowTurbanRoutes } from './yellowTurbanScenes';
 import { places, guanduRoutes, guanduSteps, baimaSiege, guanduAttack } from './guanduScenes';
 import type { ChapterData } from '../types/atlas';
 import { CHIBI_WEI_YANGTZE_PATH, CHIBI_WU_YANGTZE_PATH } from './riverRoutes';
@@ -9,12 +10,10 @@ import {
   POLY_COALITION_EAST_189,
   POLY_DONG_ZHUO_189,
   POLY_GUANDU_CONTESTED,
-  POLY_HAN_EMPIRE_BASE,
   POLY_JIN_280,
   POLY_JING_LIU_BIAO,
   POLY_LIU_BEI_208,
   POLY_NANZHONG_FRONTIER,
-  POLY_NORTHERN_STEPPES,
   POLY_NORTH_YUAN,
   POLY_SHU_TRIPARTITE,
   POLY_WEI_NORTH_208,
@@ -22,7 +21,12 @@ import {
   POLY_WU_208,
   POLY_WU_JIANGDONG_200,
   POLY_WU_TRIPARTITE,
-  POLY_YELLOW_TURBAN_184,
+  POLY_TURBAN_DONG,
+  POLY_TURBAN_GUANGYANG,
+  POLY_TURBAN_NANYANG,
+  POLY_TURBAN_NORTH,
+  POLY_TURBAN_RUNAN,
+  POLY_TURBAN_YINGCHUAN,
   POLY_YI_LIU_ZHANG,
 } from './historicalTerritories';
 
@@ -33,116 +37,25 @@ export const CHAPTERS: ChapterData[] = [
     number: 1,
     eraId: 'han_collapse',
     year: 184,
-    endYear: 184,
-    yearLabel: '184 CE',
+    endYear: 189,
+    yearLabel: '184–189 CE',
     title: { en: 'Yellow Turban Rebellion', zh: '黃巾起義' },
     focusRegionLabel: 'North & Central Plains',
     primaryFactions: ['han'],
     novelRef: 'Romance Ch. 1–2',
     overview:
-      'Zhang Jue’s Way of Great Peace launches coordinated uprisings across eight provinces. To contain the chaos, the Han court empowers regional governors to raise private armies—planting the seeds of warlordism.',
+      'The healer Zhang Jue raises hundreds of thousands of followers against a corrupt court. Liu Bei, Guan Yu and Zhang Fei swear to die together and go to war for the Han. The generals crush the rebels, but the emperor rewards his eunuchs and forgets the men who saved him.',
     focusCenter: [114.6, 35.8],
     focusZoom: 5.5,
     focusBounds: [
       [110.0, 31.5],
       [119.8, 39.6],
     ],
-    territories: [POLY_HAN_EMPIRE_BASE, POLY_YELLOW_TURBAN_184, POLY_NORTHERN_STEPPES],
-    routes: [
-      {
-        id: 'yt-imperial-push',
-        label: { en: 'Imperial Relief March', zh: '官軍討伐' },
-        factionId: 'han',
-        kind: 'march',
-        waypoints: [
-          [112.596, 34.732],
-          [113.85, 34.03],
-          [115.04, 37.22],
-        ],
-        curvature: -0.15,
-        commanderIds: ['cao-cao', 'liu-bei'],
-        summary: 'Han generals Huangfu Song, Zhu Jun, Cao Cao, and volunteer Liu Bei move to crush the rebel strongholds.',
-        troopEstimate: 'c. 40,000 imperial troops',
-      },
-    ],
+    territories: [POLY_TURBAN_NORTH, POLY_TURBAN_DONG, POLY_TURBAN_GUANGYANG, POLY_TURBAN_YINGCHUAN, POLY_TURBAN_RUNAN, POLY_TURBAN_NANYANG],
+    routes: yellowTurbanRoutes,
     diplomacy: [],
-    moments: [
-      {
-        id: 'yt-m1',
-        order: 1,
-        dateLabel: 'Spring 184 CE',
-        year: 184,
-        title: { en: 'Oath & Eight-Province Rising', zh: '太平道起義' },
-        novelRef: 'Romance Ch. 1',
-        focusCenter: [115.04, 36.8],
-        focusZoom: 5.8,
-        evidence: 'documented',
-        summary:
-          'Zhang Jue mobilizes followers wearing yellow scarves across northern and central commanderies, destabilizing Eastern Han authority overnight.',
-        keyLocationIds: ['julu', 'luoyang'],
-        keyCharacterIds: ['zhang-jue', 'liu-bei', 'cao-cao'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'neutral',
-            headline: 'The Yellow Sky Rises',
-            summary: 'Simultaneous revolts overwhelm local garrisons across Ji, Yu, and Xu provinces.',
-            details:
-              'When secret agents inside Luoyang were betrayed, Zhang Jue accelerated his rebellion ahead of schedule. Court authority cracked as regional governors received unprecedented military autonomy.',
-          },
-        ],
-      },
-      {
-        id: 'yt-m2',
-        order: 2,
-        dateLabel: 'Summer 184 CE',
-        year: 184,
-        title: { en: 'Volunteers Muster Across the Plains', zh: '義兵並起' },
-        novelRef: 'Romance Ch. 1–2',
-        focusCenter: [114.6, 35.4],
-        focusZoom: 5.7,
-        evidence: 'documented',
-        summary:
-          'Imperial generals Huangfu Song and Zhu Jun rally regional levies; young officers Cao Cao, Liu Bei (with Guan Yu and Zhang Fei), and Sun Jian win their first commands.',
-        keyLocationIds: ['luoyang', 'xuchang', 'julu'],
-        keyCharacterIds: ['cao-cao', 'liu-bei', 'guan-yu', 'zhang-fei'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'neutral',
-            headline: 'Future Rivals Forge Their First Banners',
-            summary: 'Cao Cao strikes rebel camps in Yingchuan while Liu Bei volunteers north in You and Ji provinces.',
-            details: 'Local elites gain combat experience and loyal retinues that soon outgrow Han court oversight.',
-          },
-        ],
-      },
-      {
-        id: 'yt-m3',
-        order: 3,
-        dateLabel: 'Winter 184 CE',
-        year: 184,
-        title: { en: 'Suppression at Guangzong', zh: '廣宗平叛與群雄初起' },
-        focusCenter: [114.8, 36.4],
-        focusZoom: 5.8,
-        evidence: 'documented',
-        summary:
-          'Zhang Jue dies of illness as imperial forces break the main Yellow Turban host—leaving devastated provinces and armed regional governors.',
-        keyLocationIds: ['julu', 'xuchang'],
-        keyCharacterIds: ['zhang-jue', 'cao-cao', 'liu-bei'],
-        perspectives: [
-          {
-            id: 'main',
-            label: 'Main',
-            factionId: 'neutral',
-            headline: 'Peace Won at Imperial Cost',
-            summary: 'The court survives the uprising only by decentralizing military power.',
-            details: 'Within five years, those regional forces would tear the Han court apart from within.',
-          },
-        ],
-      },
-    ],
+    // Twelve moments from docs/scenarios/ch01-yellow-turbans/dossier.json. Edit the story there.
+    moments: yellowTurbanMoments,
     comparisons: [
       {
         id: 'cmp-peach-garden',
@@ -153,9 +66,18 @@ export const CHAPTERS: ChapterData[] = [
         sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of Guan Yu',
         chapterId: 'ch01-yellow-turbans',
       },
+      {
+        id: 'cmp-inspector',
+        title: 'Who Flogged the Inspector?',
+        evidence: 'disputed',
+        romanceAccount: 'Zhang Fei, drunk and furious, ties the inspector to a hitching post and whips him until Liu Bei stops him.',
+        historicalAccount: 'Liu Bei does it himself. The inspector refuses to see him, so he bursts in, ties the man up, gives him two hundred strokes and quits his post.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of the First Ruler',
+        chapterId: 'ch01-yellow-turbans',
+      },
     ],
-    featuredLocationIds: ['julu', 'luoyang', 'xuchang'],
-    featuredCharacterIds: ['zhang-jue', 'cao-cao', 'liu-bei'],
+    featuredLocationIds: ['julu', 'luoyang'],
+    featuredCharacterIds: ['zhang-jue', 'liu-bei', 'guan-yu', 'zhang-fei', 'cao-cao', 'dong-zhuo'],
   },
 
   // === CH. 02 ===

@@ -8,6 +8,8 @@ export interface Shot {
   moment:StoryMoment; step:MomentStep;
   center:Point; points:Point[]; zoom:number;
   seconds:number; caption:string; intro:number; illustration:boolean;
+  /** A picture shown instead of the map, for a scene that happens indoors. */
+  art?:{src:string;alt:string};
   duel?:Duel;
   /** Who is on screen. The first leads, the second is the other party. */
   cast:Figure[];
@@ -23,6 +25,8 @@ export interface Shot {
   talk?:number;
   /** Seconds the camera needs to arrive. Armies set off after that. */
   settle?:number;
+  /** Land spreads or falls during the shot, so there is something to watch. */
+  land?:boolean;
 }
 export interface Film {
   chapter:ChapterData; shots:Shot[]; shotStart:number[]; runtime:number;
@@ -34,7 +38,9 @@ export interface Film {
   figure:(name:string,index:number)=>Figure;
 }
 
-const quiet=(s:Shot)=>!s.introduction&&!s.duel&&!s.step.routeId&&!s.step.clashId;
+// A fire on the map is something to watch, so it is not quiet either.
+// A picture covers the map, and the story panels with it, so those scenes keep the caption bar.
+const quiet=(s:Shot)=>!s.art&&!s.introduction&&!s.pinned&&!s.land&&!s.duel&&!s.step.routeId&&!s.step.clashId;
 
 /** Marks runs of two or more quiet shots within one moment. */
 function markTalk(shots:Shot[]):Shot[] {
