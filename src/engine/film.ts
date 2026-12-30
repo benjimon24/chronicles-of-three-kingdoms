@@ -11,6 +11,8 @@ export interface Shot {
   duel?:Duel;
   /** Who is on screen. The first leads, the second is the other party. */
   cast:Figure[];
+  /** The shot introduces its cast, so their faces fill the screen instead of flanking the caption. */
+  introduction?:boolean;
   /** Weather and battle effect drawn over the map, and where it sits when it follows no route. */
   effect:string; effectAt:Point; rain?:boolean;
   /** Keeps the effect at `effectAt` even when armies are moving. */

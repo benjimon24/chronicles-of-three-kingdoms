@@ -80,6 +80,7 @@ Record it in the shot's `kills` with `basis` set to `novel`, `records` or `drama
 
 - **Show feeling through action.** "Cao Cao runs out barefoot to greet Xu You" beats "Cao Cao is delighted."
 - **Introduce people by their stake.** "Zhang Liao fears this could get Guan Yu killed" tells us more than "Zhang Liao, a general under Cao Cao". Add the role only when the viewer needs it to follow.
+- **Introduce main characters before they matter.** Give each one a shot of their own (`introduces`) just before their first big scene. Build it on one telling fact or deed, not a job title: at seventeen, Sun Jian scares off a band of pirates by waving orders to an army that isn’t there. The opening shot also says who holds power and what they are fighting over.
 - **Let opponents be right.** Give the losing side its best argument. Ju Shou's good advice makes Yuan Shao's refusal hurt.
 - **Carry debts forward.** A favor, insult or warning in one moment should be paid off in a later one.
 - **Keep to one or two people per shot.** Use full names, since many names look alike to newcomers. Leave out the names of minor champions who appear only to lose.

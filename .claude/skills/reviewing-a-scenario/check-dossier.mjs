@@ -128,12 +128,15 @@ export function check(d,{final=false,texts}={}){
       if(pace>3)warn(s.id,`${pace.toFixed(1)} words a second is too fast to read aloud`);
     }
     known(s.id,people,s.focus,'person');
+    for(const p of s.introduces??[])known(s.id,people,p,'person');
     if(!EVIDENCE.includes(s.evidence))error(s.id,`unknown evidence "${s.evidence}"`);
     if(s.evidence!=='documented'&&!s.note)error(s.id,`${s.evidence} shot needs a note`);
     if(!s.eventIds?.length)error(s.id,'cites no event');
     for(const id of s.eventIds??[])if(known(s.id,events,id,'event')){
       const e=events.get(id);
       happened.add(id);
+      // An introduction looks back, so its event may be older than the story around it.
+      if(s.introduces)continue;
       if(e.order<lastOrder)warn(s.id,`event ${id} comes before one already shown`);
       lastOrder=Math.max(lastOrder,e.order);
     }

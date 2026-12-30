@@ -32,6 +32,7 @@ Each shot:
 |---|---|
 | `id` | `<moment>-<number>` |
 | `focus` | the person whose shot it is |
+| `introduces[]` | for a shot that introduces people: their IDs, one to three. Their faces fill the screen. Use the ID `who-<person>` |
 | `label`, `caption` | `{en, zh}` |
 | `seconds` | 6 to 9 for most shots |
 | `eventIds[]` | events it shows |

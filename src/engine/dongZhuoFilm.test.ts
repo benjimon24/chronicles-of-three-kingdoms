@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {sceneText} from '../data/dongZhuoScenes';
+import {sceneText,shotIndex} from '../data/dongZhuoScenes';
 import {translated} from '../data/reader';
 import {cameraFrame,locateTime,travel} from './film';
 import {dongZhuoFilm as film} from './dongZhuoFilm';
@@ -9,13 +9,14 @@ import {guanduFilm} from './guanduFilm';
 import {atStoryStep,beforeContact,clashesOnMap,resolveWorldState} from './worldEngine';
 
 const frame=(i:number)=>atStoryStep(resolveWorldState(film.chapter.id,film.shots[i].moment.id),film.shots[i].step.order);
-const at=(moment:string,order:number)=>film.shots.findIndex(s=>s.moment.id===moment&&s.step.order===order);
+// Scenes are named as in the dossier, so an introduction added before one does not move it.
+const at=(moment:string,scene:number)=>shotIndex(moment.replace('dz-','')+'-'+scene);
 
-test('the film plays every scene of all sixteen moments in order',()=>{
-  assert.equal(film.chapter.moments.length,16);
+test('the film plays every scene of all seventeen moments in order',()=>{
+  assert.equal(film.chapter.moments.length,17);
   assert.deepEqual(film.shots.map(s=>s.step),film.chapter.moments.flatMap(m=>m.steps));
-  assert.equal(film.shots.length,87);
-  assert.equal(film.shots.filter(s=>s.intro).length,16);
+  assert.equal(film.shots.length,107);
+  assert.equal(film.shots.filter(s=>s.intro).length,17);
   film.shots.forEach((s,i)=>assert.deepEqual(locateTime(film,film.shotStart[i]+.5),{index:i,offset:.5},s.step.label));
   assert.equal(film.shotStart.at(-1)!+film.shots.at(-1)!.seconds,film.runtime);
 });
@@ -105,9 +106,28 @@ test('Luoyang changes hands only when it is taken',()=>{
   assert.equal(owner('dz-sl',5).factionId,'contested');
 });
 
+test('Chang’an falls to Dong Zhuo’s generals only when they storm it',()=>{
+  const ruler=(m:string,n:number)=>frame(at(m,n)).locationOwners.changan!.ruler?.en;
+  assert.equal(ruler('dz-kd',7),'Dong Zhuo');
+  assert.equal(ruler('dz-wy',3),'Han court');
+  assert.equal(ruler('dz-wy',4),'Li Jue & Guo Si');
+  assert.equal(film.shots[at('dz-wy',10)].duel?.loser,'Wang Yun');
+});
+
+test('every main character is introduced before their first big scene',()=>{
+  const introduced=(name:string)=>film.shots.findIndex(s=>s.introduction&&s.cast.some(f=>f.name===name));
+  for(const [name,moment,scene] of [
+    ['He Jin','dz-hj',1],['Dong Zhuo','dz-hj',2],['Lu Bu','dz-lb',2],['Yuan Shao','dz-ys',2],['Cao Cao','dz-kn',1],
+    ['Sun Jian','dz-sj',1],['Guan Yu','dz-ww',2],['Zhang Fei','dz-ww',2],['Liu Bei','dz-ww',2],['Diaochan','dz-dc',2],
+  ] as const){
+    const i=introduced(name);
+    assert.ok(i>=0&&i<at(moment,scene)&&film.shots[i].moment.id===moment,name);
+  }
+});
+
 test('every scene has a cast, both languages and a source to open',()=>{
   for(const [i,s] of film.shots.entries()){
-    assert.ok(s.cast.length>=1&&s.cast.length<=2,s.step.label);
+    assert.ok(s.cast.length>=1&&s.cast.length<=(s.introduction?3:2),s.step.label);
     for(const f of s.cast)assert.match(f.zh+f.roleZh,/^[\p{Script=Han}，]+$/u,f.name);
     const [title,caption]=translated(s.moment.id,s.step.order);
     assert.match(title+caption,/\p{Script=Han}/u);

@@ -42,6 +42,7 @@ const roles:Record<string,Role>={
   'liu-biao':['Governor of Jing Province','荊州刺史'],'lu-gong':['Officer under Liu Biao','劉表部將'],
   'huang-zu':['Officer under Liu Biao','劉表部將'],
   'diaochan':['Singer raised by Wang Yun','王允府中歌伎'],
+  'jia-xu':['Adviser to Li Jue','李傕謀士'],'zhao-jian':['Once served Wang Yun','王允故吏'],
 };
 // Roles that change, from the named shot onward.
 const changes:[from:string,person:string,role:Role][]=[
@@ -61,6 +62,11 @@ const changes:[from:string,person:string,role:Role][]=[
   ['js-3','yuan-shao',['Lord who wants the seal','欲得玉璽的諸侯']],
   ['kd-3','lu-bu',['Turning on Dong Zhuo','與董卓反目']],
   ['kd-4','li-su',['In Wang Yun’s plot','參與王允之謀']],
+  ['kd-8','wang-yun',['Head of the court','執掌朝政']],
+  ['wy-1','li-jue',['Dong Zhuo’s old general','董卓舊部']],
+  ['wy-1','guo-si',['Dong Zhuo’s old general','董卓舊部']],
+  ['wy-1','lu-bu',['Defends Chang’an','守衛長安']],
+  ['wy-11','wang-yun',['Killed by Li Jue','為李傕所殺']],
 ];
 const houses:Record<string,'wei'|'shu'|'wu'>={
   'cao-cao':'wei','cao-hong':'wei','xiahou-dun':'wei','liu-bei':'shu','guan-yu':'shu','zhang-fei':'shu','sun-jian':'wu','zu-mao':'wu','cheng-pu':'wu',
@@ -84,9 +90,11 @@ const pairs:Record<string,string>={
   'sj-4':'zu-mao hua-xiong','ww-4':'guan-yu hua-xiong','ww-6':'zhang-fei yuan-shu','hl-1':'lu-bu wang-kuang','hl-3':'zhang-fei lu-bu',
   'hl-4':'guan-yu lu-bu','bl-4':'dong-zhuo lu-bu','sl-1':'sun-jian lu-bu','sl-3':'sun-jian li-jue','dc-1':'lu-bu dong-zhuo',
   'dc-3':'diaochan wang-yun','dc-5':'diaochan lu-bu','kd-1':'dong-zhuo diaochan','kd-4':'li-su dong-zhuo','kd-8':'wang-yun li-jue',
+  'wy-4':'li-jue lu-bu','wy-6':'wang-yun lu-bu','wy-7':'lu-bu wang-yun','wy-8':'li-jue liu-xie','wy-9':'wang-yun liu-xie','wy-10':'wang-yun li-jue','wy-11':'zhao-jian wang-yun',
 };
 export function dongZhuoCast(index:number):Figure[] {
   const {shot}=dongZhuoShots[index];
+  if(shot.introduces)return shot.introduces.map(id=>dongZhuoFigure(personName(id).en,index));
   const {en}=shot.caption;
   const mentioned=[...idOf].filter(([name,id])=>id!==shot.focus&&en.includes(name)).sort(([a],[b])=>en.indexOf(a)-en.indexOf(b));
   const other=shot.kills?.find(k=>k.killer===shot.focus)?.victim??mentioned[0]?.[1];

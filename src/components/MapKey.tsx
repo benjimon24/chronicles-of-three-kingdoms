@@ -23,7 +23,7 @@ export function sidesOnMap(world:WorldSnapshot,secondary:boolean,others=false):S
     const key=style.banner??style.id;
     if(key==='contested'||found.has(key))return;
     const ruler=rulers[key];
-    const told=world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:undefined):undefined;
+    const told=world.chapter.id==='ch02-dong-zhuo'?(key==='han'?['Others','其他人物']:key==='yuan'&&world.year>189?['The lords, led by Yuan Shao','袁紹與諸侯']:key==='dong'&&world.moment.id==='dz-wy'?['Dong Zhuo’s old generals','董卓舊部']:undefined):undefined;
     const [en,zh]=told??(ruler?(world.year<ruler[0]?ruler[1]:ruler[2]):names[key]);
     found.set(key,{key,color:style.color,en,zh});
   };

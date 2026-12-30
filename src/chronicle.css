@@ -495,3 +495,19 @@ button[data-force-side] small { color:var(--side); }
 @media(max-width:767px) {.duel figure {width:42%;bottom:auto;height:min(46%,260px)}.duel figcaption {padding:30px 9px 7px}.duel-winner figcaption {padding-right:22%}.duel-loser figcaption {padding-left:18%}}
 @media(max-height:500px) {.duel figure {top:4px;bottom:84px;height:auto}.duel figcaption {padding:24px 12px 5px}}
 .map-key[hidden] {display:none}
+
+/* Introductions: the person's face stands beside the map while the caption says who they are. */
+.introduction {position:absolute;inset:14px 18px 156px auto;z-index:26;display:flex;gap:10px;justify-content:flex-end;max-width:calc(100% - 36px);pointer-events:none}
+.introduction figure {position:relative;width:clamp(150px,27vw,340px);margin:0;overflow:hidden;background:#1b2421;border-block:3px solid var(--side);box-shadow:0 8px 30px #0008}
+.introduction figure:not(:only-child) {width:clamp(88px,12.4vw,190px)}
+.introduction .portrait {position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%);border:0;border-radius:0}
+.introduction .figure-seal {position:absolute;inset:14% 0 auto;margin:auto;width:max-content;writing-mode:vertical-rl;padding:16px 11px;border:2px solid var(--side);color:var(--side);font:600 clamp(30px,4vw,50px)/1 'Noto Serif TC',serif}
+.introduction figcaption {position:absolute;inset:auto 0 0;padding:60px 16px 14px;background:linear-gradient(transparent,#070c0cf2 55%);color:#fff0d0}
+.introduction b {display:block;color:var(--side);font:700 clamp(24px,3vw,42px)/1.1 'Noto Serif TC',serif}
+.introduction strong {display:block;font:600 clamp(15px,1.5vw,21px)/1.3 Georgia,serif}
+.introduction figcaption span {display:block;margin-top:3px;font:13px/1.35 system-ui;color:#d9d3c4}
+.film-caption.introducing .film-line {padding-inline:22px}
+@media(prefers-reduced-motion:no-preference) {.introduction figure {animation:introduce .6s ease-out backwards}.introduction figure:nth-child(2) {animation-delay:.15s}.introduction figure:nth-child(3) {animation-delay:.3s}}
+@keyframes introduce {from {opacity:0;transform:translateX(40px)}}
+@media(max-width:767px) {.introduction {inset:10px 10px auto auto;height:min(34%,190px);gap:6px}.introduction figure {width:128px}.introduction figcaption {padding:26px 8px 7px}.introduction figcaption b,.introduction figcaption span {display:none}.introduction .figure-seal {inset:12px 0 auto;padding:10px 7px;font-size:28px}}
+@media(max-height:500px) {.introduction {inset:4px 10px 84px auto}.introduction figcaption {padding:20px 10px 5px}}

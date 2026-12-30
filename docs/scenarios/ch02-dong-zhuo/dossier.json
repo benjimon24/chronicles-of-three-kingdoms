@@ -165,6 +165,27 @@
       "kind": "records",
       "locator": "卷六十",
       "url": "https://zh.wikisource.org/wiki/資治通鑑_(維基文庫點校本)/卷060"
+    },
+    {
+      "id": "novel-01",
+      "work": "三國演義",
+      "kind": "novel",
+      "locator": "第一回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第001回"
+    },
+    {
+      "id": "novel-02",
+      "work": "三國演義",
+      "kind": "novel",
+      "locator": "第二回",
+      "url": "https://zh.wikisource.org/wiki/三國演義/第002回"
+    },
+    {
+      "id": "sgz-36",
+      "work": "三國志",
+      "kind": "records",
+      "locator": "卷三十六 關羽傳",
+      "url": "https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷36"
     }
   ],
   "people": [
@@ -488,6 +509,27 @@
       "name": {
         "en": "Diaochan",
         "zh": "貂蟬"
+      }
+    },
+    {
+      "id": "jia-xu",
+      "name": {
+        "en": "Jia Xu",
+        "zh": "賈詡"
+      }
+    },
+    {
+      "id": "zhao-jian",
+      "name": {
+        "en": "Zhao Jian",
+        "zh": "趙戩"
+      }
+    },
+    {
+      "id": "xu-shao",
+      "name": {
+        "en": "Xu Shao",
+        "zh": "許劭"
       }
     }
   ],
@@ -2658,6 +2700,581 @@
           "checked": true
         }
       ]
+    },
+    {
+      "id": "jia-xu-advice",
+      "order": 124,
+      "date": {
+        "label": "初平三年四月至五月",
+        "western": "192, fourth to fifth month",
+        "certainty": "approximate"
+      },
+      "place": "Shan",
+      "people": [
+        "jia-xu",
+        "li-jue",
+        "guo-si"
+      ],
+      "summary": "Refused a pardon, the generals want to scatter. Jia Xu persuades them to march on Chang’an.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "王允曰：「一歲不可再赦。」不許",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "諸君若棄軍單行，則一亭長能束君矣。不如相率而西，以攻長安，為董公報仇",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-09",
+          "passage": "求赦不得，各自逃生可也",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "march-on-changan",
+      "order": 126,
+      "date": {
+        "label": "初平三年五月",
+        "western": "192, fifth month",
+        "certainty": "approximate"
+      },
+      "place": "Shan to Chang’an",
+      "people": [
+        "li-jue",
+        "guo-si"
+      ],
+      "summary": "A few thousand men march day and night. More than a hundred thousand surround the city.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "率軍數千，晨夜西行",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "傕隨道收兵，比至長安，已十餘萬",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-72",
+          "passage": "聞長安中議欲盡誅涼州人",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "lu-bu-duels-guo-si",
+      "order": 128,
+      "date": {
+        "label": "初平三年五月，圍城時",
+        "western": "192, during the siege",
+        "certainty": "approximate"
+      },
+      "place": "North of Chang’an",
+      "people": [
+        "lu-bu",
+        "guo-si"
+      ],
+      "summary": "Lu Bu challenges Guo Si to single combat and wounds him. Guo Si’s riders save him.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-07",
+          "passage": "且卻兵，但身決勝負",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-07",
+          "passage": "布以矛刺中汜，汜後騎遂前救汜",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "changan-gate-opened",
+      "order": 130,
+      "date": {
+        "label": "初平三年六月戊午",
+        "western": "192, sixth month",
+        "certainty": "exact"
+      },
+      "place": "Chang’an",
+      "people": [
+        "li-jue",
+        "guo-si",
+        "lu-bu"
+      ],
+      "summary": "Traitors open the city from inside. Lu Bu fights in the streets and loses.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-09",
+          "passage": "六月戊午，陷長安城",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "呂布軍有叟兵內反",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "布與戰城中，不勝",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-09",
+          "passage": "李蒙、王方在城中為賊內應，偷開城門",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "wang-yun-refuses",
+      "order": 131,
+      "date": {
+        "label": "初平三年六月戊午",
+        "western": "192, sixth month",
+        "certainty": "exact"
+      },
+      "place": "Qingsuo Gate of the palace, Chang’an",
+      "people": [
+        "wang-yun",
+        "lu-bu"
+      ],
+      "summary": "Lu Bu asks Wang Yun to ride out with him. Wang Yun refuses to leave.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-66",
+          "passage": "布駐馬青瑣門外",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-66",
+          "passage": "朝廷幼少，恃我而已",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-09",
+          "passage": "呂布再三相勸，王允只是不肯去",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "lu-bu-leaves-changan",
+      "order": 132,
+      "date": {
+        "label": "初平三年六月戊午",
+        "western": "192, sixth month",
+        "certainty": "exact"
+      },
+      "place": "Chang’an to Wu Pass",
+      "people": [
+        "lu-bu"
+      ],
+      "summary": "Lu Bu breaks out with a few hundred riders and Dong Zhuo’s head, bound for Yuan Shu.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "將數百騎以卓頭繫馬鞍出走",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-07",
+          "passage": "將數百騎出武關，欲詣袁術",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "xuanping-gate",
+      "order": 133,
+      "date": {
+        "label": "初平三年六月",
+        "western": "192, sixth month",
+        "certainty": "exact"
+      },
+      "place": "Xuanping Gate, Chang’an",
+      "people": [
+        "li-jue",
+        "guo-si",
+        "liu-xie",
+        "wang-yun"
+      ],
+      "summary": "The generals bow to the emperor below the gate tower and demand Wang Yun, who comes down to them.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "王允扶帝上宣平門避兵，傕等於城門下伏地叩頭",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "共表請司徒王允出",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-09",
+          "passage": "允自宣平門樓上跳下樓去",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "wang-yun-killed",
+      "order": 134,
+      "date": {
+        "label": "初平三年六月甲子",
+        "western": "192, sixth month",
+        "certainty": "exact"
+      },
+      "place": "Chang’an",
+      "people": [
+        "wang-yun",
+        "li-jue",
+        "guo-si"
+      ],
+      "summary": "Li Jue has Wang Yun and his family killed.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-09",
+          "passage": "甲子，殺司徒王允",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "甲子，傕收允及翼、宏，並殺之；允妻子皆死",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-09",
+          "passage": "二賊手起，把王允殺於樓下",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "wang-yun-buried",
+      "order": 136,
+      "date": {
+        "label": "初平三年六月",
+        "western": "192, sixth month",
+        "certainty": "approximate"
+      },
+      "place": "Chang’an, the market",
+      "people": [
+        "zhao-jian",
+        "wang-yun",
+        "li-jue"
+      ],
+      "summary": "No one dares claim the body until Zhao Jian gives up his post to bury it.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "傕屍王允於市，莫敢收者，故吏平陵令京兆趙戩棄官收而葬之",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-66",
+          "passage": "天子感慟，百姓喪氣，莫敢收允屍者",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-sun-jian",
+      "order": -19,
+      "date": {
+        "label": "孫堅年十七",
+        "western": "about 172",
+        "certainty": "approximate"
+      },
+      "place": "Qiantang",
+      "people": [
+        "sun-jian"
+      ],
+      "summary": "Sun Jian, seventeen, goes ashore alone and scares off a band of pirates.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-46",
+          "passage": "以手東西指麾，若分部人兵以羅遮賊狀",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-02",
+          "passage": "東西指揮，如喚人狀。賊以為官兵至，盡棄財物奔走",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-cao-cao",
+      "order": -18,
+      "date": {
+        "label": "曹操年少時",
+        "western": "before 175",
+        "certainty": "approximate"
+      },
+      "place": "Runan",
+      "people": [
+        "cao-cao"
+      ],
+      "summary": "Xu Shao judges Cao Cao’s character.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-01",
+          "passage": "子治世之能臣，亂世之奸雄也。」操聞言大喜",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-01",
+          "passage": "子治世之能臣，亂世之姦雄",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-brothers",
+      "order": -17,
+      "date": {
+        "label": "中平元年",
+        "western": "184",
+        "certainty": "approximate"
+      },
+      "place": "Zhuo Commandery",
+      "people": [
+        "liu-bei",
+        "guan-yu",
+        "zhang-fei"
+      ],
+      "summary": "Liu Bei, Guan Yu and Zhang Fei become sworn brothers.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-01",
+          "passage": "不求同年同月同日生，只願同年同月同日死",
+          "checked": true
+        },
+        {
+          "sourceId": "sgz-36",
+          "passage": "先主與二人寢則同床，恩若兄弟",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-05",
+          "passage": "舊日蒙兄保備為平原縣令",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-lu-bu",
+      "order": -16,
+      "date": {
+        "label": "靈帝末",
+        "western": "before 189",
+        "certainty": "approximate"
+      },
+      "place": "Bing Province",
+      "people": [
+        "lu-bu",
+        "ding-yuan"
+      ],
+      "summary": "Lu Bu’s riding, archery and strength earn him the name Flying General.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-07",
+          "passage": "布便弓馬，膂力過人，號為飛將",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-03",
+          "passage": "李儒見丁原背後一人，生得器字軒昂，威風凜凜，手執方天畫戟",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-yuan-shao",
+      "order": -15,
+      "date": {
+        "label": "東漢",
+        "western": "to 189",
+        "certainty": "approximate"
+      },
+      "place": "Runan",
+      "people": [
+        "yuan-shao"
+      ],
+      "summary": "Four generations of the Yuan family hold the highest offices.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "sgz-06",
+          "passage": "自安以下四世居三公位，由是勢傾天下",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-04",
+          "passage": "袁氏樹恩四世，門生故吏，遍於天下",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-dong-zhuo",
+      "order": -14,
+      "date": {
+        "label": "中平六年春",
+        "western": "189, spring",
+        "certainty": "approximate"
+      },
+      "place": "Hedong",
+      "people": [
+        "dong-zhuo"
+      ],
+      "summary": "Ordered to give up his army, Dong Zhuo keeps it and waits.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-72",
+          "passage": "璽書拜卓為并州牧，令以兵屬皇甫嵩",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-72",
+          "passage": "於是駐兵河東，以觀時變",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-court",
+      "order": -13,
+      "date": {
+        "label": "中平六年四月",
+        "western": "189, fourth month",
+        "certainty": "approximate"
+      },
+      "place": "Luoyang",
+      "people": [
+        "he-jin",
+        "zhang-rang",
+        "liu-bian"
+      ],
+      "summary": "Emperor Ling dies. He Jin’s nephew becomes emperor, and He Jin and the eunuchs become rivals.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-08",
+          "passage": "丙辰，帝崩于南宮嘉德殿",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-08",
+          "passage": "皇子辯即皇帝位",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-72",
+          "passage": "大將軍何進、司隸校尉袁紹謀誅閹宦",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-wang-yun",
+      "order": -12,
+      "date": {
+        "label": "初平元年至二年",
+        "western": "190 to 191",
+        "certainty": "approximate"
+      },
+      "place": "Chang’an",
+      "people": [
+        "wang-yun",
+        "dong-zhuo"
+      ],
+      "summary": "Dong Zhuo entrusts the court to Wang Yun, who is secretly plotting against him.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "hhs-66",
+          "passage": "朝政大小，悉委之於允",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-66",
+          "passage": "卓亦推心，不生乖疑",
+          "checked": true
+        },
+        {
+          "sourceId": "hhs-66",
+          "passage": "密與司隸校尉黃琬、尚書鄭公業等謀共誅之",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "who-diaochan",
+      "order": -11,
+      "date": {
+        "label": "小說情節，未繫年月",
+        "western": "before 192",
+        "certainty": "approximate"
+      },
+      "place": "Chang’an, Wang Yun’s house",
+      "people": [
+        "diaochan",
+        "wang-yun"
+      ],
+      "summary": "Diaochan grows up in Wang Yun’s house.",
+      "basis": "novel",
+      "evidence": "literary",
+      "citations": [
+        {
+          "sourceId": "novel-08",
+          "passage": "其女自幼選入府中，教以歌舞",
+          "checked": true
+        },
+        {
+          "sourceId": "novel-08",
+          "passage": "允以親女待之",
+          "checked": true
+        }
+      ]
     }
   ],
   "conflicts": [
@@ -3027,6 +3644,49 @@
       "records": "後漢書 gives 辛巳 and 資治通鑑 gives 丁巳.",
       "uses": "records",
       "reason": "The month is agreed. We show only the month."
+    },
+    {
+      "id": "gate-traitors",
+      "eventIds": [
+        "changan-gate-opened"
+      ],
+      "novel": "Li Meng and Wang Fang, old followers of Dong Zhuo, open the gate from inside.",
+      "records": "Shu soldiers in Lu Bu’s own army mutiny and let the enemy in. Li Meng and Wang Fang are outside with the besiegers.",
+      "uses": "novel",
+      "reason": "The scene is the novel’s. The note gives the records."
+    },
+    {
+      "id": "wang-yun-death",
+      "eventIds": [
+        "xuanping-gate",
+        "wang-yun-killed"
+      ],
+      "novel": "Wang Yun leaps from the gate tower, and Li Jue and Guo Si kill him on the spot.",
+      "records": "He comes down because he has no way out. He is arrested and killed six days after the city falls.",
+      "uses": "novel",
+      "reason": "The leap makes the death a choice. The note gives the records."
+    },
+    {
+      "id": "siege-length",
+      "eventIds": [
+        "march-on-changan",
+        "changan-gate-opened"
+      ],
+      "novel": "Several days.",
+      "records": "後漢書 and 資治通鑑 give eight days. 三國志 gives ten.",
+      "uses": "records",
+      "reason": "The captions give no number."
+    },
+    {
+      "id": "changan-strategy",
+      "eventIds": [
+        "march-on-changan",
+        "lu-bu-duels-guo-si"
+      ],
+      "novel": "Lu Bu first fights Niu Fu, then is worn down in the hills while two armies slip past to Chang’an.",
+      "records": "Niu Fu is already dead. The army gathers men on the road and surrounds the city.",
+      "uses": "records",
+      "reason": "Movements follow the records."
     }
   ],
   "quotes": [
@@ -3575,6 +4235,132 @@
         "passage": "有詔討賊！",
         "checked": true
       }
+    },
+    {
+      "id": "village-constable",
+      "zh": "諸君若棄軍單行，則一亭長能縛君矣。",
+      "en": "Run alone, and a village constable could tie you up.",
+      "speaker": "jia-xu",
+      "listener": "Li Jue and the other generals",
+      "occasion": "They have been refused a pardon and want to scatter.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "諸君若棄軍單行，則一亭長能縛君矣。",
+        "checked": true
+      }
+    },
+    {
+      "id": "settle-it-ourselves",
+      "zh": "且卻兵，但身決勝負",
+      "en": "Pull back your men. You and I will settle this.",
+      "speaker": "lu-bu",
+      "listener": "Guo Si",
+      "occasion": "Lu Bu opens the gate and challenges Guo Si.",
+      "famous": false,
+      "citation": {
+        "sourceId": "sgz-07",
+        "passage": "且卻兵，但身決勝負",
+        "checked": true
+      }
+    },
+    {
+      "id": "ride-out-with-me",
+      "zh": "勢急矣！請司徒上馬，同出關去",
+      "en": "There’s no time! Get on a horse and ride out with me!",
+      "speaker": "lu-bu",
+      "listener": "Wang Yun",
+      "occasion": "The city has fallen.",
+      "famous": false,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "勢急矣！請司徒上馬，同出關去",
+        "checked": true
+      }
+    },
+    {
+      "id": "will-not-run",
+      "zh": "若蒙社稷之靈，得安國家，吾之願也；若不獲已，則允奉身以死。臨難苟免，吾不為也。",
+      "en": "If heaven helps me, I will save the realm, as I have always wished. If I cannot save the realm, I will die for it. I will not run to save my skin.",
+      "speaker": "wang-yun",
+      "listener": "Lu Bu",
+      "occasion": "Lu Bu begs him to escape.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "若蒙社稷之靈，得安國家，吾之願也；若不獲已，則允奉身以死。臨難苟免，吾不為也。",
+        "checked": true
+      }
+    },
+    {
+      "id": "show-us-wang-yun",
+      "zh": "但見王允，臣便退兵。",
+      "en": "Show us Wang Yun, and we will withdraw.",
+      "speaker": "li-jue",
+      "listener": "Emperor Xian",
+      "occasion": "Below the Xuanping Gate.",
+      "famous": false,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "但見王允，臣便退兵。",
+        "checked": true
+      }
+    },
+    {
+      "id": "wang-yun-is-here",
+      "zh": "王允在此！",
+      "en": "Wang Yun is here!",
+      "speaker": "wang-yun",
+      "listener": "Li Jue and Guo Si",
+      "occasion": "He leaps from the gate tower.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "王允在此！",
+        "checked": true
+      }
+    },
+    {
+      "id": "did-you-not-hear",
+      "zh": "受誅之日，長安士民，皆相慶賀，汝獨不聞乎？",
+      "en": "The day he died, all Chang’an celebrated. Didn’t you hear?",
+      "speaker": "wang-yun",
+      "listener": "Li Jue and Guo Si",
+      "occasion": "They ask what crime Dong Zhuo had committed.",
+      "famous": false,
+      "citation": {
+        "sourceId": "novel-09",
+        "passage": "受誅之日，長安士民，皆相慶賀，汝獨不聞乎？",
+        "checked": true
+      }
+    },
+    {
+      "id": "able-minister",
+      "zh": "子治世之能臣，亂世之奸雄也。",
+      "en": "In good times, an able minister. In chaos, a ruthless hero.",
+      "speaker": "xu-shao",
+      "listener": "Cao Cao",
+      "occasion": "The young Cao Cao asks what kind of man he is.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-01",
+        "passage": "子治世之能臣，亂世之奸雄也。",
+        "checked": true
+      }
+    },
+    {
+      "id": "die-the-same-day",
+      "zh": "不求同年同月同日生，只願同年同月同日死",
+      "en": "We were not born on the same day. Let us die on the same day.",
+      "speaker": "liu-bei",
+      "listener": "Heaven and Earth",
+      "occasion": "The three swear brotherhood in the peach garden.",
+      "famous": true,
+      "citation": {
+        "sourceId": "novel-01",
+        "passage": "不求同年同月同日生，只願同年同月同日死",
+        "checked": true
+      }
     }
   ],
   "moments": [
@@ -3615,6 +4401,85 @@
         }
       ],
       "shots": [
+        {
+          "id": "who-court",
+          "focus": "he-jin",
+          "introduces": [
+            "he-jin",
+            "zhang-rang"
+          ],
+          "label": {
+            "en": "He Jin and the eunuchs fight for the throne",
+            "zh": "何進與宦官爭權"
+          },
+          "caption": {
+            "en": "The emperor of Han is dead, and his heir is a boy. His uncle, General He Jin, and the eunuchs who run the palace both want control.",
+            "zh": "中平六年，漢靈帝駕崩，少帝年少。帝舅大將軍何進與把持宮中的宦官，爭奪朝政大權。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "who-court"
+          ],
+          "evidence": "documented",
+          "note": "Emperor Ling dies in the fourth month of 189. The records disagree on his heir’s age: fourteen or seventeen.",
+          "map": {
+            "forces": [
+              {
+                "id": "he-jin",
+                "commanders": [
+                  "he-jin"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "zhang-rang",
+                "commanders": [
+                  "zhang-rang"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
         {
           "id": "hj-1",
           "focus": "cao-cao",
@@ -3692,6 +4557,59 @@
           }
         },
         {
+          "id": "who-dong-zhuo",
+          "focus": "dong-zhuo",
+          "introduces": [
+            "dong-zhuo"
+          ],
+          "label": {
+            "en": "Dong Zhuo refuses to give up his army",
+            "zh": "董卓擁兵不交"
+          },
+          "caption": {
+            "en": "Dong Zhuo leads a hardened army on the northwest frontier. The court ordered him to hand it over. He refused, and waited.",
+            "zh": "董卓久鎮西陲，手握精兵。朝廷命他交出兵權，他抗旨不從，屯兵河東，坐觀時變。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-dong-zhuo"
+          ],
+          "evidence": "documented",
+          "note": "From 後漢書. The camp in Hedong is documented, and its exact site is estimated.",
+          "map": {
+            "forces": [
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Hedong",
+                  "coordinates": [
+                    111.22,
+                    35.14
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Hedong",
+                  "coordinates": [
+                    111.22,
+                    35.14
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "reconstructed"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "hj-2",
           "focus": "dong-zhuo",
           "label": {
@@ -3760,7 +4678,8 @@
                   "status": "holding"
                 },
                 "evidence": "reconstructed",
-                "routeId": "r-dong-zhuo"
+                "routeId": "r-dong-zhuo",
+                "movedOffscreen": "He has crossed the Yellow River from Hedong."
               }
             ],
             "routes": [
@@ -4891,6 +5810,85 @@
           }
         },
         {
+          "id": "who-lu-bu",
+          "focus": "lu-bu",
+          "introduces": [
+            "lu-bu"
+          ],
+          "label": {
+            "en": "Lu Bu stands guard behind Ding Yuan",
+            "zh": "呂布護衛丁原"
+          },
+          "caption": {
+            "en": "Behind Ding Yuan stands Lu Bu, his adopted son, gripping a halberd. He rides and fights so well that men call him the Flying General.",
+            "zh": "丁原背後立着一人，手執方天畫戟，怒目而視。此人正是丁原義子呂布，弓馬嫻熟，膂力過人，號為飛將。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-lu-bu"
+          ],
+          "evidence": "literary",
+          "note": "The name Flying General is documented. The scene, the halberd and the adoption by Ding Yuan are the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "ding-yuan",
+                "commanders": [
+                  "lu-bu",
+                  "ding-yuan"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "lb-2",
           "focus": "lu-bu",
           "label": {
@@ -4898,8 +5896,8 @@
             "zh": "呂布殺敗董卓"
           },
           "caption": {
-            "en": "Behind Ding Yuan stands his adopted son, Lu Bu. Next day, Lu Bu charges straight at Dong Zhuo and chases his army off the field.",
-            "zh": "丁原義子呂布持戟立於身後，怒目而視。次日城外交戰，呂布飛馬直取董卓，殺得卓軍大敗。"
+            "en": "Next day Ding Yuan brings his army to fight. Lu Bu charges straight at Dong Zhuo and chases him off the field.",
+            "zh": "次日丁原引軍挑戰。呂布挺戟躍馬，直取董卓，殺得董卓大敗，退走三十餘里。"
           },
           "seconds": 9,
           "eventIds": [
@@ -5415,6 +6413,85 @@
           }
         },
         {
+          "id": "who-yuan-shao",
+          "focus": "yuan-shao",
+          "introduces": [
+            "yuan-shao"
+          ],
+          "label": {
+            "en": "Yuan Shao carries a great name",
+            "zh": "袁紹出身名門"
+          },
+          "caption": {
+            "en": "For four generations, Yuan Shao’s family has held the empire’s highest offices. Men who owe the family favors serve everywhere.",
+            "zh": "袁紹出身汝南袁氏，四代人位列三公。受過袁家恩惠的門生故吏，遍於天下。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-yuan-shao"
+          ],
+          "evidence": "documented",
+          "note": "From 三國志 and 後漢書. The novel uses the same description.",
+          "map": {
+            "forces": [
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo",
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "ys-2",
           "focus": "yuan-shao",
           "label": {
@@ -5733,6 +6810,60 @@
         }
       ],
       "shots": [
+        {
+          "id": "who-cao-cao",
+          "focus": "cao-cao",
+          "introduces": [
+            "cao-cao"
+          ],
+          "label": {
+            "en": "Cao Cao hears his own future",
+            "zh": "許劭品評曹操"
+          },
+          "caption": {
+            "en": "Years ago, a famous judge of men told Cao Cao: “In good times, an able minister. In chaos, a ruthless hero.” He was delighted.",
+            "zh": "曹操年輕時，請善於識人的許劭品評自己。許劭道：「子治世之能臣，亂世之奸雄也。」曹操聞言大喜。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-cao-cao"
+          ],
+          "evidence": "literary",
+          "quoteId": "able-minister",
+          "note": "The remark is in the commentary on 三國志 too, where Cao Cao laughs. The wording is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "cao-cao",
+                "commanders": [
+                  "cao-cao"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
         {
           "id": "kn-1",
           "focus": "cao-cao",
@@ -7153,6 +8284,59 @@
       ],
       "shots": [
         {
+          "id": "who-sun-jian",
+          "focus": "sun-jian",
+          "introduces": [
+            "sun-jian"
+          ],
+          "label": {
+            "en": "Sun Jian scares off the pirates alone",
+            "zh": "孫堅獨退海賊"
+          },
+          "caption": {
+            "en": "At seventeen, Sun Jian saw pirates sharing out their loot. He went ashore alone, waving orders to an army that wasn’t there. They fled.",
+            "zh": "孫堅十七歲時，見海賊在岸上分贓，便獨自提刀上岸，東西指揮，如有大軍在後。賊人以為官兵到了，棄財而逃。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "who-sun-jian"
+          ],
+          "evidence": "documented",
+          "note": "Both the novel and his biography tell this story. It took place at Qiantang, far to the southeast. The map shows where he is now.",
+          "map": {
+            "forces": [
+              {
+                "id": "sun-jian",
+                "commanders": [
+                  "sun-jian"
+                ],
+                "factionId": "wu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "sj-1",
           "focus": "sun-jian",
           "label": {
@@ -7827,6 +9011,64 @@
                 "sameFactionReason": "The app files both sides under the Han faction ID."
               }
             ],
+            "territory": []
+          }
+        },
+        {
+          "id": "who-brothers",
+          "focus": "liu-bei",
+          "introduces": [
+            "liu-bei",
+            "guan-yu",
+            "zhang-fei"
+          ],
+          "label": {
+            "en": "Three sworn brothers wait among the lords",
+            "zh": "桃園三兄弟"
+          },
+          "caption": {
+            "en": "Liu Bei, Guan Yu and Zhang Fei are sworn brothers: “We were not born on the same day. Let us die on the same day.” Few lords here know them.",
+            "zh": "劉備、關羽、張飛曾在桃園結為兄弟，立誓：「不求同年同月同日生，只願同年同月同日死。」如今身在諸侯營中，少有人識。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "who-brothers"
+          ],
+          "evidence": "literary",
+          "quoteId": "die-the-same-day",
+          "note": "The oath is the novel’s. The records say only that the three were as close as brothers.",
+          "map": {
+            "forces": [
+              {
+                "id": "brothers",
+                "commanders": [
+                  "liu-bei",
+                  "guan-yu",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
             "territory": []
           }
         },
@@ -11845,6 +13087,139 @@
           }
         },
         {
+          "id": "who-wang-yun",
+          "focus": "wang-yun",
+          "introduces": [
+            "wang-yun"
+          ],
+          "label": {
+            "en": "Wang Yun hides his hatred",
+            "zh": "王允屈意事董卓"
+          },
+          "caption": {
+            "en": "Dong Zhuo leaves the court in Wang Yun’s hands and trusts him completely. He has no idea that Wang Yun is plotting to kill him.",
+            "zh": "董卓將朝政大小盡託王允，對他推心置腹，毫不生疑。卻不知王允屈意相從，暗中早已謀劃除賊。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-wang-yun"
+          ],
+          "evidence": "documented",
+          "note": "From Wang Yun’s biography in 後漢書.",
+          "map": {
+            "forces": [
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo",
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "who-diaochan",
+          "focus": "diaochan",
+          "introduces": [
+            "diaochan"
+          ],
+          "label": {
+            "en": "Diaochan grows up in Wang Yun’s house",
+            "zh": "貂蟬長於王允府中"
+          },
+          "caption": {
+            "en": "Diaochan came to Wang Yun’s house as a child. He had her taught to sing and dance, and he treats her as his own daughter.",
+            "zh": "貂蟬自幼入王允府中，學習歌舞，色藝俱佳。王允待她如親生女兒。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "who-diaochan"
+          ],
+          "evidence": "literary",
+          "note": "Diaochan is the novel’s creation. The records mention only an unnamed maid of Dong Zhuo’s who had an affair with Lu Bu.",
+          "map": {
+            "forces": [
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "diaochan",
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
           "id": "dc-2",
           "focus": "wang-yun",
           "label": {
@@ -12199,7 +13574,7 @@
         "decider": "lu-bu",
         "choice": "He kills his second father, this time on the emperor’s orders.",
         "cost": "Dong Zhuo’s generals, refused a pardon, come back for revenge.",
-        "costLater": "In the sixth month of 192 Li Jue and Guo Si storm Chang’an, kill Wang Yun and drive Lu Bu out. This falls after the chapter ends."
+        "costShotId": "wy-2"
       },
       "cast": [
         {
@@ -12973,6 +14348,1057 @@
           }
         }
       ]
+    },
+    {
+      "id": "wy",
+      "order": 17,
+      "title": {
+        "en": "Wang Yun Will Not Run",
+        "zh": "王允不肯偷生"
+      },
+      "turn": {
+        "decider": "wang-yun",
+        "choice": "He stays with the young emperor when Lu Bu offers him a way out.",
+        "cost": "Li Jue kills him and his family.",
+        "costShotId": "wy-11"
+      },
+      "cast": [
+        {
+          "personId": "wang-yun",
+          "wants": "To keep the emperor and the realm safe.",
+          "fears": "Abandoning a boy who has no one else.",
+          "knows": "His own refusal to pardon brought this army here.",
+          "doesNotKnow": "That his death will not free the emperor."
+        },
+        {
+          "personId": "lu-bu",
+          "wants": "To get out alive, and to bring Wang Yun with him.",
+          "fears": "Dong Zhuo’s old army, which blames him.",
+          "knows": "The city is lost.",
+          "doesNotKnow": "That Yuan Shu will not keep him."
+        },
+        {
+          "personId": "li-jue",
+          "wants": "To live, and then revenge.",
+          "fears": "Being hunted down alone.",
+          "knows": "The court has refused him a pardon.",
+          "doesNotKnow": "At first, how many will follow him."
+        }
+      ],
+      "shots": [
+        {
+          "id": "wy-1",
+          "focus": "jia-xu",
+          "label": {
+            "en": "Jia Xu talks Li Jue out of running",
+            "zh": "賈詡勸李傕反攻長安"
+          },
+          "caption": {
+            "en": "Refused a pardon, Li Jue wants to run. “Run alone, and a village constable could tie you up,” says his adviser Jia Xu. Better to attack Chang’an.",
+            "zh": "求赦不得，李傕等人便想各自逃生。謀士賈詡道：「諸君若棄軍單行，則一亭長能縛君矣。」不如起兵，殺入長安。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "jia-xu-advice"
+          ],
+          "evidence": "documented",
+          "quoteId": "village-constable",
+          "note": "Jia Xu’s advice is in the records, with 束 for 縛. The wording is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Shan",
+                  "coordinates": [
+                    111.151,
+                    34.792
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Shan",
+                  "coordinates": [
+                    111.151,
+                    34.792
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "jia-xu",
+                "commanders": [
+                  "jia-xu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Shan",
+                  "coordinates": [
+                    111.151,
+                    34.792
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Shan",
+                  "coordinates": [
+                    111.151,
+                    34.792
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-2",
+          "focus": "li-jue",
+          "label": {
+            "en": "Li Jue marches on Chang’an",
+            "zh": "李傕舉兵西向"
+          },
+          "caption": {
+            "en": "Li Jue and Guo Si march day and night with a few thousand men. By Chang’an, more than a hundred thousand follow them.",
+            "zh": "李傕、郭汜率數千人晨夜西行，沿途收兵。到了長安城下，已有十餘萬之眾。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "march-on-changan"
+          ],
+          "evidence": "documented",
+          "note": "The numbers are the records’. The route follows the passes. The novel first has Lu Bu fight them in the hills.",
+          "map": {
+            "forces": [
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Shan",
+                  "coordinates": [
+                    111.151,
+                    34.792
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "East of Chang’an",
+                  "coordinates": [
+                    109.0,
+                    34.33
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented",
+                "routeId": "r-li-jue"
+              },
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun",
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-li-jue",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    111.151,
+                    34.792
+                  ],
+                  [
+                    110.096,
+                    34.568
+                  ],
+                  [
+                    109.0,
+                    34.33
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-3",
+          "focus": "lu-bu",
+          "label": {
+            "en": "Lu Bu beats Guo Si alone",
+            "zh": "呂布單挑郭汜"
+          },
+          "caption": {
+            "en": "Lu Bu rides out to Guo Si: “Pull back your men. You and I will settle this.” His spear strikes home. Guo Si’s riders rush in to save him.",
+            "zh": "呂布開城出馬，對郭汜道：「且卻兵，但身決勝負！」一矛刺中郭汜，後騎急忙上前救回。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "lu-bu-duels-guo-si"
+          ],
+          "evidence": "documented",
+          "quoteId": "settle-it-ourselves",
+          "note": "From 英雄記, quoted in the commentary on 三國志. It isn’t in the novel. Guo Si is wounded, and both sides pull back. The positions north of the city are approximate.",
+          "map": {
+            "forces": [
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "North of Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.355
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "routeId": "r-lu-bu"
+              },
+              {
+                "id": "guo-si",
+                "commanders": [
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "North of Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.365
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "North of Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.365
+                  ],
+                  "status": "retreating"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He takes his part of the army to the north side of the city."
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-lu-bu",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    108.937,
+                    34.318
+                  ],
+                  [
+                    108.937,
+                    34.355
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "lu-bu",
+                "defenderId": "guo-si",
+                "place": "North of Chang’an",
+                "sameFactionReason": "The app files both sides under the Han faction ID."
+              }
+            ],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-4",
+          "focus": "li-jue",
+          "label": {
+            "en": "Li Jue storms Chang’an",
+            "zh": "李傕攻入長安"
+          },
+          "caption": {
+            "en": "Dong Zhuo’s old followers open a gate from inside. Li Jue’s army pours in. Lu Bu charges left and right, but cannot hold them.",
+            "zh": "董卓餘黨在城中內應，偷開城門。李傕、郭汜大軍一齊擁入。呂布左衝右突，攔擋不住。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "changan-gate-opened"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. In the records, Shu soldiers in Lu Bu’s own army let the enemy in. The city’s fall and the fight in the streets are documented.",
+          "map": {
+            "forces": [
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "East of Chang’an",
+                  "coordinates": [
+                    109.0,
+                    34.33
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented",
+                "routeId": "r-li-jue",
+                "movedOffscreen": "Guo Si has rejoined him after the duel."
+              },
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "retreating"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He rode back into the city after the duel."
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-li-jue",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    109.0,
+                    34.33
+                  ],
+                  [
+                    108.937,
+                    34.318
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [
+              {
+                "attackerId": "li-jue",
+                "defenderId": "lu-bu",
+                "place": "Chang’an",
+                "sameFactionReason": "The app files both sides under the Han faction ID."
+              }
+            ],
+            "territory": [
+              {
+                "area": "Chang’an",
+                "to": "han",
+                "eventId": "changan-gate-opened"
+              }
+            ]
+          }
+        },
+        {
+          "id": "wy-5",
+          "focus": "lu-bu",
+          "label": {
+            "en": "Lu Bu comes back for Wang Yun",
+            "zh": "呂布勸王允出逃"
+          },
+          "caption": {
+            "en": "Lu Bu could escape alone. He stops at the palace gate and calls to Wang Yun: “There’s no time! Get on a horse and ride out with me!”",
+            "zh": "呂布本可脫身，卻在青瑣門外勒馬，高呼王允：「勢急矣！請司徒上馬，同出關去！」"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "wang-yun-refuses"
+          ],
+          "evidence": "documented",
+          "quoteId": "ride-out-with-me",
+          "note": "Lu Bu’s offer at the gate is documented. The wording is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-6",
+          "focus": "wang-yun",
+          "label": {
+            "en": "Wang Yun refuses to run",
+            "zh": "王允拒絕出逃"
+          },
+          "caption": {
+            "en": "Wang Yun will not leave the young emperor. “If I cannot save the realm, I will die for it. I will not run to save my skin.”",
+            "zh": "天子年幼，王允不忍離去：「得安國家，吾之願也；若不獲已，則允奉身以死。臨難苟免，吾不為也。」"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "wang-yun-refuses"
+          ],
+          "evidence": "documented",
+          "quoteId": "will-not-run",
+          "note": "The speech is in the records in nearly the same words. There Wang Yun adds that the young emperor has only him to rely on.",
+          "map": {
+            "forces": [
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "emperor",
+                "commanders": [
+                  "liu-xie"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "The court has been in Chang’an since 190."
+              },
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-7",
+          "focus": "lu-bu",
+          "label": {
+            "en": "Lu Bu rides out with Dong Zhuo’s head",
+            "zh": "呂布繫董卓首級出走"
+          },
+          "caption": {
+            "en": "Lu Bu ties Dong Zhuo’s head to his saddle and breaks out with a few hundred riders, bound for Yuan Shu. Wang Yun stays behind.",
+            "zh": "呂布再三相勸，王允只是不肯。呂布將董卓首級繫在馬鞍上，率數百騎衝出長安，投袁術而去。"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "lu-bu-leaves-changan"
+          ],
+          "evidence": "documented",
+          "note": "The head and the escape through Wu Pass are documented. The road between is reconstructed. The novel leaves out the head, and has him abandon his family.",
+          "map": {
+            "forces": [
+              {
+                "id": "lu-bu",
+                "commanders": [
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Wu Pass",
+                  "coordinates": [
+                    110.62,
+                    33.6
+                  ],
+                  "status": "retreating"
+                },
+                "evidence": "documented",
+                "routeId": "r-lu-bu"
+              },
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-lu-bu",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    108.937,
+                    34.318
+                  ],
+                  [
+                    109.32,
+                    34.15
+                  ],
+                  [
+                    109.94,
+                    33.87
+                  ],
+                  [
+                    110.62,
+                    33.6
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-8",
+          "focus": "li-jue",
+          "label": {
+            "en": "Li Jue demands Wang Yun",
+            "zh": "李傕索要王允"
+          },
+          "caption": {
+            "en": "Li Jue and Guo Si surround the emperor’s gate tower. They want revenge for Dong Zhuo: “Show us Wang Yun, and we will withdraw.”",
+            "zh": "李傕、郭汜圍住宣平門樓，向天子叩頭，奏稱要為董太師報仇：「但見王允，臣便退兵。」"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "xuanping-gate"
+          ],
+          "evidence": "literary",
+          "quoteId": "show-us-wang-yun",
+          "note": "The gate tower, the bows and the demand for Wang Yun are documented. The promise to withdraw is the novel’s.",
+          "map": {
+            "forces": [
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "His men have fought their way across the city to the gate."
+              },
+              {
+                "id": "emperor",
+                "commanders": [
+                  "liu-xie",
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "Wang Yun has led the emperor up the gate tower for safety."
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-9",
+          "focus": "wang-yun",
+          "label": {
+            "en": "Wang Yun leaps down to Li Jue",
+            "zh": "王允躍下宣平門"
+          },
+          "caption": {
+            "en": "The emperor cannot bear to give him up. So Wang Yun leaps down from the tower on his own: “Wang Yun is here!”",
+            "zh": "天子不忍將他交出。王允不願連累國家，自樓上一躍而下，大呼：「王允在此！」"
+          },
+          "seconds": 9,
+          "eventIds": [
+            "xuanping-gate"
+          ],
+          "evidence": "literary",
+          "quoteId": "wang-yun-is-here",
+          "note": "From the novel. In the records Wang Yun has no way out and comes down to face them.",
+          "map": {
+            "forces": [
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "emperor",
+                "commanders": [
+                  "liu-xie"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-10",
+          "focus": "wang-yun",
+          "label": {
+            "en": "Li Jue kills Wang Yun",
+            "zh": "李傕殺王允"
+          },
+          "caption": {
+            "en": "What was Dong Zhuo’s crime, they ask. “The day he died, all Chang’an celebrated. Didn’t you hear?” says Wang Yun. Li Jue cuts him down.",
+            "zh": "李傕、郭汜喝問董太師何罪。王允道：「受誅之日，長安士民，皆相慶賀，汝獨不聞乎？」李傕手起劍落，殺王允於樓下。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "wang-yun-killed"
+          ],
+          "evidence": "literary",
+          "quoteId": "did-you-not-hear",
+          "kills": [
+            {
+              "killer": "li-jue",
+              "victim": "wang-yun",
+              "basis": "novel"
+            }
+          ],
+          "note": "From the novel, where Li Jue and Guo Si strike together. We credit Li Jue. In the records he arrests Wang Yun and kills him six days after the city falls.",
+          "map": {
+            "forces": [
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Xuanping Gate, Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [],
+            "clashes": [
+              {
+                "attackerId": "li-jue",
+                "defenderId": "wang-yun",
+                "place": "Xuanping Gate, Chang’an",
+                "sameFactionReason": "The app files both sides under the Han faction ID."
+              }
+            ],
+            "territory": []
+          }
+        },
+        {
+          "id": "wy-11",
+          "focus": "zhao-jian",
+          "label": {
+            "en": "Zhao Jian buries Wang Yun",
+            "zh": "趙戩收葬王允"
+          },
+          "caption": {
+            "en": "Li Jue kills his family too and leaves his body in the market. No one dares touch it. Zhao Jian, once his officer, gives up his post to bury him.",
+            "zh": "李傕又殺王允全家，將他暴屍於市，無人敢收。唯有故吏趙戩棄官而來，為他收屍安葬。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "wang-yun-killed",
+            "wang-yun-buried"
+          ],
+          "evidence": "documented",
+          "note": "The novel and the records both report the family’s deaths. The body in the market and the burial come from the records alone.",
+          "map": {
+            "forces": [
+              {
+                "id": "zhao-jian",
+                "commanders": [
+                  "zhao-jian"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "They now hold the city and the emperor."
+              }
+            ],
+            "routes": [],
+            "clashes": [],
+            "territory": []
+          }
+        }
+      ]
     }
   ],
   "findings": [
@@ -13175,6 +15601,34 @@
       "problem": "The gazetteer moves the Mianchi county seat 45 km south from 190.",
       "status": "accepted",
       "resolution": "Kept the earlier site on the road to Shan, which suits a retreat west."
+    },
+    {
+      "id": "wy-family",
+      "shotIds": [
+        "wy-11"
+      ],
+      "problem": "The cost named Wang Yun’s family, but no caption did.",
+      "status": "fixed",
+      "resolution": "The last caption now tells of their deaths."
+    },
+    {
+      "id": "wy-revenge",
+      "shotIds": [
+        "wy-8"
+      ],
+      "problem": "The English never said that the generals want revenge.",
+      "status": "fixed",
+      "resolution": "Added to the caption."
+    },
+    {
+      "id": "wy-guo-si-moves",
+      "shotIds": [
+        "wy-3",
+        "wy-4"
+      ],
+      "problem": "Guo Si moved between shots without a reason.",
+      "status": "fixed",
+      "resolution": "Both moves are explained."
     }
   ]
 }

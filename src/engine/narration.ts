@@ -7,7 +7,7 @@ const spoken:[RegExp,string][]=[
   ['Liu Bian','Lyo Byen'],['Liu Xie','Lyo Shyeh'],['Ding Yuan','Ding Ywen'],['Li Su','Lee Soo'],['Li Ru','Lee Roo'],
   ['Wang Yun','Wahng Yoon'],['Wang Kuang','Wahng Kwahng'],['Chen Gong','Chun Gong'],['Lü Boshe','Lyoo Bor-shuh'],['Lü Gong','Lyoo Gong'],['Lü','Lyoo'],
   ['Sun Jian','Swun Jyen'],['Zu Mao','Dzoo Mao'],['Cheng Pu','Chung Poo'],['Hua Xiong','Hwah Shyong'],['Hu Zhen','Hoo Jun'],
-  ['Zhang Fei','Jahng Fay'],['Yang Biao','Yahng Byow'],['Li Jue','Lee Jweh'],['Xu Rong','Shoo Rong'],['Xiahou Dun','Shyah-ho Dwun'],
+  ['Zhang Fei','Jahng Fay'],['Yang Biao','Yahng Byow'],['Li Jue','Lee Jweh'],['Zhao Jian','Jow Jyen'],['Guo Si','Gwor Suh'],['Xu Rong','Shoo Rong'],['Xiahou Dun','Shyah-ho Dwun'],
   ['Liu Biao','Lyo Byow'],['Diaochan','Dyow-chahn'],['Hulao','Hoo-lao'],['Xingyang','Shing-yahng'],['Xiangyang','Shyahng-yahng'],
   ['Chang’an','Chahng-ahn'],['Zhongmou','Jong-moh'],['Yangren','Yahng-ren'],['Fengyi','Fung-yee'],['Mei','May'],
   ['Cao Cao','Tsao Tsao'],['Cao Hong','Tsao Hong'],['Yuan Shao','Ywen Shao'],['Yuan Tan','Ywen Tahn'],['Yuan','Ywen'],

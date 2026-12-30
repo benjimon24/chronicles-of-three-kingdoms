@@ -12,7 +12,7 @@ interface Post {place:string;coordinates:Point;status:ArmyUnitStatus}
 interface Force {id:string;commanders:string[];factionId:FactionId;kind:ArmyUnitKind;start:Post;end:Post;routeId?:string;evidence:EvidenceType}
 interface Citation {sourceId:string;passage:string}
 interface DossierShot {
-  id:string;focus:string;label:BilingualName;caption:BilingualName;seconds:number;eventIds:string[];
+  id:string;focus:string;introduces?:string[];label:BilingualName;caption:BilingualName;seconds:number;eventIds:string[];
   evidence:EvidenceType;quoteId?:string;note?:string;kills?:{killer:string;victim:string;basis:string}[];
   map:{
     forces:Force[];
@@ -51,7 +51,7 @@ export function shotIndex(id:string):number {
 }
 
 // The records file most of these people under Han. The map needs to tell the two camps apart.
-const dongMen=new Set(['dong-zhuo','li-ru','hua-xiong','hu-zhen','li-jue','guo-si','xu-rong']);
+const dongMen=new Set(['dong-zhuo','li-ru','hua-xiong','hu-zhen','li-jue','guo-si','xu-rong','jia-xu']);
 const lords=new Set(['yuan-shao','yuan-shu','yuan-shu-adviser','liu-dai','zhang-miao','wang-kuang','gongsun-zan','kong-rong','zhang-yang']);
 const from=(id:string,until?:string)=>[shotIndex(id),until?shotIndex(until):Infinity] as const;
 const within=(i:number,[a,b]:readonly [number,number])=>i>=a&&i<b;
@@ -144,13 +144,16 @@ const dong=(note?:string):OwnershipSpan=>({startYear:189,endYear:192,factionId:'
 const court=(note?:string):OwnershipSpan=>({startYear:189,endYear:192,factionId:'han',ruler:{en:'Han court',zh:'漢廷'},note});
 // Dong Zhuo holds the capital once he has taken Ding Yuan’s army, and loses it to Sun Jian.
 const holdsLuoyang=from('lb-5','sl-5'), holdsChangan=from('bl-3','kd-8'), warInEast=from('ld-1','dc-1');
+// Dong Zhuo's generals storm Chang'an after his death.
+const generalsHoldChangan=from('wy-4');
+const generals:OwnershipSpan={startYear:192,endYear:195,factionId:'han',ruler:{en:'Li Jue & Guo Si',zh:'李傕、郭汜'}};
 function control(i:number) {
   const territories:TerritoryZone[]=[];
   if(i>=holdsLuoyang[0]&&i<holdsChangan[1])territories.push(POLY_DONG_ZHUO_189);
   if(within(i,warInEast))territories.push(POLY_COALITION_EAST_189);
   const luoyang:OwnershipSpan=i<holdsLuoyang[0]?court():within(i,holdsLuoyang)?dong()
     :{startYear:191,endYear:192,factionId:'contested',note:'Burned and empty. Sun Jian enters, then withdraws.'};
-  return {territories,owners:{luoyang,'hulao-pass':luoyang,changan:within(i,holdsChangan)?dong():court()}};
+  return {territories,owners:{luoyang,'hulao-pass':luoyang,changan:within(i,holdsChangan)?dong():within(i,generalsHoldChangan)?generals:court()}};
 }
 
 function buildScene(shot:DossierShot,order:number):Scene {
@@ -233,12 +236,13 @@ const dates:[id:string,year:number,en:string,zh:string][]=[
   ['bl',190,'Second to third lunar month, 190','初平元年二月至三月'],['ch',190,'After the burning of Luoyang, 190','190 年，洛陽焚毀之後'],
   ['sl',191,'Spring 191','191 年春'],['js',191,'191 to early 192','191 年至 192 年初'],
   ['dc',192,'Early 192','192 年初'],['kd',192,'Fourth lunar month, 192','初平三年四月'],
+  ['wy',192,'Fifth to sixth lunar month, 192','初平三年五月至六月'],
 ];
 export const dongZhuoDatesZh=Object.fromEntries(dates.map(([,,en,zh])=>[en,zh]));
 
 const sites:Record<string,string[]>={
   luoyang:['hj','px','lb','ys','kn','ld','sj','ww','hl','bl','ch','sl','js'],'hulao-pass':['ld','sj','ww','hl'],
-  changan:['bl','dc','kd'],chenliu:['kn','ld'],ye:['ys'],xiangyang:['js'],
+  changan:['bl','dc','kd','wy'],chenliu:['kn','ld'],ye:['ys'],xiangyang:['js'],
 };
 export const dongZhuoMoments:StoryMoment[]=dossier.moments.map((m,i)=>{
   const id=dongZhuoMomentId(m.id), scenes=dongZhuoScenes[id];
