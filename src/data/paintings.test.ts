@@ -4,6 +4,9 @@ import test from 'node:test';
 import {films} from '../engine/films';
 import {pictureOf,scenePaintings,sectionPaintings,srcOf} from './paintings';
 import {stories,storyScenes} from './storyScenes';
+import {files} from '../../docs/pictures/build';
+import {people,type Person,type PersonId} from '../../docs/pictures/cast';
+import {scenes} from '../../docs/pictures/scenes';
 import type {Shot} from '../engine/film';
 
 const storyIds=new Map(stories.flatMap(s=>s.shots).map(({shot,momentId,order})=>[momentId+'-'+order,momentId.split('-')[0]+'-'+shot.id] as const));
@@ -14,16 +17,21 @@ const sceneId=(shot:Shot)=>{
   return storyIds.get(place)??place;
 };
 
-test('every picture belongs to a real section and has a brief',()=>{
+test('every picture has a prompt, and the prompts are up to date',()=>{
   for(const id of Object.keys(sectionPaintings))assert.ok(id in storyScenes,'no section '+id);
-  const brief=(file:string)=>readFileSync(`docs/${file}.md`,'utf8');
-  const waiting=new Set([...Object.keys(sectionPaintings),...Object.keys(scenePaintings)].map(id=>'public'+srcOf(id)));
-  for(const file of ['illustrations','illustrations-quiet-scenes','illustrations-cao-cao-assassination'])
-    for(const [,path] of brief(file).matchAll(/`(public\/assets\/(?:yellow-turbans|dong-zhuo|cao-cao-revenge|emperor-and-tigers|fall-of-lu-bu|sleeping-dragon)\/[\w-]+\.png)`/g))
-      assert.ok(waiting.has(path),`${file}.md asks for ${path}, which the app never shows`);
-  const sections=brief('illustrations'),scenes=sections+brief('illustrations-quiet-scenes');
-  for(const id of Object.keys(sectionPaintings))assert.ok(sections.includes('public'+srcOf(id)),id+' has no brief');
-  for(const id of Object.keys(scenePaintings))assert.ok(scenes.includes('public'+srcOf(id)),id+' has no brief');
+  assert.deepEqual(Object.keys(scenes).sort(),[...Object.keys(sectionPaintings),...Object.keys(scenePaintings)].sort());
+  for(const [path,text] of Object.entries(files()))
+    assert.equal(readFileSync(path,'utf8'),text,path+' is out of date: run npx tsx docs/pictures/build.ts');
+});
+
+test('everyone painted more than once has a reference card, and their weapon is described',()=>{
+  for(const [id,person] of Object.entries(people) as [PersonId,Person][]){
+    const seen=Object.values(scenes).filter(s=>s.people.some(p=>p.who===id));
+    assert.ok(seen.length,id+' is in no picture');
+    if(seen.length>1)assert.ok(person.card,id+' needs a card');
+  }
+  for(const [id,s] of Object.entries(scenes))for(const w of s.weapons??[])
+    if(w!=='bow')assert.ok(s.people.some(p=>(people[p.who] as Person).weapon===w),`${id}: nobody there owns ${w}`);
 });
 
 test('every scene picture belongs to quiet neighboring scenes of one section',()=>{
@@ -45,7 +53,7 @@ test('every scene picture belongs to quiet neighboring scenes of one section',()
   }
 });
 
-test('a picture marked ready exists, is a wide PNG and is shown',()=>{
+test('a picture marked ready exists, has a natural shape and is shown',()=>{
   for(const [id,{alt,ready}] of [...Object.entries(sectionPaintings),...Object.entries(scenePaintings)]){
     assert.ok(alt.trim(),id);
     const file='public'+srcOf(id);
@@ -53,7 +61,9 @@ test('a picture marked ready exists, is a wide PNG and is shown',()=>{
     if(!ready)continue;
     const png=readFileSync(file);
     assert.equal(png.toString('ascii',1,4),'PNG',id);
-    assert.ok(png.readUInt32BE(16)/png.readUInt32BE(20)>=2.5,id+' must be about 3:1');
+    const [width,height]=[png.readUInt32BE(16),png.readUInt32BE(20)];
+    assert.ok(width>=1200,id+' is too small');
+    assert.ok(width/height>1.45&&width/height<1.85,id+' must be landscape 16:9 or 3:2, as generated. Do not resize it');
     const shown=films.flatMap(f=>f.shots).some(s=>[s.moment.illustration?.src,s.art?.src].includes(srcOf(id)));
     assert.ok(shown,id+' is never shown');
     for(const s of films.flatMap(f=>f.shots))if(s.art)assert.equal(s.talk,undefined,s.step.label+': the picture would hide the caption');

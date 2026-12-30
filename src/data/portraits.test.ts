@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
-import {portraitSheets,portraitStyle} from './portraits';
+import {existsSync,readFileSync} from 'node:fs';
+import {portraitSheets,portraitStyle,waitingPortraits} from './portraits';
 
 test('every portrait sheet has its image, fits its grid and names each person once',()=>{
   for(const s of portraitSheets){
@@ -22,4 +22,17 @@ test('a portrait shows its own cell, on whichever sheet it was painted',()=>{
 
 test('someone without a painted face has no portrait, so the name seal is used',()=>{
   assert.equal(portraitStyle('Zu Mao'),undefined);
+});
+
+test('a portrait still to be painted is switched on as soon as its file is there',()=>{
+  for(const s of waitingPortraits)assert.ok(!existsSync('public'+s.src),s.src+' exists: set ready to true');
+});
+
+test('every portrait keeps its natural shape',()=>{
+  for(const s of portraitSheets){
+    const png=readFileSync('public'+s.src),cell=png.readUInt32BE(16)/s.columns;
+    assert.ok(Math.abs(cell-png.readUInt32BE(20)/s.rows)<=1,s.src+' must be made of square cells, as generated');
+  }
+  assert.deepEqual(portraitStyle('A',[{src:'/a.png',columns:1,rows:1,names:['A']}]),
+    {backgroundImage:"url('/a.png')",backgroundSize:'100% 100%',backgroundPosition:'0% 0%'});
 });

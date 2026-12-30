@@ -2,6 +2,8 @@
 
 Sixteen faces on one sheet, chosen for screen time and for the duels. They must look like the work of the artist who painted `public/assets/commanders.png`.
 
+Zhang Fei has [a portrait of his own](pictures/1-portraits.md). If you have already made [reference cards](pictures/2-reference-cards.md) for people on this sheet, attach them too and keep those faces.
+
 ## How to make the sheet
 
 1. Give the image generator `public/assets/commanders.png` as a style reference, along with the prompt below.
@@ -12,7 +14,7 @@ Sixteen faces on one sheet, chosen for screen time and for the duels. They must 
 
 ```ts
   {src:'/assets/commanders-dong-zhuo.png',columns:4,rows:4,names:[
-    'Dong Zhuo','Lu Bu','Zhang Fei','Sun Jian',
+    'Dong Zhuo','Lu Bu','Li Ru','Sun Jian',
     'Diaochan','Wang Yun','Hua Xiong','Chen Gong',
     'He Jin','Yuan Shu','Liu Xie','Liu Bian',
     'Li Jue','Gongsun Zan','Ding Yuan','Zhang Rang']},
@@ -29,7 +31,7 @@ Until then, each of these people keeps their name seal.
 > Row 1, left to right:
 > 1. Dong Zhuo: a huge, fat frontier warlord in his fifties. Heavy jowls, small cruel eyes, coarse beard, a smirk of contempt. Black and gold armor under a deep purple cloak with a fur collar.
 > 2. Lu Bu: a tall, handsome, arrogant warrior of about thirty. Sharp brows, clean jaw, cold stare. Three-pronged purple-gold crown holding up his hair, with two long pheasant plumes curving back. Red brocade robe with a flower pattern over armor with beast-face shoulders.
-> 3. Zhang Fei: a powerful man in his twenties, roaring. Round glaring eyes, thick neck, bristling tiger whiskers standing out from his cheeks. Plain dark armor, black headcloth, green scarf.
+> 3. Li Ru: Dong Zhuo's adviser, about forty. Lean, hollow cheeks, thin straggling beard, patient cold eyes. Black cap, gray and black robe.
 > 4. Sun Jian: a bold commander in his mid-thirties. Broad forehead, wide face, short beard, fearless half-smile. Bright red headcloth, polished silver armor.
 >
 > Row 2:
@@ -57,7 +59,6 @@ These details come from the text of 三國演義. The other faces, ages and colo
 | Person | Detail | Chapter |
 |---|---|---|
 | Lu Bu | 三叉束髮紫金冠, 西川紅錦百花袍, 獸面吞頭連環鎧, and pheasant plumes (雉尾) in the verse | 5 |
-| Zhang Fei | 圓睜環眼，倒豎虎鬚 | 5 |
 | Sun Jian | 廣額闊面 | 2 |
 | Sun Jian | 爛銀鎧 and 赤幘. He later escapes because Zu Mao takes the red headcloth, so it must be easy to see | 5 |
 | Hua Xiong | 虎體狼腰，豹頭猿臂 | 5 |

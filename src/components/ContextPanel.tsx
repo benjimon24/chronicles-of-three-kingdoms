@@ -376,7 +376,7 @@ export function ContextPanel({
               <h1>{zh?world.moment.title.zh:world.moment.title.en}</h1>
               {world.moment.illustration && (
                 <img className="chapter-art" src={world.moment.illustration.src}
-                  alt={world.moment.illustration.alt} decoding="async" width={2172} height={724} />
+                  alt={world.moment.illustration.alt} decoding="async" />
               )}
             </header>
 

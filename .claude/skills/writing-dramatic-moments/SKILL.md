@@ -124,8 +124,9 @@ Fans wait for these lines. Put one in every moment that has one, and build the s
 A full-screen picture is for an iconic moment: one that fans of the novel know by name, such as the peach garden oath or Dong Zhuo hurling the halberd at Lu Bu. A still map is not a reason to add one. Most councils, banquets and letters stay on the map, and many sections need no scene picture at all.
 
 - One picture per moment. If the section's own picture shows it, list the scene in that picture's `scenes`.
-- Otherwise add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and a prompt in `docs/illustrations-quiet-scenes.md`. The app shows the map until someone paints it.
-- A section gets a title picture only when it has an iconic moment to show: an entry in `sectionPaintings` and a prompt in `docs/illustrations.md`. Otherwise it keeps a plain title card.
+- Otherwise add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and describe it in `docs/pictures/scenes.ts` (see below). The app shows the map until someone paints it.
+- A section gets a title picture only when it has an iconic moment to show: an entry in `sectionPaintings` and one in `docs/pictures/scenes.ts`. Otherwise it keeps a plain title card.
+- Describe the picture for a painter who knows nothing: where each person is, what each hand does, which weapon is whose, who is not there. Check looks, animals and objects against the novel. New people go in `docs/pictures/cast.ts`, and must match their portrait. Never state pixel sizes: ask for landscape 16:9. Then run `npx tsx docs/pictures/build.ts`.
 - Keep the map for any scene where someone marches, fights or takes land, and for the cards that introduce people.
 
 ## Fit

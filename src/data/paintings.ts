@@ -1,4 +1,4 @@
-// Pictures for the chapters told from a dossier. Prompts and rules: docs/illustrations.md.
+// Pictures for the chapters told from a dossier. How to paint them: docs/illustrations.md. Prompts: docs/pictures/.
 // To add one, save the PNG at the path `srcOf` gives and set `ready` to true. Nothing else is needed.
 interface Painting {
   /** Says what the picture shows, for people who cannot see it. */
@@ -37,7 +37,7 @@ export const sectionPaintings:Record<string,Painting>={
   'cc-xz':{alt:'Cao Cao rides in white mourning clothes at the head of an army with white flags as families flee.',ready:false},
   'cc-bh':{alt:'Taishi Ci turns in the saddle and draws his bow while rebels hold back around him.',ready:false},
   'cc-pw':{alt:'Dian Wei walks alone through a rain of arrows with short halberds in his hands.',ready:false},
-  'cc-pb':{alt:'Cao Cao hides his face with his sleeve as Lu Bu reaches out his halberd in a burning street.',ready:false},
+  'cc-pb':{alt:'Cao Cao hides his face with his hand as Lu Bu taps his helmet with his halberd in a burning street.',ready:false},
   'cc-tq':{alt:'Dying Tao Qian points to his heart while Liu Bei kneels beside his bed.',scenes:['cc-tq-1','cc-tq-2'],ready:false},
   'cc-xc':{alt:'Dian Wei and Xu Chu fight on exhausted horses at sunset.',ready:false},
   // The Emperor and the Tigers
@@ -57,6 +57,13 @@ export const sectionPaintings:Record<string,Painting>={
   'sd-lz':{alt:'Liu Bei stands at the foot of the steps while Zhuge Liang sleeps in a thatched house.',scenes:['sd-lz-1'],ready:false},
   'sd-rd':{alt:'Zhao Yun gallops through Cao Cao’s soldiers with a baby held against his chest under his armor.',scenes:['sd-rd-4'],ready:false},
   'sd-br':{alt:'Zhang Fei sits alone on his horse on a wooden bridge and roars at an army across the river.',scenes:['sd-br-2'],ready:false},
+  // Red Cliffs
+  'rc-de':{alt:'Sun Quan brings his sword down on the corner of his desk as his ministers and generals look on.',scenes:['rc-de-3'],ready:false},
+  'rc-ar':{alt:'Straw-covered boats bristle with arrows in thick fog while Zhuge Liang calmly pours wine.',scenes:['rc-ar-6'],ready:false},
+  'rc-po':{alt:'Cao Cao stands at the bow of his flagship under a full moon with a lance across his arm.',scenes:['rc-po-3','rc-po-4','rc-po-5','rc-po-6'],ready:false},
+  'rc-al':{alt:'Zhuge Liang stands barefoot on a tiered altar at night as flags around him begin to stream in the wind.',scenes:['rc-al-3'],ready:false},
+  'rc-fi':{alt:'Burning boats with full sails drive into a long wall of chained warships.',ready:false},
+  'rc-hr':{alt:'Guan Yu turns his red horse aside on a muddy road as Cao Cao and his ragged officers ride past.',scenes:['rc-hr-4'],ready:false},
 };
 /** The few iconic scenes that a section’s picture does not show. The picture covers the map. Each fills the scene it is named after unless `scenes` says more. */
 export const scenePaintings:Record<string,Painting>={
@@ -76,7 +83,7 @@ export const scenePaintings:Record<string,Painting>={
   'guandu-gc-5':{alt:'Zhang Fei levels his spear at Guan Yu outside a small walled town while two women call out from a carriage.',ready:false},
   'guandu-re-3':{alt:'Guan Yu and Liu Bei hold each other’s hands in tears at a farm gate.',ready:false},
 };
-const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu',sd:'sleeping-dragon'};
+const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu',sd:'sleeping-dragon',rc:'red-cliffs'};
 export const srcOf=(id:string)=>id.startsWith('guandu-')?'/assets/guandu/'+id+'.png':'/assets/'+folders[id.slice(0,2)]+'/'+id.slice(3)+'.png';
 /** Which picture belongs behind each scene, painted or not. */
 export const pictureOf=new Map([
