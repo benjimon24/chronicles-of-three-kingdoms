@@ -118,13 +118,13 @@ Fans wait for these lines. Put one in every moment that has one, and build the s
 - When the novel and the records word a line differently, use the novel's and give the other in the note.
 - If a moment truly has no quotable line, set `noQuoteReason`. Reported speech ("Ju Shou tells him to wait") is fine there. Quotation marks are only for lines in `quotes`.
 
-## Scenes with nothing to watch on the map
+## Pictures for iconic moments
 
-Oaths, banquets, prison cells and deathbeds leave the map still. Give the strongest of them a full-screen picture:
+A full-screen picture is for an iconic moment: one that fans of the novel know by name, such as the peach garden oath or Dong Zhuo hurling the halberd at Lu Bu. A still map is not a reason to add one. Most councils, banquets and letters stay on the map, and many sections need no scene picture at all.
 
-- Add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and a prompt for it in `docs/illustrations-quiet-scenes.md`. The app keeps showing the map until someone paints it.
-- If the section's own picture shows that very moment, list the scene in its `scenes` instead.
-- One picture can cover two neighboring scenes in the same room.
+- One picture per moment. If the section's own picture shows it, list the scene in that picture's `scenes`.
+- Otherwise add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and a prompt in `docs/illustrations-quiet-scenes.md`. The app shows the map until someone paints it.
+- A section gets a title picture only when it has an iconic moment to show: an entry in `sectionPaintings` and a prompt in `docs/illustrations.md`. Otherwise it keeps a plain title card.
 - Keep the map for any scene where someone marches, fights or takes land, and for the cards that introduce people.
 
 ## Fit

@@ -14,9 +14,13 @@ const sceneId=(shot:Shot)=>{
   return storyIds.get(place)??place;
 };
 
-test('every section has a place waiting for its picture',()=>{
-  assert.deepEqual(Object.keys(sectionPaintings).sort(),Object.keys(storyScenes).sort());
+test('every picture belongs to a real section and has a brief',()=>{
+  for(const id of Object.keys(sectionPaintings))assert.ok(id in storyScenes,'no section '+id);
   const brief=(file:string)=>readFileSync(`docs/${file}.md`,'utf8');
+  const waiting=new Set([...Object.keys(sectionPaintings),...Object.keys(scenePaintings)].map(id=>'public'+srcOf(id)));
+  for(const file of ['illustrations','illustrations-quiet-scenes','illustrations-cao-cao-assassination'])
+    for(const [,path] of brief(file).matchAll(/`(public\/assets\/(?:yellow-turbans|dong-zhuo|cao-cao-revenge)\/[\w-]+\.png)`/g))
+      assert.ok(waiting.has(path),`${file}.md asks for ${path}, which the app never shows`);
   const sections=brief('illustrations'),scenes=sections+brief('illustrations-quiet-scenes');
   for(const id of Object.keys(sectionPaintings))assert.ok(sections.includes('public'+srcOf(id)),id+' has no brief');
   for(const id of Object.keys(scenePaintings))assert.ok(scenes.includes('public'+srcOf(id)),id+' has no brief');

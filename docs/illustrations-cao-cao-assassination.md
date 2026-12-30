@@ -2,7 +2,7 @@
 
 **Status:** open. It needs an agent or person who can generate images.
 
-Moment 5 of the Dong Zhuo chapter (`dz-kn`, about 4:02 to 4:39) happens indoors, but the viewer sees only two flags at Luoyang on an empty map. Paint four pictures, one for each shot from `kn-1` to `kn-4`, and show them full screen behind the caption. `kn-5` stays on the map, because Cao Cao's ride east is worth seeing there.
+Moment 5 of the Dong Zhuo chapter (`dz-kn`, about 4:02 to 4:39) happens indoors, but the viewer sees only two flags at Luoyang on an empty map. Paint three pictures, for the shots `kn-1`, `kn-3` and `kn-4`, and show them full screen behind the caption. `kn-2`, where he borrows the blade, stays on the map. `kn-5` stays on the map, because Cao Cao's ride east is worth seeing there.
 
 If you can make only one, make `kn-4`, the mirror.
 
@@ -11,7 +11,6 @@ If you can make only one, make `kn-4`, the mirror.
 | Shot | Save as | What happens |
 |---|---|---|
 | `kn-1` | `public/assets/dong-zhuo/kn-1.png` | Cao Cao laughs at the weeping ministers |
-| `kn-2` | `public/assets/dong-zhuo/kn-2.png` | Cao Cao takes Wang Yun's blade |
 | `kn-3` | `public/assets/dong-zhuo/kn-3.png` | Cao Cao draws behind Dong Zhuo's back |
 | `kn-4` | `public/assets/dong-zhuo/kn-4.png` | Dong Zhuo sees him in the mirror |
 
@@ -26,14 +25,11 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 >
 > Cao Cao: the man in the first cell of the attached portrait sheet, about thirty-five, short, sharp-eyed, black mustache and small pointed beard, dark blue robe.
 > Dong Zhuo: huge and fat, in his fifties, heavy jowls, coarse beard, purple and black robe with a fur collar.
-> Lu Bu: tall, handsome, about thirty, purple-gold crown with two long pheasant plumes, red brocade robe over armor.
 > Wang Yun: thin, in his fifties, gray beard, black official's hat, dark crimson robe.
+> Lu Bu: tall, handsome, about thirty, purple-gold crown with two long pheasant plumes, red brocade robe over armor.
 
 **`kn-1`**
 > Night, a private banquet in the back hall of Wang Yun's house. Wang Yun and five or six old ministers sit on mats at low tables, weeping into their sleeves. Among them Cao Cao alone sits upright, head thrown back, clapping his hands and laughing. Lamplight falls on him. Untouched wine cups.
-
-**`kn-2`**
-> The same hall, later and darker. Wang Yun, solemn, holds out a short blade in both hands. Cao Cao takes hold of it, eyes fixed on it. The blade is about a foot long, its sheath set with seven bright jewels, and it catches the lamplight at the center of the picture. A cup of wine poured out on the floor as an oath.
 
 **`kn-3`**
 > Daylight, a small private chamber. Dong Zhuo lies on a wide low couch with his back to us, face to the wall, a great mound under a purple robe. Behind him Cao Cao stands tense, slowly drawing the short jeweled blade. On the wall beyond the couch hangs a round polished bronze mirror, still dark. Nobody else is in the room.
@@ -46,7 +42,6 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 | Detail | Text |
 |---|---|
 | Cao Cao claps and laughs while the others weep | 坐中一人撫掌大笑 |
-| He pours wine and swears an oath | 操瀝酒設誓 |
 | Dong Zhuo, too fat to sit for long, lies down facing the wall | 卓胖大不耐久坐，遂倒身而臥，轉面向內 |
 | Dong Zhuo sees him in a mirror | 仰面看衣鏡中，照見曹操在背後拔刀 |
 | The blade is over a foot long and set with jewels | 其刀長尺餘，七寶嵌飾 |
@@ -56,15 +51,15 @@ The blade is a short knife, not a long sword. The records have no such plot, and
 
 ## Show them in the film
 
-The app is already set up for these four. Save the files, then set `ready:true` for `dz-kn-1` to `dz-kn-4` in `src/data/paintings.ts`. [illustrations.md](illustrations.md) explains the steps and lists the pictures the other sections need.
+The app is already set up for these three. Save the files, then set `ready:true` for `dz-kn-1`, `dz-kn-3` and `dz-kn-4` in `src/data/paintings.ts`. [illustrations.md](illustrations.md) explains the steps and lists the pictures the other sections need.
 
 ## Check before handing back
 
-- Cao Cao looks like the same man in all four pictures and in his caption portrait. So do Dong Zhuo and Wang Yun.
+- Cao Cao looks like the same man in all three pictures and in his caption portrait. So does Dong Zhuo.
 - The room, couch, mirror and blade match between `kn-3` and `kn-4`.
 - At 1280 × 760, no face, hand, blade or mirror is cropped or behind the caption. Look at a phone width too.
 - The mirror shows Cao Cao, and there is no lettering anywhere.
 - `kn-5` returns to the map, and Cao Cao rides east from Luoyang.
 - Types and all tests pass: `npx tsc --noEmit` and `npx tsx --test $(git ls-files -co --exclude-standard 'src/**/*.test.ts')`.
 
-Other quiet scenes, such as the banquet with Diaochan and the poisoning of Liu Bian, have briefs in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md).
+Other iconic scenes, such as Dong Zhuo hurling the halberd at Lu Bu, have briefs in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md).
