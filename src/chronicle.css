@@ -281,20 +281,18 @@ button[data-force-side] small { color:var(--side); }
 [data-force-side]::before {content:attr(data-crest);display:inline-block;background:#f0c326;color:#1d1611;border:1px solid #1d1611;padding:4px 6px 9px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);font:700 17px serif}
 [data-force-side="wei"]::before {background:#2361b2;color:#fff1cd}
 .film-strip {flex:1;min-width:0}
-.film-strip>div {display:flex;gap:4px}
-.film-strip button {position:relative;min-width:0;flex:1;padding:0;overflow:hidden;height:28px;opacity:.68}
-.film-strip button:is([aria-current],:hover) {opacity:1;border-color:#ffd786}
-.film-strip img {width:100%;height:100%;object-fit:cover}
-.film-strip.idle button {height:38px;border:1px solid var(--rule);border-radius:3px;cursor:pointer;background:#1b2523;color:var(--silk)}
-.film-strip.idle button:not(:has(img)) b {inset:0;display:grid;place-items:center;background:none;font-size:13px}
-.film-strip.idle button[aria-current] {background:#3a301f;color:#ffdc99}
+/* A chapter's sections by name. The row scrolls, and the open section stays in the middle. */
+.section-tabs {position:relative;display:flex;gap:4px;padding:0 14px;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 14px calc(100% - 14px),transparent)}
+.film-strip .section-tabs button {flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10px;overflow:hidden;white-space:nowrap;font-size:12px;border:1px solid var(--rule);border-radius:3px;cursor:pointer;background:#1b2523;color:var(--silk);opacity:.8}
+.film-strip .section-tabs button:is([aria-current],:hover) {opacity:1;border-color:#ffd786}
+.film-strip .section-tabs button[aria-current] {background:#3a301f;color:#ffdc99}
+.film-strip.idle .section-tabs button {height:38px;font-size:13px}
+.section-tabs img {flex:none;width:44px;height:100%;margin-left:-10px;object-fit:cover}
+.section-tabs b {color:var(--bronze);font:600 11px var(--font-mono)}
 /* The browser's own arrow sits hard against the edge. */
 .film-controls select {appearance:none;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23dbb97b' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}
 /* The open sound menu rises over the map, so it must sit above the map key. */
 .chronicle-rail:has(.film-sound[open]) {position:relative;z-index:45}
-.rail-section {flex:0 1 190px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;color:var(--silk)}
-@media(max-width:1023px){.rail-section{display:none}}
-.film-strip b {position:absolute;left:0;bottom:0;background:#101917ca;padding:0 4px;font-size:10px}
 .film-strip input {display:block;width:100%;height:18px}
 
 .chronicle-shell:has([data-cinema]) main>.hidden:has(.reader):not(:has(.force-list)){display:none}
@@ -339,14 +337,10 @@ button[data-force-side] small { color:var(--side); }
  .atlas-masthead .seal{display:inline-block}
  .film-controls {gap:4px}
  .film-controls button {padding:5px}.film-controls select {padding:5px 24px 5px 6px}
- .film-strip>div {gap:1px}
- .film-strip button {padding:0}
- .film-strip b {display:none}
 }
 @media(max-width:560px){
  .chronicle-rail:has(.film-controls){padding:0 4px;flex-basis:90px;gap:5px;position:relative;padding-bottom:34px}
  .film-strip{position:absolute;left:10px;right:10px;bottom:3px}
- .film-strip button{height:19px}
  .film-controls{justify-content:flex-end}
  .chronicle-rail .transport{padding-right:4px}
  .film-caption .film-art{display:none}
@@ -358,7 +352,7 @@ button[data-force-side] small { color:var(--side); }
   .chronicle-rail:has(.film-controls) .rail-caption{display:none}
   .atlas-masthead>div>button {min-height:34px}
   .atlas-masthead {gap:3px;padding:0 6px}
-  .film-strip button {height:22px}
+  .film-strip .section-tabs button {height:22px;font-size:11px}
   [data-cinema] aside.campaign-mini[data-map-obstacle]{width:78px}
 }
 .field-change {border-left:2px solid var(--bronze);padding-left:10px}
@@ -546,9 +540,7 @@ button[data-force-side] small { color:var(--side); }
 
 @media(max-width:560px){
   .film-strip.idle{position:static}
-  .film-strip.idle>div{position:relative;gap:2px;overflow-x:auto;scrollbar-width:none}
-  .film-strip.idle button{flex:1 0 30px;height:34px}
-  .film-strip.idle b{display:block}
+  .film-strip.idle .section-tabs button{height:34px;font-size:12px}
 }
 /* Land where people follow Zhang Jue, before anyone rises. */
 .side-key i.influence {opacity:.5;outline:1px dashed #ffcf58;outline-offset:-1px}

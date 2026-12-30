@@ -25,10 +25,10 @@ export function ChronicleRail({ playback, chapter, moment, order, onChapter, onM
   const zh=useChinese();
   const at=index??Math.max(0,shots.findIndex(s=>s.moment.id===moment.id&&s.step.order===(order??1)));
   const here=shots[at];
-  const sections=(open:(id:string)=>void)=><div ref={shot?undefined:track}>{chapter.moments.map(m=>{
+  const sections=(open:(id:string)=>void)=><div ref={track} className="section-tabs" onWheel={e=>{e.currentTarget.scrollLeft+=e.deltaX||e.deltaY;}}>{chapter.moments.map(m=>{
     const title=zh?m.title.zh:m.title.en;
-    return <button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={title} aria-label={title} onClick={()=>open(m.id)}>
-      {m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b></button>;
+    return <button key={m.id} aria-current={m.id===moment.id?'step':undefined} title={title} onClick={()=>open(m.id)}>
+      {m.illustration&&<img src={m.illustration.src} alt=""/>}<b>{m.order}</b><span>{title}</span></button>;
   })}</div>;
   const time = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const scrub=useRef<HTMLInputElement>(null);
@@ -61,7 +61,7 @@ export function ChronicleRail({ playback, chapter, moment, order, onChapter, onM
     const observer = new ResizeObserver(center);
     observer.observe(rail);
     return () => observer.disconnect();
-  }, [chapter.id, moment.id, !!shot]);
+  }, [chapter.id, moment.id, !!shot, zh]);
 
   useEffect(() => {
     if (last && playing) playback.exit();
@@ -100,10 +100,9 @@ export function ChronicleRail({ playback, chapter, moment, order, onChapter, onM
           </select>
           {shot && <button onClick={playback.exit} aria-label="Exit cinematic playback">{zh?'退出':'Exit'}</button>}
         </div>
-      ) : <>
-        <strong className="rail-section">{zh?moment.title.zh:moment.title.en}</strong>
+      ) : (
         <div className="film-strip idle" role="group" aria-label={zh?'本章各節':'Sections of this chapter'}>{sections(onMoment)}</div>
-      </>}
+      )}
     </nav>
   );
 }
