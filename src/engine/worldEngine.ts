@@ -208,7 +208,7 @@ export function resolveWorldState(
   momentId?: string,
   showFullBiography = false
 ): WorldSnapshot {
-  const chapter = CHAPTERS.find((c) => c.id === chapterId) ?? CHAPTERS[3]; // default Guandu
+  const chapter = CHAPTERS.find((c) => c.id === chapterId) ?? CHAPTERS.find((c) => c.id === 'ch04-guandu')!;
   const moment =
     chapter.moments.find((m) => m.id === momentId) ?? chapter.moments[0];
   const year = moment.year;
@@ -303,7 +303,10 @@ export function stepChronicle(
   const idx = flat.findIndex(
     (entry) => entry.chapterId === chapterId && entry.momentId === momentId
   );
-  if (idx === -1) return { chapterId: CHAPTERS[3].id, momentId: CHAPTERS[3].moments[0].id };
+  if (idx === -1) {
+    const guandu = CHAPTERS.find((c) => c.id === 'ch04-guandu')!;
+    return { chapterId: guandu.id, momentId: guandu.moments[0].id };
+  }
   const nextIdx = Math.max(0, Math.min(flat.length - 1, idx + direction));
   return flat[nextIdx];
 }
@@ -373,7 +376,7 @@ export function atStoryStep(world:WorldSnapshot, order:number):WorldSnapshot {
 /** An advancing army needs its own marker until it reaches the engagement. */
 export function clashesOnMap(world:WorldSnapshot, arrived:boolean) {
   const clashes = world.moment.clashes;
-  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch04-guandu'].includes(world.chapter.id)) return clashes;
+  if (arrived || !['ch01-yellow-turbans','ch02-dong-zhuo','ch03-cao-cao-revenge','ch04-guandu'].includes(world.chapter.id)) return clashes;
   return clashes?.filter(clash => !world.activeArmies.some(a =>
     a.routeId && (a.id === clash.attackerId || a.id === clash.defenderId)));
 }

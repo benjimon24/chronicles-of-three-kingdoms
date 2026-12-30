@@ -398,6 +398,8 @@ button[data-force-side] small { color:var(--side); }
 [data-side=wu]{--side:#f08a80}
 [data-side=dong]{--side:#d0a0f2}
 [data-side=turban]{--side:#ffcf58}
+[data-side=lu]{--side:#f79ac0}
+[data-side=tao]{--side:#dad37c}
 [data-side=lord]{--side:#e0a27e}
 
 
@@ -553,3 +555,19 @@ button[data-force-side] small { color:var(--side); }
 }
 /* Land where people follow Zhang Jue, before anyone rises. */
 .side-key i.influence {opacity:.5;outline:1px dashed #ffcf58;outline-offset:-1px}
+
+/* An army: its leader's face, name seal or emblem, framed in the color of its side. */
+.army-icon {position:relative;display:block;width:var(--army-size,42px);height:var(--army-size,42px);overflow:hidden;box-sizing:border-box;border-radius:7px;
+  border:3px solid var(--army);background:var(--army);outline:1px solid var(--rim);box-shadow:0 0 0 2.5px #10130fd9,0 3px 7px #0009}
+.army-icon > * {position:absolute;inset:0;width:100%;height:100%}
+/* The painted busts leave space around the head. Closer in, a face still reads at this size. */
+.army-portrait {inset:-4% -14% -24%;width:128%;height:128%}
+.army-seal {display:grid;place-content:center;writing-mode:vertical-rl;color:var(--ink);font:600 calc(var(--army-size,42px)*.36)/1.08 'Noto Serif TC','Songti TC',serif;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rim) 55%,transparent)}
+.army-seal[data-letters="1"] {font-size:calc(var(--army-size,42px)*.52)}
+.army-seal[data-letters="3"] {font-size:calc(var(--army-size,42px)*.265)}
+.army-seal[data-letters="4"] {font-size:calc(var(--army-size,42px)*.3);height:2.3em;margin:auto}
+.army-icon[data-status=retreating] {border-style:dashed;background:#2b1d12}
+.army-icon[data-status=routed] {border:3px dashed #f87171;outline-color:#7f1d1d;background:#3b2326}
+.army-icon[data-status=routed] .army-portrait {filter:grayscale(.85) brightness(.62) sepia(.35)}
+.army-icon[data-status=routed] .army-seal {color:#fca5a5}
+.symbol-key .army-icon {border-width:1.5px;border-radius:4px;box-shadow:none}

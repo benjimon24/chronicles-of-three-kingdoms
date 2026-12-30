@@ -67,4 +67,4 @@ The app is already set up for these four. Save the files, then set `ready:true` 
 - `kn-5` returns to the map, and Cao Cao rides east from Luoyang.
 - Types and all tests pass: `npx tsc --noEmit` and `npx tsx --test $(git ls-files -co --exclude-standard 'src/**/*.test.ts')`.
 
-The banquet with Diaochan (`dc`), the poisoning of Liu Bian (`ld-3`) and the killings at Lü Boshe's farm (`lu`) have the same problem and could be painted next in the same way. Ask the user first.
+Other quiet scenes, such as the banquet with Diaochan and the poisoning of Liu Bian, have briefs in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md).

@@ -8,7 +8,7 @@ import type { BattleClash, ArmyUnit, ArmyUnitStatus, CampaignRoute, MomentStep }
 // Liyang, Baima and Yangwu follow the Han county seats in CHGIS (hvd_82316, hvd_82320, hvd_82525).
 type Point = [number, number];
 export const places = {
-  Luoyang:[112.596,34.732], Xu:[113.85,34.03], Yijing:[115.5,39.1], Xiaopei:[116.94,34.72], Xiapi:[117.95,34.34], Qing:[118.1,36.55],
+  Luoyang:[112.596,34.732], Xu:[114.01,33.992], Yijing:[116.04,39.00], 'Outside Yijing':[115.78,38.88], Xiaopei:[116.94,34.72], Xiapi:[117.887,34.118], Qing:[118.37,36.864],
   Ye: [114.43,36.32], Liyang: [114.60,35.685], Baima: [114.66,35.575],
   'Relief column at Baima':[114.60,35.44], 'Baima walls': [114.71,35.535], 'Baima approaches': [114.56,35.41],
   'North bank': [114.20,35.47], 'Yanjin ford': [114.22,35.355],
@@ -21,6 +21,7 @@ export const places = {
   'Outside Wuchao': [114.19,35.02], 'Relief column': [114.085,35.02],
   'Yan Liang’s lines':[114.622,35.49], 'Outside Baima':[114.64,35.54], 'Vanguard camp':[114.27,35.33], 'Yangwu headquarters':[114.13,34.965],
   'Guan Yu’s quarters':[114.14,34.69], 'Liu Bei’s camp':[114.18,34.96], 'Edge of Liu Bei’s camp':[114.25,34.945],
+  'Ahead of Yuan Shao':[114.36,35.39], 'Behind the raiders':[114.115,35.035], 'Road back to Guandu':[114.18,34.78],
   'River road': [114.09,35.22], 'North of the river': [114.22,35.52],
 } satisfies Record<string,Point>;
 type Place = keyof typeof places;
@@ -52,7 +53,9 @@ const zhang = unit('gm4-zhang-he','han','Zhang He & Gao Lan','張郃、高覽','
 const relief = unit('gm4-relief','han','Relief cavalry','援騎','Wuchao relief force','cavalry');
 const fugitives = unit('gm5-fugitives','han','Scattered troops','潰兵','Northern remnants','infantry');
 const flight = unit('gm5-yuan-retreat','han','Yuan Shao & Yuan Tan','袁紹、袁譚','Mounted escort','cavalry','yuan-shao','Small escort');
-const main = yuan('Liyang','holding','The main army waits north of the river while the advance force attacks Baima.');
+const archers = unit('gm3-archers','han','Yuan archers','袁軍弓手','Siege force','infantry')('Siege lines','besieging','Yuan Shao’s men build towers and dig tunnels close to Cao Cao’s camp.');
+// Liu Bei has been with Yuan Shao since he fled Xu Province, and rides with Wen Chou after Baima.
+const main:Unit = {...yuan('Liyang','holding','The main army waits north of the river while the advance force attacks Baima.'),commanderLabel:{en:'Yuan Shao & Liu Bei',zh:'袁紹、劉備'}};
 const garrison = liu('Baima walls','holding','Liu Yan holds the town against the advance force.');
 const siege = yan('Baima','besieging','Yan Liang, Guo Tu and Chunyu Qiong press the siege on the south bank.');
 const base = cao('Guandu','holding','Cao Cao prepares to relieve Liu Yan.');
@@ -61,10 +64,12 @@ const west = reserves('North bank','marching','Yuan Shao detaches troops to guar
 const bank = cao('Southern slope','holding','Cao Cao waits south of Yanjin with fewer than six hundred horsemen.');
 const train = carts('Carts on the road','marching','The carts from Baima travel west with Cao Cao, ahead of the pursuit.');
 const pursuit = yuan('Pursuit column','marching','The main army follows the advance horsemen on the south bank.');
-const riders = {...escort('Southern slope','holding','Guan Yu and Xu Huang wait with the riders for Cao Cao’s signal.'),commanderId:'guan-yu',commanderLabel:{en:'Guan Yu & Xu Huang',zh:'關羽、徐晃'}};
+const riders = {...escort('Southern slope','holding','Guan Yu, Zhang Liao and Xu Huang wait with the riders for Cao Cao’s signal.'),commanderId:'guan-yu',commanderLabel:{en:'Guan Yu, Zhang Liao & Xu Huang',zh:'關羽、張遼、徐晃'}};
 const trenches = unit('gm3-cao-guandu','wei','Cao Cao','曹操','Guandu defenders','infantry','cao-cao')('Guandu','holding','Cao Cao holds the road to Xuchang. His grain supply is dwindling.');
 const pursuer = {...unit('gm2b-liu-bei','han','Liu Bei','劉備','Pursuing cavalry','cavalry','liu-bei')('Road from Baima','holding','Liu Bei’s riders come up behind Wen Chou.')};
-const camp = yuan('Northern camp','besieging','Yuan Shao has advanced beyond Yangwu and established camps facing Guandu.');
+// Ju Shou stays with the army until the rout (三國志 卷六), so he shares Yuan Shao's marker.
+const withJu = (a:Unit):Unit => ({...a,commanderLabel:{en:'Yuan Shao & Ju Shou',zh:'袁紹、沮授'}});
+const camp = withJu(yuan('Northern camp','besieging','Yuan Shao has advanced beyond Yangwu and established camps facing Guandu.'));
 const stores = guard('Wuchao','stationed','Chunyu Qiong and four other officers guard the grain convoy north of the siege lines.');
 const defenders = hong('Guandu','holding','Cao Hong commands the camp in Cao Cao’s absence.');
 const attack = zhang('Guandu walls','besieging','The assault on Guandu is meant to force Cao Cao to abandon his raid.');
@@ -72,7 +77,7 @@ const raiders = raid('Outside Wuchao','raiding','The raiders approach the convoy
 const reinforcements = relief('Relief column','marching','Yuan Shao sends cavalry toward Wuchao while his main effort falls on Guandu.');
 const victors = raid('Wuchao','holding','The grain convoy has been destroyed. The raiders control the site.');
 const surrender = {...zhang('Guandu','stationed','Zhang He and Gao Lan surrender to Cao Cao’s side.'), factionId:'wei' as const};
-const escape = flight('North of the river','retreating','Yuan Shao escapes north with a mounted escort.');
+const escape = flight('Liyang','retreating','Yuan Shao reaches Liyang with eight hundred riders.');
 
 interface Move {
   unit: Unit;
@@ -118,7 +123,7 @@ function scene({label,text}:StoryBeat, focus:Point, cast:(Unit|Move)[], clashId?
 export const eastRoad:Point[] = [[114.35,35.385],[114.48,35.42]];
 const friends = {...xu('Guandu','stationed','Xu You advises Cao Cao to attack the convoy.'), factionId:'wei' as const};
 const broken = fugitives('River road','routed','Soldiers scatter north, leaving equipment behind.');
-const abandoned = yuan('Northern camp','holding','The grain has been lost and the attack on Guandu has failed.');
+const abandoned = withJu(yuan('Northern camp','holding','The grain has been lost and the attack on Guandu has failed.'));
 const occupied = unit('gm5-cao-camp','wei','Cao Cao','曹操','Victorious army','infantry','cao-cao')('Northern camp','holding','Cao Cao’s men take possession of supplies, records and correspondence in the abandoned camp.');
 
 // Each cast is a complete snapshot. Only moving formations get arrows, and an
@@ -148,16 +153,16 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
   'guandu-m2b-yanjin': [
     scene(story['guandu-m2b-yanjin'][0],[114.40,35.45],[
       move(pursuit,'yuan-pursuit','Cross the Yellow River','Liyang'),
-      move({...bank,status:'marching',summary:'Cao Cao escorts the people of Baima west along the south bank.'},'gm2b-evacuation','Evacuate Baima','Baima',[...eastRoad].reverse())]),
+      move({...bank,status:'marching',summary:'Cao Cao escorts the people of Baima west along the south bank.'},'gm2b-evacuation','Evacuate Baima','Baima approaches',[...eastRoad].reverse())]),
     scene(story['guandu-m2b-yanjin'][1],[114.30,35.33],[
-      move(wen('Road from Baima','marching','Wen Chou and Liu Bei lead the pursuit.'),'gm2b-chase','Cavalry pursuit','Pursuit column'),
-      move(train,'gm2b-baggage','Baggage from Baima','Baima',[...eastRoad].reverse()),bank,pursuit,riders]),
+      move(wen('Road from Baima','marching','Wen Chou and Liu Bei lead the pursuit.'),'gm2b-chase','Cavalry pursuit','Ahead of Yuan Shao'),
+      move(train,'gm2b-baggage','Baggage from Baima','Baima walls',[...eastRoad].reverse()),bank,pursuit,riders]),
     scene(story['guandu-m2b-yanjin'][2],[114.26,35.30],[
       move(wen('South of Yanjin','raiding','Part of the cavalry breaks away to seize the carts.'),'gm2b-loot','Turn toward the baggage','Road from Baima'),
       bank,{...train,status:'stationed',summary:'Cao Cao leaves the carts out on the road below the slope.'},pursuit,riders]),
     scene(story['guandu-m2b-yanjin'][3],places['South of Yanjin'],[
       move(slayer('South of Yanjin','raiding','Guan Yu leads the charge and kills Wen Chou.'),'gm2b-counter','Counterattack','Southern slope',[],'raid'),
-      escort('Southern slope','raiding','Xu Huang participates in Cao Cao’s counterattack.'),
+      {...escort('Southern slope','raiding','Zhang Liao and Xu Huang join Cao Cao’s counterattack.'),commanderLabel:{en:'Zhang Liao & Xu Huang',zh:'張遼、徐晃'}},
       {...wen('South of Yanjin','routed','Guan Yu cuts Wen Chou down and the pursuit collapses.'),commanderLabel:{en:'Wen Chou',zh:'文醜'}},pursuit,
       cao('Southern slope','holding','Cao Cao orders the charge from the slope.'),pursuer],'clash-yanjin'),
   ],
@@ -169,7 +174,7 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
       move(camp,'gm3-lines','Advance the siege lines','Yangwu'),trenches]),
     scene(story['guandu-m3'][2],places['Siege lines'],[camp,trenches],'clash-guandu-trench'),
     scene(story['guandu-m3'][3],[114.21,35.145],[
-      move({...stores,status:'marching',summary:'Chunyu Qiong and four other officers escort the convoy to Wuchao.'},'gm3-grain','Convoy to Wuchao','Supply road'),camp,trenches]),
+      move({...stores,status:'marching',summary:'Chunyu Qiong and four other officers escort the convoy to Wuchao.'},'gm3-grain','Convoy to Wuchao','North bank',[places['Yanjin ford']]),camp,trenches]),
   ],
   'guandu-m3b-xuyou': [
     scene(story['guandu-m3b-xuyou'][0],places['Northern camp'],[
@@ -205,7 +210,7 @@ const original:Record<string,ReturnType<typeof scene>[]> = {
       move(broken,'gm5-rout','Flight toward the river','Northern camp',[],'retreat'),
       flight('Northern camp','routed','Yuan Shao gathers a mounted escort as his lines dissolve.'),defenders,surrender,victors]),
     scene(story['guandu-m5'][1],[114.18,35.30],[
-      move(escape,'yuan-collapse-retreat','Escape across the Yellow River','Northern camp',[places['River road'],[114.13,35.34]],'retreat'),
+      move(escape,'yuan-collapse-retreat','Escape across the Yellow River','Northern camp',[places['River road'],[114.13,35.34],places['North of the river'],[114.42,35.64]],'retreat'),
       broken,defenders,surrender,victors]),
     scene(story['guandu-m5'][2],places['Northern camp'],[
       move({...occupied,status:'marching'},'gm5-capture','Take the northern camp','Guandu'),escape,defenders]),
@@ -267,7 +272,7 @@ const kill={...frame(places['Outside Baima'],
 const watched=(s:ReturnType<typeof scene>)=>({...s,armies:[...s.armies,{...west,status:'holding' as const,summary:'The troops Yuan Shao sent west still watch the ferry at Yanjin.'}]});
 // The baggage was already on the road when Cao Cao halted (三國志 卷一: 是時白馬輜重就道), so it leaves Baima
 // with him and stays ahead of the pursuit. He then lets it stand in the open as bait.
-const convoy=move(train,'gm2b-baggage','Baggage from Baima','Baima',[...eastRoad].reverse());
+const convoy=move(train,'gm2b-baggage','Baggage from Baima','Baima walls',[...eastRoad].reverse());
 const bait:Unit={...train,status:'stationed',summary:'Cao Cao leaves the carts out on the road below the slope.'};
 const chasers='Wen Chou and Liu Bei close in on the carts.';
 const evacuation=watched({...old[8],routes:[...old[8].routes,convoy.route],armies:[...old[8].armies,convoy.unit]});
@@ -279,33 +284,69 @@ const ambush=watched({...old[11],routes:[...old[11].routes,looting.route],armies
   a.id===looting.unit.id?{...a,routeId:looting.route.id,routeProgress:1}:
   a.id===pursuer.id?{...a,position:places['Close to the carts'],post:'Close to the carts'}:a),bait]});
 const emperor=court('Xu','stationed','The emperor resides at Xu.');
+/** Several people who share one marker. The first is the one the scene is about. */
+const together=(a:Unit,en:string,zh:string):Unit=>({...a,commanderLabel:{en,zh}});
+const share=(s:ReturnType<typeof scene>,id:string,en:string,zh:string)=>({...s,armies:s.armies.map(a=>a.id===id?together(a,en,zh):a)});
+/** Add people to a scene without changing who leads it. */
+const plus=<T extends ReturnType<typeof scene>>(s:T,...cast:(Unit|Move)[]):T=>({...s,
+  armies:[...s.armies,...cast.map(c=>'unit' in c?c.unit:c)],routes:[...s.routes,...cast.flatMap(c=>'route' in c?[c.route]:[])]});
+const without=<T extends ReturnType<typeof scene>>(s:T,...ids:string[]):T=>({...s,armies:s.armies.filter(a=>!ids.includes(a.id))});
+const tianFeng=together(ye,'Yuan Shao & Tian Feng','袁紹、田豐');
+// Huanyuan Pass is documented (三國志 卷一: 車駕出轘轅而東). The bends on either side are reconstructed.
+const huanyuan:Point[]=[[112.98,34.57],[113.47,34.15]];
+const pengcheng:Point=[117.19,34.28];
+const westward:Point[]=[pengcheng,places.Xiaopei,[114.525,34.673]];
+const gongsun=unit('gongsun-zan','han','Gongsun Zan','公孫瓚','Yijing defenders','infantry')('Yijing','routed','Gongsun Zan is beaten at Yijing.');
+const riding=move({...riders,status:'marching'},'gm2b-riders','Riders from Baima','Outside Baima',[...eastRoad].reverse());
+const crossing=move(wen('Ahead of Yuan Shao','marching','Wen Chou and Liu Bei cross ahead of the main army.'),'gm2b-cross','Cross the Yellow River','Liyang');
+const homeward=move({...together(honoured,'Guan Yu & Zhang Liao','關羽、張遼'),status:'marching',summary:'Guan Yu and Zhang Liao return to Guandu with Cao Cao.'},'guan-home','Withdrawal to Guandu','Southern slope');
+const following=move({...liuCamp,status:'marching',summary:'Liu Bei moves up with Yuan Shao’s army.'},'liu-yangwu','Advance to Yangwu','Close to the carts');
+const xunYu=unit('gm3-xun-yu','wei','Xun Yu','荀彧','Adviser','garrison')('Xu','stationed','Xun Yu holds Xu for Cao Cao.');
+const zhangWaits=zhang('Northern camp','holding','Zhang He and Gao Lan are in Yuan Shao’s camp.');
+// Cao Cao had not reached his camp when Zhang He surrendered (三國志 卷六: 太祖還，未至營).
+const homeFromWuchao=move(raid('Road back to Guandu','marching','Cao Cao is on his way back from Wuchao.'),'raid-return','Return from Wuchao','Wuchao',[[114.22,34.92]]);
+const victorious=together(raid('Guandu','holding','Cao Cao is back at Guandu.'),'Cao Cao & Cao Hong','曹操、曹洪');
+const closingRelief=move(relief('Behind the raiders','marching','Yuan Shao’s riders come up behind Cao Cao.'),'gm4-relief-close','Ride toward Wuchao','Relief column');
+const beatenRelief=move(relief('Relief column','routed','Yuan Shao’s riders are beaten off.'),'gm4-relief-back','Driven back from Wuchao','Behind the raiders',[],'retreat');
+const readyAt=(post:Place)=>leaders(post,'holding','Guan Yu and Zhang Liao wait with Cao Cao’s vanguard at Yanjin.');
+const waiting={...readyAt('Guan Yu’s quarters'),summary:'Guan Yu and Zhang Liao are with Cao Cao at Guandu.'};
+const forward=move({...readyAt('Vanguard camp'),status:'marching'},'gm2-vanguard','Feint at Yanjin','Guan Yu’s quarters');
+// The novel leaves these three in the camp with Cao Hong (三國演義 第三十回).
+const counsel=together(friends,'Xu You, Xun You & Jia Xu','許攸、荀攸、賈詡');
+const council3=(s:ReturnType<typeof scene>)=>share(s,camp.id,'Yuan Shao, Guo Tu & Ju Shou','袁紹、郭圖、沮授');
 const frames=[
   frame(places.Luoyang,luo,ye),council,council,
-  frame([113.15,34.32],move(court('Xu','marching','The court moves to Xu under Cao Cao’s protection.'),'court-xu','Move to Xu','Luoyang'),atXu,ye),
+  frame([113.15,34.32],move(court('Xu','marching','The court moves to Xu under Cao Cao’s protection.'),'court-xu','Move to Xu','Luoyang',huanyuan),
+    move({...atXu,status:'marching',summary:'Cao Cao brings the emperor from Luoyang.'},'cao-xu','Move to Xu','Luoyang',huanyuan),ye),
   frame([114.1,35.2],atXu,ye,court('Xu','stationed','The emperor resides at Xu.')),
-  frame(places.Yijing,yuan('Yijing','holding','Yuan Shao has defeated Gongsun Zan at Yijing.'),atXu),
-  frame([114.5,36.7],ye,atXu,emperor),frame([114.3,35.55],ye,atXu),frame(places.Ye,ye,atXu),
-  frame([114,34.45],fort,ye),
-  frame(eastFocus,move(cavalry,'yuan-aid','Aid Liu Bei','Ye'),east,xiapi,fort,ye),
-  frame(eastFocus,fort,ye,east,xiapi,{...cavalry,status:'stationed'},emperor),
-  {...frame(eastFocus,move(commander('Xiaopei','marching','Cao Cao moves east against Liu Bei.'),'east-attack','Eastern expedition','Guandu'),east,xiapi,ye,{...cavalry,status:'stationed'}),clashId:'xiaopei'},
-  frame(eastFocus,move(commander('Xiapi','marching','Cao Cao takes Xiapi.'),'take-xiapi','Advance to Xiapi','Xiaopei'),ye,move(bei('Qing','retreating','Liu Bei escapes into Qing Province.'),'liu-flight','Flight to Qing','Xiaopei',[],'retreat')),
-  frame(eastFocus,move({...bei('Ye','stationed','Yuan Shao welcomes Liu Bei.'),factionId:'han'},'liu-ye','Join Yuan Shao','Qing'),ye,move({...fort,status:'marching'},'cao-west','Return west','Xiapi'),{...guan('Xiapi','stationed','Guan Yu is taken into Cao Cao’s service.'),factionId:'wei'}),
-  {...old[0],armies:[...old[0].armies,jailed]},old[1],old[2],old[3],
-  {...old[4],routes:[...old[4].routes,...old[5].routes],armies:[...old[4].armies,old[5].armies[0]],focus:[114.38,35.43] as Point},
-  old[6],turning,sizing,breakthrough,kill,
-  evacuation,baited({...old[9],routes:old[9].routes.slice(0,1)}),baited(held(9)),closing,ambush,
-  old[12],frame(places.Guandu,honoured,confidant,resting,yangwu),frame(places.Guandu,resting,yangwu),frame(places.Guandu,resting,yangwu),
-  frame(places['Liu Bei’s camp'],returned,liuCamp,yangwu,resting),
+  frame(places.Yijing,yuan('Outside Yijing','holding','Yuan Shao has defeated Gongsun Zan at Yijing.'),gongsun),
+  frame([114.5,36.7],move({...ye,status:'marching'},'yuan-from-yijing','Return to Ye','Outside Yijing'),atXu,emperor),frame([114.3,35.55],tianFeng,atXu,emperor),frame(places.Ye,tianFeng,atXu,emperor),
+  frame([114,34.45],move({...fort,status:'marching'},'cao-guandu','March to Guandu','Xu'),tianFeng,emperor),
+  frame(eastFocus,move(cavalry,'yuan-aid','Aid Liu Bei','Ye'),east,xiapi,fort,tianFeng,emperor),
+  frame(eastFocus,fort,tianFeng,east,xiapi,{...cavalry,status:'stationed'},emperor),
+  {...frame(eastFocus,move(commander('Xiaopei','marching','Cao Cao moves east against Liu Bei.'),'east-attack','Eastern expedition','Guandu'),east,xiapi,tianFeng,{...cavalry,status:'stationed'},emperor),clashId:'xiaopei'},
+  frame(eastFocus,move(commander('Xiapi','marching','Cao Cao takes Xiapi.'),'take-xiapi','Advance to Xiapi','Xiaopei',[pengcheng]),xiapi,tianFeng,{...cavalry,status:'routed'},emperor,move(bei('Qing','retreating','Liu Bei escapes into Qing Province.'),'liu-flight','Flight to Qing','Xiaopei',[[116.6,35.4],[116.5,36.2],[116.9,36.75]],'retreat')),
+  frame(eastFocus,move({...bei('Ye','stationed','Yuan Shao welcomes Liu Bei.'),factionId:'han'},'liu-ye','Join Yuan Shao','Qing',[[116.437,37.02]]),tianFeng,emperor,move({...fort,status:'marching'},'cao-west','Return west','Xiapi',westward),
+    move({...guan('Guan Yu’s quarters','marching','Guan Yu is taken west into Cao Cao’s service.'),factionId:'wei'},'guan-captive','Return west','Xiapi',westward)),
+  plus(old[0],jailed,waiting),plus(old[1],waiting),plus(old[2],waiting),plus(share(old[3],base.id,'Cao Cao & Xun You','曹操、荀攸'),waiting),
+  plus({...old[4],routes:[...old[4].routes,...old[5].routes],armies:[...old[4].armies,old[5].armies[0]],focus:[114.38,35.43] as Point},forward),
+  old[6],turning,sizing,breakthrough,plus(kill,besieged[0]),
+  plus(evacuation,crossing,riding),baited({...old[9],routes:old[9].routes.slice(0,1)}),baited(held(9)),share(closing,bank.id,'Cao Cao & Xun You','曹操、荀攸'),share(ambush,bank.id,'Cao Cao & Xun You','曹操、荀攸'),
+  plus(old[12],homeward,following),frame(places.Guandu,honoured,confidant,resting,yangwu,liuCamp),frame(places.Guandu,resting,confidant,yangwu,liuCamp),frame(places.Guandu,resting,confidant,yangwu,liuCamp),
+  frame(places['Liu Bei’s camp'],returned,liuCamp,yangwu,resting,confidant),
   frame(places.Yangwu,adviser,yangwu,resting),{...frame([114.04,34.88],move(camp,'gm3-lines','Advance the siege lines','Yangwu'),beaten),clashId:'clash-guandu-field'},
-  {...held(13),focus:places['Siege lines']},old[14],{...held(14),focus:[114,34.43] as Point},
-  ...old.slice(15,20),
-  {...held(19),focus:places.Guandu},old[20],old[21],depot(places.Wuchao,move(fighting,'press-depot','Storm the depot','Outside Wuchao',[],'raid')),depot([114.16,34.91]),
-  depot(places['Northern camp']),depot([114.09,34.87]),
-  {...old[22],armies:old[22].armies.map(a=>a.id===raiders.id?fighting:a),clashId:'depot-fight'},{...old[23],focus:[114.17,34.94] as Point},old[26],
-  {...old[29],routes:[...old[29].routes,...old[28].routes],armies:old[29].armies.map(a=>a.id===broken.id?old[28].armies[0]:a)},
-  {...held(29),armies:[ju,...held(29).armies.filter(a=>a.id!==broken.id)],focus:places['River road']},{...old[30],routes:old[30].routes.map(r=>({...r,waypoints:[places.Wuchao,places['Northern camp']]}))},old[31],
-  {...old[31],armies:[...old[31].armies.map(a=>a.id===escape.id?flight('Ye','stationed','Yuan Shao is back at Ye and still holds the north.'):a),emperor],focus:[114.2,35.25] as Point},
+  plus({...held(13),focus:places['Siege lines']},move({...archers,status:'marching'},'gm3-towers','Advance the siege lines','Northern camp')),plus(old[14],archers),
+  plus({...held(14),focus:[114,34.43] as Point},archers,xunYu),
+  plus(old[15],archers),plus({...share(old[16],camp.id,'Yuan Shao','袁紹'),armies:[{...adviser,position:places['Northern camp'],post:'Northern camp' as const,summary:'Ju Shou asks for a second force to protect the grain.'},...share(old[16],camp.id,'Yuan Shao','袁紹').armies]},archers),
+  ...old.slice(17,20).map(s=>plus(s,archers)),
+  plus({...share(held(19),trenches.id,'Cao Cao, Xun You & Jia Xu','曹操、荀攸、賈詡'),focus:places.Guandu},archers),plus(old[20],archers,counsel),plus(old[21],archers,counsel),plus(depot(places.Wuchao,move(fighting,'press-depot','Storm the depot','Outside Wuchao',[],'raid')),archers,counsel),plus(depot([114.16,34.91]),archers,counsel),
+  plus(depot(places['Northern camp']),zhangWaits),council3(plus(depot([114.09,34.87]),zhangWaits)),
+  {...council3(old[22]),armies:council3(old[22]).armies.map(a=>a.id===raiders.id?fighting:a),clashId:'depot-fight'},plus(without({...council3(old[23]),focus:[114.17,34.94] as Point},reinforcements.id),closingRelief),plus(without(council3(old[26]),victors.id),homeFromWuchao,beatenRelief),
+  plus(without({...old[29],routes:[...old[29].routes,...old[28].routes],armies:old[29].armies.map(a=>a.id===broken.id?old[28].armies[0]:a)},victors.id,defenders.id),victorious,
+    move({...ju,summary:'Ju Shou runs for the river behind Yuan Shao.'},'ju-flight','Flight toward the river','Northern camp',[],'retreat')),
+  plus(without({...held(29),armies:[ju,...held(29).armies.filter(a=>a.id!==broken.id)],focus:places['River road']},victors.id,defenders.id),victorious),plus(old[30],surrender),plus(old[31],surrender),
+  frame([114.2,35.25],move(flight('Ye','stationed','Yuan Shao is back at Ye and still holds the north.'),'yuan-home','Return to Ye','Liyang'),
+    move({...atXu,status:'marching'},'cao-home','Return to Xu','Northern camp'),emperor),
 ];
 export const guanduScenes:Record<string,ReturnType<typeof scene>[]> = Object.fromEntries(plan.map((m,i)=>[m.id,m.steps.map((s,j)=>({
   ...frames[i*5+j],label:s.label,text:s.caption
@@ -333,7 +374,7 @@ export function movementProgress(id:string, progress:number) {
   if (id === 'gm3-lines') return Math.min(1,progress/.6);
   if (id === 'gm3-sortie') return Math.max(.001,(progress-.4)/.6);
   if (id === 'gm2-follow') return Math.max(.001,(progress-.18)/.82);
-  if (id === 'yuan-pursuit') return Math.max(.001,(progress-.25)/.75);
+  if (id === 'yuan-pursuit' || id === 'gm2b-cross') return Math.max(.001,(progress-.25)/.75);
   if (id === 'gm2b-evacuation') return Math.min(1,progress/.8);
   return progress;
 }

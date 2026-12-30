@@ -1,6 +1,7 @@
 import { counters } from './iconStandards';
 import { glyphs, glyphSvg, INK, IVORY, OUTLINE, RIM, type Glyph } from './iconGlyphs';
-import type { ArmyUnitKind, ArmyUnitStatus } from '../types/atlas';
+import { portraitStyle } from '../data/portraits';
+import type { ArmyUnitKind, ArmyUnitStatus, BilingualName } from '../types/atlas';
 
 export const ARMY_STATUS_LABELS: Record<ArmyUnitStatus, string> = {
   marching: 'Marching',
@@ -27,13 +28,9 @@ export function formatCompactStrength(strengthLabel?: string): string | null {
   return null;
 }
 
-const emblems: Record<ArmyUnitKind | 'command', Glyph> = {
-  command: 'soldier', infantry: 'soldier', cavalry: 'horse', navy: 'boat', garrison: 'fort', supply: 'cart',
+const emblems: Record<ArmyUnitKind, Glyph> = {
+  infantry: 'soldier', cavalry: 'horse', navy: 'boat', garrison: 'fort', supply: 'cart',
 };
-const BLOCK = 'x="2" y="2" width="44" height="26" rx="4"';
-// The block is drawn on a 50-unit wide box.
-const px = 50 / counters.army.w;
-
 /** The emperor commands no army: a round ivory seal with his beaded crown, never an army block. */
 export function renderEmperorSvg(size = counters.emperor, selected = false): string {
   const unit = 24 / size;
@@ -44,35 +41,46 @@ export function renderEmperorSvg(size = counters.emperor, selected = false): str
   </svg>`;
 }
 
+/** Bands without a named leader are called by what they are, such as "Relief cavalry" or "Zhang Jue’s riders". */
+const isPerson = (name: string) => /^\p{Lu}[\p{L}’]*( \p{Lu}[\p{L}’]*)*$/u.test(name) && !/Turbans|Retreat|Fleet|’s /.test(name);
+/** The first person in a label such as "Liu Bei, Guan Yu & Zhang Fei" or "曹操 / 劉備", without notes such as "(Wei)" or "†". */
+export function leaderOf(label: BilingualName): BilingualName | undefined {
+  const en = label.en.split(/, | & | \/ /)[0].replace(/ (\(.*\)|†)$/, '');
+  return isPerson(en) ? { en, zh: label.zh.split(/、| \/ /)[0] } : undefined;
+}
+
+interface ArmyIcon {
+  /** Whose army it is. Without a named leader the icon shows the kind of force. */
+  leader?: BilingualName;
+  kind: ArmyUnitKind;
+  color: string;
+  borderColor: string;
+  status: ArmyUnitStatus;
+  selected?: boolean;
+  facesLeft?: boolean;
+  /** Pixels, when it is not drawn at the size the map asks for. */
+  size?: number;
+}
+const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
 /**
- * Every army is this block, alone or in battle. Its color shows the side and its emblem the kind of force.
- * A dashed rim means the army is pulling back. A dark, cracked block means it is beaten.
+ * Every army is this square frame in its side's color, alone or in battle. Inside is its leader's face,
+ * a name seal for a leader nobody has painted yet, or an emblem for a band with no named leader.
+ * A dashed rim means the army is pulling back. A dark, cracked frame means it is beaten.
  */
-export function renderArmyCounterSvg(
-  kind: ArmyUnitKind | 'command',
-  factionColor: string,
-  borderColor: string,
-  status: ArmyUnitStatus,
-  isSelected = false,
-  facesLeft = false
-): string {
-  const { w, h } = counters.army;
-  const isRouted = status === 'routed';
-  const fill = isRouted ? '#3B2326' : factionColor;
-  const rim = isSelected ? '#FDE68A' : isRouted ? '#F87171' : status === 'retreating' ? '#FDBA74' : borderColor;
-  const dash = isRouted || status === 'retreating' ? 'stroke-dasharray="4 2.5"' : '';
-  const ink = isRouted ? '#FCA5A5' : factionColor === '#F0C326' ? INK : IVORY;
-  // People keep their spear hand. A horse turns to face the enemy.
-  const emblem = facesLeft && kind === 'cavalry'
-    ? 'transform="translate(36 3) scale(-1 1)"'
-    : 'transform="translate(12 3)"';
-  return `<svg width="${w}" height="${h}" viewBox="-1 -1 50 32" aria-hidden="true" style="display:block">
-    <rect ${BLOCK} fill="none" stroke="${INK}" stroke-width="${OUTLINE * px}"/>
-    <rect ${BLOCK} fill="${fill}" stroke="${rim}" stroke-width="${RIM * px}" ${dash}/>
-    ${isRouted ? '' : '<rect x="4" y="4" width="40" height="5" rx="1.5" fill="#FFFFFF" fill-opacity=".16"/>'}
-    <path ${emblem} d="${glyphs[emblems[kind]]}" fill="${ink}"/>
-    ${isRouted ? `<path d="M19 3L25 11L21 17L28 27" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>` : ''}
-  </svg>`;
+export function renderArmyIcon({ leader, kind, color, borderColor, status, selected, facesLeft, size }: ArmyIcon): string {
+  const face = leader && portraitStyle(leader.en);
+  const ink = status === 'routed' ? '#FCA5A5' : status !== 'retreating' && ['#F0C326', '#F6EBD3'].includes(color) ? INK : IVORY;
+  const flip = facesLeft && kind === 'cavalry' ? ' transform="translate(24 0) scale(-1 1)"' : '';
+  const inside = face
+    ? `<span class="army-portrait" style="background-image:${face.backgroundImage};background-size:${face.backgroundSize};background-position:${face.backgroundPosition}"></span>`
+    : leader
+      ? `<span class="army-seal" lang="zh-Hant" data-letters="${Math.min(4, [...leader.zh].length)}">${escape(leader.zh)}</span>`
+      : `<svg viewBox="0 0 24 24"><path${flip} d="${glyphs[emblems[kind]]}" fill="${ink}"/></svg>`;
+  const crack = status === 'routed'
+    ? `<svg class="army-crack" viewBox="0 0 40 40"><path d="M22 0L28 12L19 22L26 40" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/></svg>` : '';
+  const vars = `--army:${color};--rim:${selected ? '#FDE68A' : borderColor};--ink:${ink}${size ? `;--army-size:${size}px` : ''}`;
+  return `<span class="army-icon" data-status="${status}" aria-hidden="true" style="${vars}">${inside}${crack}</span>`;
 }
 
 /** The same emblem on its own, for lists in the side panel. */

@@ -2,14 +2,43 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import test from 'node:test';
 import {films} from '../engine/films';
-import {scenePaintings,sectionPaintings,srcOf} from './paintings';
-import {storyScenes} from './storyScenes';
+import {pictureOf,scenePaintings,sectionPaintings,srcOf} from './paintings';
+import {stories,storyScenes} from './storyScenes';
+import type {Shot} from '../engine/film';
+
+const storyIds=new Map(stories.flatMap(s=>s.shots).map(({shot,momentId,order})=>[momentId+'-'+order,momentId.split('-')[0]+'-'+shot.id] as const));
+
+/** Scene ID as `paintings.ts` writes it. */
+const sceneId=(shot:Shot)=>{
+  const place=shot.moment.id+'-'+shot.step.order;
+  return storyIds.get(place)??place;
+};
 
 test('every section has a place waiting for its picture',()=>{
   assert.deepEqual(Object.keys(sectionPaintings).sort(),Object.keys(storyScenes).sort());
-  const brief=readFileSync('docs/illustrations.md','utf8');
-  for(const id of [...Object.keys(sectionPaintings),...Object.keys(scenePaintings)])
-    assert.ok(brief.includes('public'+srcOf(id)),id+' has no brief');
+  const brief=(file:string)=>readFileSync(`docs/${file}.md`,'utf8');
+  const sections=brief('illustrations'),scenes=sections+brief('illustrations-quiet-scenes');
+  for(const id of Object.keys(sectionPaintings))assert.ok(sections.includes('public'+srcOf(id)),id+' has no brief');
+  for(const id of Object.keys(scenePaintings))assert.ok(scenes.includes('public'+srcOf(id)),id+' has no brief');
+});
+
+test('every scene picture belongs to quiet neighboring scenes of one section',()=>{
+  const listed=[...Object.values(sectionPaintings).flatMap(p=>p.scenes??[]),...Object.entries(scenePaintings).flatMap(([id,p])=>p.scenes??[id])];
+  assert.equal(new Set(listed).size,listed.length,'a scene has two pictures');
+  // The scene's ID, its section and its place in the film.
+  const scenes=new Map(films.flatMap(film=>film.shots.map((shot,at)=>[sceneId(shot),{shot,at,section:shot.moment.id}] as const)));
+  const groups=[...Object.entries(sectionPaintings).filter(([,p])=>p.scenes),...Object.entries(scenePaintings)];
+  for(const [id,p] of groups){
+    const run=(p.scenes??[id]).map(scene=>{
+      const found=scenes.get(scene);
+      assert.ok(found,`${id}: no scene ${scene}`);
+      assert.ok(!found.shot.duel,`${scene}: a picture would hide the duel`);
+      assert.ok(!found.shot.introduction,`${scene}: the introduction cards already fill the screen`);
+      assert.equal(pictureOf.get(scene),id);
+      return found;
+    });
+    run.forEach((r,i)=>{if(i){assert.equal(r.section,run[0].section,id);assert.equal(r.at,run[i-1].at+1,`${id}: scenes must follow each other`);}});
+  }
 });
 
 test('a picture marked ready exists, is a wide PNG and is shown',()=>{

@@ -94,8 +94,8 @@ export const ERAS: EraDef[] = [
   {
     id: 'warlords',
     label: 'Warlord Era',
-    rangeLabel: '194–219',
-    startYear: 194,
+    rangeLabel: '192–219',
+    startYear: 192,
     endYear: 219,
   },
   {

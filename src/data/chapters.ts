@@ -1,5 +1,6 @@
 import {plan} from './guanduPlan';
 import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
+import { caoCaoMoments, caoCaoRoutes } from './caoCaoScenes';
 import { yellowTurbanMoments, yellowTurbanRoutes } from './yellowTurbanScenes';
 import { places, guanduRoutes, guanduSteps, baimaSiege, guanduAttack } from './guanduScenes';
 import type { ChapterData } from '../types/atlas';
@@ -7,6 +8,7 @@ import { CHIBI_WEI_YANGTZE_PATH, CHIBI_WU_YANGTZE_PATH } from './riverRoutes';
 import {
   POLY_CAO_CENTRAL_200,
   POLY_CAO_CENTRAL_200_POST,
+  POLY_CAO_DONG_192,
   POLY_COALITION_EAST_189,
   POLY_DONG_ZHUO_189,
   POLY_GUANDU_CONTESTED,
@@ -21,6 +23,7 @@ import {
   POLY_WU_208,
   POLY_WU_JIANGDONG_200,
   POLY_WU_TRIPARTITE,
+  POLY_XU_TAO_QIAN,
   POLY_TURBAN_DONG,
   POLY_TURBAN_GUANGYANG,
   POLY_TURBAN_NANYANG,
@@ -122,12 +125,61 @@ export const CHAPTERS: ChapterData[] = [
 
   // === CH. 03 ===
   {
-    id: 'ch03-warlords',
+    id: 'ch03-cao-cao-revenge',
     number: 3,
+    eraId: 'warlords',
+    year: 192,
+    endYear: 195,
+    yearLabel: '192–195 CE',
+    title: { en: 'Cao Cao’s Revenge', zh: '曹操復仇' },
+    focusRegionLabel: 'Yan & Xu Provinces',
+    primaryFactions: ['wei', 'shu', 'han'],
+    novelRef: 'Romance Ch. 10–13',
+    overview:
+      'Cao Cao wins a province and an army. Then his father is murdered, and he makes all of Xu Province pay for it. While he is away, his oldest friend hands his home to Lu Bu. Cao Cao has to fight his way back through a burning city, and Liu Bei is given the land that Cao Cao wanted.',
+    focusCenter: [116.6, 35.3],
+    focusZoom: 6.4,
+    focusBounds: [
+      [113.6, 33.0],
+      [119.8, 37.2],
+    ],
+    territories: [POLY_CAO_DONG_192, POLY_XU_TAO_QIAN],
+    routes: caoCaoRoutes,
+    diplomacy: [],
+    // Fifteen moments from docs/scenarios/ch03-cao-cao-revenge/dossier.json. Edit the story there.
+    moments: caoCaoMoments,
+    comparisons: [
+      {
+        id: 'cmp-cao-song',
+        title: 'Who Killed Cao Cao’s Father?',
+        evidence: 'disputed',
+        romanceAccount: 'Tao Qian means well. His officer Zhang Kai, a former Yellow Turban, murders Cao Song for his treasure.',
+        historicalAccount: 'The sources disagree. The annals blame Tao Qian, one text has him send cavalry to do it, and another blames Zhang Kai alone.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Wei, Annals of Emperor Wu, with commentary',
+        chapterId: 'ch03-cao-cao-revenge',
+      },
+      {
+        id: 'cmp-three-offers',
+        title: 'Tao Qian’s Three Offers',
+        evidence: 'literary',
+        romanceAccount: 'Tao Qian offers Liu Bei his province three times, and Liu Bei takes it only when the people beg him.',
+        historicalAccount: 'Tao Qian names Liu Bei on his deathbed. Mi Zhu, Chen Deng and Kong Rong then talk him into accepting.',
+        sourceCitation: 'Sanguozhi (三國志), Book of Shu, Biography of the First Ruler',
+        chapterId: 'ch03-cao-cao-revenge',
+      },
+    ],
+    featuredLocationIds: ['xiaopei', 'xiapi', 'chenliu'],
+    featuredCharacterIds: ['cao-cao', 'lu-bu', 'liu-bei', 'guan-yu', 'zhang-fei', 'zhao-yun', 'xiahou-dun', 'zhang-liao'],
+  },
+
+  // === CH. 04 ===
+  {
+    id: 'ch03-warlords',
+    number: 4,
     eraId: 'warlords',
     year: 196,
     endYear: 199,
-    yearLabel: '194–199 CE',
+    yearLabel: '196–199 CE',
     title: { en: 'Rise of the Warlords', zh: '群雄割據' },
     focusRegionLabel: 'Central Plains & Jiangdong',
     primaryFactions: ['wei', 'wu', 'han'],
@@ -161,8 +213,8 @@ export const CHAPTERS: ChapterData[] = [
         factionId: 'wei',
         kind: 'march',
         waypoints: [
-          [113.85, 34.03],
-          [117.95, 34.34],
+          [114.01, 33.992],
+          [117.887, 34.118],
         ],
         curvature: -0.15,
         commanderIds: ['cao-cao'],
@@ -177,7 +229,7 @@ export const CHAPTERS: ChapterData[] = [
         dateLabel: '196 CE',
         year: 196,
         title: { en: 'Emperor Xian Brought to Xuchang', zh: '挾天子以令諸侯' },
-        focusCenter: [113.85, 34.03],
+        focusCenter: [114.01, 33.992],
         focusZoom: 5.9,
         evidence: 'documented',
         summary: 'Cao Cao rescues the wandering emperor and moves the Han court to Xuchang, gaining immense political legitimacy.',
@@ -269,10 +321,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-cao', 'lu-bu', 'zhang-liao', 'sun-quan'],
   },
 
-  // === CH. 04 — FLAGSHIP VERTICAL SLICE: BATTLE OF GUANDU (200 CE) ===
+  // === CH. 05 — FLAGSHIP VERTICAL SLICE: BATTLE OF GUANDU (200 CE) ===
   {
     id: 'ch04-guandu',
-    number: 4,
+    number: 5,
     eraId: 'warlords',
     year: 200,
     endYear: 200,
@@ -838,10 +890,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-cao', 'yuan-shao', 'guan-yu', 'zhang-liao', 'xiahou-dun', 'liu-bei'],
   },
 
-  // === CH. 05 — RED CLIFFS (208 CE) ===
+  // === CH. 06 — RED CLIFFS (208 CE) ===
   {
     id: 'ch05-chibi',
-    number: 5,
+    number: 6,
     eraId: 'warlords',
     year: 208,
     endYear: 208,
@@ -1081,10 +1133,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhou-yu', 'zhuge-liang', 'lu-su', 'cao-cao', 'sun-quan'],
   },
 
-  // === CH. 06 ===
+  // === CH. 07 ===
   {
     id: 'ch06-yi-province',
-    number: 6,
+    number: 7,
     eraId: 'warlords',
     year: 214,
     endYear: 214,
@@ -1195,10 +1247,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['liu-bei', 'zhuge-liang', 'zhang-fei', 'zhao-yun'],
   },
 
-  // === CH. 07 ===
+  // === CH. 08 ===
   {
     id: 'ch07-hanzhong-jing',
-    number: 7,
+    number: 8,
     eraId: 'warlords',
     year: 219,
     endYear: 219,
@@ -1262,7 +1314,7 @@ export const CHAPTERS: ChapterData[] = [
       {
         id: 'wei-wu-pact-219',
         label: 'Secret Wei-Wu Pact',
-        from: [113.85, 34.03],
+        from: [114.01, 33.992],
         to: [118.78, 32.06],
         kind: 'alliance',
         factions: ['wei', 'wu'],
@@ -1418,10 +1470,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['guan-yu', 'lu-meng', 'liu-bei', 'cao-cao'],
   },
 
-  // === CH. 08 ===
+  // === CH. 09 ===
   {
     id: 'ch08-three-emperors',
-    number: 8,
+    number: 9,
     eraId: 'three_kingdoms',
     year: 220,
     endYear: 223,
@@ -1561,10 +1613,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['cao-pi', 'liu-bei', 'sun-quan', 'lu-xun', 'zhang-liao'],
   },
 
-  // === CH. 09 ===
+  // === CH. 10 ===
   {
     id: 'ch09-nanzhong',
-    number: 9,
+    number: 10,
     eraId: 'three_kingdoms',
     year: 225,
     endYear: 225,
@@ -1685,10 +1737,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhuge-liang'],
   },
 
-  // === CH. 10 ===
+  // === CH. 11 ===
   {
     id: 'ch10-northern-expeditions',
-    number: 10,
+    number: 11,
     eraId: 'three_kingdoms',
     year: 228,
     endYear: 234,
@@ -1862,10 +1914,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['zhuge-liang', 'sima-yi', 'jiang-wei'],
   },
 
-  // === CH. 11 ===
+  // === CH. 12 ===
   {
     id: 'ch11-gaoping',
-    number: 11,
+    number: 12,
     eraId: 'three_kingdoms',
     year: 249,
     endYear: 249,
@@ -1984,10 +2036,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['sima-yi'],
   },
 
-  // === CH. 12 ===
+  // === CH. 13 ===
   {
     id: 'ch12-fall-shu',
-    number: 12,
+    number: 13,
     eraId: 'reunification',
     year: 263,
     endYear: 263,
@@ -2112,10 +2164,10 @@ export const CHAPTERS: ChapterData[] = [
     featuredCharacterIds: ['deng-ai', 'zhong-hui', 'jiang-wei'],
   },
 
-  // === CH. 13 ===
+  // === CH. 14 ===
   {
     id: 'ch13-fall-wu',
-    number: 13,
+    number: 14,
     eraId: 'reunification',
     year: 280,
     endYear: 280,

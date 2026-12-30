@@ -17,7 +17,7 @@ const at=(moment:string,scene:number)=>shotIndex(moment.replace('dz-','')+'-'+sc
 test('the film plays every scene of all seventeen moments in order',()=>{
   assert.equal(film.chapter.moments.length,17);
   assert.deepEqual(film.shots.map(s=>s.step),film.chapter.moments.flatMap(m=>m.steps));
-  assert.equal(film.shots.length,108);
+  assert.equal(film.shots.length,109);
   assert.equal(film.shots.filter(s=>s.intro).length,17);
   film.shots.forEach((s,i)=>assert.deepEqual(locateTime(film,film.shotStart[i]+.5),{index:i,offset:.5},s.step.label));
   assert.equal(film.shotStart.at(-1)!+film.shots.at(-1)!.seconds,film.runtime);

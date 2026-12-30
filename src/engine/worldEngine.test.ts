@@ -29,13 +29,13 @@ import {
 import {
   formatCompactStrength,
   getArmyIconSvg,
-  renderArmyCounterSvg,
+  renderArmyIcon,
 } from '../components/armyIcons';
 import { glyphs } from '../components/iconGlyphs';
 
 test('default Guandu state resolves 200 CE territory & highlighted routes', () => {
   const state = resolveWorldState('ch04-guandu', 'guandu-m4');
-  assert.equal(state.chapter.number, 4);
+  assert.equal(state.chapter.number, 5);
   assert.equal(state.year, 200);
   assert.ok(state.activeRoutes.some((r) => r.id === 'wuchao-night-raid'));
   assert.ok(state.highlightedRouteIds.has('wuchao-night-raid'));
@@ -299,19 +299,12 @@ test('non-belligerent territories are flagged for Guandu (Sun Ce & Liu Biao) whi
   assert.ok(!chibi.secondaryTerritoryIds.has('wei-north-208'));
 });
 
-test('soldier and horse army icons and mini clash counters render distinct valid SVGs', () => {
-  const infantrySvg = renderArmyCounterSvg('infantry', '#1D4ED8', '#60A5FA', 'marching');
-  const cavalrySvg = renderArmyCounterSvg('cavalry', '#B45309', '#FBBF24', 'marching');
-  assert.notEqual(infantrySvg, cavalrySvg);
-  assert.ok(infantrySvg.includes(glyphs.soldier));
-  assert.ok(cavalrySvg.includes(glyphs.horse));
-  assert.ok(!infantrySvg.includes('<line x1="6" y1="6"'), 'legacy NATO X removed');
-
-  const miniAtk = renderArmyCounterSvg('cavalry', '#1D4ED8', '#60A5FA', 'marching');
-  const miniDefRouted = renderArmyCounterSvg('cavalry', '#B45309', '#FBBF24', 'routed', false, true);
-  assert.ok(miniDefRouted.includes('scale(-1 1)'), 'defending cavalry faces left toward clash');
-  assert.ok(miniDefRouted.includes('stroke-dasharray="4 2.5"'), 'routed mini counter uses dashed border');
-  assert.notEqual(miniAtk, miniDefRouted);
+test('leaderless bands show the kind of force, and a beaten army is marked',()=>{
+  const icon=(kind:'infantry'|'cavalry',status:'marching'|'routed'='marching',facesLeft=false)=>renderArmyIcon({kind,status,facesLeft,color:'#1D4ED8',borderColor:'#60A5FA'});
+  assert.ok(icon('infantry').includes(glyphs.soldier));
+  assert.ok(icon('cavalry').includes(glyphs.horse));
+  assert.ok(icon('cavalry','routed',true).includes('scale(-1 1)'),'defending cavalry faces left toward the clash');
+  assert.ok(icon('infantry','routed').includes('army-crack'));
 
   const inlineIcons = (['infantry', 'cavalry', 'navy', 'garrison', 'supply'] as const).map((k) =>
     getArmyIconSvg(k)

@@ -237,3 +237,28 @@ Object.assign(summaryZh,{
   'Guan Yu once told Zhang Liao that he would go back to Liu Bei.':'關羽曾告訴張遼，他終要回到劉備身邊。',
   'The troops Yuan Shao sent west still watch the ferry at Yanjin.':'袁紹西調的部隊仍在延津對岸戒備。',
 });
+Object.assign(postZh,{'Outside Yijing':'易京城外','Ahead of Yuan Shao':'袁軍前方','Behind the raiders':'曹軍背後','Road back to Guandu':'回官渡途中'});
+Object.assign(roleZh,{'Siege force':'攻營弓手','Yijing defenders':'易京守軍'});
+Object.assign(routeZh,{'Return to Ye':'返回鄴城','March to Guandu':'進駐官渡','Riders from Baima':'騎兵西撤','Return from Wuchao':'自烏巢回師','Driven back from Wuchao':'敗退'});
+Object.assign(summaryZh,{
+  'Yuan Shao’s men build towers and dig tunnels close to Cao Cao’s camp.':'袁軍在曹營前築高櫓、挖地道。',
+  'Guan Yu, Zhang Liao and Xu Huang wait with the riders for Cao Cao’s signal.':'關羽、張遼、徐晃與眾騎等待曹操號令。',
+  'Zhang Liao and Xu Huang join Cao Cao’s counterattack.':'張遼、徐晃隨曹操反擊。',
+  'Yuan Shao reaches Liyang with eight hundred riders.':'袁紹率八百騎抵達黎陽。',
+  'Cao Cao brings the emperor from Luoyang.':'曹操自洛陽迎奉天子。',
+  'Gongsun Zan is beaten at Yijing.':'公孫瓚兵敗易京。',
+  'Wen Chou and Liu Bei cross ahead of the main army.':'文醜、劉備先於主力渡河。',
+  'Guan Yu and Zhang Liao return to Guandu with Cao Cao.':'關羽、張遼隨曹操返回官渡。',
+  'Liu Bei moves up with Yuan Shao’s army.':'劉備隨袁紹軍推進。',
+  'Xun Yu holds Xu for Cao Cao.':'荀彧為曹操留守許都。',
+  'Zhang He and Gao Lan are in Yuan Shao’s camp.':'張郃、高覽在袁紹營中。',
+  'Cao Cao is on his way back from Wuchao.':'曹操正從烏巢回營。',
+  'Cao Cao is back at Guandu.':'曹操已回到官渡。',
+  'Yuan Shao’s riders come up behind Cao Cao.':'袁紹援騎逼近曹操背後。',
+  'Yuan Shao’s riders are beaten off.':'袁紹援騎被擊退。',
+  'Guan Yu is taken west into Cao Cao’s service.':'關羽隨曹操西歸。',
+  'Ju Shou asks for a second force to protect the grain.':'沮授請求另派一軍護糧。',
+  'Ju Shou runs for the river behind Yuan Shao.':'沮授隨袁紹之後奔向河岸。',
+});
+routeZh['Return to Xu']='返回許都';
+summaryZh['Guan Yu and Zhang Liao are with Cao Cao at Guandu.']='關羽、張遼隨曹操駐於官渡。';

@@ -47,11 +47,13 @@ Label the shot by the main thing it shows. When it mixes documented and literary
 Each shot's `map`:
 
 - `forces[]`: `id`, `commanders[]` (the person acting in the caption first), `factionId`, `kind` (`infantry`, `cavalry`, `navy`, `supply`, `garrison`), `start` and `end` as `{place, coordinates, status}`, `routeId` if it moves, `movedOffscreen` if it starts somewhere new, `evidence`. When no source names a leader, leave `commanders` empty and explain in `unnamedLeader`.
-- `routes[]`: `id`, `kind` (`march`, `raid`, `naval`, `retreat`, `flank`), `waypoints[]`, `basis` (`documented`, `reconstructed`, `literary`), `days` if known
+- `routes[]`: `id`, `kind` (`march`, `raid`, `naval`, `retreat`, `flank`), `waypoints[]`, `basis` (`documented`, `reconstructed`, `literary`), `days` if known, `overMountains` with the reason when the real road does climb a range
 - `clashes[]`: `attackerId`, `defenderId`, `place`. Add `sameFactionReason` when both sides share a faction ID, as Dong Zhuo and the coalition do in the app.
 - `territory[]`: `area`, `to`, `eventId`
 - `places[]`: `{name {en, zh}, coordinates}`, towns and passes to name that the atlas has no marker for
 - `frame[]`: extra `[longitude, latitude]` points the camera keeps in view
+- `newView`: `true` when the camera should cut to a new view instead of sharing the last scene’s
+- `leaves[]`: people who were on the map in the last shot and have left the story for now. Everyone else in the field stays on the map while their place is in view.
 
 Statuses: `marching`, `holding`, `raiding`, `besieging`, `retreating`, `routed`, `sailing`, `stationed`.
 
@@ -63,4 +65,4 @@ Reuse a force's `id` from shot to shot so the checker can follow it.
 
 ## Into the app
 
-The film player is currently wired to the Guandu chapter, so a finished dossier doesn't play on its own. Moving one into the app is a separate engineering task.
+A dossier doesn't play on its own. It needs a scenes file (sides, territory, dates), a cast file and a film file, as `src/data/caoCaoScenes.ts`, `src/data/caoCaoCast.ts` and `src/engine/caoCaoFilm.ts` do for the third chapter.

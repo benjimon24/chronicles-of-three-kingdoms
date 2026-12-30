@@ -2,7 +2,7 @@ import type { MapLocation } from '../types/atlas';
 
 export const MAP_LOCATIONS: MapLocation[] = [
   {
-    id:'yijing',name:{en:'Yijing',zh:'易京'},coordinates:[115.5,39.1],category:'fort',tier:'regional',
+    id:'yijing',name:{en:'Yijing',zh:'易京'},coordinates:[116.04,39.00],category:'fort',tier:'regional',
     province:{en:'You',zh:'幽州'},strategicSignificance:'Gongsun Zan’s last stronghold in the north.',
     ownershipHistory:[{startYear:199,endYear:202,factionId:'han',ruler:{en:'Yuan Shao',zh:'袁紹'}}],
     keyBattles:[{year:199,title:'Fall of Yijing',chapterId:'ch04-guandu'}],associatedCharacterIds:['yuan-shao'],chapterIds:['ch04-guandu']
@@ -60,7 +60,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'xuchang',
     name: { en: 'Xuchang', zh: '許昌' },
-    coordinates: [113.85, 34.03],
+    coordinates: [114.01, 33.992],
     category: 'capital',
     tier: 'national',
     province: { en: 'Yu', zh: '豫州' },
@@ -208,7 +208,7 @@ export const MAP_LOCATIONS: MapLocation[] = [
   {
     id: 'xiapi',
     name: { en: 'Xiapi', zh: '下邳' },
-    coordinates: [117.95, 34.34],
+    coordinates: [117.887, 34.118],
     category: 'fort',
     tier: 'regional',
     province: { en: 'Xu', zh: '徐州' },

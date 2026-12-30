@@ -118,6 +118,15 @@ Fans wait for these lines. Put one in every moment that has one, and build the s
 - When the novel and the records word a line differently, use the novel's and give the other in the note.
 - If a moment truly has no quotable line, set `noQuoteReason`. Reported speech ("Ju Shou tells him to wait") is fine there. Quotation marks are only for lines in `quotes`.
 
+## Scenes with nothing to watch on the map
+
+Oaths, banquets, prison cells and deathbeds leave the map still. Give the strongest of them a full-screen picture:
+
+- Add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and a prompt for it in `docs/illustrations-quiet-scenes.md`. The app keeps showing the map until someone paints it.
+- If the section's own picture shows that very moment, list the scene in its `scenes` instead.
+- One picture can cover two neighboring scenes in the same room.
+- Keep the map for any scene where someone marches, fights or takes land, and for the cards that introduce people.
+
 ## Fit
 
 Captions are read aloud. Aim for 10 to 22 English words in 6 to 9 seconds. Short sentences and plain words. One idea per shot. Aim for 20 to 40 Chinese characters. The app allows at most 15 English characters, counting spaces, for each second. If a quote needs setup, put the setup in the shot before.

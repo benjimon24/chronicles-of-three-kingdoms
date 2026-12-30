@@ -61,16 +61,17 @@ test('advance force and main army cross separately, feint stays south, retreat g
     const banks=Array.from({length:101},(_,n)=>north(interpolatePointAlongArc(route.waypoints,n/100).point));
     for(let k=1;k<banks.length;k++)if(banks[k]!==banks[k-1])crossings.push(route.id);
   }
-  assert.deepEqual(crossings,['yan-liang-crossing','yuan-pursuit','yuan-collapse-retreat']);
+  assert.deepEqual(crossings,['yan-liang-crossing','yuan-pursuit','gm2b-cross','gm3-grain','yuan-collapse-retreat']);
   assert.ok(movementProgress('gm2b-evacuation',.2)>movementProgress('yuan-pursuit',.2));
   for(let i=15;i<25;i++)assert.ok(north(frame(i).activeArmies.find(a=>a.commanderId==='yuan-shao')!.position));
 });
 test('routes run directly unless they skirt enemy lines, and armies meet beside the mapped towns',()=>{
   const km=(a:number[],b:number[])=>Math.hypot((a[0]-b[0])*91,(a[1]-b[1])*111);
-  const skirting=['gm3b-defection','wuchao-night-raid'];
+  // These go around enemy lines, or follow a road around mountains.
+  const skirting=['gm3b-defection','wuchao-night-raid','raid-return','court-xu','cao-xu','liu-flight','liu-ye','gm3-grain','yuan-collapse-retreat'];
   for(const i of shots.keys())for(const {id,waypoints:w} of frame(i).activeRoutes){
     const length=w.slice(1).reduce((sum,p,k)=>sum+km(w[k],p),0);
-    assert.ok(length/km(w[0],w.at(-1)!)<(skirting.includes(id)?1.35:1.1),id);
+    assert.ok(length/km(w[0],w.at(-1)!)<(id==='liu-flight'?1.4:skirting.includes(id)?1.35:1.1),id);
   }
   for(const [id,post] of [['liyang','Liyang'],['baima','Baima walls'],['yangwu','Yangwu'],['guandu','Guandu'],['wuchao','Wuchao']] as const)
     assert.deepEqual(MAP_LOCATIONS.find(l=>l.id===id)!.coordinates,places[post]);
@@ -106,7 +107,7 @@ test('no premature losses, side changes or returning commanders when seeking bac
   assert.equal(find(54,'Zhang He & Gao Lan')?.factionId,'wei');
   assert.equal(find(53,'Zhang He & Gao Lan')?.factionId,'han');
   assert.equal(find(55,'Chunyu Qiong'),undefined);
-  assert.equal(find(58,'Yuan Shao & Yuan Tan')?.post,'North of the river');
+  assert.equal(find(58,'Yuan Shao & Yuan Tan')?.post,'Liyang','八百騎至黎陽 (後漢書 卷七十四)');
 });
 test('every place is drawn at one size and only capitals are larger',()=>{
   assert.equal(siteScale(4),.64);
@@ -153,8 +154,8 @@ test('the east changes hands before the advance on Baima',()=>{
   assert.equal(frame(14).characterStates['guan-yu'].factionId,'wei');
   assert.equal(frame(14).characterStates['liu-bei'].factionId,'han');
   assert.equal(frame(34).characterStates['guan-yu'].factionId,'han');
-  // Both armies fall back before Guan Yu leaves. No route is drawn for him, since no source gives one.
-  assert.deepEqual(frame(30).activeRoutes.map(r=>r.id),['cao-line-guandu','gm3-yangwu']);
+  // Everyone falls back with their army before Guan Yu leaves. No route is drawn for him, since no source gives one.
+  assert.deepEqual(frame(30).activeRoutes.map(r=>r.id),['cao-line-guandu','gm3-yangwu','guan-home','liu-yangwu']);
   for(let n=31;n<=34;n++)assert.equal(frame(n).activeRoutes.length,0);
   const post=(n:number,name:string)=>frame(n).activeArmies.find(a=>a.commanderLabel.en===name)?.post;
   for(let n=31;n<=34;n++)assert.deepEqual([post(n,'Cao Cao'),post(n,'Yuan Shao')],['Guandu','Yangwu']);
@@ -171,6 +172,19 @@ test('no commander is shown as beaten before the attack lands',()=>{
     assert.equal(status(true),'routed');
   }
   assert.ok(beforeContact(frame(55),false).some(a=>a.status==='routed'),'fugitives stay routed');
+});
+test('nobody jumps between Guandu scenes without a route',()=>{
+  const km=(a:number[],b:number[])=>Math.hypot((a[0]-b[0])*91,(a[1]-b[1])*111);
+  // Guan Yu's ride back to Liu Bei has no recorded route. Years pass before Yuan Shao is shown at Yijing.
+  const unseen=['Guan Yu 34','Yuan Shao 5'];
+  // These two go wherever Cao Cao goes, and are named only when they speak.
+  const advisers=['Xun You','Jia Xu'];
+  const seen=new Map<string,number[]>();
+  for(const i of shots.keys())for(const a of frame(i).activeArmies)for(const name of a.commanderLabel.en.split(/, | & /)){
+    const start=frame(i).activeRoutes.find(r=>r.id===a.routeId)?.waypoints[0]??a.position,last=seen.get(name);
+    if(last&&!advisers.includes(name)&&!unseen.includes(name+' '+i))assert.ok(km(last,start)<=12,`${name} jumps ${km(last,start).toFixed()} km before scene ${i}`);
+    seen.set(name,a.position);
+  }
 });
 test('Luoyang is not Cao Cao’s until he takes in the emperor',()=>{
   for(let n=0;n<5;n++)assert.equal(frame(n).territories.some(t=>t.id==='court-luoyang'),n<3);

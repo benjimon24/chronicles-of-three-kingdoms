@@ -11,6 +11,9 @@ export const banners = {
   // The emperor belongs to no warlord, so his ivory matches none of them.
   court: { color: '#F6EBD3', borderColor: '#FFFFFF' },
   zhang: { color: '#AC6546', borderColor: '#F7C69F' },
+  // Lu Bu on his own, after Dong Zhuo.
+  lu: { color: '#B8326E', borderColor: '#F79AC0' },
+  tao: { color: '#7F7A25', borderColor: '#DAD37C' },
 };
 type Banner = keyof typeof banners;
 const ids: Record<string, Banner> = {

@@ -3,6 +3,7 @@ import {CHAPTERS} from '../data/chapters';
 import {guanduScenes,places} from '../data/guanduScenes';
 import {duels} from '../data/duels';
 import {castOf,figureAt} from '../data/filmCast';
+import {scenePainting} from '../data/paintings';
 import {locateTime as locateIn,makeFilm,middleOf,openWide,type Point,type Shot} from './film';
 export {cameraFrame,travel} from './film';
 
@@ -56,9 +57,10 @@ export const shots:Shot[]=openWide(guandu.moments.flatMap((moment,i)=>plan[i].st
   const center=middleOf(points);
   const index=i*5+j;
   const intro=j===0?2.25:0;
-  const illustration=(moment.id==='guandu-return'&&[2,3].includes(j))||
+  const art=scenePainting(moment.id+'-'+(j+1));
+  const illustration=!!art||(moment.id==='guandu-return'&&[2,3].includes(j))||
     (moment.id==='guandu-m3b-xuyou'&&j===3)||(moment.id==='guandu-m5'&&j===3);
-  return {moment,step,center,points,zoom,seconds,caption,intro,illustration,duel:duels[index],
+  return {moment,step,center,points,zoom,seconds,caption,intro,illustration,art,duel:duels[index],
     cast:castOf(index),effect:effects[index],effectAt:effectSites[index]??step.focusCoord!,rain:index===41||index===42};
 })),{hold:0,zoom:1.5,longer:false});
 export type {Shot};

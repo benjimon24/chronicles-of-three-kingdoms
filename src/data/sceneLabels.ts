@@ -21,7 +21,7 @@ export const namedPlaces=(beat:number):ReadonlySet<string>|undefined=>places[bea
 
 // Forces the caption leaves out but the viewer still has to follow: the enemy at hand, or the prize.
 const alsoNamed:Record<number,string[]>={
-  12:['Liu Bei'],21:['Guan Yu','Zhang Liao'],
+  12:['Liu Bei'],13:['Guan Yu'],21:['Guan Yu','Zhang Liao'],
   26:['Cao Cao','Baima carts'],27:['Wen Chou','Yuan Shao','Baima carts'],28:['Yuan Shao','Baima carts'],29:['Liu Bei','Baima carts'],
   44:['Chunyu Qiong'],47:['Chunyu Qiong'],53:['Relief cavalry'],
 };
@@ -31,5 +31,5 @@ export function isNamed(unit:Pick<ArmyUnit,'id'|'routeId'|'commanderLabel'>,beat
   if(!shot||unit.routeId)return true;
   if(unit.id==='court'&&/emperor/i.test(shot.caption))return true;
   const cast=[...castOf(beat).map(f=>f.name),...alsoNamed[beat]??[]];
-  return unit.commanderLabel.en.split(' & ').some(name=>cast.includes(name)||shot.caption.includes(name));
+  return unit.commanderLabel.en.split(/, | & /).some(name=>cast.includes(name)||shot.caption.includes(name));
 }

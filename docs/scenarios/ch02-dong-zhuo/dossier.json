@@ -2342,6 +2342,36 @@
       ]
     },
     {
+      "id": "sent-against-liu-biao",
+      "order": 103.5,
+      "date": {
+        "label": "初平二年至三年初",
+        "western": "191 to early 192",
+        "certainty": "disputed"
+      },
+      "place": "Luyang to Xiangyang",
+      "people": [
+        "sun-jian",
+        "yuan-shu",
+        "liu-biao"
+      ],
+      "summary": "Sun Jian returns to Luyang. Yuan Shu sends him against Liu Biao, and he besieges Xiangyang.",
+      "basis": "records",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "zztj-60",
+          "passage": "孫堅修塞諸陵，引軍還魯陽",
+          "checked": true
+        },
+        {
+          "sourceId": "zztj-60",
+          "passage": "術使孫堅擊劉表，表遣其將黃祖逆戰於樊、鄧之間，堅擊破之，遂圍襄陽",
+          "checked": true
+        }
+      ]
+    },
+    {
       "id": "sun-jian-killed",
       "order": 104,
       "date": {
@@ -3386,7 +3416,7 @@
       "novel": "Zhongmou first, then three days’ ride to Chenggao.",
       "records": "魏書, quoted by Pei Songzhi, makes Lü Boshe a man of Chenggao. The main text has him pass Zhongmou after leaving the pass. Chenggao lies west of Zhongmou, so he would reach it first.",
       "uses": "novel",
-      "reason": "Chen Gong has to be present, so the novel’s order stands. Its geography cannot: Chenggao is behind them. We place the farm on the road east of Zhongmou, so the flight runs one way."
+      "reason": "Chen Gong has to be present, so the novel’s order stands. The farm stays at Chenggao, where the novel and 魏書 both put it, so the map shows the two riding back west."
     },
     {
       "id": "lu-boshe-motive",
@@ -3425,8 +3455,8 @@
         "sun-jian-vanguard",
         "camp-stormed"
       ],
-      "novel": "Hua Xiong beats Sun Jian near the pass in 190.",
-      "records": "Xu Rong beats Sun Jian east of Liang, far to the south. The headcloth trick is recorded, and Zu Mao survives it.",
+      "novel": "Hua Xiong beats Sun Jian at his camp east of Liang in 190.",
+      "records": "Xu Rong beats Sun Jian east of Liang. The headcloth trick is recorded, and Zu Mao survives it.",
       "uses": "novel",
       "reason": "The scene is the novel’s. The note says Zu Mao lived."
     },
@@ -3552,7 +3582,7 @@
       "novel": "Sishui Pass and Hulao Pass are two places. Sun Jian fights at the first, camping east of Liang, and Lu Bu at the second.",
       "records": "Both names belong to the same pass at Chenggao. Liang lies far to the south.",
       "uses": "novel",
-      "reason": "The map uses one spot for both and puts the camp near it, so that Hua Xiong can ride down on it in one night."
+      "reason": "The map uses one spot for both passes. Sun Jian’s camp stays east of Liang, where the novel and the records both put it, even though Hua Xiong could not really ride that far in one evening."
     },
     {
       "id": "xingyang-direction",
@@ -5035,6 +5065,32 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "yuan-shao",
+                "commanders": [
+                  "yuan-shao",
+                  "cao-cao"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -5072,7 +5128,8 @@
                 "id": "yuan-shao",
                 "commanders": [
                   "yuan-shao",
-                  "yuan-shu"
+                  "yuan-shu",
+                  "cao-cao"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -5491,25 +5548,24 @@
                   "min-gong"
                 ],
                 "factionId": "han",
-                "kind": "infantry",
+                "kind": "cavalry",
                 "start": {
                   "place": "Xiaoping Ford",
                   "coordinates": [
                     112.7,
                     34.835
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
                 "end": {
-                  "place": "Beimang hills",
+                  "place": "Xiaoping Ford",
                   "coordinates": [
-                    112.585,
-                    34.79
+                    112.7,
+                    34.835
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
-                "evidence": "documented",
-                "routeId": "r-min-gong"
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -5527,25 +5583,13 @@
                   ]
                 ],
                 "basis": "reconstructed"
-              },
-              {
-                "id": "r-min-gong",
-                "kind": "march",
-                "waypoints": [
-                  [
-                    112.7,
-                    34.835
-                  ],
-                  [
-                    112.585,
-                    34.79
-                  ]
-                ],
-                "basis": "reconstructed"
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "leaves": [
+              "zhang-rang"
+            ]
           }
         },
         {
@@ -5571,7 +5615,8 @@
                 "id": "imperial-boys",
                 "commanders": [
                   "liu-bian",
-                  "liu-xie"
+                  "liu-xie",
+                  "min-gong"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -5591,7 +5636,8 @@
                   ],
                   "status": "holding"
                 },
-                "evidence": "documented"
+                "evidence": "documented",
+                "movedOffscreen": "Min Gong has searched the hills and found the boys."
               },
               {
                 "id": "dong-zhuo",
@@ -5665,7 +5711,8 @@
                 "id": "imperial-boys",
                 "commanders": [
                   "liu-xie",
-                  "liu-bian"
+                  "liu-bian",
+                  "min-gong"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -5742,7 +5789,8 @@
                 "id": "imperial-boys",
                 "commanders": [
                   "liu-xie",
-                  "liu-bian"
+                  "liu-bian",
+                  "min-gong"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -5817,7 +5865,8 @@
                 "id": "imperial-boys",
                 "commanders": [
                   "liu-xie",
-                  "liu-bian"
+                  "liu-bian",
+                  "min-gong"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -6154,12 +6203,12 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Luoyang",
+                  "place": "Open ground west of Luoyang",
                   "coordinates": [
-                    112.596,
-                    34.732
+                    112.535,
+                    34.735
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
                 "end": {
                   "place": "Thirty li west",
@@ -6170,7 +6219,8 @@
                   "status": "routed"
                 },
                 "evidence": "literary",
-                "routeId": "r-dong-zhuo"
+                "routeId": "r-dong-zhuo",
+                "movedOffscreen": "He has led his army out of the city to meet Ding Yuan."
               }
             ],
             "routes": [
@@ -6179,11 +6229,7 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    112.596,
-                    34.732
-                  ],
-                  [
-                    112.55,
+                    112.535,
                     34.735
                   ],
                   [
@@ -6356,7 +6402,8 @@
               {
                 "id": "lu-bu",
                 "commanders": [
-                  "lu-bu"
+                  "lu-bu",
+                  "ding-yuan"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -6513,7 +6560,10 @@
                 "sameFactionReason": "The app files both sides under the Han faction ID."
               }
             ],
-            "territory": []
+            "territory": [],
+            "leaves": [
+              "li-su"
+            ]
           }
         },
         {
@@ -7890,15 +7940,15 @@
             "zh": "曹操起疑"
           },
           "caption": {
-            "en": "They shelter with a family friend, Lü Boshe, who goes out for wine. Cao Cao hears knives being sharpened and grows suspicious.",
-            "zh": "二人投宿世交呂伯奢家。伯奢出門沽酒，久久不歸。忽聞莊後有磨刀之聲，曹操起了疑心。"
+            "en": "Three days on, near Chenggao, they stop with Lü Boshe, sworn brother of Cao Cao’s father. He goes out for wine. Cao Cao hears knives being sharpened.",
+            "zh": "二人行了三日，到成皋，投宿曹操之父的義兄弟呂伯奢家。伯奢出門沽酒，久久不歸。忽聞莊後有磨刀之聲，曹操起了疑心。"
           },
-          "seconds": 9,
+          "seconds": 11,
           "eventIds": [
             "household-killed"
           ],
           "evidence": "literary",
-          "note": "From the novel. It puts the farm at Chenggao, three days on from Zhongmou. But Chenggao lies back to the west, and Cao Cao is fleeing east, so we place the farm on his road home. 魏書, quoted by Pei Songzhi, also makes Lü Boshe a man of Chenggao.",
+          "note": "From the novel, which gives three days for the ride. It takes them back west, toward the capital they are fleeing. Cao Cao wants news of his family and a bed for the night. 魏書, quoted by Pei Songzhi, also makes Lü Boshe a man of Chenggao. The spot of the farm and the road are reconstructed.",
           "map": {
             "forces": [
               {
@@ -7918,10 +7968,10 @@
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "holding"
                 },
@@ -7939,15 +7989,28 @@
                     34.732
                   ],
                   [
-                    114.18,
-                    34.725
+                    113.964,
+                    34.784
                   ],
                   [
-                    114.3,
-                    34.7
+                    113.744,
+                    34.789
+                  ],
+                  [
+                    113.535,
+                    34.83
+                  ],
+                  [
+                    113.41,
+                    34.832
+                  ],
+                  [
+                    113.36,
+                    34.79
                   ]
                 ],
-                "basis": "literary"
+                "basis": "literary",
+                "days": 3
               }
             ],
             "clashes": [],
@@ -7962,7 +8025,23 @@
                   114.059,
                   34.732
                 ]
+              },
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
               }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
             ]
           }
         },
@@ -7995,18 +8074,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "holding"
                 },
@@ -8020,18 +8099,18 @@
                 "factionId": "han",
                 "kind": "garrison",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "stationed"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "routed"
                 },
@@ -8046,7 +8125,25 @@
                 "place": "Lü Boshe’s farm"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
+            ]
           }
         },
         {
@@ -8077,18 +8174,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "holding"
                 },
@@ -8097,7 +8194,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
+            ]
           }
         },
         {
@@ -8135,22 +8250,23 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Lü Boshe’s farm, near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.36,
+                    34.79
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Road near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "routeId": "r-cao-cao"
               },
               {
                 "id": "lu-boshe",
@@ -8160,25 +8276,58 @@
                 "factionId": "han",
                 "kind": "supply",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Village west of the farm",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.205,
+                    34.843
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Road near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
                   "status": "marching"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "routeId": "r-lu-boshe",
+                "movedOffscreen": "He is on his way back from buying wine in the village to the west."
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    113.36,
+                    34.79
+                  ],
+                  [
+                    113.34,
+                    34.836
+                  ]
+                ],
+                "basis": "literary"
+              },
+              {
+                "id": "r-lu-boshe",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    113.205,
+                    34.843
+                  ],
+                  [
+                    113.34,
+                    34.836
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [
               {
                 "attackerId": "cao-cao",
@@ -8186,7 +8335,25 @@
                 "place": "Road by the farm"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
+            ]
           }
         },
         {
@@ -8218,18 +8385,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Road near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
                   "status": "holding"
                 },
                 "end": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Road near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
                   "status": "holding"
                 },
@@ -8238,7 +8405,25 @@
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
+            ]
           }
         },
         {
@@ -8268,18 +8453,18 @@
                 "factionId": "wei",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Road near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Inn east of Lü Boshe’s farm",
+                  "place": "Inn near Chenggao",
                   "coordinates": [
-                    114.38,
-                    34.69
+                    113.46,
+                    34.833
                   ],
                   "status": "holding"
                 },
@@ -8294,23 +8479,23 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Lü Boshe’s farm, east of Zhongmou",
+                  "place": "Inn near Chenggao",
                   "coordinates": [
-                    114.3,
-                    34.7
+                    113.46,
+                    34.833
                   ],
-                  "status": "marching"
+                  "status": "holding"
                 },
                 "end": {
-                  "place": "Inn east of Lü Boshe’s farm",
+                  "place": "Road to Dong commandery",
                   "coordinates": [
-                    114.38,
-                    34.69
+                    113.7,
+                    34.8
                   ],
                   "status": "marching"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "He has ridden with Cao Cao since Zhongmou.",
+                "movedOffscreen": "He has ridden here with Cao Cao.",
                 "routeId": "r-chen-gong"
               }
             ],
@@ -8320,12 +8505,12 @@
                 "kind": "march",
                 "waypoints": [
                   [
-                    114.3,
-                    34.7
+                    113.34,
+                    34.836
                   ],
                   [
-                    114.38,
-                    34.69
+                    113.46,
+                    34.833
                   ]
                 ],
                 "basis": "literary"
@@ -8335,19 +8520,41 @@
                 "kind": "march",
                 "waypoints": [
                   [
-                    114.3,
-                    34.7
+                    113.46,
+                    34.833
                   ],
                   [
-                    114.38,
-                    34.69
+                    113.535,
+                    34.83
+                  ],
+                  [
+                    113.7,
+                    34.8
                   ]
                 ],
                 "basis": "literary"
               }
             ],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Chenggao",
+                  "zh": "成皋"
+                },
+                "coordinates": [
+                  113.191,
+                  34.852
+                ]
+              }
+            ],
+            "frame": [
+              [
+                112.93,
+                34.95
+              ]
+            ]
           }
         }
       ]
@@ -8433,7 +8640,7 @@
                   "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He has reached Chenliu and raised troops there.",
+                "movedOffscreen": "He has ridden from Chenggao to Chenliu by night and raised troops there.",
                 "routeId": "r-cao-cao"
               },
               {
@@ -8513,7 +8720,7 @@
                   "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He fled Luoyang for Nanyang after the emperor was deposed."
+                "movedOffscreen": "He fled Dong Zhuo for Nanyang."
               }
             ],
             "routes": [
@@ -8576,13 +8783,14 @@
           ],
           "evidence": "literary",
           "quoteId": "one-heart",
-          "note": "From the novel, which gathers the lords in one camp. In the records they choose Yuan Shao as leader but stay in separate camps. The camp near the pass is placed by us.",
+          "note": "From the novel, which gathers the lords in one camp. In the records they choose Yuan Shao as leader but stay in separate camps. The camp near the pass is placed by us. The novel gathers all the lords near the pass. The records keep Cao Cao at Suanzao.",
           "map": {
             "forces": [
               {
                 "id": "yuan-shao",
                 "commanders": [
-                  "yuan-shao"
+                  "yuan-shao",
+                  "wang-kuang"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -8613,12 +8821,12 @@
                 "factionId": "wei",
                 "kind": "infantry",
                 "start": {
-                  "place": "Lords’ camp",
+                  "place": "Suanzao",
                   "coordinates": [
-                    113.38,
-                    34.862
+                    114.066,
+                    35.139
                   ],
-                  "status": "holding"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Lords’ camp",
@@ -8629,10 +8837,68 @@
                   "status": "holding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "The novel places him at the lords’ camp. The records keep him at Suanzao."
+                "routeId": "r-cao-cao"
+              },
+              {
+                "id": "suanzao-lords",
+                "commanders": [
+                  "liu-dai",
+                  "zhang-miao"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Suanzao",
+                  "coordinates": [
+                    114.066,
+                    35.139
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Suanzao",
+                  "coordinates": [
+                    114.066,
+                    35.139
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-cao-cao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    114.066,
+                    35.139
+                  ],
+                  [
+                    113.885,
+                    34.985
+                  ],
+                  [
+                    113.74,
+                    34.923
+                  ],
+                  [
+                    113.61,
+                    34.865
+                  ],
+                  [
+                    113.534,
+                    34.874
+                  ],
+                  [
+                    113.38,
+                    34.862
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
             "clashes": [],
             "territory": []
           }
@@ -8788,33 +9054,71 @@
                 "factionId": "wu",
                 "kind": "infantry",
                 "start": {
-                  "place": "Lords’ camp",
+                  "place": "Nanyang",
                   "coordinates": [
-                    113.38,
-                    34.862
+                    112.53,
+                    33.0
                   ],
-                  "status": "holding"
+                  "status": "marching"
                 },
                 "end": {
-                  "place": "Lords’ camp",
+                  "place": "Luyang",
                   "coordinates": [
-                    113.38,
-                    34.862
+                    112.902,
+                    33.737
                   ],
                   "status": "holding"
                 },
-                "evidence": "literary"
+                "evidence": "documented",
+                "routeId": "r-sun-jian"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-sun-jian",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    112.53,
+                    33.0
+                  ],
+                  [
+                    112.75,
+                    33.12
+                  ],
+                  [
+                    113.0,
+                    33.26
+                  ],
+                  [
+                    113.08,
+                    33.4
+                  ],
+                  [
+                    113.05,
+                    33.6
+                  ],
+                  [
+                    112.902,
+                    33.737
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
             "clashes": [],
             "territory": [],
             "frame": [
               [
-                114.6,
-                33.9
+                112.596,
+                34.732
+              ],
+              [
+                112.53,
+                33.0
               ]
-            ]
+            ],
+            "newView": true
           }
         },
         {
@@ -8852,12 +9156,313 @@
                   "status": "marching"
                 },
                 "end": {
-                  "place": "Sun Jian’s camp",
+                  "place": "Before Sishui Pass",
                   "coordinates": [
-                    113.31,
-                    34.8
+                    113.26,
+                    34.838
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "routeId": "r-sun-jian",
+                "movedOffscreen": "The novel brings him to the lords’ camp. The records keep him in the south, at Luyang."
+              },
+              {
+                "id": "lords-camp",
+                "commanders": [
+                  "yuan-shao",
+                  "yuan-shu",
+                  "cao-cao"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
                   ],
                   "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "movedOffscreen": "The novel puts Yuan Shu at the lords’ camp in charge of grain. The records keep him at Luyang."
+              },
+              {
+                "id": "hua-xiong",
+                "commanders": [
+                  "hua-xiong"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Sishui Pass",
+                  "coordinates": [
+                    113.191,
+                    34.852
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Sishui Pass",
+                  "coordinates": [
+                    113.191,
+                    34.852
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-sun-jian",
+                "kind": "raid",
+                "waypoints": [
+                  [
+                    113.38,
+                    34.862
+                  ],
+                  [
+                    113.26,
+                    34.838
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "newView": true
+          }
+        },
+        {
+          "id": "sj-2",
+          "focus": "yuan-shu",
+          "label": {
+            "en": "Yuan Shu starves Sun Jian’s army",
+            "zh": "袁術斷孫堅糧草"
+          },
+          "caption": {
+            "en": "Sun Jian withdraws to a camp near Liang and asks Yuan Shu for grain. An adviser warns: “Kill the wolf, and you get a tiger.” Yuan Shu sends none.",
+            "zh": "孫堅退到梁縣以東紮營，向袁術催糧。有人對袁術說，若孫堅殺了董卓，「正是除狼而得虎也」。袁術便不發糧。"
+          },
+          "seconds": 11,
+          "eventIds": [
+            "sun-jian-vanguard"
+          ],
+          "evidence": "literary",
+          "quoteId": "wolf-for-tiger",
+          "note": "From the novel, which has Sun Jian attack Sishui Pass. That is another name for Hulao. The wolf is Dong Zhuo and the tiger is Sun Jian. The records have the same warning a year later, after Sun Jian’s victory at Yangren.",
+          "map": {
+            "forces": [
+              {
+                "id": "sun-jian",
+                "commanders": [
+                  "sun-jian"
+                ],
+                "factionId": "wu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Before Sishui Pass",
+                  "coordinates": [
+                    113.26,
+                    34.838
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Sun Jian’s camp, east of Liang",
+                  "coordinates": [
+                    112.98,
+                    34.12
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary",
+                "routeId": "r-sun-jian"
+              },
+              {
+                "id": "hua-xiong",
+                "commanders": [
+                  "hua-xiong"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Sishui Pass",
+                  "coordinates": [
+                    113.191,
+                    34.852
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Sishui Pass",
+                  "coordinates": [
+                    113.191,
+                    34.852
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "lords-camp",
+                "commanders": [
+                  "yuan-shu",
+                  "yuan-shao",
+                  "cao-cao"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-sun-jian",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    113.26,
+                    34.838
+                  ],
+                  [
+                    113.42,
+                    34.78
+                  ],
+                  [
+                    113.47,
+                    34.6
+                  ],
+                  [
+                    113.42,
+                    34.4
+                  ],
+                  [
+                    113.3,
+                    34.24
+                  ],
+                  [
+                    113.12,
+                    34.15
+                  ],
+                  [
+                    112.98,
+                    34.12
+                  ]
+                ],
+                "basis": "literary"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Liang",
+                  "zh": "梁縣"
+                },
+                "coordinates": [
+                  112.84,
+                  34.165
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "sj-3",
+          "focus": "hua-xiong",
+          "label": {
+            "en": "Hua Xiong storms Sun Jian’s camp",
+            "zh": "華雄夜襲孫堅"
+          },
+          "caption": {
+            "en": "Hua Xiong, Dong Zhuo’s general, rides down from the pass and storms the starving camp at midnight. Sun Jian flees. His red headcloth draws every rider after him.",
+            "zh": "董卓部將華雄乘夜下關，殺入缺糧的孫堅營寨。孫堅突圍而走，頭上赤幘卻引得追兵緊追不捨。"
+          },
+          "seconds": 11,
+          "eventIds": [
+            "camp-stormed"
+          ],
+          "evidence": "literary",
+          "note": "From the novel. The records give this victory to Xu Rong. Both put the camp east of Liang, more than 100 km from the pass by road. The novel has Hua Xiong ride it in one evening, which no army could. The road and the exact spot of the camp are reconstructed.",
+          "map": {
+            "forces": [
+              {
+                "id": "hua-xiong",
+                "commanders": [
+                  "hua-xiong"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Sishui Pass",
+                  "coordinates": [
+                    113.191,
+                    34.852
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Sun Jian’s camp, east of Liang",
+                  "coordinates": [
+                    112.98,
+                    34.12
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "literary",
+                "routeId": "r-hua-xiong"
+              },
+              {
+                "id": "sun-jian",
+                "commanders": [
+                  "sun-jian",
+                  "zu-mao"
+                ],
+                "factionId": "wu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Sun Jian’s camp, east of Liang",
+                  "coordinates": [
+                    112.98,
+                    34.12
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Fork in the road",
+                  "coordinates": [
+                    113.01,
+                    34.095
+                  ],
+                  "status": "routed"
                 },
                 "evidence": "literary",
                 "routeId": "r-sun-jian"
@@ -8888,227 +9493,6 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
-              },
-              {
-                "id": "hua-xiong",
-                "commanders": [
-                  "hua-xiong"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Sishui Pass",
-                  "coordinates": [
-                    113.191,
-                    34.852
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Sishui Pass",
-                  "coordinates": [
-                    113.191,
-                    34.852
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "literary"
-              }
-            ],
-            "routes": [
-              {
-                "id": "r-sun-jian",
-                "kind": "march",
-                "waypoints": [
-                  [
-                    113.38,
-                    34.862
-                  ],
-                  [
-                    113.31,
-                    34.8
-                  ]
-                ],
-                "basis": "literary"
-              }
-            ],
-            "clashes": [],
-            "territory": []
-          }
-        },
-        {
-          "id": "sj-2",
-          "focus": "yuan-shu",
-          "label": {
-            "en": "Yuan Shu starves Sun Jian’s army",
-            "zh": "袁術斷孫堅糧草"
-          },
-          "caption": {
-            "en": "Yuan Shu holds the grain for Sun Jian’s attack. An adviser warns: “Kill the wolf, and you get a tiger.” Yuan Shu sends none.",
-            "zh": "袁術掌管糧草。有人對他說，若孫堅殺了董卓，「正是除狼而得虎也」。袁術便不發糧。"
-          },
-          "seconds": 9,
-          "eventIds": [
-            "sun-jian-vanguard"
-          ],
-          "evidence": "literary",
-          "quoteId": "wolf-for-tiger",
-          "note": "From the novel, which has Sun Jian attack Sishui Pass. That is another name for Hulao. The wolf is Dong Zhuo and the tiger is Sun Jian. The records have the same warning a year later, after Sun Jian’s victory at Yangren.",
-          "map": {
-            "forces": [
-              {
-                "id": "sun-jian",
-                "commanders": [
-                  "sun-jian"
-                ],
-                "factionId": "wu",
-                "kind": "infantry",
-                "start": {
-                  "place": "Sun Jian’s camp",
-                  "coordinates": [
-                    113.31,
-                    34.8
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "Sun Jian’s camp",
-                  "coordinates": [
-                    113.31,
-                    34.8
-                  ],
-                  "status": "holding"
-                },
-                "evidence": "literary"
-              },
-              {
-                "id": "yuan-shu",
-                "commanders": [
-                  "yuan-shu"
-                ],
-                "factionId": "han",
-                "kind": "supply",
-                "start": {
-                  "place": "Lords’ camp",
-                  "coordinates": [
-                    113.38,
-                    34.862
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "Lords’ camp",
-                  "coordinates": [
-                    113.38,
-                    34.862
-                  ],
-                  "status": "holding"
-                },
-                "evidence": "literary",
-                "movedOffscreen": "The novel places him at the lords’ camp in charge of grain. The records keep him at Luyang."
-              },
-              {
-                "id": "hua-xiong",
-                "commanders": [
-                  "hua-xiong"
-                ],
-                "factionId": "han",
-                "kind": "garrison",
-                "start": {
-                  "place": "Sishui Pass",
-                  "coordinates": [
-                    113.191,
-                    34.852
-                  ],
-                  "status": "stationed"
-                },
-                "end": {
-                  "place": "Sishui Pass",
-                  "coordinates": [
-                    113.191,
-                    34.852
-                  ],
-                  "status": "stationed"
-                },
-                "evidence": "literary"
-              }
-            ],
-            "routes": [],
-            "clashes": [],
-            "territory": []
-          }
-        },
-        {
-          "id": "sj-3",
-          "focus": "hua-xiong",
-          "label": {
-            "en": "Hua Xiong storms Sun Jian’s camp",
-            "zh": "華雄夜襲孫堅"
-          },
-          "caption": {
-            "en": "At midnight Dong Zhuo’s general Hua Xiong storms the starving camp. Sun Jian flees, but the red cloth on his head draws every rider after him.",
-            "zh": "董卓部將華雄乘夜下關，殺入缺糧的孫堅營寨。孫堅突圍而走，頭上赤幘卻引得追兵緊追不捨。"
-          },
-          "seconds": 10,
-          "eventIds": [
-            "camp-stormed"
-          ],
-          "evidence": "literary",
-          "note": "From the novel. The records give this victory to Xu Rong. Both put Sun Jian’s camp east of Liang, far to the south. We place it below the pass, because the novel has Hua Xiong ride down on it in one night.",
-          "map": {
-            "forces": [
-              {
-                "id": "hua-xiong",
-                "commanders": [
-                  "hua-xiong"
-                ],
-                "factionId": "han",
-                "kind": "cavalry",
-                "start": {
-                  "place": "Sishui Pass",
-                  "coordinates": [
-                    113.191,
-                    34.852
-                  ],
-                  "status": "marching"
-                },
-                "end": {
-                  "place": "Sun Jian’s camp",
-                  "coordinates": [
-                    113.31,
-                    34.8
-                  ],
-                  "status": "raiding"
-                },
-                "evidence": "literary",
-                "routeId": "r-hua-xiong"
-              },
-              {
-                "id": "sun-jian",
-                "commanders": [
-                  "sun-jian",
-                  "zu-mao"
-                ],
-                "factionId": "wu",
-                "kind": "infantry",
-                "start": {
-                  "place": "Sun Jian’s camp",
-                  "coordinates": [
-                    113.31,
-                    34.8
-                  ],
-                  "status": "holding"
-                },
-                "end": {
-                  "place": "Woods by a burned house",
-                  "coordinates": [
-                    113.36,
-                    34.79
-                  ],
-                  "status": "routed"
-                },
-                "evidence": "literary",
-                "routeId": "r-sun-jian"
               }
             ],
             "routes": [
@@ -9121,8 +9505,32 @@
                     34.852
                   ],
                   [
-                    113.31,
-                    34.8
+                    113.26,
+                    34.838
+                  ],
+                  [
+                    113.42,
+                    34.78
+                  ],
+                  [
+                    113.47,
+                    34.6
+                  ],
+                  [
+                    113.42,
+                    34.4
+                  ],
+                  [
+                    113.3,
+                    34.24
+                  ],
+                  [
+                    113.12,
+                    34.15
+                  ],
+                  [
+                    112.98,
+                    34.12
                   ]
                 ],
                 "basis": "literary"
@@ -9132,12 +9540,12 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.31,
-                    34.8
+                    112.98,
+                    34.12
                   ],
                   [
-                    113.36,
-                    34.79
+                    113.01,
+                    34.095
                   ]
                 ],
                 "basis": "literary"
@@ -9150,7 +9558,19 @@
                 "place": "Sun Jian’s camp"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Liang",
+                  "zh": "梁縣"
+                },
+                "coordinates": [
+                  112.84,
+                  34.165
+                ]
+              }
+            ]
           }
         },
         {
@@ -9187,23 +9607,23 @@
                 "factionId": "wu",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Woods by a burned house",
+                  "place": "Fork in the road",
                   "coordinates": [
-                    113.36,
-                    34.79
+                    113.01,
+                    34.095
                   ],
                   "status": "marching"
                 },
                 "end": {
                   "place": "Woods by a burned house",
                   "coordinates": [
-                    113.36,
-                    34.79
+                    113.05,
+                    34.115
                   ],
                   "status": "holding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "He splits from Sun Jian here."
+                "routeId": "r-zu-mao"
               },
               {
                 "id": "hua-xiong",
@@ -9213,18 +9633,18 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Sun Jian’s camp",
+                  "place": "Sun Jian’s camp, east of Liang",
                   "coordinates": [
-                    113.31,
-                    34.8
+                    112.98,
+                    34.12
                   ],
                   "status": "raiding"
                 },
                 "end": {
                   "place": "Woods by a burned house",
                   "coordinates": [
-                    113.36,
-                    34.79
+                    113.05,
+                    34.115
                   ],
                   "status": "holding"
                 },
@@ -9239,18 +9659,18 @@
                 "factionId": "wu",
                 "kind": "infantry",
                 "start": {
-                  "place": "Woods by a burned house",
+                  "place": "Fork in the road",
                   "coordinates": [
-                    113.36,
-                    34.79
+                    113.01,
+                    34.095
                   ],
                   "status": "routed"
                 },
                 "end": {
-                  "place": "Path south-east",
+                  "place": "Path to the south-east",
                   "coordinates": [
-                    113.4,
-                    34.76
+                    113.16,
+                    34.05
                   ],
                   "status": "routed"
                 },
@@ -9260,16 +9680,35 @@
             ],
             "routes": [
               {
+                "id": "r-zu-mao",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    113.01,
+                    34.095
+                  ],
+                  [
+                    113.05,
+                    34.115
+                  ]
+                ],
+                "basis": "literary"
+              },
+              {
                 "id": "r-hua-xiong",
                 "kind": "raid",
                 "waypoints": [
                   [
-                    113.31,
-                    34.8
+                    112.98,
+                    34.12
                   ],
                   [
-                    113.36,
-                    34.79
+                    113.01,
+                    34.095
+                  ],
+                  [
+                    113.05,
+                    34.115
                   ]
                 ],
                 "basis": "literary"
@@ -9279,12 +9718,16 @@
                 "kind": "retreat",
                 "waypoints": [
                   [
-                    113.36,
-                    34.79
+                    113.01,
+                    34.095
                   ],
                   [
-                    113.4,
-                    34.76
+                    113.08,
+                    34.07
+                  ],
+                  [
+                    113.16,
+                    34.05
                   ]
                 ],
                 "basis": "literary"
@@ -9297,7 +9740,20 @@
                 "place": "Woods by a burned house"
               }
             ],
-            "territory": []
+            "territory": [],
+            "places": [
+              {
+                "name": {
+                  "en": "Liang",
+                  "zh": "梁縣"
+                },
+                "coordinates": [
+                  112.84,
+                  34.165
+                ]
+              }
+            ],
+            "newView": true
           }
         }
       ]
@@ -9394,7 +9850,7 @@
                   "status": "raiding"
                 },
                 "evidence": "literary",
-                "movedOffscreen": "He went back up to the pass at dawn.",
+                "movedOffscreen": "He rode back up to the pass after the raid.",
                 "routeId": "r-hua-xiong"
               },
               {
@@ -9492,7 +9948,8 @@
                 "sameFactionReason": "The app files both sides under the Han faction ID."
               }
             ],
-            "territory": []
+            "territory": [],
+            "newView": true
           }
         },
         {
@@ -9545,7 +10002,8 @@
                   ],
                   "status": "holding"
                 },
-                "evidence": "literary"
+                "evidence": "literary",
+                "movedOffscreen": "They joined Gongsun Zan at Pingyuan and came with him."
               }
             ],
             "routes": [],
@@ -9628,7 +10086,9 @@
               {
                 "id": "guan-yu",
                 "commanders": [
-                  "guan-yu"
+                  "guan-yu",
+                  "liu-bei",
+                  "zhang-fei"
                 ],
                 "factionId": "shu",
                 "kind": "cavalry",
@@ -9731,7 +10191,9 @@
               {
                 "id": "guan-yu",
                 "commanders": [
-                  "guan-yu"
+                  "guan-yu",
+                  "liu-bei",
+                  "zhang-fei"
                 ],
                 "factionId": "shu",
                 "kind": "cavalry",
@@ -9837,6 +10299,32 @@
                   "cao-cao"
                 ],
                 "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "brothers",
+                "commanders": [
+                  "liu-bei",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
                 "kind": "infantry",
                 "start": {
                   "place": "Lords’ camp",
@@ -9969,6 +10457,32 @@
                   "cao-cao"
                 ],
                 "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "brothers",
+                "commanders": [
+                  "liu-bei",
+                  "zhang-fei"
+                ],
+                "factionId": "shu",
                 "kind": "infantry",
                 "start": {
                   "place": "Lords’ camp",
@@ -10231,7 +10745,8 @@
                   "status": "routed"
                 },
                 "evidence": "literary",
-                "routeId": "r-wang-kuang"
+                "routeId": "r-wang-kuang",
+                "movedOffscreen": "The novel sends him from Henei to Hulao, first of eight lords. The records have him beaten at Heyang ford."
               }
             ],
             "routes": [
@@ -10619,6 +11134,32 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "lords",
+                "commanders": [
+                  "kong-rong",
+                  "zhang-yang"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -10809,6 +11350,33 @@
                   "status": "holding"
                 },
                 "evidence": "literary"
+              },
+              {
+                "id": "lords",
+                "commanders": [
+                  "kong-rong",
+                  "zhang-yang",
+                  "gongsun-zan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -10992,7 +11560,8 @@
                 "id": "lords",
                 "commanders": [
                   "kong-rong",
-                  "zhang-yang"
+                  "zhang-yang",
+                  "gongsun-zan"
                 ],
                 "factionId": "han",
                 "kind": "infantry",
@@ -11199,6 +11768,33 @@
                 },
                 "evidence": "literary",
                 "routeId": "r-zhang-fei"
+              },
+              {
+                "id": "lords",
+                "commanders": [
+                  "kong-rong",
+                  "zhang-yang",
+                  "gongsun-zan"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Lords’ camp",
+                  "coordinates": [
+                    113.38,
+                    34.862
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -11969,7 +12565,8 @@
               {
                 "id": "dong-zhuo",
                 "commanders": [
-                  "dong-zhuo"
+                  "dong-zhuo",
+                  "lu-bu"
                 ],
                 "factionId": "han",
                 "kind": "garrison",
@@ -11989,7 +12586,8 @@
                   ],
                   "status": "stationed"
                 },
-                "evidence": "documented"
+                "evidence": "documented",
+                "movedOffscreen": "Lu Bu has come back from the tombs."
               },
               {
                 "id": "yuan-wei",
@@ -12108,7 +12706,8 @@
                 "id": "cao-cao",
                 "commanders": [
                   "cao-cao",
-                  "cao-hong"
+                  "cao-hong",
+                  "xiahou-dun"
                 ],
                 "factionId": "wei",
                 "kind": "infantry",
@@ -12242,7 +12841,9 @@
               {
                 "id": "cao-cao",
                 "commanders": [
-                  "cao-cao"
+                  "cao-cao",
+                  "cao-hong",
+                  "xiahou-dun"
                 ],
                 "factionId": "wei",
                 "kind": "infantry",
@@ -12381,9 +12982,33 @@
           "map": {
             "forces": [
               {
+                "id": "cao-hong",
+                "commanders": [
+                  "cao-hong"
+                ],
+                "factionId": "wei",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Foot of a bare hill",
+                  "coordinates": [
+                    113.66,
+                    34.88
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Foot of a bare hill",
+                  "coordinates": [
+                    113.66,
+                    34.88
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
                 "id": "cao-cao",
                 "commanders": [
-                  "cao-hong",
                   "cao-cao"
                 ],
                 "factionId": "wei",
@@ -12653,7 +13278,7 @@
                     113.855,
                     34.975
                   ],
-                  "status": "raiding"
+                  "status": "routed"
                 },
                 "evidence": "literary",
                 "routeId": "r-xu-rong"
@@ -12668,8 +13293,8 @@
                 "start": {
                   "place": "Searching for Cao Cao",
                   "coordinates": [
-                    113.9,
-                    34.915
+                    113.8,
+                    34.93
                   ],
                   "status": "marching"
                 },
@@ -12682,7 +13307,8 @@
                   "status": "raiding"
                 },
                 "evidence": "literary",
-                "routeId": "r-xiahou-dun"
+                "routeId": "r-xiahou-dun",
+                "movedOffscreen": "He was separated from Cao Cao in the rout and has been searching for him."
               }
             ],
             "routes": [
@@ -12725,8 +13351,8 @@
                 "kind": "raid",
                 "waypoints": [
                   [
-                    113.9,
-                    34.915
+                    113.8,
+                    34.93
                   ],
                   [
                     113.855,
@@ -12775,7 +13401,7 @@
           ],
           "evidence": "documented",
           "quoteId": "ashamed",
-          "note": "The feasting and the rebuke are documented at Suanzao. The five hundred men are the novel’s count, and it sends him back to Henei instead.",
+          "note": "The feasting and the rebuke are documented at Suanzao. The five hundred men are the novel’s count, and it sends him back to Henei instead. He goes to Yang Province, in the southeast.",
           "map": {
             "forces": [
               {
@@ -12921,7 +13547,7 @@
             "yangren"
           ],
           "evidence": "documented",
-          "note": "The records add that Hua Xiong died here. Our story, like the novel, has already given him to Guan Yu. Yangren is placed from the distance the records give, and the line of retreat is reconstructed.",
+          "note": "The records add that Hua Xiong died here. Our story, like the novel, has already given him to Guan Yu. Yangren is placed from the distance the records give, and the line of retreat is reconstructed. Dong Zhuo’s general Xu Rong had beaten Sun Jian east of Liang before this.",
           "map": {
             "forces": [
               {
@@ -12948,7 +13574,7 @@
                   "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "Beaten by Xu Rong east of Liang, he gathered his scattered men and moved up to Yangren."
+                "movedOffscreen": "He has gathered his scattered men and moved up to Yangren."
               },
               {
                 "id": "lu-bu",
@@ -12977,6 +13603,32 @@
                 "evidence": "documented",
                 "movedOffscreen": "Dong Zhuo has sent them south from Luoyang.",
                 "routeId": "r-lu-bu"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "The records keep him at Luoyang until the spring of 191."
               }
             ],
             "routes": [
@@ -13135,6 +13787,31 @@
                 },
                 "evidence": "documented",
                 "movedOffscreen": "The records keep him at Luyang all along."
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -13275,12 +13952,12 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Yangren",
+                  "place": "Luoyang",
                   "coordinates": [
-                    112.73,
-                    34.15
+                    112.596,
+                    34.732
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Yangren",
@@ -13288,10 +13965,61 @@
                     112.73,
                     34.15
                   ],
-                  "status": "stationed"
+                  "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He comes as an envoy. The sources give no route."
+                "movedOffscreen": "The novel sent him west with the crowds. The records have Dong Zhuo send him to Sun Jian from here in 191.",
+                "routeId": "r-li-jue"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Luoyang",
+                  "coordinates": [
+                    112.596,
+                    34.732
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "yuan-shu",
+                "commanders": [
+                  "yuan-shu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -13314,6 +14042,45 @@
                   [
                     112.827,
                     34.087
+                  ],
+                  [
+                    112.73,
+                    34.15
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-li-jue",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    112.596,
+                    34.732
+                  ],
+                  [
+                    112.66,
+                    34.65
+                  ],
+                  [
+                    112.651,
+                    34.513
+                  ],
+                  [
+                    112.618,
+                    34.477
+                  ],
+                  [
+                    112.62,
+                    34.45
+                  ],
+                  [
+                    112.563,
+                    34.364
+                  ],
+                  [
+                    112.574,
+                    34.291
                   ],
                   [
                     112.73,
@@ -13421,7 +14188,8 @@
               {
                 "id": "dong-zhuo",
                 "commanders": [
-                  "dong-zhuo"
+                  "dong-zhuo",
+                  "li-jue"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -13442,8 +14210,33 @@
                   "status": "retreating"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He marched out of Luoyang to the tombs.",
+                "movedOffscreen": "He marched out of Luoyang to the tombs. Li Jue has come back to him with Sun Jian’s refusal.",
                 "routeId": "r-dong-zhuo"
+              },
+              {
+                "id": "yuan-shu",
+                "commanders": [
+                  "yuan-shu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -13657,6 +14450,57 @@
                 "evidence": "documented",
                 "movedOffscreen": "After Yangren he fell back to Luoyang.",
                 "routeId": "r-lu-bu"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo",
+                  "li-jue"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Mianchi",
+                  "coordinates": [
+                    111.713,
+                    34.766
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Mianchi",
+                  "coordinates": [
+                    111.713,
+                    34.766
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "yuan-shu",
+                "commanders": [
+                  "yuan-shu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -13995,7 +14839,8 @@
               {
                 "id": "sun-jian",
                 "commanders": [
-                  "sun-jian"
+                  "sun-jian",
+                  "cheng-pu"
                 ],
                 "factionId": "wu",
                 "kind": "infantry",
@@ -14050,6 +14895,143 @@
           }
         },
         {
+          "id": "js-south",
+          "focus": "sun-jian",
+          "label": {
+            "en": "Yuan Shu sends Sun Jian against Liu Biao",
+            "zh": "袁術遣孫堅攻劉表"
+          },
+          "caption": {
+            "en": "Sun Jian leads his army back south to Luyang. Yuan Shu sends him against a rival: Liu Biao, governor of Jing Province, at Xiangyang.",
+            "zh": "孫堅引軍南還魯陽。袁術與荊州牧劉表為敵，便命孫堅揮師南下，直取襄陽。"
+          },
+          "seconds": 10,
+          "eventIds": [
+            "sent-against-liu-biao"
+          ],
+          "evidence": "documented",
+          "note": "The novel takes Sun Jian home first, then sends him up the river by boat with his own grudge against Liu Biao. The records have him return to Luyang and march for Yuan Shu. Only the two ends and a battle near Fan are recorded. We drew the road between them.",
+          "map": {
+            "forces": [
+              {
+                "id": "sun-jian",
+                "commanders": [
+                  "sun-jian",
+                  "cheng-pu"
+                ],
+                "factionId": "wu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "marching"
+                },
+                "end": {
+                  "place": "Siege camp outside Xiangyang",
+                  "coordinates": [
+                    112.17,
+                    32.0
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented",
+                "movedOffscreen": "He repaired the imperial tombs, then led his army back to Luyang.",
+                "routeId": "r-sun-jian"
+              },
+              {
+                "id": "yuan-shu",
+                "commanders": [
+                  "yuan-shu"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Luyang",
+                  "coordinates": [
+                    112.902,
+                    33.737
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
+              }
+            ],
+            "routes": [
+              {
+                "id": "r-sun-jian",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    112.902,
+                    33.737
+                  ],
+                  [
+                    113.05,
+                    33.6
+                  ],
+                  [
+                    113.08,
+                    33.4
+                  ],
+                  [
+                    113.0,
+                    33.26
+                  ],
+                  [
+                    112.75,
+                    33.12
+                  ],
+                  [
+                    112.53,
+                    33.0
+                  ],
+                  [
+                    112.36,
+                    32.52
+                  ],
+                  [
+                    112.2,
+                    32.12
+                  ],
+                  [
+                    112.17,
+                    32.06
+                  ],
+                  [
+                    112.17,
+                    32.0
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
+            "clashes": [],
+            "territory": [],
+            "frame": [
+              [
+                112.902,
+                33.737
+              ],
+              [
+                112.17,
+                32.0
+              ]
+            ],
+            "newView": true
+          }
+        },
+        {
           "id": "js-4",
           "focus": "lu-gong",
           "label": {
@@ -14057,10 +15039,10 @@
             "zh": "呂公射殺孫堅"
           },
           "caption": {
-            "en": "Sun Jian attacks Liu Biao, governor of Jing Province. He chases Liu Biao’s officer Lü Gong into the hills, alone. Rocks and arrows pour down. The oath comes true.",
-            "zh": "孫堅攻打劉表，圍住襄陽，單騎追趕劉表部將呂公入峴山。忽然矢石齊下，孫堅中箭身死，應了誓言。"
+            "en": "Sun Jian besieges Xiangyang. He chases Liu Biao’s officer Lü Gong into the hills, alone. Rocks and arrows pour down. The oath comes true.",
+            "zh": "孫堅圍住襄陽，單騎追趕劉表部將呂公入峴山。忽然矢石齊下，孫堅中箭身死，應了誓言。"
           },
-          "seconds": 11,
+          "seconds": 10,
           "eventIds": [
             "sun-jian-killed"
           ],
@@ -14099,7 +15081,6 @@
                   "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He has withdrawn from Luoyang and marched south to attack Liu Biao.",
                 "routeId": "r-sun-jian"
               },
               {
@@ -14127,6 +15108,31 @@
                 },
                 "evidence": "literary",
                 "routeId": "r-lu-gong"
+              },
+              {
+                "id": "sun-jian-army",
+                "commanders": [
+                  "cheng-pu"
+                ],
+                "factionId": "wu",
+                "kind": "infantry",
+                "start": {
+                  "place": "Siege camp outside Xiangyang",
+                  "coordinates": [
+                    112.17,
+                    32.0
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "Siege camp outside Xiangyang",
+                  "coordinates": [
+                    112.17,
+                    32.0
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -14168,7 +15174,8 @@
                 "place": "Mount Xian"
               }
             ],
-            "territory": []
+            "territory": [],
+            "newView": true
           }
         }
       ]
@@ -14927,7 +15934,7 @@
             "territory": [],
             "frame": [
               [
-                107.839,
+                107.35,
                 34.292
               ],
               [
@@ -15019,6 +16026,32 @@
                 },
                 "evidence": "literary",
                 "movedOffscreen": "He rode back into the city with Wang Yun."
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo",
+                  "diaochan"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -15026,7 +16059,7 @@
             "territory": [],
             "frame": [
               [
-                107.839,
+                107.35,
                 34.292
               ],
               [
@@ -15117,6 +16150,32 @@
                   "status": "stationed"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "dong-zhuo",
+                "commanders": [
+                  "dong-zhuo",
+                  "diaochan"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [],
@@ -15124,7 +16183,7 @@
             "territory": [],
             "frame": [
               [
-                107.839,
+                107.35,
                 34.292
               ],
               [
@@ -15217,6 +16276,57 @@
                 "evidence": "literary",
                 "movedOffscreen": "He rode to Mei with the false summons.",
                 "routeId": "r-li-su"
+              },
+              {
+                "id": "diaochan",
+                "commanders": [
+                  "diaochan"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Mei fortress",
+                  "coordinates": [
+                    107.839,
+                    34.292
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun",
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
               }
             ],
             "routes": [
@@ -15287,7 +16397,7 @@
             "territory": [],
             "frame": [
               [
-                107.839,
+                107.35,
                 34.292
               ],
               [
@@ -15361,6 +16471,32 @@
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "stationed"
+                },
+                "evidence": "literary"
+              },
+              {
+                "id": "wang-yun",
+                "commanders": [
+                  "wang-yun",
+                  "lu-bu"
+                ],
+                "factionId": "han",
+                "kind": "garrison",
                 "start": {
                   "place": "Chang’an",
                   "coordinates": [
@@ -15594,6 +16730,31 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "li-su",
+                "commanders": [
+                  "li-su"
+                ],
+                "factionId": "han",
+                "kind": "infantry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "holding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -15714,6 +16875,9 @@
                   34.57
                 ]
               }
+            ],
+            "leaves": [
+              "li-su"
             ]
           }
         }
@@ -15888,7 +17052,8 @@
                 "id": "li-jue",
                 "commanders": [
                   "li-jue",
-                  "guo-si"
+                  "guo-si",
+                  "jia-xu"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -16103,13 +17268,40 @@
                 "end": {
                   "place": "North of Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.365
+                    108.945,
+                    34.385
                   ],
                   "status": "retreating"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "He takes his part of the army to the north side of the city."
+                "movedOffscreen": "He takes his part of the army to the north side of the city.",
+                "routeId": "r-guo-si"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "jia-xu"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "East of Chang’an",
+                  "coordinates": [
+                    109.0,
+                    34.33
+                  ],
+                  "status": "besieging"
+                },
+                "end": {
+                  "place": "East of Chang’an",
+                  "coordinates": [
+                    109.0,
+                    34.33
+                  ],
+                  "status": "besieging"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [
@@ -16124,6 +17316,21 @@
                   [
                     108.937,
                     34.355
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-guo-si",
+                "kind": "retreat",
+                "waypoints": [
+                  [
+                    108.937,
+                    34.365
+                  ],
+                  [
+                    108.945,
+                    34.385
                   ]
                 ],
                 "basis": "reconstructed"
@@ -16163,7 +17370,8 @@
                 "id": "li-jue",
                 "commanders": [
                   "li-jue",
-                  "guo-si"
+                  "guo-si",
+                  "jia-xu"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
@@ -16317,11 +17525,40 @@
                   "status": "stationed"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
             "clashes": [],
-            "territory": []
+            "territory": [],
+            "leaves": [
+              "jia-xu"
+            ]
           }
         },
         {
@@ -16419,6 +17656,32 @@
                   "status": "holding"
                 },
                 "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "evidence": "documented"
               }
             ],
             "routes": [],
@@ -16493,6 +17756,32 @@
                     34.318
                   ],
                   "status": "stationed"
+                },
+                "evidence": "documented"
+              },
+              {
+                "id": "li-jue",
+                "commanders": [
+                  "li-jue",
+                  "guo-si"
+                ],
+                "factionId": "han",
+                "kind": "cavalry",
+                "start": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
+                },
+                "end": {
+                  "place": "Chang’an",
+                  "coordinates": [
+                    108.937,
+                    34.318
+                  ],
+                  "status": "raiding"
                 },
                 "evidence": "documented"
               }
@@ -16579,7 +17868,8 @@
                     33.6
                   ]
                 ],
-                "basis": "reconstructed"
+                "basis": "reconstructed",
+                "overMountains": "The Wu Pass road has to cross the Qinling here."
               }
             ],
             "clashes": [],
@@ -16627,23 +17917,24 @@
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
-                  "place": "Xuanping Gate, Chang’an",
+                  "place": "Chang’an",
                   "coordinates": [
                     108.937,
                     34.318
                   ],
-                  "status": "holding"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "His men have fought their way across the city to the gate."
+                "movedOffscreen": "His men have fought their way across the city to the gate.",
+                "routeId": "r-li-jue"
               },
               {
                 "id": "emperor",
@@ -16654,26 +17945,58 @@
                 "factionId": "han",
                 "kind": "garrison",
                 "start": {
-                  "place": "Xuanping Gate, Chang’an",
+                  "place": "Chang’an",
                   "coordinates": [
                     108.937,
                     34.318
                   ],
-                  "status": "stationed"
+                  "status": "marching"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "stationed"
                 },
                 "evidence": "documented",
-                "movedOffscreen": "Wang Yun has led the emperor up the gate tower for safety."
+                "movedOffscreen": "Wang Yun has led the emperor up the gate tower for safety.",
+                "routeId": "r-emperor"
               }
             ],
-            "routes": [],
+            "routes": [
+              {
+                "id": "r-li-jue",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    108.937,
+                    34.318
+                  ],
+                  [
+                    108.955,
+                    34.333
+                  ]
+                ],
+                "basis": "reconstructed"
+              },
+              {
+                "id": "r-emperor",
+                "kind": "march",
+                "waypoints": [
+                  [
+                    108.937,
+                    34.318
+                  ],
+                  [
+                    108.955,
+                    34.333
+                  ]
+                ],
+                "basis": "reconstructed"
+              }
+            ],
             "clashes": [],
             "territory": []
           }
@@ -16708,20 +18031,21 @@
                 "start": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "stationed"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
-                "evidence": "documented"
+                "evidence": "documented",
+                "movedOffscreen": "He has been on the gate tower beside the emperor."
               },
               {
                 "id": "emperor",
@@ -16733,16 +18057,16 @@
                 "start": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "stationed"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "stationed"
                 },
@@ -16751,23 +18075,24 @@
               {
                 "id": "li-jue",
                 "commanders": [
-                  "li-jue"
+                  "li-jue",
+                  "guo-si"
                 ],
                 "factionId": "han",
                 "kind": "cavalry",
                 "start": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
@@ -16816,16 +18141,16 @@
                 "start": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "stationed"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
@@ -16842,16 +18167,16 @@
                 "start": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
                 "end": {
                   "place": "Xuanping Gate, Chang’an",
                   "coordinates": [
-                    108.937,
-                    34.318
+                    108.955,
+                    34.333
                   ],
                   "status": "holding"
                 },
@@ -17179,6 +18504,37 @@
       "problem": "Guo Si moved between shots without a reason.",
       "status": "fixed",
       "resolution": "Both moves are explained."
+    },
+    {
+      "id": "movement-review",
+      "shotIds": [
+        "px-2",
+        "lb-2",
+        "lu-3",
+        "lu-4",
+        "lu-5",
+        "lu-6",
+        "lu-7",
+        "lu-8",
+        "ld-2",
+        "who-sun-jian",
+        "sj-1",
+        "sj-3",
+        "sj-4",
+        "ch-2",
+        "ch-3",
+        "ch-5",
+        "sl-1",
+        "sl-3",
+        "sl-5",
+        "js-south",
+        "js-4",
+        "wy-3",
+        "wy-8"
+      ],
+      "problem": "Following each person through the chapter showed jumps with no march, people who vanished while their place was in view, and starts or ends in the wrong spot.",
+      "status": "fixed",
+      "resolution": "Journeys drawn or explained, everyone in view kept on the map, and a march south added before Sun Jian’s death. Lü Boshe’s farm moved to Chenggao, where the texts put it."
     }
   ]
 }

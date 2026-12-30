@@ -129,6 +129,53 @@ export const POLY_COALITION_EAST_189: TerritoryZone = {
   coordinates: [[[113.21,34.905],[113.28,34.45],[112.4,33.45],[111.2,33.383],[111.2,32.9],[111.6,32.35],[112.3,32.3],[113,32.2],[113.72,32.416],[113.851,32.41],[113.899,32.277],[114.004,32.242],[114.13,32.45],[114.31,32.361],[114.365,32.286],[114.717,32.32],[114.931,32.271],[115.077,32.307],[115.109,32.369],[115.225,32.334],[115.426,32.434],[115.646,32.402],[115.694,32.492],[115.79,32.471],[115.989,32.611],[116.174,32.43],[116.289,32.519],[116.441,32.436],[116.521,32.501],[118.4,32.8],[121,33.4],[121.4,34.9],[122.8,36.2],[123,37.55],[120.5,38],[119.5,38.6],[117.4,38.8],[114.6,38.4],[113.4,36.6],[112.6,35.7],[112.1,35.5],[111.897,35.096],[112.779,34.798],[113.09,34.842],[113.21,34.905]]],
 };
 
+// The war for Yan and Xu, 192–195. Yan and Xu share their border points, and so do the two halves of Yan when it splits.
+type Border = [number, number][];
+const closed = (...parts: Border[]): Border[] => { const ring = parts.flat(); return [[...ring, ring[0]]]; };
+const yanWestBank: Border = [[114.02,35.32],[114.2,35.41],[114.34,35.46],[114.48,35.53],[114.62,35.645]];
+const yanRiver: Border = [[114.88,35.75],[115.22,35.94]];
+const yanXuBorder: Border = [[118,35.85],[117.75,35.5],[117.2,35.25],[116.85,35.05]];
+const yanSouth: Border = [[116.55,34.95],[116.1,34.85],[115.55,34.75],[115.2,34.45],[114.8,34.25],[114.3,34.3],[114,34.6],[114,35]];
+const yanEast: Border = [[117.1,36.45],[117.9,36.25]];
+// Juancheng, Fan and Dong’e: all that stays loyal in 194.
+const threeTowns: Border = [[115.22,35.94],[115.3,35.75],[115.35,35.55],[115.6,35.5],[115.9,35.6],[116.25,35.7],[116.35,36],[116.5,36.45]];
+const caoYan = { factionId: 'wei', subFaction: { en: 'Cao Cao', zh: '曹操' }, certainty: 'defined' } as const;
+
+export const POLY_CAO_DONG_192: TerritoryZone = {
+  ...caoYan, id: 'cao-dong-192', name: { en: 'Dong Commandery', zh: '東郡' },
+  note: 'Cao Cao governs this one commandery from Dongwuyang. The outline is approximate.',
+  coordinates: closed([[114.55,35.5],[114.5,35.75],[114.9,36],[115.3,36.25],[115.8,36.45],[116.12,36.58],[116.3,36.3],[116.2,35.75],[115.8,35.78],[115.4,35.78],[115.3,35.5],[114.9,35.4]]),
+};
+export const POLY_CAO_YAN_192: TerritoryZone = {
+  ...caoYan, id: 'cao-yan', name: { en: 'Yan Province', zh: '兗州' },
+  note: 'Cao Cao governs Yan and keeps his old base north of the Yellow River. The outline is approximate.',
+  coordinates: closed(yanWestBank, [[114.75,35.85],[114.95,36.05],[115.3,36.25],[115.8,36.45],[116.12,36.58],[116.55,36.7]], yanEast, yanXuBorder, yanSouth),
+};
+export const POLY_CAO_THREE_TOWNS: TerritoryZone = {
+  ...caoYan, id: 'cao-yan', name: { en: 'Cao Cao’s Last Three Towns', zh: '曹操三城' },
+  note: 'Juancheng, Fan and Dong’e, the only towns that stay loyal to Cao Cao in 194.',
+  coordinates: closed(threeTowns, [[116.12,36.58],[115.65,36.22]]),
+};
+export const POLY_LU_YAN_194: TerritoryZone = {
+  id: 'lu:yan', name: { en: 'Yan Province under Lu Bu', zh: '呂布據兗州' }, factionId: 'han', subFaction: { en: 'Lu Bu', zh: '呂布' }, certainty: 'defined',
+  note: 'Lu Bu, Chen Gong and Zhang Miao hold almost all of Yan. The outline is approximate.',
+  coordinates: closed(yanWestBank, yanRiver, threeTowns.slice(1), yanEast, yanXuBorder, yanSouth),
+};
+export const POLY_CAO_YAN_195: TerritoryZone = {
+  ...POLY_CAO_YAN_192,
+  note: 'Cao Cao has taken Yan back, south of the Yellow River.',
+  coordinates: closed(yanWestBank, yanRiver, [[115.65,36.22],[116.12,36.58],[116.55,36.7]], yanEast, yanXuBorder, yanSouth),
+};
+export const POLY_XU_TAO_QIAN: TerritoryZone = {
+  id: 'tao:xu', name: { en: 'Xu Province', zh: '徐州' }, factionId: 'han', subFaction: { en: 'Tao Qian', zh: '陶謙' }, certainty: 'defined',
+  note: 'Tao Qian governs Xu from Tan. Cao Cao’s invasions did not hold any of it. The outline is approximate and includes Xiaopei, where Tao Qian posted Liu Bei.',
+  coordinates: closed(yanXuBorder, [[116.6,34.85],[116.65,34.5],[116.85,34.1],[117.2,33.6],[117.6,33.2],[118.3,33.05],[118.7,32.7],[118.9,32.3],[119.505,32.24],[119.606,32.197],[120.2,32.06],[121,31.82],[121.8,32.5],[121,34],[120,35],[119.9,35.6],[119.6,36],[118.9,36.15],[118.3,36.1]]),
+};
+export const POLY_XU_LIU_BEI: TerritoryZone = {
+  ...POLY_XU_TAO_QIAN, id: 'liu-bei-xu', factionId: 'shu', subFaction: { en: 'Liu Bei', zh: '劉備' },
+  note: 'Liu Bei governs Xu after Tao Qian’s death. The outline is approximate.',
+};
+
 export const POLY_NORTH_YUAN: TerritoryZone = {
   id: 'north-yuan',
   name: { en: 'Yuan Shao’s Four Provinces', zh: '袁紹四州' },

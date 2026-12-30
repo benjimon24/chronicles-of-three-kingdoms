@@ -69,7 +69,7 @@ test('the map key gives every side its own color, and the emperor is not an army
     assert.ok(sides.every(s=>s.en&&s.zh));
   }
   assert.deepEqual(sidesOnMap(frame(3),false).map(s=>s.en),['Emperor Xian','Yuan Shao','Cao Cao']);
-  assert.deepEqual(sidesOnMap(frame(10),false).map(s=>s.en),['Yuan Shao','Cao Cao','Liu Bei']);
+  assert.deepEqual(sidesOnMap(frame(10),false).map(s=>s.en),['Emperor Xian','Yuan Shao','Cao Cao','Liu Bei']);
   for(const n of [0,3,6,11,59]){
     const emperor=frame(n).activeArmies.find(a=>a.id==='court')!;
     assert.equal(orderLabel(emperor),'Court');

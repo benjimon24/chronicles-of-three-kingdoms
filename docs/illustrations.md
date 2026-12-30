@@ -1,8 +1,10 @@
-# Paint the Yellow Turban and Dong Zhuo chapters
+# Paint the Yellow Turban, Dong Zhuo and Cao Cao’s Revenge chapters
 
 **Status:** open. It needs an agent or person who can generate images.
 
-Each of the 29 sections in these two chapters needs one wide picture, like the ones the Guandu chapter already has. The app shows it on the section's title card, in the bar at the bottom and in the overview panel. Four scenes in section 5 of the Dong Zhuo chapter also need a full-screen picture, because they happen indoors and the map has nothing to show.
+Each of the 44 sections in these three chapters needs one wide picture, like the ones the Guandu chapter already has. The app shows it on the section's title card, in the bar at the bottom and in the overview panel. Nineteen of them also fill the screen during the scene they show, such as the oath in the peach garden, so paint those with care.
+
+Quiet scenes, where people talk and the map has nothing to show, have pictures of their own: four in Dong Zhuo section 5 (at the end of this file) and 49 across all the chapters, in [illustrations-quiet-scenes.md](illustrations-quiet-scenes.md). Paint the pictures in this file first.
 
 Every picture already has a place waiting in the app. Until it is ready, the app shows a plain title card or the map.
 
@@ -13,7 +15,7 @@ Every picture already has a place waiting in the app. Until it is ready, the app
 3. Run `npx tsx --test src/data/paintings.test.ts`. It fails if a file is missing, has the wrong shape, or was saved without being switched on.
 4. Play the section and look at the picture on a wide screen and at phone width.
 
-You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then the others.
+You can stop at any point: finished pictures appear, and the rest stay as they are. Suggested order: Dong Zhuo 10, 9, 16, 5 and 15, then Yellow Turbans 4 and 3, then Cao Cao’s Revenge 10, 9, 5 and 2, then the others.
 
 ## Rules for every picture
 
@@ -27,7 +29,7 @@ Give the generator two references: `public/assets/guandu/guandu-m3b-xuyou.png` f
 
 Start every prompt with this:
 
-> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 192 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
+> Match the style of the attached scene exactly: semi-realistic ink-and-color painting on woven silk, firm dark linework, flat shadows, a few strong colors, one warm light source. China, late Han dynasty, about 184 to 195 CE: clothes, armor and buildings of that time, low couches and floor mats, no chairs. A wide 3:1 picture. All faces and important objects sit in the middle 60% of the width and the upper 60% of the height. The outer edges and the bottom third hold only ground, walls, sky and shadow. No text, seals, signatures or borders. No gore.
 
 Then add the lines for the people in the picture:
 
@@ -214,3 +216,82 @@ These cover the map while the scene plays, so they need their own pictures as we
 | Cao Cao takes Wang Yun's blade | `public/assets/dong-zhuo/kn-2.png` |
 | Cao Cao draws behind Dong Zhuo's back | `public/assets/dong-zhuo/kn-3.png` |
 | Dong Zhuo sees him in the mirror | `public/assets/dong-zhuo/kn-4.png` |
+
+## Cao Cao’s Revenge, chapter 3
+
+Xu Chu and Dian Wei are not on the portrait sheet. Both are giants. Dian Wei has a wild beard and carries two iron halberds. Xu Chu is broader and heavier, with a plain round face and a sword. Keep each of them the same in every picture.
+
+### 1. Cao Cao Wins an Army
+`public/assets/cao-cao-revenge/ar.png`
+
+> Evening in an army camp. Cao Cao, bareheaded, kneels in tears before a life-size carved wooden figure of a warrior, with incense smoke rising. Battered soldiers stand behind him. In the far distance, a huge dark mass of rebels with yellow headscarves.
+
+### 2. Cao Cao Gathers His Men
+`public/assets/cao-cao-revenge/mh.png`
+
+> A gale sweeps an army camp. Dian Wei, a giant, stands like a rock and holds a towering flagpole upright with one hand while soldiers stumble around him. Two iron halberds stick in the ground beside him. Cao Cao stares in delight. The flag is blank.
+
+### 3. Cao Cao’s Father Is Murdered
+`public/assets/cao-cao-revenge/fa.png`
+
+> Night, heavy rain. A ruined country temple with warm lamplight in the doorway, where old Cao Song sits with his family. In front, Zhang Kai, soaked, one hand on his sword, looks from the lit door to a line of carts piled with chests. No violence.
+
+### 4. Cao Cao Ravages Xu Province
+`public/assets/cao-cao-revenge/xz.png`
+
+> Cao Cao on horseback in white mourning clothes over armor, his face hard with grief. Blank white banners fill the sky behind him. Smoke on the horizon. In front, a farming family runs with a child and a bundle. No bodies.
+
+### 5. Taishi Ci Rides Through an Army
+`public/assets/cao-cao-revenge/bh.png`
+
+> Taishi Ci on a galloping horse, twisting in the saddle with his bow fully drawn, spear across his lap. A wide ring of rebels in yellow headscarves pulls back from him in fear. A walled city behind. Dust and morning light.
+
+### 6. Liu Bei Comes to Save Xu
+`public/assets/cao-cao-revenge/lx.png`
+
+> A hall in a besieged city, lamplight. White-bearded Tao Qian holds out a square bronze seal in both hands. Liu Bei steps back with raised palms. Guan Yu and Zhang Fei stand behind him, surprised. No readable writing on the seal.
+
+### 7. Lu Bu Steals Cao Cao’s Home
+`public/assets/cao-cao-revenge/lb.png`
+
+> Lu Bu on Red Hare rides in through an open city gate, halberd on his shoulder. Local officials bow on both sides. Chen Gong rides behind him, watchful. Zhang Miao stands at the gate and cannot look up.
+
+### 8. Liu Bei Says No Again
+`public/assets/cao-cao-revenge/of.png`
+
+> A country road at dawn with willow trees. Liu Bei holds the hand of young Zhao Yun, who stands beside a white horse. Both are close to tears. A few riders wait at a distance.
+
+### 9. Dian Wei Counts to Five
+`public/assets/cao-cao-revenge/pw.png`
+
+> Dawn on a battlefield. Dian Wei on foot, huge and calm, walks forward through a rain of arrows with a bundle of short halberds, his arm drawn back to throw. Riders charge at him only a few steps away. Cao Cao looks on from behind.
+
+### 10. Puyang Burns Around Cao Cao
+`public/assets/cao-cao-revenge/pb.png`
+
+> A city street on fire at night. Cao Cao on a horse, hiding his face behind his raised sleeve. Lu Bu on Red Hare has stopped beside him and taps his helmet with the shaft of his halberd. Neither is hurt. Smoke and sparks everywhere.
+
+### 11. Cao Cao Plays Dead
+`public/assets/cao-cao-revenge/pd.png`
+
+> A camp hung with white mourning cloth, soldiers wailing around a closed coffin. At the front, half hidden behind a tent flap, Cao Cao with a bandaged hand watches and smiles.
+
+### 12. Tao Qian’s Third Offer
+`public/assets/cao-cao-revenge/tq.png`
+
+> A dim bedroom. Tao Qian, very old and thin, lies on a low bed and points to his own heart. Liu Bei kneels beside him, head bowed, holding his other hand. A square seal rests on a cloth. No readable writing.
+
+### 13. Dian Wei Meets His Match
+`public/assets/cao-cao-revenge/xc.png`
+
+> Sunset by a marsh. Two giants on horseback fight: Dian Wei with twin iron halberds, Xu Chu with a broad sword. Both horses are lathered and sinking to their knees. Cao Cao watches from a small rise, fascinated.
+
+### 14. Cao Cao Takes His Home Back
+`public/assets/cao-cao-revenge/dt.png`
+
+> A burning wood full of blank flags with nobody in it. Lu Bu on Red Hare reins in hard, realizing his mistake. Behind him, soldiers pour over a long earth dike, led by Xu Chu and Dian Wei. Ripe wheat fields all around.
+
+### 15. Liu Bei Lets the Wolf In
+`public/assets/cao-cao-revenge/wl.png`
+
+> A hall. Liu Bei holds out a square seal with an open, kind face. Lu Bu has half reached for it and stopped, his eyes on Guan Yu and Zhang Fei, who glare at him over Liu Bei’s shoulders. No readable writing on the seal.

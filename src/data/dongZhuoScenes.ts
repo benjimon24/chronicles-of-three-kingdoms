@@ -11,7 +11,7 @@ export const {personName,shotIndex}=book;
 // The records file most of these people under Han. The map needs to tell the two camps apart.
 const dongMen=new Set(['dong-zhuo','li-ru','hua-xiong','hu-zhen','li-jue','guo-si','xu-rong','jia-xu']);
 const lords=new Set(['yuan-shao','yuan-shu','yuan-shu-adviser','liu-dai','zhang-miao','wang-kuang','gongsun-zan','kong-rong','zhang-yang']);
-const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-bribe','kd-4'), coalition=from('ld-1','js-4');
+const luBuServesDong=from('lb-5','kd-3'), liSuServesDong=from('lb-bribe','kd-4'), coalition=from('ld-1','js-south');
 const liuBianReigns=from('hj-1','ys-4');
 export function campOf(force:{commanders:string[];factionId:FactionId},i:number):Camp {
   if(force.factionId!=='han')return undefined;

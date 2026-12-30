@@ -43,7 +43,7 @@ import type {
 } from '../types/atlas';
 import { RelationshipGraph } from './RelationshipGraph';
 import { glyphSvg } from './iconGlyphs';
-import { getArmyIconSvg, renderArmyCounterSvg } from './armyIcons';
+import { getArmyIconSvg, leaderOf, renderArmyIcon } from './armyIcons';
 
 
 
@@ -242,13 +242,8 @@ export function ContextPanel({
               <span
                 className="shrink-0"
                 dangerouslySetInnerHTML={{
-                  __html: renderArmyCounterSvg(
-                    attackerUnit.kind,
-                    mapFaction(attackerUnit.factionId,attackerUnit.id).color,
-                    mapFaction(attackerUnit.factionId,attackerUnit.id).borderColor,
-                    attackerUnit.status,
-                    false
-                  ),
+                  __html: renderArmyIcon({ leader: leaderOf(attackerUnit.commanderLabel), kind: attackerUnit.kind, color: mapFaction(attackerUnit.factionId, attackerUnit.id).color,
+                    borderColor: mapFaction(attackerUnit.factionId, attackerUnit.id).borderColor, status: attackerUnit.status, size: 36 }),
                 }}
               />
             )}
@@ -261,14 +256,8 @@ export function ContextPanel({
               <span
                 className="shrink-0"
                 dangerouslySetInnerHTML={{
-                  __html: renderArmyCounterSvg(
-                    defenderUnit.kind,
-                    mapFaction(defenderUnit.factionId,defenderUnit.id).color,
-                    mapFaction(defenderUnit.factionId,defenderUnit.id).borderColor,
-                    defenderUnit.status,
-                    false,
-                    true
-                  ),
+                  __html: renderArmyIcon({ leader: leaderOf(defenderUnit.commanderLabel), kind: defenderUnit.kind, color: mapFaction(defenderUnit.factionId, defenderUnit.id).color,
+                    borderColor: mapFaction(defenderUnit.factionId, defenderUnit.id).borderColor, status: defenderUnit.status, size: 36, facesLeft: true }),
                 }}
               />
             )}

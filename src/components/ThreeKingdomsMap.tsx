@@ -56,7 +56,8 @@ import type {
 import {
   ARMY_STATUS_LABELS,
   formatCompactStrength,
-  renderArmyCounterSvg,
+  leaderOf,
+  renderArmyIcon,
   renderEmperorSvg,
 } from './armyIcons';
 import { MapControlsOverlay } from './MapControlsOverlay';
@@ -1668,13 +1669,10 @@ export function ThreeKingdomsMap({
       wrapper.style.opacity = familyMatch ? (isRouted ? '0.94' : '1') : '0.24';
       wrapper.style.zIndex = isSelected ? '30' : isAlert ? '24' : isRouted ? '22' : '18';
 
-      const counterSvg = isEmperor ? renderEmperorSvg(undefined, isSelected) : renderArmyCounterSvg(
-        army.kind === 'supply' ? 'supply' : 'command',
-        fDef.color,
-        fDef.borderColor,
-        army.status,
-        isSelected
-      );
+      const counterSvg = isEmperor ? renderEmperorSvg(undefined, isSelected) : renderArmyIcon({
+        leader: leaderOf(army.commanderLabel), kind: army.kind, color: fDef.color, borderColor: fDef.borderColor,
+        status: army.status, selected: isSelected,
+      });
 
       const pulseHtml = isAlert || isCharHighlighted
         ? `<span class="army-pulse-ring pointer-events-none absolute inset-0 rounded-md" style="border:1.5px solid ${isSelected ? '#FDE68A' : fDef.borderColor};"></span>`
@@ -1683,7 +1681,7 @@ export function ThreeKingdomsMap({
       const tiltStyle = isRouted ? 'transform:rotate(-8deg);' : '';
       wrapper.dataset.priority = isSelected ? '5' : !familyMatch ? '0' : isKeyFigure ? '3' : '2';
       wrapper.dataset.dx = String(army.labelOffset?.[0] ?? 0);
-      wrapper.dataset.dy = String(army.labelOffset?.[1] ?? 24);
+      wrapper.dataset.dy = String(army.labelOffset?.[1] ?? 31);
       // Standing still is what an unmarked army does. Say only what the flag and route do not.
       const statusChipHtml = ['Siege','Attack','Retreat','Routed','Surrender','Defect','Jailed'].includes(order)
         ? `<span class="unit-order">${title}</span>` : '';
@@ -1814,25 +1812,13 @@ export function ThreeKingdomsMap({
       const familyMatch =
         factionFilter === 'all' || atkFamily === factionFilter || defFamily === factionFilter;
 
-      const attackerSvg = attackerUnit
-        ? renderArmyCounterSvg(
-            'command',
-            mapFaction(attackerUnit.factionId, attackerUnit.id, attackerUnit.commanderId).color,
-            mapFaction(attackerUnit.factionId, attackerUnit.id, attackerUnit.commanderId).borderColor,
-            attackerUnit.status,
-            atkSelected
-          )
-        : '';
-      const defenderSvg = defenderUnit
-        ? renderArmyCounterSvg(
-            'command',
-            mapFaction(defenderUnit.factionId, defenderUnit.id, defenderUnit.commanderId).color,
-            mapFaction(defenderUnit.factionId, defenderUnit.id, defenderUnit.commanderId).borderColor,
-            defenderUnit.status,
-            defSelected,
-            true
-          )
-        : '';
+      const icon = (unit: ArmyUnit | undefined, selected: boolean, facesLeft = false) => {
+        if (!unit) return '';
+        const { color, borderColor } = mapFaction(unit.factionId, unit.id, unit.commanderId);
+        return renderArmyIcon({ leader: leaderOf(unit.commanderLabel), kind: unit.kind, color, borderColor, status: unit.status, selected, facesLeft });
+      };
+      const attackerSvg = icon(attackerUnit, atkSelected);
+      const defenderSvg = icon(defenderUnit, defSelected, true);
 
       const container = document.createElement('div');
       container.setAttribute('data-clash-id', clash.id);

@@ -14,11 +14,13 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 1. **Run the checker in final mode** and fix every error:
    `node .claude/skills/reviewing-a-scenario/check-dossier.mjs <dossier> --final --texts <folder>`
    The folder holds the saved source texts, one `<source id>.txt` each, and lets it confirm that every Chinese passage is real. If the texts are gone, download them again (see `researching-a-campaign`).
+   Then run `check-movement.mjs <dossier> --terrain --journeys` from the same folder. It must report nothing to check.
    Look at each warning, then fix it or record why it stands.
 2. **Get fresh eyes.** Whoever wrote a scene sees what they meant to write. Give the review to a new agent with this skill and the dossier path, and none of your reasoning. If you can't, say in your report that the author did the review.
 3. **Review the drama**, reading only the captions in order.
 4. **Review each shot** against its map and its sources.
-5. **Record findings** by shot ID with the problem and a suggested fix. Fix them, then review the changed shots again.
+5. **Follow each person.** Give a second fresh agent only the printed journeys, the captions and the source texts, and ask it to confirm every place and direction. Reviewing shot by shot misses these errors, because each shot looks fine alone.
+6. **Record findings** by shot ID with the problem and a suggested fix. Fix them, then review the changed shots again.
 
 ## Drama, captions only
 
@@ -36,6 +38,7 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 
 - **Caption and map:** same people, same place, same moment, at the start and at the end.
 - **Movement:** watch the shots in order on the running map. Can you tell where each army came from? Does its line follow a road or valley? Does the camera move only when the story does, and is anything hidden behind the map key or a panel?
+- **Quiet scenes:** when nothing moves on the map, is there a picture waiting for the strongest of them, and does its prompt match the caption?
 - **Caption and source:** open the link. The passage must support this claim, not just the same battle.
 - **Quote and source:** compare it character by character. Check the speaker.
 - **Order:** nothing happens before its cause. No one acts on news they haven't received.

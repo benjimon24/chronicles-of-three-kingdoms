@@ -17,7 +17,11 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 4. **Set statuses and clashes** in the order they happen on screen.
 5. **Change territory** only in the shot whose event changes it.
 6. **Compare the map with the caption.** Everyone the caption shows acting in the field is on the map, in that place.
-7. **Run the checker:** `node .claude/skills/reviewing-a-scenario/check-dossier.mjs <dossier>`
+7. **Run both checkers:**
+   `node .claude/skills/reviewing-a-scenario/check-dossier.mjs <dossier>`
+   `node .claude/skills/reviewing-a-scenario/check-movement.mjs <dossier> --terrain --journeys`
+   The second follows each person, whichever flag they are under. It finds people who jump, vanish or stand in two places, cities drawn in the wrong spot, roads over mountains, retreats toward the enemy, and arrows that disagree with the caption's compass direction.
+8. **Read the journeys** it prints, one person at a time, beside the sources. For each line ask: which passage puts them here, and how would a viewer know how they came?
 
 ## Rules
 
@@ -30,7 +34,9 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - Show only the forces in view or needed to understand the shot. A camp outside the view doesn't have to be repeated.
 - A general in the field stays on the map in later shots, whenever their place is in view, until they are beaten, die or leave. A general who marches out in one shot and is gone in the next confuses the viewer.
 - On a wide map, people in one place share one force (`liu-hong zhang-jun`). Separate flags get pushed apart, and on a wide map that can put someone at court hundreds of kilometers away.
-- If a force moves between shots with no route shown, say why in its `movedOffscreen`.
+- If a force moves between shots with no route shown, say why in its `movedOffscreen`. That is for journeys the story skips. Someone the last shot showed marching along belongs in the marching force instead.
+- When someone does leave the map while the view stays, list them in the shot's `map.leaves`.
+- Add each new city to `reviewing-a-scenario/han-places.json`, so the checker can catch it drawn in the wrong place.
 - When a section begins somewhere new, the film opens on the wider region and zooms in before anyone moves. The app does this by itself (`openWide` in `src/engine/film.ts`), so don't add an extra wide shot for it.
 
 **Routes**
@@ -39,6 +45,8 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - Show where a main force comes from. Its first shot has its camp and its destination in one view, both named, and the march runs unbroken from there. An army that appears near its goal looks as if it came from nowhere.
 - Trace roads on elevation data, with a waypoint at each bend. A line with two points is drawn as an arc, straight over the mountains.
 - Name the stops the atlas has no marker for, in `map.places`.
+- Name a route's start after the place it leaves, not the place it reaches.
+- If a road truly crosses mountains, put the reason in the route's `overMountains`.
 - Follow river valleys, passes and known fords. The lower Yellow River ran a different course then, so use the app's Han-era river, not the modern one.
 
 **Camera**
@@ -47,6 +55,7 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - Avoid wide, close, wide in three shots running unless the story really jumps.
 
 **Status**
+- Check which way the loser runs. Sources often give it indirectly, by saying where he turns up next.
 - A force becomes `routed` or `retreating` at the end of the shot in which it is beaten, never at the start.
 - A retreat heads away from the enemy. If someone rides out, loses and runs in one shot, start them where they fight and draw only the flight, or the map labels their charge "Retreat".
 - A dead or captured commander leaves the map after that shot. Their troops continue under someone else or scatter.
@@ -68,6 +77,7 @@ The map is evidence. Viewers trust an arrow more than a sentence, so show only w
 - The real distances are tiny. Spread the positions just enough to read on the map, and mark them `reconstructed` or `literary`.
 
 **Scenes from the novel**
+- Draw the place the source names, even when the journey looks odd. Lü Boshe's farm is at Chenggao, back toward the capital Cao Cao is fleeing: show the ride and explain it in the note.
 - Put them where the novel puts them and mark the force `literary`. Keep the other armies where the records have them. If the novel gathers people whom the records place apart, show only those who act in the scene. If a figure's documented position conflicts with it, add a conflict entry so the note can explain it.
 
 ## Is the march possible?

@@ -2,14 +2,25 @@ import { arrangeMap } from './arrangeMap';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAP_LOCATIONS } from '../data/locations';
-import { renderArmyCounterSvg } from './armyIcons';
+import { leaderOf, renderArmyIcon } from './armyIcons';
 
-test('Guandu landmarks keep their symbols and armies use a soldier emblem', () => {
+test('Guandu landmarks keep their symbols',()=>{
   assert.equal(MAP_LOCATIONS.find(loc => loc.id === 'wuchao')?.category, 'depot');
   assert.equal(MAP_LOCATIONS.find(loc => loc.id === 'guandu')?.category, 'camp');
-  const args = ['#F0C326','#FFE581','stationed'] as const;
-  assert.equal(renderArmyCounterSvg('command', ...args), renderArmyCounterSvg('infantry', ...args));
-  assert.notEqual(renderArmyCounterSvg('command', ...args), renderArmyCounterSvg('supply', ...args));
+});
+
+test('an army shows its leader’s face, his name seal, or an emblem when it has no named leader',()=>{
+  const icon=(en:string,zh:string)=>renderArmyIcon({leader:leaderOf({en,zh}),kind:'infantry',color:'#2361B2',borderColor:'#60A5FA',status:'marching'});
+  assert.match(icon('Cao Cao','曹操'),/army-portrait.*commanders\.png/);
+  assert.equal(icon('Liu Bei, Guan Yu & Zhang Fei','劉備、關羽、張飛'),icon('Liu Bei','劉備'));
+  assert.match(icon('Taishi Ci','太史慈'),/army-seal.*太史慈/);
+  for(const [en,zh] of [['Yellow Turbans','黃巾軍'],['Cheng Yu’s riders','程昱騎兵'],['Relief cavalry','援騎'],['The people of Xu','徐州百姓'],['Wei Retreat','曹軍殘部']])
+    assert.match(icon(en,zh),/<svg/,en);
+  // A retreating army's frame turns dark, so a yellow banner's dark lettering has to turn light.
+  const yellow=(status:'marching'|'retreating')=>renderArmyIcon({leader:{en:'Gongsun Zan',zh:'公孫瓚'},kind:'cavalry',color:'#F0C326',borderColor:'#FFE581',status}).match(/--ink:([^;"]+)/)![1];
+  assert.notEqual(yellow('retreating'),yellow('marching'));
+  assert.deepEqual(leaderOf({en:'Cao Ren (Wei)',zh:'曹仁'}),{en:'Cao Ren',zh:'曹仁'});
+  assert.deepEqual(leaderOf({en:'Lu Bu †',zh:'呂布'}),{en:'Lu Bu',zh:'呂布'});
 });
 
 test('a location never pushes an army off its coordinate and its name clears the troop marker',()=>{
