@@ -1,3 +1,4 @@
+import {chapterCast} from './chapterCast';
 import {expandedCast} from './expandedCast';
 import {openingCast} from './openingCast';
 import {CHARACTERS} from './characters';
@@ -58,7 +59,8 @@ export const roster = [
  ...CHARACTERS.filter(c=>!people.some(p=>p[0]===c.name.en)).map(c=>[c.name.en,c.name.zh,c.roleSummary]),
  ...additional,
  ...openingCast,
- ...expandedCast
+ ...expandedCast,
+ ...chapterCast
 ];
 
 export const portraits = new Map(roster.map(([name])=>[

@@ -54,7 +54,7 @@ import {portraitFor} from './portraitRoster';
 import {storyScenes} from './storyScenes';
 import {leaderOf} from '../components/armyIcons';
 
-test('no additional speakers, duelists or map commanders are missing portraits',()=>{
+test('every named speaker, duelist and map commander has a portrait',()=>{
   const missing=new Set<string>();
   const check=(name:string)=>{if(!portraitFor(name))missing.add(name)};
   assert.equal(portraitFor('Lady Zhen'),portraits.get('Zhen Ji'));
@@ -69,6 +69,5 @@ test('no additional speakers, duelists or map commanders are missing portraits',
     const leader=leaderOf(army.commanderLabel);
     if(leader)check(leader.en);
   }
-  const backlog=readFileSync('docs/pictures/missing-portraits.txt','utf8').trim().split(/\r?\n/);
-  assert.deepEqual([...missing].sort(),backlog);
+  assert.deepEqual([...missing].sort(),[]);
 });

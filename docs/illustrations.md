@@ -1,6 +1,6 @@
 # Paint the pictures
 
-All 57 story paintings are connected across eight chapters. The 17 reference cards and the three portrait references below are available. See [characters still using fallbacks](pictures/missing-portraits.txt) for the remaining portrait work.
+All 57 story paintings are connected across eight chapters. The 17 reference cards and the three portrait references below are available. Every named speaker, duelist and map commander has an individual portrait.
 
 For revisions, follow this order.
 
