@@ -20,7 +20,7 @@ const direction:Record<string,Cut[]>={
   'guandu-m1':[[7.6,'Baima walls'],[8.6,'Liyang','Baima walls'],[8.6,'Liyang','Baima walls'],[7,'Guandu','Liyang','Yanjin ford'],[7.1,'Baima walls'],[7.8,'Yanjin ford','Baima walls'],[9.2,'Baima approaches','Baima walls']],
   'guandu-m2':[[9.2,'Baima approaches','Baima walls'],[9.6,'Outside Baima','Baima walls'],[9.8,'Outside Baima','Baima walls']],
   'guandu-m2b-yanjin':[[7.45],[8.2,'Southern slope'],[8.2,'Southern slope','Pursuit column'],[9,'Southern slope'],[9.6,'South of Yanjin','Southern slope']],
-  'guandu-return':[[7.6,'Yangwu','Guandu'],[7,'Guandu','Xu'],[8.6,'Xu'],[8.6,'Xu']],
+  'guandu-return':[[7.6,'Yangwu','Guandu'],[7,'Guandu','Xu'],[8.6,'Xu'],[7,'Guandu','Xu']],
   'guandu-m3':[[8.2,'Yangwu','Guandu'],[8.4,'Yangwu','Guandu'],[9.6,'Northern camp','Guandu'],[9.6,'Northern camp','Guandu'],[7,'Xu','Guandu']],
   'guandu-m3b-xuyou':[[8],[7.9,'Wuchao','Northern camp'],[8.3],[8.5,'Guandu'],[7.8,'Guandu','Wuchao']],
   'guandu-m4':[[8.4,'Guandu'],[8.4,'Guandu'],[7.85,'Wuchao'],[9.6,'Wuchao'],[8.3,'North of Wuchao','Guandu']],
@@ -56,9 +56,7 @@ const battleShots=new Map(plan.flatMap(({id,steps})=>steps.map(({caption,seconds
   if(!points.length)points.push(step.focusCoord!);
   const center=middleOf(points);
   const art=scenePainting(id+'-'+(j+1));
-  const illustration=!!art||(id==='guandu-return'&&[2,3].includes(j))||
-    (id==='guandu-m3b-xuyou'&&j===3)||(id==='guandu-m5'&&j===3);
-  return [beat,{moment,step,center,points,zoom,seconds,caption,intro:j===0?2.25:0,illustration,art,duel:duels[beat],
+  return [beat,{moment,step,center,points,zoom,seconds,caption,intro:j===0?2.25:0,illustration:!!art,art,duel:duels[beat],
     cast:castOf(beat),effect:effects[at],effectAt:effectSites[beat]??step.focusCoord!,rain:beat===41||beat===42}];
 })));
 /** The numbers of the battle scenes, in order. */

@@ -1,33 +1,11 @@
 // What each picture shows. `build.ts` joins this with the people and weapons in `cast.ts`.
+// Here: the iconic moments. The plainer sections, which only need a picture for their title card, are in titleScenes.ts.
 // After changing anything, run: npx tsx docs/pictures/build.ts
-import type {Horse,PersonId,Weapon} from './cast';
-export interface Figure {
-  who:PersonId;
-  /** Where they are in the frame and what face, body and each hand do. */
-  does:string;
-  /** Replaces their usual clothes. */
-  wear?:string;
-}
-export interface Scene {
-  light:'lamplight'|'daylight';
-  /** The place, the hour and the mood. */
-  place:string;
-  people:Figure[];
-  /** Everyone else, or a statement that nobody else is there. */
-  others:string;
-  /** Weapons in view. Anything not listed must not be there. */
-  weapons?:Weapon[];
-  horses?:Horse[];
-  /** Other objects that have to be right. */
-  things?:string;
-  /** Camera and arrangement. */
-  view:string;
-  /** What to check before accepting the picture. */
-  check:string[];
-}
-const p=(who:PersonId,does:string,wear?:string):Figure=>({who,does,wear});
+import {p,type Scene} from './scene';
+import {titleScenes} from './titleScenes';
 
 export const scenes:Record<string,Scene>={
+  ...titleScenes,
   // Yellow Turbans
   'yt-ri':{light:'daylight',place:'A bare hilltop at sunrise, 184 CE. The sky is orange. Smoke rises from one distant walled town. The mood is feverish hope.',
     people:[p('zhang-jue','stands on a flat rock left of center, seen from the front at a slight angle. His right hand lifts a plain wooden staff straight up. His left arm is spread toward the crowd. His mouth is open as he calls out')],
@@ -58,7 +36,7 @@ export const scenes:Record<string,Scene>={
       p('liu-bian','behind Liu Xie at the far left on a second pony, shoulders hunched, weeping into his sleeve')],
     others:'A dense line of frontier cavalry fills the ridge behind Dong Zhuo, small and in shadow, with blank dark banners.',
     view:'From the side at the height of the small boy’s eyes, so that Dong Zhuo looks enormous. A clear gap of empty road separates the two.',
-    check:['Liu Xie is clearly the smaller and younger boy, and he is the brave one','Liu Bian is the older boy, and he is crying','Nobody has dismounted']},
+    check:['Liu Xie is clearly the smaller and younger boy, and he is the brave one','Liu Bian is the older boy, and he is crying','Nobody has dismounted','Dong Zhuo sits astride: only one of his boots can be seen from the side']},
   'dz-lb':{light:'lamplight',place:'Night in an army camp, outside a tent lit from inside by a lamp. A cool blue dark, with one pool of gold light.',
     people:[p('lu-bu','at center, side on, his right hand stroking the horse’s neck, his face lit with greed and wonder. His left hand hangs empty'),
       p('li-su','at the right, slightly bent, smiling, holding open the lid of a small chest with both hands')],
@@ -79,7 +57,7 @@ export const scenes:Record<string,Scene>={
       p('dong-zhuo','at the right, sitting up on the edge of a wide low couch, leaning forward with narrowed eyes, right hand reaching for the blade'),
       p('lu-bu','small in the open doorway behind them, looking in, both hands empty')],
     others:'Nobody else.',
-    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with seven small colored jewels set along its gold hilt. It is not a long sword. One round polished bronze mirror hangs on the back wall.',
+    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with seven small colored jewels set along its gold hilt. It is not a long sword. One round polished bronze mirror hangs on the back wall. The couch is a broad, low wooden platform with no back and no arms. The mirror is one plain round bronze disk, no wider than a man’s shoulders. The lattice window is at the left.',
     view:'Medium shot, side on, with the blade at the exact center between the two men.',
     check:['The blade is short, and it lies flat on open palms: he is not attacking','Both of Cao Cao’s knees are on the floor','Same room, couch and mirror as the two other pictures of this scene']},
   'dz-lu':{light:'lamplight',place:'A small farmhouse kitchen at night, 189 CE. Clay stove, hanging herbs, one oil lantern. Horror and silence.',
@@ -220,7 +198,8 @@ export const scenes:Record<string,Scene>={
     others:'Two lines of silent soldiers form a long lane to the camp gate.',weapons:['bow','skyHalberd'],
     things:'Far away at the end of the lane, at center, the halberd stands alone, upright in the earth, tall and clear against the pale sky. The arrow is still on the string. Lu Bu has no halberd in his hands.',
     view:'Medium-wide over Lu Bu’s shoulder, looking down the lane to the halberd.',
-    check:['The arrow points at the distant halberd','The arrow is on the string and there is no second arrow','The halberd stands far away with nobody near it','The bow bends evenly, with one string']},
+    check:['Lu Bu is whole down to the knees, or cut cleanly by the bottom edge',
+      'The arrow points at the distant halberd','The arrow is on the string and there is no second arrow','The halberd stands far away with nobody near it','The bow bends evenly, with one string']},
   'et-wc':{light:'lamplight',place:'The wooden gate of an army camp at night, 197 CE. Tents burn behind it.',
     people:[p('dian-wei','stands centered under the tall gate, feet wide, roaring. Each fist holds one struggling soldier off the ground by the front of his armor, one on each side','a plain torn undershirt and trousers, barefoot, with no armor')],
     others:'Exactly two adult soldiers hang from his hands, knees bent. All three men have the same head size and comparable limb lengths. A half circle of eight spearmen in front of the gate shrinks back.',
@@ -239,11 +218,11 @@ export const scenes:Record<string,Scene>={
     others:'Horsemen of both armies pull back from him on both sides, horrified.',
     things:'One arrow, held near its point so that his fist hides the tip. A spear hangs at his saddle. No blood, and nothing on the arrow.',
     view:'Medium shot from slightly below, his face at the center of the upper half.',
-    check:['It is HIS left eye, which is on the right side of the picture when he faces us','The hand covers the eye completely','No eye, no blood, no wound']},
+    check:['It is HIS left eye, which is on the right side of the picture when he faces us','The hand covers the eye completely','No eye, no blood, no wound','He has no eye patch yet','All four of the horse’s legs can be made out']},
   'lb-wg':{light:'daylight',place:'The open upper floor of a city gate tower in winter, 199 CE. Gray light. Shallow floodwater shines below.',
     people:[p('lu-bu','at the left, on his knees, arms bound behind his back, thick ropes wound tightly around his chest. He looks up at Liu Bei with hope','his crimson brocade robe, muddy, with no armor, no crown and no plumes, hair coming loose'),
-      p('cao-cao','at center, seated on a low couch, about forty-four, chin on his hand, head turned to Liu Bei with a question'),
-      p('liu-bei','at the right, seated beside Cao Cao on the same low couch, about thirty-eight, hands folded in his sleeves, looking calmly down at Lu Bu'),
+      p('cao-cao','at center, seated on a broad, low wooden platform with no back and no arms, about forty-four, chin on his hand, head turned to Liu Bei with a question'),
+      p('liu-bei','at the right, seated beside Cao Cao on the same platform, about thirty-eight, hands folded in his sleeves, looking calmly down at Lu Bu'),
       p('guan-yu','standing behind Liu Bei, stern, arms folded, unarmed'),p('zhang-fei','standing beside Guan Yu, glaring at Lu Bu, unarmed')],
     others:'Two guards stand behind Lu Bu holding the ends of the ropes.',
     view:'Medium-wide, side on. Lu Bu is low at the left, and the two seated men are higher at the right.',
@@ -346,17 +325,17 @@ export const scenes:Record<string,Scene>={
     things:'Untouched cups and dishes. No weapons.',view:'Medium-wide at the height of seated people. The lamp lights Cao Cao most.',
     check:['Only Cao Cao laughs','Everyone sits on floor mats','No Dong Zhuo and no Lu Bu']},
   'dz-kn-3':{light:'daylight',place:'A small private chamber in Dong Zhuo’s mansion, daylight through a lattice window. Total silence.',
-    people:[p('dong-zhuo','at the right, lying on his side on a wide low couch, his back to us and his face to the wall, a great mound under the purple robe'),
+    people:[p('dong-zhuo','at the right, lying on his side on a wide low couch, his back to us, his head on a pillow at the right and his feet at the left. He is very fat, and his shoulder, hip and bent legs can all be made out under the robe'),
       p('cao-cao','at left of center, standing behind him, about thirty-four, tense, holding a sheath in his left hand and slowly drawing the short blade with his right')],
     others:'Nobody else in the room.',
-    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with seven small colored jewels along its gold hilt. One round polished bronze mirror hangs on the wall beyond the couch, still dark.',
+    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with seven small colored jewels along its gold hilt. One round polished bronze mirror hangs on the wall beyond the couch, still dark. The couch is a broad, low wooden platform with no back and no arms. The mirror is one plain round bronze disk, no wider than a man’s shoulders. The lattice window is at the left.',
     view:'Medium shot, side on. Cao Cao’s face and the blade are clear, and the mirror is between the two men.',
     check:['Dong Zhuo’s face is hidden','The blade is short','The mirror shows nothing yet']},
   'dz-kn-4':{light:'daylight',place:'The same chamber as the picture before, a heartbeat later: same couch, window, wall and mirror.',
     people:[p('dong-zhuo','at the right on the couch, twisted around to face Cao Cao, eyes wide with rage, right hand pointing at him'),
       p('cao-cao','at the left, standing, about thirty-four, frozen, the bare short blade raised in his right hand, fear breaking on his face')],
     others:'Through the open door far behind, very small, a man with two long plumes leads a horse.',
-    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with jewels along its gold hilt. The round bronze mirror on the wall at center shows Cao Cao’s reflected face and the raised blade, slightly blurred.',
+    things:'The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with jewels along its gold hilt. The round bronze mirror on the wall at center shows Cao Cao’s reflected face and the raised blade, slightly blurred. The couch is a broad, low wooden platform with no back and no arms. The mirror is one plain round bronze disk, no wider than a man’s shoulders. The lattice window is at the left.',
     view:'Medium shot from beside the couch, with the mirror in the upper middle.',
     check:['The mirror reflects Cao Cao and the blade','One blade only','The room matches the picture before it']},
   'dz-lb-4':{light:'lamplight',place:'Inside an army tent at night, 189 CE. One candle.',

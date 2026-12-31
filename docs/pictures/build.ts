@@ -6,20 +6,22 @@ import {films} from '../../src/engine/films';
 import {scenePaintings,sectionPaintings,srcOf} from '../../src/data/paintings';
 import {stories} from '../../src/data/storyScenes';
 import {horses,people,weapons,type Person,type PersonId} from './cast';
-import {scenes,type Scene} from './scenes';
+import {fixes} from './fixes';
+import type {Scene} from './scene';
+import {scenes} from './scenes';
 
 const refs='docs/pictures/references/';
 export const cardOf=(id:string)=>refs+'card-'+id+'.png';
 const cast=people as Record<PersonId,Person>;
 const cap=(s:string)=>s[0].toUpperCase()+s.slice(1);
 const block=(text:string)=>'```text\n'+text+'\n```';
-const note='<!-- Written by docs/pictures/build.ts. Change cast.ts or scenes.ts instead, then run it again. -->\n\n';
+const note='<!-- Written by docs/pictures/build.ts. Change cast.ts, scenes.ts, titleScenes.ts or fixes.ts instead, then run it again. -->\n\n';
 
 const style='semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime';
 const period='China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns';
-const body='Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs';
+const body='Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs';
 
-function prompt(s:Scene){
+function prompt(s:Scene,wrong:readonly string[]=[]){
   const attached=[
     {file:refs+`style-${s.light}.png`,use:'the painting style only. Do not copy its people, objects or layout'},
     ...s.people.flatMap(({who})=>{
@@ -35,6 +37,7 @@ function prompt(s:Scene){
     'ATTACHED IMAGES\n'+attached.map((a,i)=>`Image ${i+1}: ${a.use}.`).join('\n'),
     `STYLE\nMatch image 1: ${style}.`,
     `PERIOD\n${period}.`,
+    ...wrong.length?['MISTAKES TO AVOID\nAn earlier version of this picture had these mistakes. Do not repeat them:\n'+wrong.map(w=>'- '+w+'.').join('\n')]:[],
     `SCENE\n${s.place}`,
     ...s.people.length?['MAIN PEOPLE: exactly '+s.people.length+'\n'+s.people.map(({who,does,wear},i)=>{
       const x=cast[who];
@@ -42,9 +45,9 @@ function prompt(s:Scene){
     }).join('\n')]:[],
     `EVERYONE ELSE\n${s.others}`,
     ...objects.length?['WEAPONS AND OBJECTS\n'+objects.map(o=>'- '+o).join('\n')]:[],
-    `COMPOSITION\n${s.view} Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.`,
+    `COMPOSITION\n${s.view} Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.`,
     ...(/horse|saddle|rider|mounted|gallop|steed|rides |Red Hare|Dilu/i.test([s.place,s.view,s.others,s.things,...s.people.map(p=>p.does)].join(' '))?
-      ['SCALE\nEstablish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.'] : []),
+      ['SCALE\nEstablish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. From the saddle to the top of the head, the rider is about two thirds as tall as the horse is at the shoulder. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.'] : []),
     `MUST BE RIGHT\n${body}.\n${s.check.map(c=>c+'.').join('\n')}\nNo writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.`,
   ].join('\n\n');
   return {attached,text};
@@ -62,17 +65,58 @@ const chapters=[
   ['guandu','guandu','Guandu'],['sd','sleeping-dragon','The Sleeping Dragon'],['rc','red-cliffs','Red Cliffs'],
 ] as const;
 
+const paintingOf=(id:string)=>sectionPaintings[id]??scenePaintings[id];
+const titleOf=(id:string)=>titles.get(id)??cap(paintingOf(id).alt.replace(/\.$/,''));
+const accept=(id:string)=>'Accept it only if:\n\n'+scenes[id].check.map(c=>'- [ ] '+c).join('\n');
+const list=(attached:{file:string}[])=>attached.map((a,i)=>`${i+1}. \`${a.file}\``).join('\n');
+
 function picture(id:string){
-  const own=id in sectionPaintings,painting=own?sectionPaintings[id]:scenePaintings[id];
+  const own=id in sectionPaintings,painting=paintingOf(id);
+  // A fix is described once, in fixes.md.
+  if(painting.ready&&fixes[id])return `## ${titleOf(id)}\n\nPainted, but it needs a fix: see [Fix these pictures](fixes.md).`;
   const {attached,text}=prompt(scenes[id]);
   const over=(painting.scenes??(own?[]:[id])).map(s=>captions.get(s));
-  const title=own?titles.get(id)!:cap(painting.alt.replace(/\.$/,''));
-  return [`## ${title}`,
-    `Save as \`public${srcOf(id)}\`, then set \`ready:true\` for \`${id}\` in \`src/data/paintings.ts\`.`,
-    over.length?'Fills the screen under this caption: '+over.join(' / '):'Shown on the section’s title card, in the section bar and in the overview.',
-    'Attach, in this order:\n\n'+attached.map((a,i)=>`${i+1}. \`${a.file}\``).join('\n'),
+  return [`## ${titleOf(id)}`,
+    painting.ready?`Painted: \`public${srcOf(id)}\`.`:`To paint. Save as \`public${srcOf(id)}\`, then set \`ready:true\` for \`${id}\` in \`src/data/paintings.ts\`.`,
+    over.length?(own?'Shown on the section’s title card, and fills':'Fills')+' the screen under this caption: '+over.join(' / '):'Shown on the section’s title card, in the section bar and in the overview.',
+    'Attach, in this order:\n\n'+list(attached),
     block(text),
-    'Accept it only if:\n\n'+scenes[id].check.map(c=>'- [ ] '+c).join('\n')].join('\n\n');
+    accept(id)].join('\n\n');
+}
+
+function fix(id:string){
+  const {wrong,edit,alt}=fixes[id],{attached,text}=prompt(scenes[id],wrong),file='public'+srcOf(id);
+  const head=[`Picture: \`${file}\``,'What is wrong:\n\n'+wrong.map(w=>'- '+w+'.').join('\n')];
+  const framed=edit?undefined:(['keep','strip'] as const).find(k=>paintingOf(id)[k]);
+  const cards=attached.slice(1).filter(a=>a.file.includes('/card-'));
+  return [`### ${titleOf(id)}`,...head,...edit?[
+    'Attach, in this order:\n\n'+list([{file},...cards]),
+    block(`Edit image 1. Change only this: ${edit}.\nKeep everything else exactly as it is: every face, pose, piece of clothing, color, the background, the composition and the 16:9 shape.`),
+  ]:['Attach, in this order. Do not attach the old picture, or its mistakes will be copied.\n\n'+list(attached),block(text)],
+    accept(id)+'\n- [ ] None of the mistakes above is still there',
+    `Save over \`${file}\`.${alt?` In \`src/data/paintings.ts\`, change the \`alt\` of \`${id}\` to: “${alt}”`:''}${framed?` In \`src/data/paintings.ts\`, delete the \`${framed}\` numbers of \`${id}\`, which belong to the old picture.`:''} Then delete \`${id}\` from \`docs/pictures/fixes.ts\`.`].join('\n\n');
+}
+
+function fixDocument(order:(id:string)=>number){
+  const ids=Object.keys(fixes).sort((a,b)=>order(a)-order(b)||a.localeCompare(b));
+  const small=ids.filter(id=>fixes[id].edit),strips=ids.filter(id=>fixes[id].wrong[0].includes('3:1')),bodies=ids.filter(id=>!small.includes(id)&&!strips.includes(id));
+  const group=(title:string,intro:string,of:string[])=>of.length?`## ${title}\n\n${intro}\n\n`+of.map(fix).join('\n\n'):'';
+  return note+[`# Fix these pictures: ${ids.length} left`,
+    `This document is for ChatGPT to work through, one picture at a time. ${strips.length} pictures have the wrong shape, ${bodies.length} have wrong proportions and ${small.length} need one small change.`,
+    `## Instructions for ChatGPT
+
+1. Work through the list from top to bottom. Do **one** picture, show it, and wait for approval before you start the next.
+2. Every entry is complete. Use only its own box and its own attached files. Take nothing over from the picture before it.
+3. If you cannot open the listed files yourself, ask for them. Do not paint a person’s face from memory.
+4. Paint landscape 16:9 from the start. Never stretch, squash, crop, pad or resize a picture, and never do it with a script.
+5. Before you show a picture, compare it with its checklist. Look at the length of the legs, the size of each rider beside the horse, the hands, and both ends of every weapon. If something is wrong, paint it again first.
+6. If a fix fails twice, start over from the box instead of editing the last try.
+7. After approval, save the picture exactly as it was generated, follow the last line of the entry, and run \`npx tsx docs/pictures/build.ts\`. That takes the picture off this list. If you cannot write to the project, give the picture and that line to the user.`,
+    `## Checklist\n\n${[...strips,...bodies,...small].map(id=>`- [ ] ${titleOf(id)} (\`${srcOf(id).slice(1)}\`)`).join('\n')}`,
+    group('Wrong shape','These are old strips, three times as wide as they are high. Paint each one again.',strips),
+    group('Wrong proportions','Paint each one again.',bodies),
+    group('One small change','Edit the picture that is there.',small),
+  ].filter(Boolean).join('\n\n')+'\n';
 }
 
 const portraitOrder=['zhao-yun','zhang-fei','zhuge-liang'] as const;
@@ -135,8 +179,11 @@ export function files():Record<string,string>{
   const place=(id:string)=>id in sectionPaintings?order.indexOf(id):order.indexOf(id.split('-').slice(0,-1).join('-'))+.5;
   for(const [prefix,file,name] of chapters){
     const ids=Object.keys(scenes).filter(id=>id.startsWith(prefix+'-')).sort((a,b)=>place(a)-place(b)||a.localeCompare(b));
-    out[`docs/pictures/${file}.md`]=note+`# ${name}: ${ids.length} pictures\n\nMake the reference cards first. Each prompt below is complete: attach the files in the order given and paste the whole box. [How to work](../illustrations.md)\n\n`+ids.map(picture).join('\n\n')+'\n';
+    const missing=ids.filter(id=>!paintingOf(id).ready);
+    out[`docs/pictures/${file}.md`]=note+`# ${name}: ${ids.length} pictures, ${missing.length} still to paint\n\nEach prompt below is complete: attach the files in the order given and paste the whole box. [How to work](../illustrations.md)\n\n`
+      +(missing.length?`Still to paint:\n\n${missing.map(id=>`- [ ] ${titleOf(id)}`).join('\n')}\n\n`:'')+ids.map(picture).join('\n\n')+'\n';
   }
+  out['docs/pictures/fixes.md']=fixDocument(place);
   return out;
 }
 

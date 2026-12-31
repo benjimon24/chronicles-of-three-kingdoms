@@ -133,14 +133,14 @@ Without marks, dialogue reads like narration, and viewers can't tell who is talk
 - Give every marked line a clear speaker, even a crowd: “Do not let Liu Bei escape!” shout Cao Cao's men. Two people never share one pair of marks.
 - Set `quoteId` only for a line in `quotes`, which must match its source word for word. Our own dialogue has marks and no `quoteId`. The same person can say both in one pair of marks, so avoid a second tag such as "he adds" or 又說.
 
-## Pictures for iconic moments
+## Pictures
 
-A full-screen picture is for an iconic moment: one that fans of the novel know by name, such as the peach garden oath or Dong Zhuo hurling the halberd at Lu Bu. A still map is not a reason to add one. Most councils, banquets and letters stay on the map, and many sections need no scene picture at all.
+Every section gets one picture for its title card. A picture that covers the map during a scene is only for an iconic moment: one that fans of the novel know by name, such as the peach garden oath or Dong Zhuo hurling the halberd at Lu Bu. A still map is not a reason to add one. Most councils, banquets and letters stay on the map.
 
+- Add each section to `sectionPaintings` in `src/data/paintings.ts` with `ready:false`, and describe its picture in `docs/pictures/titleScenes.ts`. Show the section's best-known or most telling moment. The title card stays plain until someone paints it.
 - One picture per moment. If the section's own picture shows it, list the scene in that picture's `scenes`.
 - Otherwise add an entry with `ready:false` to `scenePaintings` in `src/data/paintings.ts`, and describe it in `docs/pictures/scenes.ts` (see below). The app shows the map until someone paints it.
-- A section gets a title picture only when it has an iconic moment to show: an entry in `sectionPaintings` and one in `docs/pictures/scenes.ts`. Otherwise it keeps a plain title card.
-- Describe the picture for a painter who knows nothing: where each person is, what each hand does, which weapon is whose, who is not there. Check looks, animals and objects against the novel. New people go in `docs/pictures/cast.ts`, and must match their portrait. Never state pixel sizes: ask for landscape 16:9. Then run `npx tsx docs/pictures/build.ts`.
+- Describe the picture for a painter who knows nothing: where each person is, what each hand does, which weapon is whose, who is not there. Check looks, animals and objects against the novel. New people go in `docs/pictures/cast.ts`, and must match their portrait. Never state pixel sizes: ask for landscape 16:9. Keep the people inside the middle 70% of the width, because a phone cuts off the sides. Then run `npx tsx docs/pictures/build.ts`.
 - Keep the map for any scene where someone marches, fights or takes land, and for the cards that introduce people.
 
 ## Fit

@@ -1,3 +1,4 @@
+import type {Art} from '../data/paintings';
 export type FactionId = 'wei' | 'shu' | 'wu' | 'han' | 'jin' | 'contested';
 
 export type FactionFamilyId = 'wei' | 'shu' | 'wu' | 'han';
@@ -249,7 +250,7 @@ export interface MomentStep {
 }
 
 export interface StoryMoment {
-  illustration?: { src: string; alt: string };
+  illustration?: Art;
   id: string;
   order: number;
   dateLabel: string;

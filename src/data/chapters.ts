@@ -1,4 +1,5 @@
 import {plan} from './guanduPlan';
+import {sectionPainting} from './paintings';
 import { dongZhuoMoments, dongZhuoRoutes } from './dongZhuoScenes';
 import { caoCaoMoments, caoCaoRoutes } from './caoCaoScenes';
 import { emperorTigersMoments, emperorTigersRoutes } from './emperorTigersScenes';
@@ -343,10 +344,6 @@ export const CHAPTERS: ChapterData[] = [
     moments: [
       {
         id: 'guandu-m1',
-        illustration: {
-          src: '/assets/guandu/guandu-m1.png',
-          alt: 'An illustration of ferries carrying the advance force across the Yellow River.',
-        },
         order: 1,
         dateLabel: 'Spring 200 CE',
         year: 200,
@@ -389,10 +386,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m2',
-        illustration: {
-          src: '/assets/guandu/guandu-m2.png',
-          alt: 'Guan Yu charges toward Yan Liang on horseback at Baima Ford.',
-        },
         order: 2,
         dateLabel: 'Fourth lunar month, 200 CE',
         year: 200,
@@ -450,10 +443,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m2b-yanjin',
-        illustration: {
-          src: '/assets/guandu/guandu-m2b-yanjin.png',
-          alt: 'Blue-bannered riders ambush northern cavalry beside abandoned supply wagons at Yanjin.',
-        },
         order: 3,
         dateLabel: 'Summer 200 CE',
         year: 200,
@@ -510,10 +499,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m3',
-        illustration: {
-          src: '/assets/guandu/guandu-m3.png',
-          alt: 'Soldiers operate a wooden catapult opposite the siege towers at Guandu.',
-        },
         order: 4,
         dateLabel: 'Late 200 CE',
         year: 200,
@@ -583,10 +568,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m3b-xuyou',
-        illustration: {
-          src: '/assets/guandu/guandu-m3b-xuyou.png',
-          alt: 'Xu You leans over a map with Cao Cao by lamplight in the command tent.',
-        },
         order: 5,
         dateLabel: 'Tenth lunar month, 200 CE',
         year: 200,
@@ -628,10 +609,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m4',
-        illustration: {
-          src: '/assets/guandu/guandu-m4-night.png',
-          alt: 'Cao Cao signals for silence as soldiers carrying kindling creep through reeds toward Wuchao by moonlight.',
-        },
         order: 6,
         dateLabel: 'Tenth lunar month, 200 CE',
         year: 200,
@@ -689,10 +666,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m4b-defection',
-        illustration: {
-          src: '/assets/guandu/guandu-m4b-defection.png',
-          alt: 'Zhang He and Gao Lan approach Cao Cao’s camp as Wuchao burns in the distance.',
-        },
         order: 7,
         dateLabel: 'Tenth lunar month, 200 CE',
         year: 200,
@@ -749,10 +722,6 @@ export const CHAPTERS: ChapterData[] = [
       },
       {
         id: 'guandu-m5',
-        illustration: {
-          src: '/assets/guandu/guandu-m5-letters.png',
-          alt: 'Two officers watch Cao Cao burn the letters found in Yuan Shao’s camp.',
-        },
         order: 8,
         dateLabel: 'Late 200 CE',
         year: 200,
@@ -2195,14 +2164,11 @@ const campaign=CHAPTERS.find(c=>c.id==='ch04-guandu')!;
 const legacy=campaign.moments;
 const burn=legacy.flatMap(m=>m.clashes??[]).find(c=>c.id==='clash-wuchao')!;
 const fight={...burn,id:'depot-fight',label:{en:'Attack on Wuchao',zh:'烏巢交戰'},outcome:'Fighting continues',summary:'Chunyu Qiong falls back inside the depot.'};
-const additionalArt:Record<string,string>={
-  'guandu-return':'Guan Yu rides away from Cao Cao’s camp, leaving a letter and wrapped gifts behind.',
-};
 const battle=plan.map((m):StoryMoment=>{
   const base=legacy.find(b=>b.id===m.id);
   const steps=guanduSteps(m.id);
   const clashes=m.id==='guandu-m4'?[fight]:m.id==='guandu-m4b-defection'?[fight,burn,guanduAttack]:base?.clashes;
-  return {...base,illustration:base?.illustration??{src:'/assets/guandu/'+m.id+'.png',alt:additionalArt[m.id]},id:m.id,order:0,year:200,dateLabel:m.date,
+  return {...base,illustration:sectionPainting(m.id),id:m.id,order:0,year:200,dateLabel:m.date,
     title:{en:m.title,zh:m.zh},focusCenter:steps[0].focusCoord!,focusZoom:7,
     summary:m.steps[0].caption,evidence:'documented',steps,clashes,territoryOverrides:undefined,
     keyLocationIds:base?.keyLocationIds??['xuchang','yangwu','guandu'],

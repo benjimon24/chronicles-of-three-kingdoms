@@ -1,22 +1,28 @@
 # Paint the pictures
 
-All 57 story paintings are connected across eight chapters. The 17 reference cards and the three portrait references below are available. Every named speaker, duelist and map commander has an individual portrait.
+Every section gets a picture for its title card. 66 pictures are in the app, and 93 sections still need one. 37 of the 66 need a fix.
 
-For revisions, follow this order.
+1. **[Fix these pictures](pictures/fixes.md):** the 37 with a wrong shape, wrong proportions or a small mistake. ChatGPT can work through this document from top to bottom.
+2. **The missing pictures:** each chapter file starts with a list of what is still to paint. [Yellow Turbans](pictures/yellow-turbans.md), [Dong Zhuo](pictures/dong-zhuo.md), [Cao Cao’s Revenge](pictures/cao-cao-revenge.md), [The Emperor and the Tigers](pictures/emperor-and-tigers.md), [The Fall of Lu Bu](pictures/fall-of-lu-bu.md), [Guandu](pictures/guandu.md), [The Sleeping Dragon](pictures/sleeping-dragon.md), [Red Cliffs](pictures/red-cliffs.md).
 
-1. **[Three portraits](pictures/1-portraits.md):** Zhao Yun, Zhang Fei and Zhuge Liang.
-2. **[Reference cards](pictures/2-reference-cards.md):** one sheet for each main person, with face, whole figure and weapon.
-3. **The pictures:** [Yellow Turbans](pictures/yellow-turbans.md), [Dong Zhuo](pictures/dong-zhuo.md), [Cao Cao’s Revenge](pictures/cao-cao-revenge.md), [The Emperor and the Tigers](pictures/emperor-and-tigers.md), [The Fall of Lu Bu](pictures/fall-of-lu-bu.md), [Guandu](pictures/guandu.md), [The Sleeping Dragon](pictures/sleeping-dragon.md), [Red Cliffs](pictures/red-cliffs.md).
+The people are copied from two sets that are already painted. Leading figures have a reference card. Everyone else is copied from their portrait in the app.
+
+- **[Three portraits](pictures/1-portraits.md):** Zhao Yun, Zhang Fei and Zhuge Liang.
+- **[Reference cards](pictures/2-reference-cards.md):** one sheet for each main person, with face, whole figure and weapon.
 
 The moving effects on the map, such as fire, dust and arrows, have [their own list](effects.md).
-
-You need only the cards of the people in the picture you are painting. A good first set is Zhang Fei, Zhao Yun, Zhuge Liang, Liu Bei, Guan Yu and Cao Cao: with those you can paint all five pictures in The Sleeping Dragon.
 
 ## Check scale before accepting a painting
 
 Compare mounted scenes with the [Changban bridge](../public/assets/sleeping-dragon/br.png) and the [duel at sunset](../public/assets/cao-cao-revenge/xc.png). Check the original PNG at full size. The rider sits over the saddle with one leg on each side. Side views usually hide the far boot. Check that the horse has enough leg below the stirrups and that nearby riders share the same scale. Leave space for captions by stepping back. Never compress the figures to fit.
 
-The twelve earlier panoramas listed in `panoramas` in [paintings.ts](../src/data/paintings.ts) keep their original 3:1 framing. Remove an entry from that set when replacing its file with a new landscape painting.
+Look at the whole body as well. A standing adult is about seven and a half heads tall, and the legs are half of that. Heavy men such as Dong Zhuo and Zhang Fei often come back squashed: they should be wide, not short.
+
+## Keep people in view on a phone
+
+A phone shows only the middle of a wide picture. The prompts keep faces and action inside the middle 70% of the width, and the app shrinks a picture until that part fits. If someone important stands farther out, set `keep` for that picture in [paintings.ts](../src/data/paintings.ts): the left and right edge of what must stay visible, as fractions of the width. `strip` does the same for the old 3:1 strips and goes away with them.
+
+When you find a fault in a finished picture, add it to `docs/pictures/fixes.ts` and run `npx tsx docs/pictures/build.ts`.
 
 ## How to paint one
 
@@ -52,14 +58,16 @@ Ask for one change at a time. After two or three edits a picture starts to lose 
 
 ## Which moments get a picture
 
-Only moments that fans of the novel know by name. A scene does not need a picture just because little happens on the map. Each moment gets one picture.
+Every section gets one, for its title card. It shows the section’s best-known or most telling moment.
+
+A picture covers the map during a scene only for a moment that fans of the novel know by name. A scene does not need one just because little happens on the map.
 
 ## Change a prompt
 
 The prompts are generated. Do not edit the files in `docs/pictures/` that end in `.md`.
 
 - A person’s looks, clothes or weapon: `docs/pictures/cast.ts`. The change reaches every picture they are in.
-- What one picture shows: `docs/pictures/scenes.ts`.
+- What one picture shows: `docs/pictures/scenes.ts` for the iconic moments, `docs/pictures/titleScenes.ts` for the other title cards.
 
 Then run `npx tsx docs/pictures/build.ts`.
 

@@ -1,6 +1,22 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,type CSSProperties} from 'react';
 import type {Playback} from '../engine/usePlayback';
 import {dateText,useChinese} from '../data/reader';
+import type {Art} from '../data/paintings';
+
+const MIDDLE=[.15,.85] as const;
+/** A picture that fills the screen, or shrinks until the people in it fit. A blurred copy fills what is left. */
+function Picture({art}:{art:Art}){
+  const measure=(img:HTMLImageElement)=>{
+    const ratio=img.naturalWidth/img.naturalHeight;
+    const [from,to]=(ratio>2?art.strip:art.keep)??MIDDLE;
+    for(const [name,value] of Object.entries({'--ratio':ratio,'--from':from,'--span':to-from}))img.style.setProperty(name,String(value));
+  };
+  return <>
+    <img className="backdrop" src={art.src} alt="" aria-hidden/>
+    <img className="picture" src={art.src} alt={art.alt} onLoad={e=>measure(e.currentTarget)}
+      style={{'--ratio':16/9,'--from':MIDDLE[0],'--span':MIDDLE[1]-MIDDLE[0]} as CSSProperties}/>
+  </>;
+}
 
 export function FilmPlate({playback}:{playback:Playback}){
   const {film,shot,playing,finished,revision,speed}=playback;
@@ -26,7 +42,7 @@ export function FilmPlate({playback}:{playback:Playback}){
   const {moment}=shot;
   const art=shot.art??moment.illustration, word=zh?'zh':'en';
   return <section className={'film-plate'+(finished?' end':'')} data-section={moment.id} ref={plate} key={finished?'end':moment.id}>
-    {art&&<img src={art.src} alt={art.alt}/>}
+    {art&&<Picture art={art} key={art.src}/>}
     {!shot.illustration&&<div>
       <small>{finished?(zh?film.name.zh+' · 終':film.name.en+' · '+film.end.years):
         film.name[word]+'  /  '+String(moment.order).padStart(2,'0')+'  ·  '+dateText(moment.dateLabel,zh)}</small>

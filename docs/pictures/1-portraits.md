@@ -1,4 +1,4 @@
-<!-- Written by docs/pictures/build.ts. Change cast.ts or scenes.ts instead, then run it again. -->
+<!-- Written by docs/pictures/build.ts. Change cast.ts, scenes.ts, titleScenes.ts or fixes.ts instead, then run it again. -->
 
 # Step 1: three portraits
 
