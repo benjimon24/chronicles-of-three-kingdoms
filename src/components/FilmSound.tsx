@@ -1,75 +1,70 @@
+import {pieces,scoreAt,type ScoreMode} from '../engine/score';
+import {ScorePlayer} from '../engine/scorePlayer';
 import {useChinese,save,saved} from '../data/reader';
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import type {Playback} from '../engine/usePlayback';
 import {canNarrate,narrate} from '../engine/narration';
 
-const sources=['score','battle'] as const;
-const channels=[...sources,'narration'] as const;
-type Channel=typeof sources[number];
+const channels=['score','battle','narration'] as const;
+const choices:ScoreMode[]=['auto','original','peace','lament','march'];
 
 export function FilmSound({playback}:{playback:Playback}){
   const zh=useChinese();
   const {film,index,playing,speed,revision}=playback;
-  const refs=useRef<Partial<Record<Channel,HTMLAudioElement>>>({});
+  const battle=useRef<HTMLAudioElement>(null);
+  const [music]=useState(()=>new ScorePlayer());
+  const [mode,setMode]=useState<ScoreMode>('auto');
+  const score=film&&index!==null&&film.shots[index] ? scoreAt(film,index,mode) : undefined;
   const [enabled,setEnabled]=useState(()=>({
     score:saved('score',true), battle:saved('battle',true), narration:saved('guanduNarration',false)
   }));
   const [error,setError]=useState(false);
   const [retry,setRetry]=useState(0);
+  const currentPiece=Object.values(pieces).find(piece=>piece.src===score?.src);
   const labels=zh?['音樂','戰場音效','旁白']:['Music','Battlefield sounds','Narration'];
 
-  /** The last jump the music was lined up with. */
-  const placed=useRef('');
   useEffect(()=>{
     save('score',enabled.score);
     save('battle',enabled.battle);
     save('guanduNarration',enabled.narration);
   },[enabled]);
 
-  useEffect(()=>{
-    const tracks=Object.values(refs.current);
-    return ()=>tracks.forEach(track=>track.pause());
-  },[]);
+  useEffect(()=>()=>music.pause(),[music]);
 
   useEffect(()=>{
-    if(index===null||!film){
-      for(const track of Object.values(refs.current))track.pause();
+    if (!playing || !enabled.score || !film || !score) {
+      music.pause();
       return;
     }
+    music.play(score.src,film.chapter.id+'-'+revision,(mode==='auto'||mode==='original') ? score.start+playback.elapsed() : 0,
+      enabled.narration ? 0.21 : 0.62,()=>setError(true));
+  },[music,film,index,playing,revision,enabled.score,enabled.narration,mode,retry]);
+
+  useEffect(()=>{
+    const track=battle.current;
+    if (!track || !film || index===null || !playing || !enabled.battle) {
+      track?.pause();
+      return;
+    }
+    const start=film.sound.battleStart ? film.sound.battleStart(index) : film.shotStart[index];
+    if (start===undefined) {track.pause();return}
     let active=true;
-    // Guandu’s mixes span the whole film. A shorter score starts again when it ends.
-    const sync=(begin:boolean)=>{
-      for(const channel of sources){
-        const track=refs.current[channel];
-        if(!track)continue;
-        const start=channel==='battle'&&film.sound.battleStart?film.sound.battleStart(index):film.shotStart[index];
-        if(start===undefined){track.pause();continue}
-        const t=start+playback.elapsed();
-        const at=track.duration>0&&t>track.duration?t%track.duration:t;
-        if(!playing||!enabled[channel]){
-          if(!track.paused)track.pause();
-          continue;
-        }
-        track.volume=channel==='score'?(enabled.narration ? 0.21 : 0.62):(enabled.narration ? 0.24 : 0.49);
-        // Music keeps its own tempo at every film speed, so it drifts from the film clock. Line it up only after a jump.
-        const music=channel==='score';
-        track.playbackRate=music?1:speed;
-        track.preservesPitch=true;
-        const jump=film.chapter.id+revision;
-        if(music){
-          // Before its length is known, a long film's position can't be mapped onto the loop.
-          if(placed.current!==jump&&track.duration>0){placed.current=jump;track.currentTime=at}
-        }else if(!track.seeking && Math.abs(track.currentTime-at)>.14)track.currentTime=at;
-        if(begin && track.paused)track.play().catch(e=>{
-          if(active && e.name!=='AbortError')setError(true);
-        });
-      }
+    const sync=()=>{
+      const time=start+playback.elapsed();
+      const at=track.duration>0 ? time%track.duration : time;
+      if (!track.seeking && Math.abs(track.currentTime-at)>.14) track.currentTime=at;
     };
-    sync(true);
-    const timer=playing?window.setInterval(()=>sync(false),300):undefined;
+    track.volume=enabled.narration ? 0.24 : 0.49;
+    track.playbackRate=speed;
+    track.preservesPitch=true;
+    sync();
+    if(track.paused)track.play().catch(e=>{
+      if(active && e.name!=='AbortError')setError(true);
+    });
+    const timer=window.setInterval(sync,300);
     return ()=>{active=false;window.clearInterval(timer)};
-  },[film,index,playing,speed,revision,enabled,retry]);
+  },[film,index,playing,speed,revision,enabled.battle,enabled.narration,retry]);
 
   useEffect(()=>{
     if(index===null||!playing||!enabled.narration)return;
@@ -86,9 +81,16 @@ export function FilmSound({playback}:{playback:Playback}){
           onChange={()=>{setError(false);setEnabled(old=>({...old,[channel]:!old[channel]}))}}/>
         {labels[i]}
       </label>)}
+      {enabled.score&&<select aria-label={zh?'配樂':'Soundtrack'} value={mode}
+        onChange={e=>{setError(false);setMode(e.target.value as ScoreMode)}}>
+        {choices.map(key=><option value={key} key={key}>
+          {key==='auto'?(zh?'隨劇情':'Follow story'):key==='original'?(zh?'章節原曲':'Original chapter score'):pieces[key][zh?'zh':'en']}
+        </option>)}
+      </select>}
+      {enabled.score&&mode==='auto'&&currentPiece&&<small>{zh?'正在播放':'Now playing'} · {currentPiece[zh?'zh':'en']}</small>}
       {error&&<button onClick={()=>{setError(false);setRetry(n=>n+1)}}>{zh?'重試音訊':'Retry audio'}</button>}
     </div>
-    {sources.map(channel=>film?.sound[channel]&&<audio key={film.chapter.id+channel} ref={el=>{if(el)refs.current[channel]=el;else delete refs.current[channel]}}
-      preload={enabled[channel]?'auto':'none'} loop={channel==='score'} src={film.sound[channel]}/>)}
+    {film?.sound.battle&&<audio key={film.chapter.id} ref={battle}
+      preload={enabled.battle?'auto':'none'} src={film.sound.battle}/>}
   </details>;
 }

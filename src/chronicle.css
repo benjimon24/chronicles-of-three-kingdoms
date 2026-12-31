@@ -383,6 +383,8 @@ button[data-force-side] small { color:var(--side); }
 .transport .film-sound summary {cursor:pointer}
 .transport .film-sound button {width:auto;border-radius:3px}
 .transport .film-sound input{accent-color:#dbb97b}
+.film-sound select {display:block;width:100%;margin:5px 0;padding:6px 8px;cursor:pointer;font:13px system-ui;color:#fff1cd;background:#202927;border:1px solid #897556;border-radius:4px}
+.film-sound small {display:block;max-width:190px;padding:4px 0;color:#dfc18b;font:12px/1.4 Georgia,serif}
 
 /* Two armies meeting: flags and names only, so the ground beneath stays visible. */
 .clash-pair [data-clash-unit] {display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:82px}
