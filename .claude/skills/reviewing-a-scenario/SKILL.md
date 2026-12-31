@@ -31,6 +31,7 @@ Most defects are disagreements: the caption says one thing, and the map or sourc
 - Does each quote land, with pressure before it and room around it? Is a famous line missing?
 - Does the Chinese read as Chinese, and does it say the same thing as the English?
 - Could a newcomer tell the people apart?
+- Is every direct word in quotation marks, in English and Chinese? The checker can miss a line that names no speaker.
 - For every quote, who is speaking? For every agent or officer, whom do they serve, and whose order is this?
 - Does any gesture, title or custom need explaining to someone new to the period?
 

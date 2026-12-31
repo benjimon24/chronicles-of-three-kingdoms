@@ -36,7 +36,7 @@ Each shot:
 | `label`, `caption` | `{en, zh}` |
 | `seconds` | 6 to 9 for most shots |
 | `eventIds[]` | events it shows |
-| `quoteId` | the quote spoken, if any |
+| `quoteId` | the line from `quotes` spoken here, if any. Our own dialogue is in quotation marks without one |
 | `kills[]` | `{killer, victim, basis}`, with basis `novel`, `records` or `dramatized` |
 | `evidence`, `note` | a note is required unless the shot is `documented` |
 

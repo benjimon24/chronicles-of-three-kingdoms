@@ -61,7 +61,7 @@ Accept it only if:
 
 Save as `public/assets/red-cliffs/ar.png`, then set `ready:true` for `rc-ar` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Cao Cao cannot see who is out there. It must be a trap, he says. Stay in, and shoot! Ten thousand archers fire into the fog. The arrows come down like rain and stick in the straw. Zhuge Liang turns the boats around to fill the other side.
+Fills the screen under this caption: Cao Cao cannot see who is out there. “It must be a trap,” he says. “Stay in, and shoot!” Ten thousand archers fire into the fog. The arrows come down like rain and stick in the straw. Zhuge Liang turns the boats around to fill the other side.
 
 Attach, in this order:
 
@@ -118,7 +118,7 @@ Accept it only if:
 
 Save as `public/assets/red-cliffs/po.png`, then set `ready:true` for `rc-po` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Crows fly over toward the south. Cao Cao is drunk. He stands at the bow with his lance across his arm and pours wine into the river. With this I broke the Yellow Turbans, he says, and Lu Bu, and Yuan Shao. Now I will sing, and you will join in. / Cao Cao sings: “With wine before us, let us sing. How long is a life?” / Cao Cao sings of the birds: “The moon is bright, the stars are few. Crows fly south.” They circle a tree three times, and find no branch to rest on. / He ends with a hope. Cao Cao sings: “The Duke of Zhou left his meals to greet good men, and the world gave him its heart.” His officers take up the song.
+Fills the screen under this caption: Crows fly over toward the south. Cao Cao is drunk. He stands at the bow with his lance across his arm and pours wine into the river. “With this I broke the Yellow Turbans,” he says, “and Lu Bu, and Yuan Shao. Now I will sing, and you will join in.” / Cao Cao sings: “With wine before us, let us sing. How long is a life?” / Cao Cao sings of the birds: “The moon is bright, the stars are few. Crows fly south.” They circle a tree three times, and find no branch to rest on. / He ends with a hope. Cao Cao sings: “The Duke of Zhou left his meals to greet good men, and the world gave him its heart.” His officers take up the song.
 
 Attach, in this order:
 
@@ -278,7 +278,7 @@ Accept it only if:
 
 Save as `public/assets/red-cliffs/hr.png`, then set `ready:true` for `rc-hr` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Guan Yu looks at them: burned, soaked, close to tears. He has signed his life away for this. He turns his horse around. Spread out, he tells his men. Cao Cao understands. He and his officers gallop through the gap.
+Fills the screen under this caption: Guan Yu looks at them: burned, soaked, close to tears. He has signed his life away for this. He turns his horse around. “Spread out,” he tells his men. Cao Cao understands. He and his officers gallop through the gap.
 
 Attach, in this order:
 

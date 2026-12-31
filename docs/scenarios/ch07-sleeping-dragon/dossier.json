@@ -3589,8 +3589,8 @@
             "zh": "劉備乘虛攻許都"
           },
           "caption": {
-            "en": "Autumn, 201. Cao Cao is busy fighting Yuan Shao, so Liu Bei marches from Runan to seize Xuchang. At Rangshan, he finds Cao Cao waiting. I made you my guest, and this is my thanks? shouts Cao Cao. Liu Bei calls him a traitor to the emperor.",
-            "zh": "建安六年秋，劉備趁曹操與袁紹交戰，從汝南出兵，直取許都。行到穰山，曹操大軍已擋在面前。曹操罵道：我待你為上賓，你為何忘恩負義？劉備答：你名為漢相，實為國賊！"
+            "en": "Autumn, 201. Cao Cao is busy fighting Yuan Shao, so Liu Bei marches from Runan to seize Xuchang. At Rangshan, he finds Cao Cao waiting. “I made you my guest, and this is my thanks?” shouts Cao Cao. Liu Bei calls him a traitor to the emperor.",
+            "zh": "建安六年秋，劉備趁曹操與袁紹交戰，從汝南出兵，直取許都。行到穰山，曹操大軍已擋在面前。曹操罵道：「我待你為上賓，你為何忘恩負義？」劉備答：「你名為漢相，實為國賊！」"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -3740,7 +3740,7 @@
           },
           "caption": {
             "en": "For ten days, Cao Cao will not fight. Liu Bei grows uneasy. Then the news comes: Xiahou Dun has slipped round behind him toward Runan. Guan Yu rides to save the city, and Zhang Fei to save the grain carts. Runan falls, and both of them are surrounded.",
-            "zh": "曹操一連十日按兵不動，劉備越等越不安。忽然飛馬來報：夏侯惇繞到背後，直取汝南！關羽趕去救城，張飛去救糧隊。不久汝南失守，兩人都被曹軍圍住。"
+            "zh": "曹操一連十日按兵不動，劉備越等越不安。忽然飛馬來報：「夏侯惇繞到背後，直取汝南！」關羽趕去救城，張飛去救糧隊。不久汝南失守，兩人都被曹軍圍住。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -3977,10 +3977,10 @@
             "zh": "趙雲殺開血路"
           },
           "caption": {
-            "en": "Liu Bei slips away in the dark. Torches blaze on the hill. Do not let Liu Bei escape! “Do not be afraid, my lord. Just follow me,” says Zhao Yun. He couches his spear and cuts a road through Cao Cao’s army.",
-            "zh": "劉備連夜撤退。忽然山上火把齊明，有人大喊：休教走了劉備！趙雲說：「主公勿憂，但跟某來。」他挺槍躍馬，殺開一條血路，劉備手執雙劍，緊跟在後。"
+            "en": "Liu Bei slips away in the dark. Torches blaze on the hill. “Do not let Liu Bei escape!” shout Cao Cao’s men. “Do not be afraid, my lord. Just follow me,” says Zhao Yun. He couches his spear and cuts a road through Cao Cao’s army.",
+            "zh": "劉備連夜撤退。忽然山上火把齊明，有人大喊：「休教走了劉備！」趙雲說：「主公勿憂，但跟某來。」他挺槍躍馬，殺開一條血路，劉備手執雙劍，緊跟在後。"
           },
-          "seconds": 14.5,
+          "seconds": 15.5,
           "eventIds": [
             "night-flight"
           ],
@@ -4205,8 +4205,8 @@
             "zh": "張郃高覽兩面夾擊"
           },
           "caption": {
-            "en": "In the dark they lose each other. At dawn, a drum beats. Zhang He blocks the road ahead. Gao Lan comes down the hill behind. Both men left Yuan Shao at Guandu. Why does heaven do this to me? cries Liu Bei, and draws his sword on himself.",
-            "zh": "黑夜裡，兩人衝散了。天剛亮，一聲鼓響，張郃攔住去路，高覽又從山後殺出。兩人都是官渡之戰中投降曹操的河北名將。劉備仰天大呼：天為何逼我至此！拔劍便要自刎。"
+            "en": "In the dark they lose each other. At dawn, a drum beats. Zhang He blocks the road ahead. Gao Lan comes down the hill behind. Both men left Yuan Shao at Guandu. “Why does heaven do this to me?” cries Liu Bei, and draws his sword on himself.",
+            "zh": "黑夜裡，兩人衝散了。天剛亮，一聲鼓響，張郃攔住去路，高覽又從山後殺出。兩人都是官渡之戰中投降曹操的河北名將。劉備仰天大呼：「天為何逼我至此！」拔劍便要自刎。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -4561,8 +4561,8 @@
             "zh": "漢江沙灘對泣"
           },
           "caption": {
-            "en": "Fewer than a thousand men reach the Han River. Villagers bring them mutton and wine, and they drink on the sand. “I have no luck, and you all pay for it,” says Liu Bei. Go and find a better lord. They hide their faces and cry. No one goes.",
-            "zh": "逃到漢江邊，剩下的人不到一千。當地百姓送來羊酒，眾人坐在沙灘上喝。劉備歎道：「備之命窘，累及諸君。」你們何不另投明主？眾人掩面痛哭，沒有一個人走。"
+            "en": "Fewer than a thousand men reach the Han River. Villagers bring them mutton and wine, and they drink on the sand. “I have no luck, and you all pay for it,” says Liu Bei. “Go and find a better lord.” They hide their faces and cry. No one goes.",
+            "zh": "逃到漢江邊，剩下的人不到一千。當地百姓送來羊酒，眾人坐在沙灘上喝。劉備歎道：「備之命窘，累及諸君。你們何不另投明主？」眾人掩面痛哭，沒有一個人走。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -4668,8 +4668,8 @@
             "zh": "劉表郊迎劉備"
           },
           "caption": {
-            "en": "Liu Biao, the governor of Jing Province, rides ten miles out to meet Liu Bei. Both men belong to the emperor’s family. He left Lu Bu, Cao Cao and Yuan Shao, warns Liu Biao’s brother-in-law, Cai Mao. Liu Biao gives him the small town of Xinye.",
-            "zh": "荊州牧劉表也是漢室宗親，親自出城三十里迎接劉備。妻弟蔡瑁勸阻：此人先從呂布，後事曹操，又投袁紹，都沒有好結果！劉表不聽，讓劉備帶兵駐守小縣新野。"
+            "en": "Liu Biao, the governor of Jing Province, rides ten miles out to meet Liu Bei. Both men belong to the emperor’s family. “He left Lu Bu, Cao Cao and Yuan Shao,” warns Liu Biao’s brother-in-law, Cai Mao. Liu Biao gives him the small town of Xinye.",
+            "zh": "荊州牧劉表也是漢室宗親，親自出城三十里迎接劉備。妻弟蔡瑁勸阻：「此人先從呂布，後事曹操，又投袁紹，都沒有好結果！」劉表不聽，讓劉備帶兵駐守小縣新野。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -4845,8 +4845,8 @@
             "zh": "劉備勸襲許都"
           },
           "caption": {
-            "en": "Six years go by. In 207, at Xinye, Lady Gan gives Liu Bei a son, A Dou. Cao Cao is far away, beyond the wall. Take Xuchang now! Liu Bei begs Liu Biao. I have Jing Province, says Liu Biao. That is enough for me.",
-            "zh": "六年過去了。建安十二年，甘夫人在新野生下一子，乳名阿斗。這時曹操遠征塞外，劉備力勸劉表：許都空虛，此時不取，更待何時！劉表說：我坐守荊州，已經知足了。"
+            "en": "Six years go by. In 207, at Xinye, Lady Gan gives Liu Bei a son, A Dou. Cao Cao is far away, beyond the wall. “Take Xuchang now!” Liu Bei begs Liu Biao. “I have Jing Province,” says Liu Biao. “That is enough for me.”",
+            "zh": "六年過去了。建安十二年，甘夫人在新野生下一子，乳名阿斗。這時曹操遠征塞外，劉備力勸劉表：「許都空虛，此時不取，更待何時！」劉表說：「我坐守荊州，已經知足了。」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -5013,10 +5013,10 @@
             "zh": "劉表問立嗣"
           },
           "caption": {
-            "en": "That winter Liu Biao drinks with Liu Bei and starts to cry. My elder son, Liu Qi, is weak. The younger, Liu Cong, is my wife’s, and her family commands my army. Choose the elder, says Liu Bei. Liu Biao’s wife, Lady Cai, is listening behind the screen.",
-            "zh": "這年冬天，劉表請劉備喝酒，說著便流下淚來：長子劉琦懦弱，幼子劉琮是蔡氏所生，蔡家又掌著兵權，我該立誰？劉備說：廢長立幼，是取亂之道。蔡夫人正躲在屏風後面偷聽。"
+            "en": "That winter Liu Biao drinks with Liu Bei and starts to cry. “My elder son, Liu Qi, is weak,” he says. “The younger, Liu Cong, is my wife’s, and her family commands my army.” “Choose the elder,” says Liu Bei. Liu Biao’s wife, Lady Cai, is listening behind the screen.",
+            "zh": "這年冬天，劉表請劉備喝酒，說著便流下淚來：「長子劉琦懦弱，幼子劉琮是蔡氏所生，蔡家又掌著兵權，我該立誰？」劉備說：「廢長立幼，是取亂之道。」蔡夫人正躲在屏風後面偷聽。"
           },
-          "seconds": 17.5,
+          "seconds": 18.0,
           "eventIds": [
             "which-son"
           ],
@@ -5166,8 +5166,8 @@
             "zh": "劉備酒後失言"
           },
           "caption": {
-            "en": "Cao Cao once said that you and he were the only heroes alive, says Liu Biao. “If I had land of my own, I would not fear any of the fools in this world,” says Liu Bei. The table goes silent. He hears what he has said.",
-            "zh": "劉表安慰他：曹操曾與你煮酒論英雄，說天下英雄只有你們兩人。劉備乘著酒興脫口而出：「備若有基本，天下碌碌之輩，誠不足慮也。」劉表頓時不說話了。"
+            "en": "“Cao Cao once said that you and he were the only heroes alive,” says Liu Biao. “If I had land of my own, I would not fear any of the fools in this world,” says Liu Bei. The table goes silent. He hears what he has said.",
+            "zh": "劉表安慰他：「曹操曾與你煮酒論英雄，說天下英雄只有你們兩人。」劉備乘著酒興脫口而出：「備若有基本，天下碌碌之輩，誠不足慮也。」劉表頓時不說話了。"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -5241,8 +5241,8 @@
             "zh": "伊籍夜半報信"
           },
           "caption": {
-            "en": "He means to take your province, Lady Cai tells her husband. Then she sends her brother Cai Mao to kill the guest in his bed. At midnight, someone knocks at Liu Bei’s door: Yi Ji, one of Liu Biao’s own men. Go now! Liu Bei rides home in the dark.",
-            "zh": "蔡夫人對劉表說：此人想吞併荊州！劉表沉默不語。她便暗中叫弟弟蔡瑁夜裡動手。三更時分，劉表的幕賓伊籍敲開劉備的門：快走！劉備連夜奔回新野。"
+            "en": "“He means to take your province,” Lady Cai tells her husband. Then she sends her brother Cai Mao to kill the guest in his bed. At midnight, someone knocks at Liu Bei’s door: Yi Ji, one of Liu Biao’s own men. “Go now!” he says. Liu Bei rides home in the dark.",
+            "zh": "蔡夫人對劉表說：「此人想吞併荊州！」劉表沉默不語。她便暗中叫弟弟蔡瑁夜裡動手。三更時分，劉表的幕賓伊籍敲開劉備的門：「快走！」劉備連夜奔回新野。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -5666,8 +5666,8 @@
             "zh": "伊籍席間示警"
           },
           "caption": {
-            "en": "Zhao Yun is led off to drink in another room. Yi Ji fills Liu Bei’s cup and looks hard at him. You should go to the privy, he whispers. Outside, he tells him: only the west gate. Liu Bei jumps on Dilu and rides, alone.",
-            "zh": "蔡瑁先把趙雲請到外廳喝酒。伊籍向劉備敬酒，使了個眼色，低聲說：請更衣。兩人到了後園，伊籍急道：三門都有伏兵，只有西門可走！劉備飛身上了的盧，獨自衝出西門。"
+            "en": "Zhao Yun is led off to drink in another room. Yi Ji fills Liu Bei’s cup and looks hard at him. “You should go to the privy,” he whispers. Outside, he tells him: “Only the west gate.” Liu Bei jumps on Dilu and rides, alone.",
+            "zh": "蔡瑁先把趙雲請到外廳喝酒。伊籍向劉備敬酒，使了個眼色，低聲說：「請更衣。」兩人到了後園，伊籍急道：「三門都有伏兵，只有西門可走！」劉備飛身上了的盧，獨自衝出西門。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -5818,8 +5818,8 @@
             "zh": "劉備縱馬下溪"
           },
           "caption": {
-            "en": "The stream is thirty feet wide and running fast. Liu Bei turns back, and sees dust: Cai Mao is coming with five hundred men. I die here, he says. He rides Dilu into the water.",
-            "zh": "檀溪寬達數丈，水流湍急。劉備勒馬回頭，只見城西塵土大起，蔡瑁已帶五百人追來。今番死矣！他一咬牙，縱馬下了溪水。"
+            "en": "The stream is thirty feet wide and running fast. Liu Bei turns back, and sees dust: Cai Mao is coming with five hundred men. “I die here,” he says. He rides Dilu into the water.",
+            "zh": "檀溪寬達數丈，水流湍急。劉備勒馬回頭，只見城西塵土大起，蔡瑁已帶五百人追來。劉備說：「今番死矣！」他一咬牙，縱馬下了溪水。"
           },
           "seconds": 12.5,
           "eventIds": [
@@ -6123,8 +6123,8 @@
             "zh": "趙雲隔岸尋主"
           },
           "caption": {
-            "en": "What god helped him? says Cai Mao, staring across the water. Then Zhao Yun gallops out of the gate with his three hundred men. Where is my lord? No one will say. On the far bank, he sees a trail of water.",
-            "zh": "蔡瑁望著對岸，驚道：是何神助！這時趙雲帶三百人衝出西門，喝問：我主何在？無人肯答。他到溪邊一看，只見對岸一帶水跡。難道連人帶馬跳過去了？"
+            "en": "“What god helped him?” says Cai Mao, staring across the water. Then Zhao Yun gallops out of the gate with his three hundred men. “Where is my lord?” he asks. No one will say. On the far bank, he sees a trail of water.",
+            "zh": "蔡瑁望著對岸，驚道：「是何神助！」這時趙雲帶三百人衝出西門，喝問：「我主何在？」無人肯答。他到溪邊一看，只見對岸一帶水跡。難道連人帶馬跳過去了？"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -6323,8 +6323,8 @@
             "zh": "牧童識英雄"
           },
           "caption": {
-            "en": "Liu Bei wanders on, half dazed, as the sun goes down. A boy comes by on an ox, playing a flute. Are you Liu Bei? he asks. My teacher says he is a hero, with arms down to his knees and ears so big that he can see them.",
-            "zh": "劉備似醉如癡，信馬而行，太陽漸漸西沉。一個牧童騎在牛背上，吹著短笛走來，打量他許久：將軍莫非是劉玄德？我師父說，他雙手過膝，眼睛能看見自己的耳朵，是當世英雄。"
+            "en": "Liu Bei wanders on, half dazed, as the sun goes down. A boy comes by on an ox, playing a flute. “Are you Liu Bei?” he asks. “My teacher says he is a hero, with arms down to his knees and ears so big that he can see them.”",
+            "zh": "劉備似醉如癡，信馬而行，太陽漸漸西沉。一個牧童騎在牛背上，吹著短笛走來，打量他許久：「將軍莫非是劉玄德？我師父說，他雙手過膝，眼睛能看見自己的耳朵，是當世英雄。」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -6421,8 +6421,8 @@
             "zh": "水鏡論得人"
           },
           "caption": {
-            "en": "The boy’s teacher is the hermit Sima Hui, called Water Mirror. Why does a man like you still have no home? he asks. “Guan Yu, Zhang Fei and Zhao Yun can each fight ten thousand. But you have no one who knows how to use them,” says Sima Hui.",
-            "zh": "牧童的師父是隱士司馬徽，人稱水鏡先生。他問：將軍大名鼎鼎，為何至今落魄？劉備說是命運不濟。水鏡搖頭：「關、張、趙雲，皆萬人敵，惜無善用之人。」"
+            "en": "The boy’s teacher is the hermit Sima Hui, called Water Mirror. “Why does a man like you still have no home?” he asks. “Guan Yu, Zhang Fei and Zhao Yun can each fight ten thousand. But you have no one who knows how to use them.”",
+            "zh": "牧童的師父是隱士司馬徽，人稱水鏡先生。他問：「將軍大名鼎鼎，為何至今落魄？」劉備說是命運不濟。水鏡搖頭：「關、張、趙雲，皆萬人敵，惜無善用之人。」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -6495,10 +6495,10 @@
             "zh": "伏龍鳳雛"
           },
           "caption": {
-            "en": "Then whom should I find? asks Liu Bei. “The Sleeping Dragon and the Young Phoenix. Find either one, and you can bring peace to the world,” says Sima Hui. Who are they? The old man claps his hands and laughs. Good! Good! It is all he will say.",
-            "zh": "劉備急問：奇才在哪裡？水鏡說：「伏龍、鳳雛，兩人得一，可安天下。」伏龍、鳳雛是誰？水鏡只是撫掌大笑：好！好！再問，還是：好！好！"
+            "en": "“Then whom should I find?” asks Liu Bei. “The Sleeping Dragon and the Young Phoenix. Find either one, and you can bring peace to the world,” says Sima Hui. “Who are they?” asks Liu Bei. The old man claps his hands and laughs. “Good! Good!” It is all he will say.",
+            "zh": "劉備急問：「奇才在哪裡？」水鏡說：「伏龍、鳳雛，兩人得一，可安天下。伏龍、鳳雛是誰？」水鏡只是撫掌大笑：「好！好！」再問，還是：「好！好！」"
           },
-          "seconds": 17.0,
+          "seconds": 17.5,
           "eventIds": [
             "water-mirror"
           ],
@@ -6569,8 +6569,8 @@
             "zh": "劉備夜聽客語"
           },
           "caption": {
-            "en": "That night Liu Bei lies awake. A visitor knocks. The hero you want is right in front of you, Sima Hui tells the man. Is this the Dragon? In the morning he is gone, and at the gate stands Zhao Yun, who has searched all night.",
-            "zh": "當夜劉備難以入睡，忽聽有人叩門，水鏡對來客說：英雄豪傑就在眼前，你自己不認得罷了。莫非此人就是伏龍？天亮時，客人已走了。門外來了一員大將，是找了他一夜的趙雲。"
+            "en": "That night Liu Bei lies awake. A visitor knocks. “The hero you want is right in front of you,” Sima Hui tells the man. Is this the Dragon? In the morning he is gone, and at the gate stands Zhao Yun, who has searched all night.",
+            "zh": "當夜劉備難以入睡，忽聽有人叩門，水鏡對來客說：「英雄豪傑就在眼前，你自己不認得罷了。」莫非此人就是伏龍？天亮時，客人已走了。門外來了一員大將，是找了他一夜的趙雲。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -6721,8 +6721,8 @@
             "zh": "單福試劉備"
           },
           "caption": {
-            "en": "A man in a rough coat walks through Xinye market, singing. He calls himself Shan Fu. Your horse will kill one owner, he tells Liu Bei. Lend it to an enemy first. Liu Bei goes cold: is that all you can teach me? The man laughs. He was testing him.",
-            "zh": "新野街市上，一人葛巾布袍，長歌而來，自稱單福。他對劉備說：此馬終會害死一個主人，不如先送給仇人。劉備變了臉色：先生初到，就教我害人？那人大笑：我不過試試你！"
+            "en": "A man in a rough coat walks through Xinye market, singing. He calls himself Shan Fu. “Your horse will kill one owner,” he tells Liu Bei. “Lend it to an enemy first.” Liu Bei goes cold: “Is that all you can teach me?” The man laughs. He was testing him.",
+            "zh": "新野街市上，一人葛巾布袍，長歌而來，自稱單福。他對劉備說：「此馬終會害死一個主人，不如先送給仇人。」劉備變了臉色：「先生初到，就教我害人？」那人大笑：「我不過試試你！」"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -7090,8 +7090,8 @@
             "zh": "單福識陣"
           },
           "caption": {
-            "en": "Cao Ren comes with 25,000 men and draws them up like a maze. Do you know my formation? he calls. The Eight Gates, says Shan Fu, watching from a hill. Go in at the southeast, come out in the west, and it falls apart.",
-            "zh": "曹仁親率兩萬五千人殺來，擺下一個陣勢，派人喝問：識吾陣否？單福登高一望：這是八門金鎖陣。從東南角生門殺入，由正西景門殺出，陣勢必亂。"
+            "en": "Cao Ren comes with 25,000 men and draws them up like a maze. “Do you know my formation?” he calls. “The Eight Gates,” says Shan Fu, watching from a hill. “Go in at the southeast, come out in the west, and it falls apart.”",
+            "zh": "曹仁親率兩萬五千人殺來，擺下一個陣勢，派人喝問：「識吾陣否？」單福登高一望：「這是八門金鎖陣。從東南角生門殺入，由正西景門殺出，陣勢必亂。」"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -7421,8 +7421,8 @@
             "zh": "曹仁夜襲中計"
           },
           "caption": {
-            "en": "He will raid us tonight, says Shan Fu, feeling the wind rise. Cao Ren does, and finds the camp empty and burning. He runs for the river. Zhang Fei is on the bank. Half of Cao Ren’s men drown trying to cross.",
-            "zh": "忽然狂風大作，單福說：今夜曹仁必來劫寨。二更時分，曹仁果然來了，寨中四面火起，他急忙退向河邊。岸上又殺出一將，正是張飛！曹軍大半淹死水中。"
+            "en": "“He will raid us tonight,” says Shan Fu, feeling the wind rise. Cao Ren does, and finds the camp empty and burning. He runs for the river. Zhang Fei is on the bank. Half of Cao Ren’s men drown trying to cross.",
+            "zh": "忽然狂風大作，單福說：「今夜曹仁必來劫寨。」二更時分，曹仁果然來了，寨中四面火起，他急忙退向河邊。岸上又殺出一將，正是張飛！曹軍大半淹死水中。"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -7908,8 +7908,8 @@
             "zh": "程昱識徐庶"
           },
           "caption": {
-            "en": "Who is this Shan Fu? asks Cao Cao. His adviser Cheng Yu smiles. His name is Xu Shu. He once killed a man in someone else’s feud, and has gone by a false name ever since. He is ten times better than I am. And he loves his mother.",
-            "zh": "曹操問：單福是何人？謀士程昱笑道：此人本名徐庶，年輕時為人報仇殺人，從此改名換姓。論才能，他勝我十倍。要他來也不難，他是個大孝子，老母還在。"
+            "en": "“Who is this Shan Fu?” asks Cao Cao. His adviser Cheng Yu smiles. “His name is Xu Shu. He once killed a man in someone else’s feud, and has gone by a false name ever since. He is ten times better than I am. And he loves his mother.”",
+            "zh": "曹操問：「單福是何人？」謀士程昱笑道：「此人本名徐庶，年輕時為人報仇殺人，從此改名換姓。論才能，他勝我十倍。要他來也不難，他是個大孝子，老母還在。」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -8115,8 +8115,8 @@
             "zh": "劉備放徐庶"
           },
           "caption": {
-            "en": "Xu Shu reads the letter and weeps. He tells Liu Bei his real name. Keep him, whispers Liu Bei’s officer Sun Qian. Cao Cao will kill the mother, and Xu Shu will hate him forever. “I would rather die than do such a thing,” says Liu Bei.",
-            "zh": "徐庶讀罷家書，淚如泉湧，向劉備說出真名。部下孫乾悄悄勸道：留住他！曹操必殺其母，徐庶就會死心塌地報仇。劉備說：「吾寧死，不為不仁不義之事。」"
+            "en": "Xu Shu reads the letter and weeps. He tells Liu Bei his real name. “Keep him,” whispers Liu Bei’s officer Sun Qian. “Cao Cao will kill the mother, and Xu Shu will hate him forever.” “I would rather die than do such a thing,” says Liu Bei.",
+            "zh": "徐庶讀罷家書，淚如泉湧，向劉備說出真名。部下孫乾悄悄勸道：「留住他！曹操必殺其母，徐庶就會死心塌地報仇。」劉備說：「吾寧死，不為不仁不義之事。」"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -8326,10 +8326,10 @@
             "zh": "伐樹望徐庶"
           },
           "caption": {
-            "en": "Xu Shu rides away. Liu Bei watches until a wood hides him. Cut down those trees! he says. Why? “They are blocking my view of Xu Shu,” says Liu Bei.",
-            "zh": "徐庶匆匆而去。劉備立馬林邊，含淚遠望，卻被一片樹林擋住。他揚鞭一指：我要把這些樹全砍了！眾人問為何。劉備說：「因阻吾望徐元直之目也。」"
+            "en": "Xu Shu rides away. Liu Bei watches until a wood hides him. “Cut down those trees!” he says. “Why?” ask his men. “They are blocking my view of Xu Shu,” says Liu Bei.",
+            "zh": "徐庶匆匆而去。劉備立馬林邊，含淚遠望，卻被一片樹林擋住。他揚鞭一指：「我要把這些樹全砍了！」眾人問為何。劉備說：「因阻吾望徐元直之目也。」"
           },
-          "seconds": 10.5,
+          "seconds": 11.0,
           "eventIds": [
             "forged-letter"
           ],
@@ -8472,8 +8472,8 @@
             "zh": "徐庶走馬薦諸葛"
           },
           "caption": {
-            "en": "Hooves! Xu Shu is coming back. I forgot to tell you! Near Xiangyang, at Longzhong, lives Zhuge Liang. “You cannot send for this man. You must go and ask him yourself,” says Xu Shu. He is the Sleeping Dragon.",
-            "zh": "忽聽馬蹄聲響，徐庶拍馬而回：我心緒如麻，忘了一句話！襄陽城外隆中，有一奇士諸葛亮。「此人不可屈致，使君可親往求之。」他就是伏龍！"
+            "en": "Hooves! Xu Shu is coming back. “I forgot to tell you!” he calls. “Near Xiangyang, at Longzhong, lives Zhuge Liang. You cannot send for this man. You must go and ask him yourself. He is the Sleeping Dragon.”",
+            "zh": "忽聽馬蹄聲響，徐庶拍馬而回：「我心緒如麻，忘了一句話！襄陽城外隆中，有一奇士諸葛亮。此人不可屈致，使君可親往求之。他就是伏龍！」"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -8649,8 +8649,8 @@
             "zh": "徐母怒斥徐庶"
           },
           "caption": {
-            "en": "Xu Shu runs into his mother’s room and kneels. Why are you here? she asks. Your letter! She strikes the table. You left a good man for a thief because of a forged letter? “How can I look you in the face?” says his mother.",
-            "zh": "徐庶趕到許昌，拜倒在母親面前。母親大驚：你怎麼來了？兒子接到母親的信！徐母拍案大罵：憑一紙偽書，就棄明投暗，真是愚夫！「吾有何面目與汝相見！」"
+            "en": "Xu Shu runs into his mother’s room and kneels. “Why are you here?” she asks. “Your letter!” he says. She strikes the table: “You left a good man for a thief because of a forged letter? How can I look you in the face?”",
+            "zh": "徐庶趕到許昌，拜倒在母親面前。母親大驚：「你怎麼來了？」徐庶答：「兒子接到母親的信！」徐母拍案大罵：「憑一紙偽書，就棄明投暗，真是愚夫！吾有何面目與汝相見！」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -8768,7 +8768,7 @@
           },
           "caption": {
             "en": "She walks behind the screen. Xu Shu kneels with his face on the floor, waiting for her to forgive him. Then a servant screams. His mother has hanged herself.",
-            "zh": "徐母說完，轉身走入屏風之後。徐庶伏在地上，不敢抬頭，等著母親息怒。過了一會兒，家人驚叫著跑出來：老夫人自盡了！"
+            "zh": "徐母說完，轉身走入屏風之後。徐庶伏在地上，不敢抬頭，等著母親息怒。過了一會兒，家人驚叫著跑出來：「老夫人自盡了！」"
           },
           "seconds": 11.0,
           "eventIds": [
@@ -8994,10 +8994,10 @@
             "zh": "一顧茅廬"
           },
           "caption": {
-            "en": "Liu Bei rides to Longzhong and knocks at a thatched house. A boy opens. General of the Left, Lord of Yicheng, Governor of Yu Province and uncle of the emperor... I can’t remember all that, says the boy. Just say Liu Bei. He’s out. When will he be back? No idea.",
-            "zh": "劉備來到隆中，親自叩門，報上名號：漢左將軍、宜城亭侯、領豫州牧、皇叔劉備，特來拜見。童子說：我記不得這許多名字。你只說劉備來訪。先生出去了。幾時回來？不知道。"
+            "en": "Liu Bei rides to Longzhong and knocks at a thatched house. A boy opens. “General of the Left, Lord of Yicheng, Governor of Yu Province and uncle of the emperor...” says Liu Bei. “I can’t remember all that,” says the boy. “Just say Liu Bei,” he answers. “He’s out,” says the boy. “When will he be back?” “No idea.”",
+            "zh": "劉備來到隆中，親自叩門，報上名號：「漢左將軍、宜城亭侯、領豫州牧、皇叔劉備，特來拜見。」童子說：「我記不得這許多名字。」劉備說：「你只說劉備來訪。」童子答：「先生出去了。」「幾時回來？」「不知道。」"
           },
-          "seconds": 18.0,
+          "seconds": 21.0,
           "eventIds": [
             "first-visit"
           ],
@@ -9152,8 +9152,8 @@
             "zh": "張飛踏雪相隨"
           },
           "caption": {
-            "en": "Word comes that Zhuge Liang is home. He is only a villager, says Zhang Fei. Send someone to fetch him! Liu Bei rides out into a snowstorm. If you are cold, go home. “I am not afraid to die. Would I be afraid of the cold?” says Zhang Fei.",
-            "zh": "聽說諸葛亮回來了，劉備立刻備馬。張飛說：一個村夫，派人叫來就是了！途中朔風凜冽，大雪紛飛。劉備說：怕冷就先回去。張飛道：「死且不怕，豈怕冷乎！」"
+            "en": "Word comes that Zhuge Liang is home. “He is only a villager,” says Zhang Fei. “Send someone to fetch him!” Liu Bei rides out into a snowstorm. “If you are cold, go home,” he says. “I am not afraid to die. Would I be afraid of the cold?” says Zhang Fei.",
+            "zh": "聽說諸葛亮回來了，劉備立刻備馬。張飛說：「一個村夫，派人叫來就是了！」途中朔風凜冽，大雪紛飛。劉備說：「怕冷就先回去。」張飛道：「死且不怕，豈怕冷乎！」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -9302,8 +9302,8 @@
             "zh": "二顧茅廬"
           },
           "caption": {
-            "en": "On the door are two lines: “Want little, and your purpose is clear. Be still, and you will go far.” By the stove sits a young man, reciting a poem. Liu Bei bows low. It’s my brother you want, says the young man. He went out yesterday.",
-            "zh": "中門上寫著一副對聯：「淡泊以明志，寧靜而致遠。」草堂上，一個少年擁爐吟詩。劉備深深施禮：久慕先生大名！少年忙道：我是他弟弟諸葛均。家兄昨日出門去了。"
+            "en": "On the door are two lines: “Want little, and your purpose is clear. Be still, and you will go far.” By the stove sits a young man, reciting a poem. Liu Bei bows low. “It’s my brother you want,” says the young man. “He went out yesterday.”",
+            "zh": "中門上寫著一副對聯：「淡泊以明志，寧靜而致遠。」草堂上，一個少年擁爐吟詩。劉備深深施禮：「久慕先生大名！」少年忙道：「我是他弟弟諸葛均。家兄昨日出門去了。」"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -9467,8 +9467,8 @@
             "zh": "劉備雪中誤認黃承彥"
           },
           "caption": {
-            "en": "Liu Bei breathes on the frozen brush and leaves a letter: I have the will, and not the wisdom. I will come again. Outside, an old man rides over the bridge on a donkey, singing of the snow. Liu Bei jumps down and bows. It is Zhuge Liang’s father-in-law.",
-            "zh": "劉備呵開凍住的毛筆，留下一封信：漢室傾危，奸臣當道，備空有匡濟之誠，卻無經綸之策，改日再來拜見。出門時，小橋上一位老者騎驢踏雪而來，吟著詠雪的詩。劉備慌忙下馬行禮，卻是諸葛亮的岳父黃承彥。"
+            "en": "Liu Bei breathes on the frozen brush and leaves a letter: “I have the will, and not the wisdom. I will come again.” Outside, an old man rides over the bridge on a donkey, singing of the snow. Liu Bei jumps down and bows. It is Zhuge Liang’s father-in-law.",
+            "zh": "劉備呵開凍住的毛筆，留下一封信：「漢室傾危，奸臣當道，備空有匡濟之誠，卻無經綸之策，改日再來拜見。」出門時，小橋上一位老者騎驢踏雪而來，吟著詠雪的詩。劉備慌忙下馬行禮，卻是諸葛亮的岳父黃承彥。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -9635,8 +9635,8 @@
             "zh": "張飛欲縛孔明"
           },
           "caption": {
-            "en": "New Year. Liu Bei bathes, fasts for three days, and picks a lucky date. This man has a name and nothing behind it, says Guan Yu. “All I need is one rope, and I will bring him to you,” says Zhang Fei. Then stay home, says Liu Bei. Of course they go.",
-            "zh": "新年到了。劉備齋戒三日，沐浴更衣，選了吉日再去。關羽說：此人恐怕徒有虛名。張飛更乾脆：「我只用一條麻繩縛將來！」劉備斥道：你不去也罷。兩個弟弟當然還是跟去了。"
+            "en": "New Year. Liu Bei bathes, fasts for three days, and picks a lucky date. “This man has a name and nothing behind it,” says Guan Yu. “All I need is one rope, and I will bring him to you,” says Zhang Fei. “Then stay home,” says Liu Bei. Of course they go.",
+            "zh": "新年到了。劉備齋戒三日，沐浴更衣，選了吉日再去。關羽說：「此人恐怕徒有虛名。」張飛更乾脆：「我只用一條麻繩縛將來！」劉備斥道：「你不去也罷。」兩個弟弟當然還是跟去了。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -9792,8 +9792,8 @@
             "zh": "三顧茅廬"
           },
           "caption": {
-            "en": "This time Zhuge Liang is at home, and asleep. Do not wake him, says Liu Bei, and stands at the foot of the steps. An hour passes. He is pretending! roars Zhang Fei. I’ll set fire to the back of the house, and see if he gets up! Guan Yu holds him.",
-            "zh": "這一次，諸葛亮在家，卻在午睡。劉備不讓童子通報，拱手立在階下。過了許久，張飛大怒：他分明裝睡！等我去屋後放一把火，看他起不起！關羽連忙拉住他。"
+            "en": "This time Zhuge Liang is at home, and asleep. “Do not wake him,” says Liu Bei, and stands at the foot of the steps. An hour passes. “He is pretending!” roars Zhang Fei. “I’ll set fire to the back of the house, and see if he gets up!” Guan Yu holds him.",
+            "zh": "這一次，諸葛亮在家，卻在午睡。劉備不讓童子通報，拱手立在階下。過了許久，張飛大怒：「他分明裝睡！等我去屋後放一把火，看他起不起！」關羽連忙拉住他。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -10036,8 +10036,8 @@
             "zh": "隆中對三分天下"
           },
           "caption": {
-            "en": "He hangs up a map. Take Jing, here, and then Yi, in the west. Make a friend of Sun Quan. “Let Cao Cao have the times, in the north. Let Sun Quan have the land, in the south. You will have the people,” says Zhuge Liang. Three kingdoms, and then one.",
-            "zh": "諸葛亮掛起一幅地圖：先取荊州為家，再取益州立業，外結孫權，成鼎足之勢。「北讓曹操占天時，南讓孫權占地利，將軍可占人和。」先三分天下，再圖中原。"
+            "en": "He hangs up a map. “Take Jing, here, and then Yi, in the west,” says Zhuge Liang. “Make a friend of Sun Quan. Let Cao Cao have the times, in the north. Let Sun Quan have the land, in the south. You will have the people.” Three kingdoms, and then one.",
+            "zh": "諸葛亮掛起一幅地圖：「先取荊州為家，再取益州立業，外結孫權，成鼎足之勢。北讓曹操占天時，南讓孫權占地利，將軍可占人和。」先三分天下，再圖中原。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -10113,8 +10113,8 @@
             "zh": "孔明出山"
           },
           "caption": {
-            "en": "Then come with me, says Liu Bei. I like my farm, says Zhuge Liang. “If you will not come, what will become of the people?” says Liu Bei, and weeps until his sleeves are wet. Zhuge Liang looks at him. Then I will serve you.",
-            "zh": "劉備請他出山，諸葛亮說：我久樂耕鋤，懶於應世。劉備哭道：「先生不出，如蒼生何！」淚水濕透了衣袖。諸葛亮看著他，終於說：將軍既不相棄，願效犬馬之勞。"
+            "en": "“Then come with me,” says Liu Bei. “I like my farm,” says Zhuge Liang. “If you will not come, what will become of the people?” says Liu Bei, and weeps until his sleeves are wet. Zhuge Liang looks at him. “Then I will serve you.”",
+            "zh": "劉備請他出山，諸葛亮說：「我久樂耕鋤，懶於應世。」劉備哭道：「先生不出，如蒼生何！」淚水濕透了衣袖。諸葛亮看著他，終於說：「將軍既不相棄，願效犬馬之勞。」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -10224,8 +10224,8 @@
             "zh": "如魚得水"
           },
           "caption": {
-            "en": "Look after the fields, Zhuge Liang tells his brother. I will be back when the work is done. At Xinye, he and Liu Bei eat at one table and talk all day. Guan Yu and Zhang Fei sulk. “I have found Zhuge Liang, and I am a fish that has found water,” says Liu Bei.",
-            "zh": "諸葛亮囑咐弟弟：不要荒了田地，等我功成便回來。到了新野，劉備與他同桌吃飯，終日談論天下。關羽、張飛很不高興。劉備說：「吾得孔明，猶魚之得水也。」"
+            "en": "“Look after the fields,” Zhuge Liang tells his brother. “I will be back when the work is done.” At Xinye, he and Liu Bei eat at one table and talk all day. Guan Yu and Zhang Fei sulk. “I have found Zhuge Liang, and I am a fish that has found water,” says Liu Bei.",
+            "zh": "諸葛亮囑咐弟弟：「不要荒了田地，等我功成便回來。」到了新野，劉備與他同桌吃飯，終日談論天下。關羽、張飛很不高興。劉備說：「吾得孔明，猶魚之得水也。」"
           },
           "seconds": 19.0,
           "eventIds": [
@@ -10410,8 +10410,8 @@
             "zh": "錦帆賊甘寧"
           },
           "caption": {
-            "en": "On the Yangtze, everyone knows the pirate Gan Ning, with bells on his belt and sails of silk. He served Liu Biao’s general Huang Zu and saved his life, shooting Sun Quan’s officer Ling Cao. He is only a pirate, said Huang Zu. So he goes over to Sun Quan.",
-            "zh": "長江上有個大盜甘寧，腰掛銅鈴，船張錦帆。他投在劉表部將黃祖手下，射死孫權部將凌操，救了黃祖一命。黃祖卻說：他不過是個江賊。甘寧一怒，渡江投了孫權。"
+            "en": "On the Yangtze, everyone knows the pirate Gan Ning, with bells on his belt and sails of silk. He served Liu Biao’s general Huang Zu and saved his life, shooting Sun Quan’s officer Ling Cao. “He is only a pirate,” said Huang Zu. So he goes over to Sun Quan.",
+            "zh": "長江上有個大盜甘寧，腰掛銅鈴，船張錦帆。他投在劉表部將黃祖手下，射死孫權部將凌操，救了黃祖一命。黃祖卻說：「他不過是個江賊。」甘寧一怒，渡江投了孫權。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -10705,8 +10705,8 @@
             "zh": "甘寧射殺黃祖"
           },
           "caption": {
-            "en": "Huang Zu runs out of the east gate. Gan Ning is there. I always treated you well, says Huang Zu. You called me a pirate, says Gan Ning. Huang Zu turns to flee, and Gan Ning shoots him. Sun Quan has his father’s killer’s head.",
-            "zh": "黃祖從東門逃出，甘寧早已等在那裡。黃祖說：我從前待你不薄。甘寧喝道：你只把我當江賊看！黃祖撥馬便走，甘寧一箭射去，正中後背。孫權終於報了殺父之仇。"
+            "en": "Huang Zu runs out of the east gate. Gan Ning is there. “I always treated you well,” says Huang Zu. “You called me a pirate,” says Gan Ning. Huang Zu turns to flee, and Gan Ning shoots him. Sun Quan has his father’s killer’s head.",
+            "zh": "黃祖從東門逃出，甘寧早已等在那裡。黃祖說：「我從前待你不薄。」甘寧喝道：「你只把我當江賊看！」黃祖撥馬便走，甘寧一箭射去，正中後背。孫權終於報了殺父之仇。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -10867,7 +10867,7 @@
           },
           "caption": {
             "en": "At the victory feast, a young man bursts into tears and draws his sword. It is Ling Tong, Ling Cao’s son. “He and I cannot live under one sky. I must have revenge!” Ling Tong shouts. Gan Ning blocks him with a chair. Sun Quan holds them apart. He has his revenge, and he leaves Xiakou empty behind him.",
-            "zh": "慶功宴上，忽有一人大哭而起，拔劍直取甘寧。他是凌操之子凌統。「不共戴天之讎，豈容不報？」甘寧舉起坐椅抵擋，孫權急忙攔在中間，把兩人分派到不同的地方。"
+            "zh": "慶功宴上，忽有一人大哭而起，拔劍直取甘寧。他是凌操之子凌統。他大喊：「不共戴天之讎，豈容不報？」甘寧舉起坐椅抵擋，孫權急忙攔在中間，把兩人分派到不同的地方。"
           },
           "seconds": 21.0,
           "eventIds": [
@@ -11055,8 +11055,8 @@
             "zh": "劉備辭荊州"
           },
           "caption": {
-            "en": "Huang Zu is dead, and Liu Biao is ill. When I die, take Jing Province, he tells Liu Bei. Liu Bei will not. Outside, Zhuge Liang asks why. It was the plan! “How could I rob him when he is dying?” says Liu Bei.",
-            "zh": "黃祖死了，劉表也病了。他對劉備說：我死之後，賢弟便做荊州之主。劉備不肯。出來後孔明問：為何推辭？劉備說：「安忍乘其危而奪之？」"
+            "en": "Huang Zu is dead, and Liu Biao is ill. “When I die, take Jing Province,” he tells Liu Bei. Liu Bei will not. Outside, Zhuge Liang asks why. “It was the plan!” he says. “How could I rob him when he is dying?” says Liu Bei.",
+            "zh": "黃祖死了，劉表也病了。他對劉備說：「我死之後，賢弟便做荊州之主。」劉備不肯。出來後孔明問：「為何推辭？」劉備說：「安忍乘其危而奪之？」"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -11231,8 +11231,8 @@
             "zh": "劉琦求計"
           },
           "caption": {
-            "en": "Liu Biao’s elder son, Liu Qi, comes to them in tears. My stepmother will kill me! That is a family matter, says Zhuge Liang. The next day, Liu Qi asks again. And again. At last he offers to show him a rare old book, upstairs.",
-            "zh": "劉表長子劉琦哭著來求：繼母容不下我，性命只在旦夕！孔明說：這是家事，外人不便插嘴。第二天他再三懇求，孔明仍不肯說。劉琦便道：我有一部古書，請先生上樓一看。"
+            "en": "Liu Biao’s elder son, Liu Qi, comes to them in tears. “My stepmother will kill me!” he cries. “That is a family matter,” says Zhuge Liang. The next day, Liu Qi asks again. And again. At last he offers to show him a rare old book, upstairs.",
+            "zh": "劉表長子劉琦哭著來求：「繼母容不下我，性命只在旦夕！」孔明說：「這是家事，外人不便插嘴。」第二天他再三懇求，孔明仍不肯說。劉琦便道：「我有一部古書，請先生上樓一看。」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -11365,8 +11365,8 @@
             "zh": "劉琦去梯"
           },
           "caption": {
-            "en": "There is no book. Zhuge Liang turns to leave, and the ladder is gone. “We are not in heaven, and we are not on earth. What leaves your mouth goes only into my ear,” says Liu Qi. Speak, or I die in front of you.",
-            "zh": "樓上並沒有書。孔明起身要走，樓梯已被撤去。劉琦說：「今日上不至天，下不至地，出君之口，入琦之耳。」先生再不肯說，我就死在你面前！"
+            "en": "There is no book. Zhuge Liang turns to leave, and the ladder is gone. “We are not in heaven, and we are not on earth. What leaves your mouth goes only into my ear,” says Liu Qi. “Speak, or I die in front of you.”",
+            "zh": "樓上並沒有書。孔明起身要走，樓梯已被撤去。劉琦說：「今日上不至天，下不至地，出君之口，入琦之耳。先生再不肯說，我就死在你面前！」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -11492,8 +11492,8 @@
             "zh": "申生重耳"
           },
           "caption": {
-            "en": "Long ago, two princes had a wicked stepmother. “Shensheng stayed home and died. Chong’er went away and lived,” says Zhuge Liang. Huang Zu’s old post at Jiangxia is empty. Ask for it. Liu Qi leaves with three thousand men.",
-            "zh": "孔明只好開口：公子不記得晉國兩位公子嗎？「申生在內而亡，重耳在外而安。」黃祖剛死，江夏無人防守，何不請命前往？劉琦大喜，帶三千人離開襄陽，去守江夏。"
+            "en": "“Long ago, two princes had a wicked stepmother,” says Zhuge Liang. “Shensheng stayed home and died. Chong’er went away and lived. Huang Zu’s old post at Jiangxia is empty. Ask for it.” Liu Qi leaves with three thousand men.",
+            "zh": "孔明只好開口：「公子不記得晉國兩位公子嗎？申生在內而亡，重耳在外而安。黃祖剛死，江夏無人防守，何不請命前往？」劉琦大喜，帶三千人離開襄陽，去守江夏。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -11741,8 +11741,8 @@
             "zh": "徐庶論孔明"
           },
           "caption": {
-            "en": "Cao Cao’s cousin Xiahou Dun will take 100,000 men and bring back Liu Bei. Be careful, says Xu Shu. He has Zhuge Liang now. Is he as good as you? asks Cao Cao. “I am a firefly. He is the full moon,” says Xu Shu. Xiahou Dun laughs.",
-            "zh": "夏侯惇請命率十萬大軍去捉劉備。徐庶勸他小心：劉備如今有了諸葛亮。曹操問：比你如何？徐庶答：「庶如螢火之光，亮乃皓月之明也。」夏侯惇大笑：我看他不過是根草芥！"
+            "en": "Cao Cao’s cousin Xiahou Dun will take 100,000 men and bring back Liu Bei. “Be careful,” says Xu Shu. “He has Zhuge Liang now.” “Is he as good as you?” asks Cao Cao. “I am a firefly. He is the full moon,” says Xu Shu. Xiahou Dun laughs.",
+            "zh": "夏侯惇請命率十萬大軍去捉劉備。徐庶勸他小心：「劉備如今有了諸葛亮。」曹操問：「比你如何？」徐庶答：「庶如螢火之光，亮乃皓月之明也。」夏侯惇大笑：「我看他不過是根草芥！」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -11860,8 +11860,8 @@
             "zh": "何不使水去"
           },
           "caption": {
-            "en": "Xiahou Dun is coming! At Xinye, Liu Bei calls for his two brothers. He once said that Zhuge Liang was water, and he the fish. “Brother, why not send your water?” says Zhang Fei. I need his mind, says Liu Bei, and your courage.",
-            "zh": "夏侯惇殺來了！劉備急召關羽、張飛商議。張飛還記著如魚得水那句話，酸溜溜地說：「哥哥何不使『水』去？」劉備說：智謀靠孔明，勇力還須二位賢弟。"
+            "en": "Xiahou Dun is coming! At Xinye, Liu Bei calls for his two brothers. He once said that Zhuge Liang was water, and he the fish. “Brother, why not send your water?” says Zhang Fei. “I need his mind,” says Liu Bei, “and your courage.”",
+            "zh": "夏侯惇殺來了！劉備急召關羽、張飛商議。張飛還記著如魚得水那句話，酸溜溜地說：「哥哥何不使『水』去？」劉備說：「智謀靠孔明，勇力還須二位賢弟。」"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -11948,10 +11948,10 @@
             "zh": "孔明掌劍印"
           },
           "caption": {
-            "en": "Zhuge Liang gives everyone a place to hide. And you? asks Guan Yu. I will stay here and guard the town. We go and bleed while you sit at home? laughs Zhang Fei. “The sword and seal are here. Whoever disobeys me loses his head!” says Zhuge Liang.",
-            "zh": "孔明分派眾將埋伏。關羽問：我們都去廝殺，軍師做什麼？孔明說：我坐守縣城。張飛大笑：好自在！孔明正色道：「劍印在此，違令者斬！」兩人冷笑而去：且看他的計靈不靈。"
+            "en": "Zhuge Liang gives everyone a place to hide. “And you?” asks Guan Yu. “I will stay here and guard the town,” says Zhuge Liang. “We go and bleed while you sit at home?” laughs Zhang Fei. “The sword and seal are here. Whoever disobeys me loses his head!” says Zhuge Liang.",
+            "zh": "孔明分派眾將埋伏。關羽問：「我們都去廝殺，軍師做什麼？」孔明說：「我坐守縣城。」張飛大笑：「好自在！」孔明正色道：「劍印在此，違令者斬！」兩人冷笑而去：「且看他的計靈不靈。」"
           },
-          "seconds": 17.0,
+          "seconds": 18.0,
           "eventIds": [
             "sword-and-seal"
           ],
@@ -12027,8 +12027,8 @@
             "zh": "趙雲詐敗誘敵"
           },
           "caption": {
-            "en": "Near Bowang, Xiahou Dun sees a small band of men and roars with laughter. Is this the full moon? Zhao Yun fights a little and runs. He turns, fights, and runs again. It is a trap, say Xiahou Dun’s officers. He rides on.",
-            "zh": "博望坡前，夏侯惇見對方兵馬稀少，哈哈大笑：這就是徐庶誇的天人？趙雲出戰，幾個回合便走，回馬再戰，又走。部下勸道：恐怕有埋伏！夏侯惇說：就是十面埋伏，我也不怕！"
+            "en": "Near Bowang, Xiahou Dun sees a small band of men and roars with laughter. “Is this the full moon?” Zhao Yun fights a little and runs. He turns, fights, and runs again. “It is a trap,” say Xiahou Dun’s officers. He rides on.",
+            "zh": "博望坡前，夏侯惇見對方兵馬稀少，哈哈大笑：「這就是徐庶誇的天人？」趙雲出戰，幾個回合便走，回馬再戰，又走。部下勸道：「恐怕有埋伏！」夏侯惇說：「就是十面埋伏，我也不怕！」"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -12267,8 +12267,8 @@
             "zh": "夏侯惇中火計"
           },
           "caption": {
-            "en": "Night falls, and the wind gets up. The road narrows between dry reeds. What if they use fire? says the officer Li Dian. Xiahou Dun stops. Too late. The reeds light up behind him, then on both sides. His men trample each other to get out.",
-            "zh": "天色已晚，風越颳越大，山路越走越窄，兩旁都是蘆葦。部將李典驚道：若用火攻，怎麼辦？夏侯惇猛然省悟，急忙勒馬。已經晚了！身後火起，兩邊蘆葦一齊燒著，人馬自相踐踏，死者無數。"
+            "en": "Night falls, and the wind gets up. The road narrows between dry reeds. “What if they use fire?” says the officer Li Dian. Xiahou Dun stops. Too late. The reeds light up behind him, then on both sides. His men trample each other to get out.",
+            "zh": "天色已晚，風越颳越大，山路越走越窄，兩旁都是蘆葦。部將李典驚道：「若用火攻，怎麼辦？」夏侯惇猛然省悟，急忙勒馬。已經晚了！身後火起，兩邊蘆葦一齊燒著，人馬自相踐踏，死者無數。"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -12498,8 +12498,8 @@
             "zh": "關張拜服孔明"
           },
           "caption": {
-            "en": "By morning it is over. Zhuge Liang is a true hero, Guan Yu and Zhang Fei tell each other. A small cart comes up the road, with one man in it. They get down and kneel. “Fresh from his thatched cottage, and this is his first triumph!” says an old poem.",
-            "zh": "天亮時，大獲全勝。關羽、張飛互相說道：孔明真是英傑！走不多遠，只見一輛小車迎面而來，車中端坐一人，正是孔明。兩員猛將翻身下馬，拜伏在車前。「直須驚破曹公膽，初出茅廬第一功！」"
+            "en": "By morning it is over. “Zhuge Liang is a true hero,” Guan Yu and Zhang Fei tell each other. A small cart comes up the road, with one man in it. They get down and kneel. “Fresh from his thatched cottage, and this is his first triumph!” says an old poem.",
+            "zh": "天亮時，大獲全勝。關羽、張飛互相說道：「孔明真是英傑！」走不多遠，只見一輛小車迎面而來，車中端坐一人，正是孔明。兩員猛將翻身下馬，拜伏在車前。古詩讚道：「直須驚破曹公膽，初出茅廬第一功！」"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -12826,8 +12826,8 @@
             "zh": "二子弈棋"
           },
           "caption": {
-            "en": "Soldiers take Kong Rong away. His two little sons are at home, playing a board game. Run! cry the servants. The boys do not get up. “When the nest falls, does any egg stay whole?” say Kong Rong’s sons, and they play on.",
-            "zh": "士兵抓走了孔融。他的兩個幼子正在家中下棋。家人急喊：快逃啊！兩個孩子端坐不動，說：「覆巢之下，安有完卵乎？」"
+            "en": "Soldiers take Kong Rong away. His two little sons are at home, playing a board game. “Run!” cry the servants. The boys do not get up. “When the nest falls, does any egg stay whole?” say Kong Rong’s sons, and they play on.",
+            "zh": "士兵抓走了孔融。他的兩個幼子正在家中下棋。家人急喊：「快逃啊！」兩個孩子端坐不動，說：「覆巢之下，安有完卵乎？」"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -13083,8 +13083,8 @@
             "zh": "蔡瑁拒劉琦"
           },
           "caption": {
-            "en": "Liu Biao is dying, and wants his elder son. Liu Qi rides from Jiangxia to say goodbye. Cai Mao bars the door. You left your post! You will only make your father worse! Liu Qi weeps in the street and turns back. Liu Biao dies watching the door.",
-            "zh": "劉表病危，一心盼著長子。劉琦從江夏趕來探病，蔡瑁卻把他攔在門外：公子擅離職守，見了只會讓主公生氣，加重病情！劉琦在門外大哭一場，只得回去。劉表望眼欲穿，大叫數聲而死。"
+            "en": "Liu Biao is dying, and wants his elder son. Liu Qi rides from Jiangxia to say goodbye. Cai Mao bars the door: “You left your post! You will only make your father worse!” Liu Qi weeps in the street and turns back. Liu Biao dies watching the door.",
+            "zh": "劉表病危，一心盼著長子。劉琦從江夏趕來探病，蔡瑁卻把他攔在門外：「公子擅離職守，見了只會讓主公生氣，加重病情！」劉琦在門外大哭一場，只得回去。劉表望眼欲穿，大叫數聲而死。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -13212,8 +13212,8 @@
             "zh": "劉琮請降"
           },
           "caption": {
-            "en": "Lady Cai forges a will, and her son Liu Cong, fourteen, becomes governor. Then comes the news: Cao Cao! Give up, say all his advisers. “How do you think you compare with Cao Cao?” asks the poet Wang Can. I don’t, says the boy. He writes the letter of surrender.",
-            "zh": "蔡夫人偽造遺囑，立十四歲的親生兒子劉琮為主。忽報曹操大軍殺到！謀士們都勸他投降，王粲問：「將軍自料比曹公何如？」劉琮說：不如。他寫下了降書，把荊州九郡拱手獻出。"
+            "en": "Lady Cai forges a will, and her son Liu Cong, fourteen, becomes governor. Then comes the news: Cao Cao! “Give up,” say all his advisers. “How do you think you compare with Cao Cao?” asks the poet Wang Can. “I don’t,” says the boy. He writes the letter of surrender.",
+            "zh": "蔡夫人偽造遺囑，立十四歲的親生兒子劉琮為主。忽報曹操大軍殺到！謀士們都勸他投降，王粲問：「將軍自料比曹公何如？」劉琮說：「不如。」他寫下了降書，把荊州九郡拱手獻出。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -13331,8 +13331,8 @@
             "zh": "關羽截獲宋忠"
           },
           "caption": {
-            "en": "No one tells Liu Bei. Guan Yu stops a nervous man at the river: he is coming back from Cao Cao, and has just handed over the whole province. Liu Bei weeps aloud. Kill him, and then take Xiangyang! says Zhang Fei. Liu Bei lets the man go.",
-            "zh": "沒有人告訴劉備。關羽在江邊截住一個慌張的人，一問才知：他剛從曹營回來，已把整個荊州獻了出去！劉備放聲大哭。張飛說：先斬此人，再奪襄陽！劉備卻放他走了。"
+            "en": "No one tells Liu Bei. Guan Yu stops a nervous man at the river: he is coming back from Cao Cao, and has just handed over the whole province. Liu Bei weeps aloud. “Kill him, and then take Xiangyang!” says Zhang Fei. Liu Bei lets the man go.",
+            "zh": "沒有人告訴劉備。關羽在江邊截住一個慌張的人，一問才知：他剛從曹營回來，已把整個荊州獻了出去！劉備放聲大哭。張飛說：「先斬此人，再奪襄陽！」劉備卻放他走了。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -13470,8 +13470,8 @@
             "zh": "劉備不忍取荊州"
           },
           "caption": {
-            "en": "Zhuge Liang agrees with Zhang Fei. Take Xiangyang now, and Jing Province is ours. Liu Bei weeps. Liu Biao left his sons in my care. “When I am dead, how could I look Liu Biao in the face?” says Liu Bei. A scout bursts in: Cao Cao’s army is at Bowang!",
-            "zh": "這一次，孔明也勸他：趁勢取了襄陽，荊州就是主公的。劉備流淚道：兄長臨終把兒子託付給我，「異日死於九泉之下，何面目復見吾兄乎？」話音未落，探馬飛報：曹軍已到博望！"
+            "en": "Zhuge Liang agrees with Zhang Fei: “Take Xiangyang now, and Jing Province is ours.” Liu Bei weeps. “Liu Biao left his sons in my care,” he says. “When I am dead, how could I look Liu Biao in the face?” A scout bursts in: “Cao Cao’s army is at Bowang!”",
+            "zh": "這一次，孔明也勸他：「趁勢取了襄陽，荊州就是主公的。」劉備流淚道：「兄長臨終把兒子託付給我。異日死於九泉之下，何面目復見吾兄乎？」話音未落，探馬飛報：「曹軍已到博望！」"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -14099,10 +14099,10 @@
             "zh": "曹仁夜宿空城"
           },
           "caption": {
-            "en": "Cao Ren finds the gates open and the streets empty. They have run away! His men cook supper and lie down. In the night the wind howls. Some careless cook, says Cao Ren. Then he sees that the whole town is on fire.",
-            "zh": "曹仁來到新野，四門大開，竟是一座空城。他們嚇跑了！士兵們進屋做飯，倒頭便睡。夜裡狂風大作，忽報起火，曹仁說：必是造飯不小心。話還沒說完，滿城火起，上下通紅！"
+            "en": "Cao Ren finds the gates open and the streets empty. “They have run away!” he says. His men cook supper and lie down. In the night the wind howls. “Some careless cook,” says Cao Ren. Then he sees that the whole town is on fire.",
+            "zh": "曹仁來到新野，四門大開，竟是一座空城。他說：「他們嚇跑了！」士兵們進屋做飯，倒頭便睡。夜裡狂風大作，忽報起火，曹仁說：「必是造飯不小心。」話還沒說完，滿城火起，上下通紅！"
           },
-          "seconds": 15.0,
+          "seconds": 15.5,
           "eventIds": [
             "xinye-fire"
           ],
@@ -14821,8 +14821,8 @@
             "zh": "徐庶勸走劉備"
           },
           "caption": {
-            "en": "Cao Cao sends an envoy to say: surrender. It is Xu Shu. This is only for show, he tells Liu Bei. Run, now! Then stay with us, says Liu Bei. My mother is dead, and I gave my word. “I am in his camp. I swear he will never have a plan from me,” says Xu Shu.",
-            "zh": "曹操派人來樊城勸降，來的竟是徐庶。他說：這不過是收買民心，快走！劉備留他，他說：老母已死，我若不回去，會被人恥笑。「身雖在彼，誓不為設一謀。」"
+            "en": "Cao Cao sends an envoy to say: “Surrender.” It is Xu Shu. “This is only for show,” he tells Liu Bei. “Run, now!” “Then stay with us,” says Liu Bei. “My mother is dead, and I gave my word,” says Xu Shu. “I am in his camp. I swear he will never have a plan from me.”",
+            "zh": "曹操派人來樊城勸降，來的竟是徐庶。他說：「這不過是收買民心，快走！」劉備留他，他說：「老母已死，我若不回去，會被人恥笑。身雖在彼，誓不為設一謀。」"
           },
           "seconds": 20.0,
           "eventIds": [
@@ -14952,8 +14952,8 @@
             "zh": "百姓願隨劉備"
           },
           "caption": {
-            "en": "Go or stay, Liu Bei tells the people. “Even if we die, we will go with you!” shout the people of Xinye. They crowd down to the Han River, carrying the old and the babies. On the boat, Liu Bei hears them crying on both banks, and tries to jump in.",
-            "zh": "劉備告諭百姓：願去的同去，不願的留下。眾人齊聲大呼：「我等雖死，亦願隨使君！」他們扶老攜幼渡江，兩岸哭聲不絕。劉備在船上痛哭：都是我害了他們！縱身就要投江，被左右死死拉住。"
+            "en": "“Go or stay,” Liu Bei tells the people. “Even if we die, we will go with you!” shout the people of Xinye. They crowd down to the Han River, carrying the old and the babies. On the boat, Liu Bei hears them crying on both banks, and tries to jump in.",
+            "zh": "劉備告諭百姓：「願去的同去，不願的留下。」眾人齊聲大呼：「我等雖死，亦願隨使君！」他們扶老攜幼渡江，兩岸哭聲不絕。劉備在船上痛哭：「都是我害了他們！」縱身就要投江，被左右死死拉住。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -15088,7 +15088,7 @@
           },
           "caption": {
             "en": "At Xiangyang, Liu Bei calls to be let in. Cai Mao answers with arrows. Then an officer, Wei Yan, cuts down the guards and opens the gate! The general Wen Ping fights him in the street. “I came to save the people, and now I am hurting them,” says Liu Bei, and leads them away.",
-            "zh": "襄陽城下，劉備叫門，蔡瑁卻下令放箭。忽然城中一將魏延砍死守門軍士，大開城門：劉皇叔快進來！文聘殺出阻攔，城裡一片混戰。劉備說：「本欲保民，反害民也！」帶著百姓走了。"
+            "zh": "襄陽城下，劉備叫門，蔡瑁卻下令放箭。忽然城中一將魏延砍死守門軍士，大開城門：「劉皇叔快進來！」文聘殺出阻攔，城裡一片混戰。劉備說：「本欲保民，反害民也！」帶著百姓走了。"
           },
           "seconds": 19.0,
           "eventIds": [
@@ -15302,8 +15302,8 @@
             "zh": "以人為本"
           },
           "caption": {
-            "en": "They make for Jiangling, where there is grain, at three miles a day. Leave them, beg his officers, or we all die! “Every great work begins with people. These people came to me. How can I leave them?” says Liu Bei. He sends Guan Yu to Liu Qi for boats.",
-            "zh": "一行人直奔江陵，每天只走十餘里。眾將苦勸：不如丟下百姓先走！劉備哭道：「舉大事者必以人為本。今人歸我，奈何棄之？」他派關羽先去江夏，向劉琦求救借船。"
+            "en": "They make for Jiangling, where there is grain, at three miles a day. “Leave them,” beg his officers, “or we all die!” “Every great work begins with people. These people came to me. How can I leave them?” says Liu Bei. He sends Guan Yu to Liu Qi for boats.",
+            "zh": "一行人直奔江陵，每天只走十餘里。眾將苦勸：「不如丟下百姓先走！」劉備哭道：「舉大事者必以人為本。今人歸我，奈何棄之？」他派關羽先去江夏，向劉琦求救借船。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -15518,10 +15518,10 @@
             "zh": "蔡瑁張允掌水軍"
           },
           "caption": {
-            "en": "Cai Mao and Zhang Yun hurry to flatter Cao Cao. How many ships? Seven thousand, and we command them all! He makes them his admirals. Those two toadies? asks an adviser. My men can’t fight on water, says Cao Cao. When I am finished with them, we shall see.",
-            "zh": "蔡瑁、張允搶先來拜見曹操，極盡諂媚。戰船多少？大小七千餘隻，都歸我們二人管！曹操當場封他們做水軍都督。荀攸不解：這種小人也能重用？曹操笑道：北方人不習水戰，暫且用他們，事成之後再說。"
+            "en": "Cai Mao and Zhang Yun hurry to flatter Cao Cao. “How many ships?” asks Cao Cao. “Seven thousand, and we command them all!” He makes them his admirals. “Those two toadies?” asks an adviser. “My men can’t fight on water,” says Cao Cao. “When I am finished with them, we shall see.”",
+            "zh": "蔡瑁、張允搶先來拜見曹操，極盡諂媚。曹操問：「戰船多少？」兩人答：「大小七千餘隻，都歸我們二人管！」曹操當場封他們做水軍都督。荀攸不解：「這種小人也能重用？」曹操笑道：「北方人不習水戰，暫且用他們，事成之後再說。」"
           },
-          "seconds": 17.5,
+          "seconds": 19.0,
           "eventIds": [
             "navy-given"
           ],
@@ -15661,8 +15661,8 @@
             "zh": "文聘垂淚"
           },
           "caption": {
-            "en": "Everyone in Xiangyang bows to Cao Cao except the general Wen Ping. Why so late? asks Cao Cao, when he comes at last. “I served my lord, and could not save his land. I was too ashamed to come,” says Wen Ping, and he weeps. That is loyalty, says Cao Cao.",
-            "zh": "襄陽眾將都來拜見，唯獨不見大將文聘。等他終於來了，曹操問：為何來遲？文聘答：「為人臣而不能使其主保全境土，心實悲慚，無顏早見耳。」說罷流淚。曹操歎道：真忠臣也！"
+            "en": "Everyone in Xiangyang bows to Cao Cao except the general Wen Ping. “Why so late?” asks Cao Cao, when he comes at last. “I served my lord, and could not save his land. I was too ashamed to come,” says Wen Ping, and he weeps. “That is loyalty,” says Cao Cao.",
+            "zh": "襄陽眾將都來拜見，唯獨不見大將文聘。等他終於來了，曹操問：「為何來遲？」文聘答：「為人臣而不能使其主保全境土，心實悲慚，無顏早見耳。」說罷流淚。曹操歎道：「真忠臣也！」"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -15791,8 +15791,8 @@
             "zh": "于禁殺劉琮"
           },
           "caption": {
-            "en": "You will govern a province in the far northeast, Cao Cao tells Liu Cong. Let me stay near my father’s grave, begs the boy. Off you go. On the road, he and his mother hear hooves. It is Yu Jin, with Cao Cao’s order. He kills them both.",
-            "zh": "曹操命劉琮去做青州刺史。劉琮哀求：我不願做官，只願守著父母鄉土。曹操不准。母子剛上路，背後馬蹄聲響，部將于禁追來：奉丞相令，取你母子性命！兩人都被殺死。"
+            "en": "“You will govern a province in the far northeast,” Cao Cao tells Liu Cong. “Let me stay near my father’s grave,” begs the boy. “Off you go,” says Cao Cao. On the road, he and his mother hear hooves. It is Yu Jin, with Cao Cao’s order. He kills them both.",
+            "zh": "曹操命劉琮去做青州刺史。劉琮哀求：「我不願做官，只願守著父母鄉土。」曹操不准。母子剛上路，背後馬蹄聲響，部將于禁追來：「奉丞相令，取你母子性命！」兩人都被殺死。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -15978,10 +15978,10 @@
             "zh": "五千鐵騎"
           },
           "caption": {
-            "en": "Liu Bei is going to Jiangling, and Jiangling has the grain. How far has he got? Eighty miles, with a crowd of peasants. Cao Cao picks five thousand of his best horsemen. You have one day and one night.",
-            "zh": "劉備正往江陵去，那裡囤積著荊州的錢糧。他走了多遠？探馬報：帶著百姓，每天十幾里，不過三百餘里。曹操挑出五千鐵騎，下令：一日一夜之內，追上他！"
+            "en": "Liu Bei is going to Jiangling, and Jiangling has the grain. “How far has he got?” asks Cao Cao. “Eighty miles, with a crowd of peasants,” says a scout. Cao Cao picks five thousand of his best horsemen. “You have one day and one night.”",
+            "zh": "劉備正往江陵去，那裡囤積著荊州的錢糧。曹操問：「他走了多遠？」探馬報：「帶著百姓，每天十幾里，不過三百餘里。」曹操挑出五千鐵騎，下令：「一日一夜之內，追上他！」"
           },
-          "seconds": 14.0,
+          "seconds": 16.0,
           "eventIds": [
             "five-thousand"
           ],
@@ -16201,8 +16201,8 @@
             "zh": "狂風示警"
           },
           "caption": {
-            "en": "Zhuge Liang has gone ahead to hurry the boats. Near Dangyang, a sudden wind hides the sun. This means disaster, tonight, says Liu Bei’s old friend Jian Yong. Leave the people! They have walked all the way from Xinye, says Liu Bei. They camp on the hill together.",
-            "zh": "孔明也趕往江夏催船去了。行到當陽，忽然一陣狂風，遮天蔽日。簡雍占了一卦，大驚：大凶之兆，就應在今夜，快丟下百姓走吧！劉備說：百姓從新野跟我到此，怎忍心丟下？便在山上紮營。"
+            "en": "Zhuge Liang has gone ahead to hurry the boats. Near Dangyang, a sudden wind hides the sun. “This means disaster, tonight,” says Liu Bei’s old friend Jian Yong. “Leave the people!” “They have walked all the way from Xinye,” says Liu Bei. They camp on the hill together.",
+            "zh": "孔明也趕往江夏催船去了。行到當陽，忽然一陣狂風，遮天蔽日。簡雍占了一卦，大驚：「大凶之兆，就應在今夜，快丟下百姓走吧！」劉備說：「百姓從新野跟我到此，怎忍心丟下？」便在山上紮營。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -16762,10 +16762,10 @@
             "zh": "子龍必不棄我"
           },
           "caption": {
-            "en": "At daybreak they are a hundred. Mi Fang staggers in, stuck with arrows. Zhao Yun has gone over to Cao Cao! I saw him ride! “Zhao Yun has followed me through every disaster. His heart is iron. No reward could move it,” says Liu Bei.",
-            "zh": "天亮時，身邊只剩百餘騎。部將糜芳帶箭跑來：趙雲反投曹操去了！我親眼看見他往曹營方向走！劉備說：「子龍從我於患難，心如鐵石，非富貴所能動搖也。」"
+            "en": "At daybreak they are a hundred. Mi Fang staggers in, stuck with arrows. “Zhao Yun has gone over to Cao Cao!” he shouts. “I saw him ride!” “Zhao Yun has followed me through every disaster. His heart is iron. No reward could move it,” says Liu Bei.",
+            "zh": "天亮時，身邊只剩百餘騎。部將糜芳帶箭跑來：「趙雲反投曹操去了！我親眼看見他往曹營方向走！」劉備說：「子龍從我於患難，心如鐵石，非富貴所能動搖也。」"
           },
-          "seconds": 16.0,
+          "seconds": 16.5,
           "eventIds": [
             "zhao-yun-doubted"
           ],
@@ -16972,8 +16972,8 @@
             "zh": "張飛設疑兵"
           },
           "caption": {
-            "en": "If I find him, I’ll run him through, says Zhang Fei. He takes twenty horsemen back to the bridge at Changban. He has them tie branches to the horses’ tails and ride up and down in the wood. The dust looks like an army. Then he waits on the bridge, alone.",
-            "zh": "張飛說：我去找他，若真反了，一槍刺死！他帶二十餘騎來到長坂橋，叫人把樹枝綁在馬尾上，在樹林裡來回奔跑，揚起漫天塵土，好像伏有大軍。他自己橫矛立馬，獨自守在橋上。"
+            "en": "“If I find him, I’ll run him through,” says Zhang Fei. He takes twenty horsemen back to the bridge at Changban. He has them tie branches to the horses’ tails and ride up and down in the wood. The dust looks like an army. Then he waits on the bridge, alone.",
+            "zh": "張飛說：「我去找他，若真反了，一槍刺死！」他帶二十餘騎來到長坂橋，叫人把樹枝綁在馬尾上，在樹林裡來回奔跑，揚起漫天塵土，好像伏有大軍。他自己橫矛立馬，獨自守在橋上。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -17253,7 +17253,7 @@
           },
           "caption": {
             "en": "Zhao Yun was guarding Liu Bei’s wives and his baby son, A Dou. In the dark he has lost them. He turns round, toward the enemy, with thirty men. “If I have to climb to heaven or dig into the earth, I will find them,” says Zhao Yun.",
-            "zh": "趙雲奉命保護甘、糜二夫人和幼主阿斗，亂軍中卻失散了。有何面目去見主公？他帶著三四十騎，掉頭衝回曹軍之中：「我上天入地，好歹尋主母與小主人來！」"
+            "zh": "趙雲奉命保護甘、糜二夫人和幼主阿斗，亂軍中卻失散了。他想：「有何面目去見主公？」他帶著三四十騎，掉頭衝回曹軍之中：「我上天入地，好歹尋主母與小主人來！」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -17921,8 +17921,8 @@
             "zh": "糜夫人讓馬"
           },
           "caption": {
-            "en": "Behind a burned wall, beside a dry well, sits Lady Mi with A Dou in her arms and a spear wound in her leg. Take my horse, begs Zhao Yun. I will walk and fight. Then who will save him? she says. “This child’s life is in your hands,” says Lady Mi.",
-            "zh": "一堵燒壞的土牆下，枯井旁邊，糜夫人抱著阿斗坐在地上，腿上中了一槍。趙雲跪下，請她上馬，自己步行死戰。糜夫人搖頭：將軍怎能沒有馬？「此子性命全在將軍身上！」"
+            "en": "Behind a burned wall, beside a dry well, sits Lady Mi with A Dou in her arms and a spear wound in her leg. “Take my horse,” begs Zhao Yun. “I will walk and fight.” “Then who will save him?” says Lady Mi. “This child’s life is in your hands.”",
+            "zh": "一堵燒壞的土牆下，枯井旁邊，糜夫人抱著阿斗坐在地上，腿上中了一槍。趙雲跪下，請她上馬，自己步行死戰。糜夫人搖頭：「將軍怎能沒有馬？此子性命全在將軍身上！」"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -18690,10 +18690,10 @@
             "zh": "常山趙子龍"
           },
           "caption": {
-            "en": "From a hilltop, Cao Cao sees one rider moving through his army, and men falling back wherever he goes. Who is that? Cao Hong gallops down to ask. “I am Zhao Yun of Changshan!” the rider shouts.",
-            "zh": "曹操在山頂上，望見一員大將在陣中往來衝殺，所到之處，無人可擋。那是誰？曹洪飛馬下山高喊：來將留下姓名！那人應聲答道：「吾乃常山趙子龍也！」"
+            "en": "From a hilltop, Cao Cao sees one rider moving through his army, and men falling back wherever he goes. “Who is that?” he asks. Cao Hong gallops down to ask. “I am Zhao Yun of Changshan!” the rider shouts.",
+            "zh": "曹操在山頂上，望見一員大將在陣中往來衝殺，所到之處，無人可擋。他問：「那是誰？」曹洪飛馬下山高喊：「來將留下姓名！」那人應聲答道：「吾乃常山趙子龍也！」"
           },
-          "seconds": 13.5,
+          "seconds": 14.0,
           "eventIds": [
             "zhao-yun-ride"
           ],
@@ -18885,8 +18885,8 @@
             "zh": "曹操令活捉"
           },
           "caption": {
-            "en": "“A tiger! I want him alive,” says Cao Cao. Riders carry the order everywhere: no arrows. So they come at him with spears. He cuts down two great banners, takes three lances, and leaves more than fifty officers dead behind him.",
-            "zh": "「真虎將也！吾當生致之。」曹操傳令：不許放冷箭，只要捉活的！趙雲懷抱幼主，砍倒大旗兩面，奪槊三條，前後殺死曹營名將五十餘員，血染戰袍。"
+            "en": "“A tiger! I want him alive,” says Cao Cao. Riders carry the order everywhere: “No arrows.” So they come at him with spears. He cuts down two great banners, takes three lances, and leaves more than fifty officers dead behind him.",
+            "zh": "「真虎將也！吾當生致之。」曹操傳令：「不許放冷箭，只要捉活的！」趙雲懷抱幼主，砍倒大旗兩面，奪槊三條，前後殺死曹營名將五十餘員，血染戰袍。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -19083,8 +19083,8 @@
             "zh": "翼德援我"
           },
           "caption": {
-            "en": "At the bridge, his horse can hardly stand, and Wen Ping is right behind him. Help me! he calls. Go, says Zhang Fei. I will take care of these. Zhao Yun rides across, and on for five miles. The baby has stopped crying.",
-            "zh": "到了長坂橋，趙雲人困馬乏，文聘緊追在後。翼德援我！張飛說：子龍快走，追兵有我！趙雲縱馬過橋，又跑了二十餘里。懷裡的孩子，早已沒有了動靜。"
+            "en": "At the bridge, his horse can hardly stand, and Wen Ping is right behind him. “Help me!” he calls. “Go,” says Zhang Fei. “I will take care of these.” Zhao Yun rides across, and on for five miles. The baby has stopped crying.",
+            "zh": "到了長坂橋，趙雲人困馬乏，文聘緊追在後。趙雲大喊：「翼德援我！」張飛說：「子龍快走，追兵有我！」趙雲縱馬過橋，又跑了二十餘里。懷裡的孩子，早已沒有了動靜。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -19797,8 +19797,8 @@
             "zh": "曹操憶關羽之言"
           },
           "caption": {
-            "en": "Take that parasol down! says Cao Cao. He has remembered something. Guan Yu told him once, at Baima: “Zhang Fei can take a general’s head from an army of a million, as if from his own pocket.” Cao Cao tells his men to be careful.",
-            "zh": "曹操急忙叫人收起傘蓋，回頭對眾將說：當年白馬之戰，雲長曾對我說，「翼德於百萬軍中，取上將之首，如探囊取物。」今日相逢，不可輕敵！"
+            "en": "“Take that parasol down!” says Cao Cao. He has remembered something. Guan Yu told him once, at Baima: “Zhang Fei can take a general’s head from an army of a million, as if from his own pocket.” Cao Cao tells his men to be careful.",
+            "zh": "曹操急忙叫人收起傘蓋，回頭對眾將說，當年白馬之戰，雲長曾對他說：「翼德於百萬軍中，取上將之首，如探囊取物。」曹操又說：「今日相逢，不可輕敵！」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -20110,8 +20110,8 @@
             "zh": "張飛拆橋"
           },
           "caption": {
-            "en": "Zhang Fei pulls down the bridge and rides back, very pleased. You are brave, says Liu Bei, but you should have left it. Now Cao Cao knows that we are afraid. Liu Bei is right. They have no one! says Cao Cao, and has three bridges built that same night.",
-            "zh": "張飛拆斷橋樑，得意地回來報功。劉備歎道：賢弟勇則勇矣，可惜失算！不拆橋，曹操怕有埋伏；拆了橋，他就知道我們心虛。果然，曹操說：他斷橋而去，是膽怯了！當夜便搭起三座浮橋。"
+            "en": "Zhang Fei pulls down the bridge and rides back, very pleased. “You are brave,” says Liu Bei, “but you should have left it. Now Cao Cao knows that we are afraid.” Liu Bei is right. “They have no one!” says Cao Cao, and has three bridges built that same night.",
+            "zh": "張飛拆斷橋樑，得意地回來報功。劉備歎道：「賢弟勇則勇矣，可惜失算！不拆橋，曹操怕有埋伏；拆了橋，他就知道我們心虛。」果然，曹操說：「他斷橋而去，是膽怯了！」當夜便搭起三座浮橋。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -20326,8 +20326,8 @@
             "zh": "釜中之魚"
           },
           "caption": {
-            "en": "Liu Bei reaches the ford on the Han. In front of him is the river. Behind him, drums. “Liu Bei is a fish in the pot, a tiger in the pit,” shouts Cao Cao. Let him go now, and the fish is back in the sea!",
-            "zh": "劉備逃到漢津渡口。前面是大江，背後鼓聲連天。曹操下令：「今劉備釜中之魚，阱中之虎。」此時不捉住他，就是放魚入海，縱虎歸山！眾將奮勇向前。"
+            "en": "Liu Bei reaches the ford on the Han. In front of him is the river. Behind him, drums. “Liu Bei is a fish in the pot, a tiger in the pit,” shouts Cao Cao. “Let him go now, and the fish is back in the sea!”",
+            "zh": "劉備逃到漢津渡口。前面是大江，背後鼓聲連天。曹操下令：「今劉備釜中之魚，阱中之虎。此時不捉住他，就是放魚入海，縱虎歸山！」眾將奮勇向前。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -20478,8 +20478,8 @@
             "zh": "關羽截住曹軍"
           },
           "caption": {
-            "en": "Drums beat behind the hill, and ten thousand men come round it. At their head, on Red Hare, is a man with a long beard and a long blade. “I have been waiting for you!” shouts Guan Yu. Zhuge Liang again! cries Cao Cao, and pulls back.",
-            "zh": "忽然山坡後鼓聲大作，一隊軍馬殺出，當先大將騎赤兔馬，手執青龍刀，大喝：「我在此等候多時了！」正是關羽！他從江夏借來一萬兵馬。曹操驚道：又中諸葛亮之計！急令退兵。"
+            "en": "Drums beat behind the hill, and ten thousand men come round it. At their head, on Red Hare, is a man with a long beard and a long blade. “I have been waiting for you!” shouts Guan Yu. “Zhuge Liang again!” cries Cao Cao, and pulls back.",
+            "zh": "忽然山坡後鼓聲大作，一隊軍馬殺出，當先大將騎赤兔馬，手執青龍刀，大喝：「我在此等候多時了！」正是關羽！他從江夏借來一萬兵馬。曹操驚道：「又中諸葛亮之計！」急令退兵。"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -20651,8 +20651,8 @@
             "zh": "關羽問許田舊事"
           },
           "caption": {
-            "en": "On the boat, Guan Yu looks round. Where is Lady Mi? Liu Bei tells him. Years ago, on a hunt, Guan Yu wanted to kill Cao Cao, and Liu Bei stopped him. “If you had let me do it at the hunt, none of this would have happened,” says Guan Yu.",
-            "zh": "上了船，關羽四下一看：二嫂怎麼不見？劉備說了長坂的事。關羽長歎：「昔日獵於許田時，若從吾意，可無今日之患。」那一年，他要殺曹操，是劉備攔住了他。"
+            "en": "On the boat, Guan Yu looks round. “Where is Lady Mi?” he asks. Liu Bei tells him. Years ago, on a hunt, Guan Yu wanted to kill Cao Cao, and Liu Bei stopped him. “If you had let me do it at the hunt, none of this would have happened,” says Guan Yu.",
+            "zh": "上了船，關羽四下一看：「二嫂怎麼不見？」劉備說了長坂的事。關羽長歎：「昔日獵於許田時，若從吾意，可無今日之患。」那一年，他要殺曹操，是劉備攔住了他。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -20761,8 +20761,8 @@
             "zh": "劉琦孔明來迎"
           },
           "caption": {
-            "en": "Sails fill the river. Uncle! calls a young man in white: Liu Qi, alive and free at Jiangxia because of a missing ladder. A second fleet comes up behind him, and on its prow sits Zhuge Liang. Together they sail down to Xiakou.",
-            "zh": "江上忽然戰船如蟻，順風而來。船頭一人白袍銀鎧，大呼：叔父別來無恙？是劉琦！當初若沒有去梯問計，他活不到今天。隨後又一隊戰船趕到，船頭端坐的正是孔明。眾人合兵，順流而下，前往夏口。"
+            "en": "Sails fill the river. “Uncle!” calls a young man in white: Liu Qi, alive and free at Jiangxia because of a missing ladder. A second fleet comes up behind him, and on its prow sits Zhuge Liang. Together they sail down to Xiakou.",
+            "zh": "江上忽然戰船如蟻，順風而來。船頭一人白袍銀鎧，大呼：「叔父別來無恙？」是劉琦！當初若沒有去梯問計，他活不到今天。隨後又一隊戰船趕到，船頭端坐的正是孔明。眾人合兵，順流而下，前往夏口。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -21164,8 +21164,8 @@
             "zh": "魯肅弔喪探虛實"
           },
           "caption": {
-            "en": "What if Sun Quan won’t help us? asks Liu Bei. He will send someone to look at us first, says Zhuge Liang. A boat ties up. It is Lu Su, Sun Quan’s adviser, come to mourn for Liu Biao. “It is done!” says Zhuge Liang, and laughs. Liu Biao’s general killed Sun Quan’s father. They would never mourn for him.",
-            "zh": "劉備擔心：江東人物眾多，怎肯容我？孔明笑道：曹操百萬大軍壓境，他們必定派人來探聽虛實。話音未落，孫權謀士魯肅來為劉表弔喪。「大事濟矣！」兩家本是仇敵，弔什麼喪？"
+            "en": "“What if Sun Quan won’t help us?” asks Liu Bei. “He will send someone to look at us first,” says Zhuge Liang. A boat ties up. It is Lu Su, Sun Quan’s adviser, come to mourn for Liu Biao. “It is done!” says Zhuge Liang, and laughs. Liu Biao’s general killed Sun Quan’s father. They would never mourn for him.",
+            "zh": "劉備擔心：「江東人物眾多，怎肯容我？」孔明笑道：「曹操百萬大軍壓境，他們必定派人來探聽虛實。」話音未落，孫權謀士魯肅來為劉表弔喪。孔明說：「大事濟矣！」兩家本是仇敵，弔什麼喪？"
           },
           "seconds": 21.0,
           "eventIds": [
@@ -21302,10 +21302,10 @@
             "zh": "魯肅問虛實"
           },
           "caption": {
-            "en": "How many men has Cao Cao? asks Lu Su. I don’t know. I ran, says Liu Bei. But you burned him twice! Ask Zhuge Liang. Lu Su does. We can’t beat him, says Zhuge Liang, so we are leaving, for the far south. Don’t! says Lu Su. Come and talk to my lord.",
-            "zh": "魯肅問：曹操有多少兵馬？劉備說：我一聽他來就跑，不知道。你們不是燒過他兩次嗎？那得問孔明。孔明說：我們打不過，正打算去投蒼梧太守。魯肅急了：萬萬不可！請先生隨我去見孫將軍！"
+            "en": "“How many men has Cao Cao?” asks Lu Su. “I don’t know. I ran,” says Liu Bei. “But you burned him twice!” says Lu Su. “Ask Zhuge Liang,” says Liu Bei. Lu Su does. “We can’t beat him,” says Zhuge Liang, “so we are leaving, for the far south.” “Don’t!” says Lu Su. “Come and talk to my lord.”",
+            "zh": "魯肅問：「曹操有多少兵馬？」劉備說：「我一聽他來就跑，不知道。」魯肅說：「你們不是燒過他兩次嗎？」劉備說：「那得問孔明。」孔明說：「我們打不過，正打算去投蒼梧太守。」魯肅急了：「萬萬不可！請先生隨我去見孫將軍！」"
           },
-          "seconds": 18.5,
+          "seconds": 19.5,
           "eventIds": [
             "lu-su-comes"
           ],
@@ -21398,8 +21398,8 @@
             "zh": "孔明隨魯肅東下"
           },
           "caption": {
-            "en": "He is my teacher. I can’t spare him for an hour, says Liu Bei, as they had agreed. “There is no time left. Let me go,” says Zhuge Liang. He steps into the boat. One small sail goes down the Yangtze, with everything Liu Bei has left.",
-            "zh": "劉備照著約定推辭：孔明是我的老師，片刻也離不開。孔明說：「事急矣，請奉命一行。」他與魯肅登上小船。一葉孤帆順江東下，載著劉備最後的希望。"
+            "en": "“He is my teacher. I can’t spare him for an hour,” says Liu Bei, as they had agreed. “There is no time left. Let me go,” says Zhuge Liang. He steps into the boat. One small sail goes down the Yangtze, with everything Liu Bei has left.",
+            "zh": "劉備照著約定推辭：「孔明是我的老師，片刻也離不開。」孔明說：「事急矣，請奉命一行。」他與魯肅登上小船。一葉孤帆順江東下，載著劉備最後的希望。"
           },
           "seconds": 16.5,
           "eventIds": [

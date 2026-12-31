@@ -120,7 +120,7 @@ Accept it only if:
 
 Save as `public/assets/yellow-turbans/in.png`, then set `ready:true` for `yt-in` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Zhang Fei drags the inspector out by the hair, ties him to a hitching post and breaks a dozen willow switches on his legs. / Liu Bei stops the beating. Guan Yu says kill the man and quit this post: “A thorn bush is no place for a phoenix.”
+Fills the screen under this caption: Zhang Fei drags the inspector out by the hair, ties him to a hitching post and breaks a dozen willow switches on his legs. / Liu Bei stops the beating. “Kill the man and quit this post,” says Guan Yu. “A thorn bush is no place for a phoenix.”
 
 Attach, in this order:
 

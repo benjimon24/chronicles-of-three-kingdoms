@@ -5028,7 +5028,7 @@
           },
           "caption": {
             "en": "The rebels write to Cao Cao: “The Han is finished. The house of yellow must rise.” He curses them, and offers a pardon to all who surrender.",
-            "zh": "黃巾送來書信：「漢行已盡，黃家當立。」曹操看罷大罵，同時一再宣告：投降者免罪。"
+            "zh": "黃巾送來書信：「漢行已盡，黃家當立。」曹操看罷大罵，同時一再宣告：「投降者免罪。」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -7300,8 +7300,8 @@
             "zh": "曹操下令屠城"
           },
           "caption": {
-            "en": "He leaves Xun Yu and Cheng Yu to guard his home and takes everyone else to war. His order: in every city we capture, kill everyone.",
-            "zh": "曹操留荀彧、程昱守住後方，其餘兵馬全數殺奔徐州。他下令：每破一城，城中百姓一律殺盡，為父報仇。"
+            "en": "He leaves Xun Yu and Cheng Yu to guard his home and takes everyone else to war. His order: “In every city we capture, kill everyone.”",
+            "zh": "曹操留荀彧、程昱守住後方，其餘兵馬全數殺奔徐州。他下令：「每破一城，城中百姓一律殺盡，為父報仇。」"
           },
           "seconds": 9.0,
           "eventIds": [
@@ -7705,8 +7705,8 @@
             "zh": "陳宮為民求情"
           },
           "caption": {
-            "en": "Tao Qian is innocent, says Chen Gong. “What have the people here ever done to you?” he asks. “Killing them will bring you no good.”",
-            "zh": "陳宮勸道，凶手是張闓，並非陶謙：「且州縣之民，與明公何讎？殺之不祥。」"
+            "en": "“Tao Qian is innocent,” says Chen Gong. “What have the people here ever done to you? Killing them will bring you no good.”",
+            "zh": "陳宮勸道：「凶手是張闓，並非陶謙。且州縣之民，與明公何讎？殺之不祥。」"
           },
           "seconds": 9.0,
           "eventIds": [
@@ -7804,7 +7804,7 @@
           },
           "caption": {
             "en": "Cao Cao snaps: “You walked out on me. How dare you show your face again?” He will cut out Tao Qian’s heart, he says.",
-            "zh": "曹操大怒：「公昔棄我而去，今有何面目復來相見？」又說，定要剜出陶謙的心肝，方解此恨。"
+            "zh": "曹操大怒：「公昔棄我而去，今有何面目復來相見？定要剜出陶謙的心肝，方解此恨。」"
           },
           "seconds": 8.5,
           "eventIds": [
@@ -8560,8 +8560,8 @@
             "zh": "糜竺請纓求救"
           },
           "caption": {
-            "en": "His officer Mi Zhu, a rich merchant, stops him. Hold the walls, he says. I will go north to Beihai, and bring its governor, Kong Rong, to save us.",
-            "zh": "陶謙的部下、富商出身的糜竺攔住他：只管堅守，我願往北海，求太守孔融發兵來救。"
+            "en": "His officer Mi Zhu, a rich merchant, stops him. “Hold the walls,” he says. “I will go north to Beihai, and bring its governor, Kong Rong, to save us.”",
+            "zh": "陶謙的部下、富商出身的糜竺攔住他：「只管堅守，我願往北海，求太守孔融發兵來救。」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -9092,7 +9092,7 @@
           },
           "caption": {
             "en": "His mother tells him to go and repay the debt. He rides alone through the rebel army, spears a dozen men and shouts for the gate to open.",
-            "zh": "母親命他去救孔融。太史慈單人匹馬殺入賊陣，如入無人之境，連挑十數人落馬，直到城下大叫：開門！"
+            "zh": "母親命他去救孔融。太史慈單人匹馬殺入賊陣，如入無人之境，連挑十數人落馬，直到城下大叫：「開門！」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -10358,7 +10358,7 @@
             "zh": "劉備許諾救徐州"
           },
           "caption": {
-            "en": "Save Xu with me, says Kong Rong. Liu Bei has too few men, but he promises: “Death has always come to everyone. Without trust, no one can stand.”",
+            "en": "“Save Xu with me,” says Kong Rong. Liu Bei has too few men, but he promises: “Death has always come to everyone. Without trust, no one can stand.”",
             "zh": "孔融請劉備同去救徐州，唯恐他失信。劉備兵少，仍一口答應：「自古皆有死，人無信不立。」"
           },
           "seconds": 10.0,
@@ -10458,10 +10458,10 @@
             "zh": "劉備向公孫瓚借兵"
           },
           "caption": {
-            "en": "He asks his old friend Gongsun Zan for soldiers. Cao Cao never harmed you, says Gongsun Zan. Why fight him? I gave my word, says Liu Bei.",
-            "zh": "劉備向老友公孫瓚借兵。公孫瓚不解：曹操與你無仇，何苦替人出力？劉備答：我已許了人，不敢失信。"
+            "en": "He asks his old friend Gongsun Zan for soldiers. “Cao Cao never harmed you,” says Gongsun Zan. “Why fight him?” “I gave my word,” says Liu Bei.",
+            "zh": "劉備向老友公孫瓚借兵。公孫瓚不解：「曹操與你無仇，何苦替人出力？」劉備答：「我已許了人，不敢失信。」"
           },
-          "seconds": 9.5,
+          "seconds": 10.0,
           "eventIds": [
             "borrows-troops"
           ],
@@ -11385,8 +11385,8 @@
             "zh": "陶謙一讓徐州"
           },
           "caption": {
-            "en": "Whoever holds the governor’s seal rules Xu. Tao Qian puts it in front of Liu Bei. I am old and useless, he says. Take my province.",
-            "zh": "陶謙命人取來徐州牌印，捧到劉備面前。誰掌此印，誰就是徐州之主。陶謙說：老夫年邁無能，情願相讓。"
+            "en": "Whoever holds the governor’s seal rules Xu. Tao Qian puts it in front of Liu Bei. “I am old and useless,” he says. “Take my province.”",
+            "zh": "陶謙命人取來徐州牌印，捧到劉備面前。誰掌此印，誰就是徐州之主。陶謙說：「老夫年邁無能，情願相讓。」"
           },
           "seconds": 9.0,
           "eventIds": [
@@ -11484,7 +11484,7 @@
           },
           "caption": {
             "en": "Liu Bei is shocked. Did Tao Qian think he came to steal his land? He bows and swears: “If I ever had such a thought, may Heaven abandon me!”",
-            "zh": "劉備大驚：莫非疑心我是來奪徐州的？他離席下拜，發誓道：「若舉此念，皇天不佑！」"
+            "zh": "劉備大驚：「莫非疑心我是來奪徐州的？」他離席下拜，發誓道：「若舉此念，皇天不佑！」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -11581,7 +11581,7 @@
             "zh": "曹操怒罵劉備"
           },
           "caption": {
-            "en": "Liu Bei writes to Cao Cao: save the country first, and settle your own quarrel later. “Who is Liu Bei, to lecture me in a letter?” roars Cao Cao.",
+            "en": "Liu Bei writes to Cao Cao: “Save the country first, and settle your own quarrel later.” “Who is Liu Bei, to lecture me in a letter?” roars Cao Cao.",
             "zh": "劉備致書曹操，勸他先救國難，後報私仇。曹操看罷大罵：「劉備何人，敢以書來勸我！」"
           },
           "seconds": 10.0,
@@ -12351,8 +12351,8 @@
             "zh": "荀彧識破張邈"
           },
           "caption": {
-            "en": "Xun Yu is guarding Juancheng for Cao Cao. Zhang Miao sends him word: Lu Bu has come to help, so give him food. Xun Yu sees the lie and bars the gates.",
-            "zh": "荀彧替曹操留守鄄城。張邈派人來說：呂將軍是來助曹公打陶謙的，快供軍糧。荀彧一聽便知有詐，立刻布防守城。"
+            "en": "Xun Yu is guarding Juancheng for Cao Cao. Zhang Miao sends him word: “Lu Bu has come to help, so give him food.” Xun Yu sees the lie and bars the gates.",
+            "zh": "荀彧替曹操留守鄄城。張邈派人來說：「呂將軍是來助曹公打陶謙的，快供軍糧。」荀彧一聽便知有詐，立刻布防守城。"
           },
           "seconds": 11.5,
           "eventIds": [
@@ -12657,8 +12657,8 @@
             "zh": "郭貢兵臨城下"
           },
           "caption": {
-            "en": "Next, a governor named Guo Gong arrives with tens of thousands of men and asks to see Xun Yu. Don’t go, says Xiahou Dun. They will kill you.",
-            "zh": "豫州刺史郭貢又帶數萬人來到城下，指名要見荀彧。夏侯惇勸道：您是一州支柱，去了必有危險。"
+            "en": "Next, a governor named Guo Gong arrives with tens of thousands of men and asks to see Xun Yu. “Don’t go,” says Xiahou Dun. “They will kill you.”",
+            "zh": "豫州刺史郭貢又帶數萬人來到城下，指名要見荀彧。夏侯惇勸道：「您是一州支柱，去了必有危險。」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -12850,8 +12850,8 @@
             "zh": "荀彧出城見郭貢"
           },
           "caption": {
-            "en": "He has not picked a side yet, says Xun Yu, but if I hide, he will. He goes out and shows no fear. Guo Gong takes his army home.",
-            "zh": "荀彧說：他主意未定，我若躲著不見，反而逼他動手。說罷出城相見，毫無懼色。郭貢見了，引兵退去。"
+            "en": "“He has not picked a side yet,” says Xun Yu, “but if I hide, he will.” He goes out and shows no fear. Guo Gong takes his army home.",
+            "zh": "荀彧說：「他主意未定，我若躲著不見，反而逼他動手。」說罷出城相見，毫無懼色。郭貢見了，引兵退去。"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -13276,8 +13276,8 @@
             "zh": "曹操驚聞兗州失守"
           },
           "caption": {
-            "en": "A rider reaches Cao Cao outside Tan: Lu Bu has taken Yan! Cao Cao turns pale and cries: “If Yan is lost, I have no home to go back to!”",
-            "zh": "流星馬飛報曹營：呂布已襲破兗州。曹操大驚：「兗州有失，使吾無家可歸矣！」"
+            "en": "A rider reaches Cao Cao outside Tan: “Lu Bu has taken Yan!” Cao Cao turns pale and cries: “If Yan is lost, I have no home to go back to!”",
+            "zh": "流星馬飛報曹營：「呂布已襲破兗州。」曹操大驚：「兗州有失，使吾無家可歸矣！」"
           },
           "seconds": 10.5,
           "eventIds": [
@@ -13405,8 +13405,8 @@
             "zh": "郭嘉教曹操賣人情"
           },
           "caption": {
-            "en": "Cao Cao’s adviser Guo Jia says: do Liu Bei a favor. Tell him you are leaving because he asked. Cao Cao sends a polite reply and races home.",
-            "zh": "謀士郭嘉說：正好賣個人情給劉備，就說看在他的面上退兵。曹操依計回信，連夜趕回兗州。"
+            "en": "Cao Cao’s adviser Guo Jia says: “Do Liu Bei a favor. Tell him you are leaving because he asked.” Cao Cao sends a polite reply and races home.",
+            "zh": "謀士郭嘉說：「正好賣個人情給劉備，就說看在他的面上退兵。」曹操依計回信，連夜趕回兗州。"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -13766,8 +13766,8 @@
             "zh": "陶謙再讓徐州"
           },
           "caption": {
-            "en": "Cao Cao is gone, and Tao Qian seats Liu Bei in the place of honor. My sons cannot govern, he says. Please, take Xu Province.",
-            "zh": "曹操退兵，陶謙大喜，設宴請劉備坐上座，當眾說：我兩個兒子都不成器，徐州只有劉公能領。"
+            "en": "Cao Cao is gone, and Tao Qian seats Liu Bei in the place of honor. “My sons cannot govern,” he says. “Please, take Xu Province.”",
+            "zh": "曹操退兵，陶謙大喜，設宴請劉備坐上座，當眾說：「我兩個兒子都不成器，徐州只有劉公能領。」"
           },
           "seconds": 9.0,
           "eventIds": [
@@ -13890,8 +13890,8 @@
             "zh": "劉備推舉袁術"
           },
           "caption": {
-            "en": "I came to do what is right, says Liu Bei. If I take his land, the world will call me a thief. Give it to Yuan Shu, from the great Yuan family.",
-            "zh": "劉備說：我為義而來，若無故占了徐州，天下人都要罵我無義。袁術四世三公，何不讓給他？"
+            "en": "“I came to do what is right,” says Liu Bei. “If I take his land, the world will call me a thief. Give it to Yuan Shu, from the great Yuan family.”",
+            "zh": "劉備說：「我為義而來，若無故占了徐州，天下人都要罵我無義。袁術四世三公，何不讓給他？」"
           },
           "seconds": 11.5,
           "eventIds": [
@@ -14537,7 +14537,7 @@
             "zh": "呂布陣前答曹操"
           },
           "caption": {
-            "en": "Why did you steal my land, asks Cao Cao. Lu Bu answers: “These are the cities of the Han. Everyone gets a share. Why only you?”",
+            "en": "“Why did you steal my land?” asks Cao Cao. Lu Bu answers: “These are the cities of the Han. Everyone gets a share. Why only you?”",
             "zh": "兩軍對陣，曹操質問呂布為何奪他州郡。呂布答：「漢家城池，諸人有分，偏爾合得？」"
           },
           "seconds": 9.0,
@@ -15288,10 +15288,10 @@
             "zh": "典韋一戟一人"
           },
           "caption": {
-            "en": "Ten paces, they shout! “Call me at five!” says Dian Wei. Five paces! He throws. Every halberd knocks a man off his horse. Not one misses.",
-            "zh": "從人大叫：十步了！典韋道：「五步乃呼我！」又叫：五步了！典韋飛戟出手，一戟一人墜馬，沒有一枝落空。"
+            "en": "“Ten paces!” they shout. “Call me at five!” says Dian Wei. “Five paces!” they shout. He throws. Every halberd knocks a man off his horse. Not one misses.",
+            "zh": "從人大叫：「十步了！」典韋道：「五步乃呼我！」從人又叫：「五步了！」典韋飛戟出手，一戟一人墜馬，沒有一枝落空。"
           },
-          "seconds": 9.5,
+          "seconds": 10.5,
           "eventIds": [
             "ten-paces"
           ],
@@ -15810,7 +15810,7 @@
             "zh": "陳宮設計誘曹操"
           },
           "caption": {
-            "en": "Chen Gong plans a trap. On Lu Bu’s orders, a rich man in Puyang named Tian writes to Cao Cao: Lu Bu has left. I will open the gate for you.",
+            "en": "Chen Gong plans a trap. On Lu Bu’s orders, a rich man in Puyang named Tian writes to Cao Cao: “Lu Bu has left. I will open the gate for you.”",
             "zh": "陳宮獻計。呂布便命濮陽富戶田氏寫密信給曹操，謊稱呂布已走，城中空虛，願開城門做內應。"
           },
           "seconds": 11.0,
@@ -16107,7 +16107,7 @@
             "zh": "曹操當先入城"
           },
           "caption": {
-            "en": "That night a gate swings open. Let us go first, an officer begs. “If I do not go myself, who will go forward?” says Cao Cao, and spurs his horse.",
+            "en": "That night a gate swings open. “Let us go first,” an officer begs. “If I do not go myself, who will go forward?” says Cao Cao, and spurs his horse.",
             "zh": "初更時分，城門大開。部將李典請曹操留在城外，讓眾人先進。曹操喝道：「我不自往，誰肯向前！」拍馬當先衝入。"
           },
           "seconds": 10.5,
@@ -16200,8 +16200,8 @@
             "zh": "曹操見空城知中計"
           },
           "caption": {
-            "en": "He reaches the governor’s hall and has not met a soul. The streets are empty. Now he understands. Turn back, he screams!",
-            "zh": "曹操一直衝到州衙門前，路上不見一個人。他猛然醒悟：中計了！急忙撥馬大叫：退兵！"
+            "en": "He reaches the governor’s hall and has not met a soul. The streets are empty. Now he understands. “Turn back!” he screams.",
+            "zh": "曹操一直衝到州衙門前，路上不見一個人。他猛然醒悟：「中計了！」急忙撥馬大叫：「退兵！」"
           },
           "seconds": 8.5,
           "eventIds": [
@@ -16732,7 +16732,7 @@
             "zh": "曹操巧騙呂布"
           },
           "caption": {
-            "en": "Lu Bu does not recognize him. Where is Cao Cao, he asks. Cao Cao points: “That is him ahead, on the yellow horse!” Lu Bu gallops off.",
+            "en": "Lu Bu does not recognize him. “Where is Cao Cao?” he asks. Cao Cao points: “That is him ahead, on the yellow horse!” Lu Bu gallops off.",
             "zh": "呂布沒認出他，喝問曹操在哪裡。曹操反手一指：「前面騎黃馬者是他。」呂布丟下他，縱馬向前追去。"
           },
           "seconds": 9.5,
@@ -17843,8 +17843,8 @@
             "zh": "程昱勸止曹操"
           },
           "caption": {
-            "en": "Cheng Yu asks him: “Do you think you could serve under him?” You still have three towns and ten thousand men, he says. Cao Cao refuses the offer.",
-            "zh": "程昱問：「將軍自度能為之下乎？」您還有三座城、上萬能戰之士，何必低頭？曹操這才打消念頭。"
+            "en": "Cheng Yu asks him: “Do you think you could serve under him? You still have three towns and ten thousand men.” Cao Cao refuses the offer.",
+            "zh": "程昱問：「將軍自度能為之下乎？您還有三座城、上萬能戰之士，何必低頭？」曹操這才打消念頭。"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -18532,8 +18532,8 @@
             "zh": "荀彧勸止攻徐州"
           },
           "caption": {
-            "en": "Xun Yu warns him: “You would trade the great for the small, and safety for danger.” First, he says, take your own home back from Lu Bu.",
-            "zh": "荀彧勸道：「是棄大而就小，去本而求末，以安而易危也。」當務之急，是先從呂布手中奪回兗州。"
+            "en": "Xun Yu warns him: “You would trade the great for the small, and safety for danger. First, take your own home back from Lu Bu.”",
+            "zh": "荀彧勸道：「是棄大而就小，去本而求末，以安而易危也。當務之急，是先從呂布手中奪回兗州。」"
           },
           "seconds": 9.5,
           "eventIds": [
@@ -18696,8 +18696,8 @@
             "zh": "曹操南下取糧"
           },
           "caption": {
-            "en": "Cao Cao’s army is starving. Xun Yu points south: the Yellow Turbans there have stolen plenty of grain, and they are easy to beat.",
-            "zh": "曹操軍中缺糧。荀彧指點他南下：汝南的黃巾餘黨搶了大批糧食，又不難打，正好取來養兵。"
+            "en": "Cao Cao’s army is starving. Xun Yu points south: “The Yellow Turbans there have stolen plenty of grain, and they are easy to beat.”",
+            "zh": "曹操軍中缺糧。荀彧指點他南下：「汝南的黃巾餘黨搶了大批糧食，又不難打，正好取來養兵。」"
           },
           "seconds": 9.0,
           "eventIds": [
@@ -19693,7 +19693,7 @@
             "zh": "許褚歸曹操"
           },
           "caption": {
-            "en": "Will you join me, asks Cao Cao. “I have always wanted to,” says Xu Chu. Now Cao Cao has the grain, and two giants to guard him.",
+            "en": "“Will you join me?” asks Cao Cao. “I have always wanted to,” says Xu Chu. Now Cao Cao has the grain, and two giants to guard him.",
             "zh": "曹操問他肯不肯歸順。許褚答：「固所願也。」曹操得了糧草，身邊又多了一員虎將。"
           },
           "seconds": 9.5,
@@ -21228,8 +21228,8 @@
             "zh": "呂布投奔劉備"
           },
           "caption": {
-            "en": "Lu Bu has nowhere to go. Yuan Shao is sending an army against him too. Try Liu Bei, says Chen Gong. He has just been given Xu Province.",
-            "zh": "呂布兵敗，走投無路，袁紹又派顏良來攻。陳宮說：聽聞劉備新領徐州，可去投奔。"
+            "en": "Lu Bu has nowhere to go. Yuan Shao is sending an army against him too. “Try Liu Bei,” says Chen Gong. “He has just been given Xu Province.”",
+            "zh": "呂布兵敗，走投無路，袁紹又派顏良來攻。陳宮說：「聽聞劉備新領徐州，可去投奔。」"
           },
           "seconds": 10.0,
           "eventIds": [
@@ -21472,8 +21472,8 @@
             "zh": "劉備出城迎呂布"
           },
           "caption": {
-            "en": "Liu Bei remembers a debt. If Lu Bu had not attacked Yan, he says, Cao Cao would never have left us. He rides out eight miles to welcome him.",
-            "zh": "劉備說：若非呂布襲取兗州，曹操怎會退兵？此恩不可忘。他親自出城三十里相迎。"
+            "en": "Liu Bei remembers a debt. “If Lu Bu had not attacked Yan,” he says, “Cao Cao would never have left us.” He rides out eight miles to welcome him.",
+            "zh": "劉備說：「若非呂布襲取兗州，曹操怎會退兵？此恩不可忘。」他親自出城三十里相迎。"
           },
           "seconds": 10.0,
           "eventIds": [

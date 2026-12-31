@@ -17,11 +17,13 @@ const CERTAINTY=['exact','approximate','disputed','unknown'];
 const INFANTRY_KM_PER_DAY=17;
 // A straight line longer than this usually cuts across hills or rivers that the road goes around.
 const STRAIGHT_KM=60;
-const SPEECH=/\b(says?|asks?|answers?|repl(y|ies)|tells?|cr(y|ies)|calls?|shouts?|roars?|snaps?|swears?|warns?|begs?|weeps?|laughs?|whispers?|curses?|orders?)\b/i;
+const SPEECH=/\b(says?|asks?|answers?|repl(y|ies)|tells?|cr(y|ies)|calls?|shouts?|roars?|snaps?|swears?|warns?|begs?|weeps?|laughs?|whispers?|curses?|orders?|promises|adds|writes|told|said|asked|answered)\b/i;
 /** Does the caption hand the quoted words to someone? "Liu Xie snaps: “…”" and "“…” says Guan Yu" do. A quote standing alone does not. */
 export function speakerIsClear(caption,name){
   const open=caption.indexOf('“');
   if(open<0||/[:,]$/.test(caption.slice(0,open).trim()))return true;
+  // "“Why?” asks Cao Cao. Lu Bu answers: “…”" names the second speaker before the line.
+  if([...caption.matchAll(/([^.!?“”]*):\s*“/g)].some(([,before])=>before.includes(name)||/\b(he|she|they)\b/i.test(before)))return true;
   // Otherwise look right after each closing mark, up to the end of that sentence.
   return [...caption.matchAll(/”([^“.!?]*)/g)].some(([,after])=>SPEECH.test(after)&&(after.includes(name)||/\b(he|she|they)\b/i.test(after)));
 }
@@ -31,6 +33,32 @@ const plain=t=>t.replace(/\{\{ProperNoun\|([^{}|]*)\}\}/g,'$1').replace(/\[\[(?:
 const trimmed=(said,full)=>{let i=0;for(const w of full)if(w===said[i])i++;return i===said.length};
 // The saved novel often misprints Red Hare (赤兔) as 赤免.
 const han=t=>plain(t).replace(/\P{Script=Han}/gu,'').replaceAll('赤免','赤兔');
+
+const wordsOf=(t,l)=>l==='zh'?[...han(t??'')]:(t??'').toLowerCase().replace(/[’']/g,'').match(/[\p{L}\p{N}]+/gu)??[];
+/** Is a famous line in this caption word for word? It may be split around "says X", and the speaker may say more before or after it. */
+export function quoteIsWordForWord(caption,quote,l){
+  const lines=[...caption.matchAll(/[“「]([^”」]+)[”」]/g)].flatMap(x=>x[1].split(/[.!?。！？；]/)).map(x=>wordsOf(x,l)).filter(x=>x.length);
+  const full=wordsOf(quote,l),enough=Math.min(full.length,3);
+  return lines.some((_,i)=>lines.slice(i).some((_,n)=>{
+    const said=lines.slice(i,i+n+1).flat();
+    return said.length>=enough&&trimmed(said,full);
+  }));
+}
+const WHO='(?:the |his |her |one |an? )?(?:[\\p{L}’-]+ ?){1,4}?';
+const TAG='(?:says?|asks?|shouts?|cries|cry|roars?|repl(?:y|ies)|answers?|snaps?|calls?|whispers?|laughs|begs?|warns?|thinks?|tells?|screams?|sighs|swears|writes?|demands|sneers|yells|pleads|adds)';
+const SPEECH_ZH='(?:說|道|問|答|喊|叫|罵|勸|令|想|書|諫|報|歎|嘆|笑|呼|喝)';
+/** Direct speech outside quotation marks. It can miss a line that has no speaker, so read the captions too. */
+export function unmarkedSpeech(caption,l){
+  const left=caption.replace(/“[^”]*”|「[^」]*」/g,'§');
+  const found=l==='zh'
+    ?[`[^。§]*${SPEECH_ZH}[^。§：，]{0,3}：(?!§)[^。§]*`,'[^。§？！]*[我你您吾][^。§？！]*']
+    :[ // "Take it, says Liu Bei." and "Take it, he tells Liu Bei." "He bows, says he is sorry" is reported speech.
+      `[^.?!§]*[^.?!§\\s][,?!] ${TAG} (?!(?:he|she|they|it|no|yes|that|who|why|how|what|for|to)\\b)[^.§]*(?=\\.|$)`,
+      `[^.?!§]*[^.?!§\\s][,?!] (?!(?:and|but|then|so|while|who|when|as|or) )${WHO} ${TAG}(?: (?:him|her|them|\\p{Lu}[^.,§]*|the \\p{L}+))?(?=[.,!]|$)(?!, §)`,
+      `[^.?!§]*\\b(?:says|asks|shouts|cries|roars|replies|answers|snaps|whispers|begs|warns|orders|writes|answers|promises)\\b[^.?!§]{0,20}: (?!§)[^.§]*`,
+      '[^.?!§]*\\b(?:I|I’m|I’ll|my|me|we|our|us|you|your)\\b[^.?!§]*'];
+  return [...new Set(found.flatMap(p=>[...left.matchAll(new RegExp(p,'gu'))].map(x=>x[0].trim())))];
+}
 
 export function distanceKm(points){
   const rad=d=>d*Math.PI/180;
@@ -152,15 +180,19 @@ export function check(d,{final=false,texts}={}){
       lastOrder=Math.max(lastOrder,e.order);
     }
     if(s.quoteId&&known(s.id,quotes,s.quoteId,'quote')){
-      const words=(t,l)=>l==='zh'?[...han(t??'')]:(t??'').toLowerCase().replace(/[’']/g,'').match(/[\p{L}\p{N}]+/gu)??[];
       for(const l of ['en','zh']){
-        const said=[...(s.caption?.[l]??'').matchAll(/[“「]([^”」]+)[”」]/g)].map(x=>x[1]).join('');
-        if(!said)warn(s.id,`quoteId is set but the ${l} caption has no quotation marks`);
-        else if(!trimmed(words(said,l),words(quotes.get(s.quoteId)[l],l)))warn(s.id,`the ${l} caption's wording differs from quote ${s.quoteId}`);
+        const text=s.caption?.[l]??'';
+        if(!/[“「]/.test(text))warn(s.id,`quoteId is set but the ${l} caption has no quotation marks`);
+        else if(!quoteIsWordForWord(text,quotes.get(s.quoteId)[l],l))warn(s.id,`the ${l} caption's wording differs from quote ${s.quoteId}`);
       }
       const speaker=people.get(quotes.get(s.quoteId).speaker)?.name?.en?.replace(/ \(.*\)$/,'');
       if(speaker&&!speakerIsClear(s.caption?.en??'',speaker))warn(s.id,`say in the same sentence that ${speaker} speaks: "${s.caption?.en}"`);
-    }else if(/[“「]/.test((s.caption?.en??'')+(s.caption?.zh??'')))error(s.id,'quotation marks but no quoteId');
+    }
+    for(const l of ['en','zh']){
+      const text=s.caption?.[l]??'';
+      if(/[“”「」]/.test(text.replace(/“[^“”]*”|「[^「」]*」/g,'')))error(s.id,`a quotation mark is not closed in the ${l} caption`);
+      for(const line of unmarkedSpeech(text,l))warn(s.id,`is this someone's direct words? Put them in marks (${l}): "${line}"`);
+    }
 
     if(!s.map){incomplete(s.id,'no map');for(const k of s.kills??[])dead.set(k.victim,s.id);continue}
     const routes=new Map((s.map.routes??[]).map(r=>[r.id,r]));

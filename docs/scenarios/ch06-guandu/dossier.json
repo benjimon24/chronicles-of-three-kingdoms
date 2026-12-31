@@ -3470,8 +3470,8 @@
             "zh": "袁紹決意南征"
           },
           "caption": {
-            "en": "Wait and wear him down, says his adviser Tian Feng. Then Liu Bei speaks, a guest who lost everything to Cao Cao. “If you do not punish him, you fail the empire,” says Liu Bei. Yuan Shao will march.",
-            "zh": "謀士田豐勸袁紹：不如久持，慢慢拖垮他。寄居帳下的劉備剛被曹操打得家破人散，他說：「曹操欺君之賊，明公若不討之，恐失大義於天下。」袁紹決意出兵。"
+            "en": "“Wait and wear him down,” says his adviser Tian Feng. Then Liu Bei speaks, a guest who lost everything to Cao Cao. “If you do not punish him, you fail the empire,” says Liu Bei. Yuan Shao will march.",
+            "zh": "謀士田豐勸袁紹：「不如久持，慢慢拖垮他。」寄居帳下的劉備剛被曹操打得家破人散，他說：「曹操欺君之賊，明公若不討之，恐失大義於天下。」袁紹決意出兵。"
           },
           "seconds": 13.5,
           "eventIds": [
@@ -3705,8 +3705,8 @@
             "zh": "關羽再拜受赤兔"
           },
           "caption": {
-            "en": "Then Cao Cao gives him Lu Bu’s horse, Red Hare. For the first time, Guan Yu bows. You never bowed for gold, says Cao Cao. Why a horse? “When I learn where my brother is, I can reach him in a single day,” says Guan Yu. Cao Cao wishes he had kept it.",
-            "zh": "曹操又把呂布的赤兔馬送給他。關羽連連下拜。曹操不快：我送金銀美女，你從不下拜，為何得一匹馬卻如此歡喜？關羽答：「若知兄長下落，可一日而見面矣。」曹操愕然，後悔不已。"
+            "en": "Then Cao Cao gives him Lu Bu’s horse, Red Hare. For the first time, Guan Yu bows. “You never bowed for gold,” says Cao Cao. “Why a horse?” “When I learn where my brother is, I can reach him in a single day,” says Guan Yu. Cao Cao wishes he had kept it.",
+            "zh": "曹操又把呂布的赤兔馬送給他。關羽連連下拜。曹操不快：「我送金銀美女，你從不下拜，為何得一匹馬卻如此歡喜？」關羽答：「若知兄長下落，可一日而見面矣。」曹操愕然，後悔不已。"
           },
           "seconds": 18.5,
           "eventIds": [
@@ -4303,10 +4303,10 @@
             "zh": "顏良擊敗徐晃"
           },
           "caption": {
-            "en": "Who dares to face him now? Xu Huang, one of Cao Cao’s best generals, takes up his great axe. He lasts twenty rounds, then turns and rides for his life. Behind Cao Cao, the generals shiver.",
-            "zh": "曹操問：如今誰敢當之？大將徐晃應聲而出，掄起大斧，與顏良大戰二十回合，抵擋不住，敗回本陣。曹操身後，諸將無不心寒。"
+            "en": "“Who dares to face him now?” asks Cao Cao. Xu Huang, one of Cao Cao’s best generals, takes up his great axe. He lasts twenty rounds, then turns and rides for his life. Behind Cao Cao, the generals shiver.",
+            "zh": "曹操問：「如今誰敢當之？」大將徐晃應聲而出，掄起大斧，與顏良大戰二十回合，抵擋不住，敗回本陣。曹操身後，諸將無不心寒。"
           },
-          "seconds": 13.0,
+          "seconds": 14.0,
           "eventIds": [
             "yan-liang-duels"
           ],
@@ -4466,8 +4466,8 @@
             "zh": "曹操不願用關羽"
           },
           "caption": {
-            "en": "Only one man can beat Yan Liang, says Cao Cao’s adviser Cheng Yu: Guan Yu. But Guan Yu has sworn to go once his debt is paid. “I am afraid he will repay me and leave,” says Cao Cao.",
-            "zh": "謀士程昱說：能敵顏良的，只有一人，關羽。可關羽有言在先，立功報恩之後便走。曹操遲疑道：「吾恐他立了功便去。」"
+            "en": "“Only one man can beat Yan Liang,” says Cao Cao’s adviser Cheng Yu: “Guan Yu.” But Guan Yu has sworn to go once his debt is paid. “I am afraid he will repay me and leave,” says Cao Cao.",
+            "zh": "謀士程昱說：「能敵顏良的，只有一人，關羽。」可關羽有言在先，立功報恩之後便走。曹操遲疑道：「吾恐他立了功便去。」"
           },
           "seconds": 13.5,
           "eventIds": [
@@ -4583,8 +4583,8 @@
             "zh": "程昱借刀殺人"
           },
           "caption": {
-            "en": "Then make sure he has nowhere to go, says Cheng Yu. Liu Bei must be with Yuan Shao. When Guan Yu kills Yuan Shao’s general, Yuan Shao will blame Liu Bei. “With Liu Bei dead, where else could Guan Yu go?” says Cheng Yu. Cao Cao sends for Guan Yu.",
-            "zh": "程昱獻計：劉備若還活著，必在袁紹那裡。關羽一破袁軍，袁紹必定疑心劉備，把他殺掉。「備既死，雲長又安往乎？」曹操大喜，立刻派人去請關羽。"
+            "en": "“Then make sure he has nowhere to go,” says Cheng Yu. “Liu Bei must be with Yuan Shao. When Guan Yu kills Yuan Shao’s general, Yuan Shao will blame Liu Bei. With Liu Bei dead, where else could Guan Yu go?” Cao Cao sends for Guan Yu.",
+            "zh": "程昱獻計：「劉備若還活著，必在袁紹那裡。關羽一破袁軍，袁紹必定疑心劉備，把他殺掉。備既死，雲長又安往乎？」曹操大喜，立刻派人去請關羽。"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -4729,8 +4729,8 @@
             "zh": "關羽獻顏良首級"
           },
           "caption": {
-            "en": "Guan Yu lays Yan Liang’s head before Cao Cao. You are more than human! says Cao Cao. “My brother Zhang Fei can take a general’s head from an army of a million as if from his own pocket,” says Guan Yu.",
-            "zh": "關羽把顏良首級獻於曹操面前。曹操說：將軍真神人也！關羽答：我何足道哉？「吾弟張翼德於百萬軍中取上將之頭，如探囊取物耳。」"
+            "en": "Guan Yu lays Yan Liang’s head before Cao Cao. “You are more than human!” says Cao Cao. “My brother Zhang Fei can take a general’s head from an army of a million as if from his own pocket,” says Guan Yu.",
+            "zh": "關羽把顏良首級獻於曹操面前。曹操說：「將軍真神人也！」關羽答：「我何足道哉？吾弟張翼德於百萬軍中取上將之頭，如探囊取物耳。」"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -4841,8 +4841,8 @@
             "zh": "曹操命諸將記住張飛"
           },
           "caption": {
-            "en": "Cao Cao turns pale. If you ever meet this Zhang Fei, he tells his generals, be careful. He has them write the name inside the hems of their robes, so that no one forgets.",
-            "zh": "曹操大驚，回頭吩咐眾將：今後若遇見張飛，千萬不可輕敵！他還命人把張飛的名字寫在衣袍襟底，好牢牢記住。"
+            "en": "Cao Cao turns pale. “If you ever meet this Zhang Fei,” he tells his generals, “be careful.” He has them write the name inside the hems of their robes, so that no one forgets.",
+            "zh": "曹操大驚，回頭吩咐眾將：「今後若遇見張飛，千萬不可輕敵！」他還命人把張飛的名字寫在衣袍襟底，好牢牢記住。"
           },
           "seconds": 12.0,
           "eventIds": [
@@ -4928,8 +4928,8 @@
             "zh": "袁紹下令斬劉備"
           },
           "caption": {
-            "en": "A red face, a long beard and a huge blade, say Yan Liang’s beaten men. That is Liu Bei’s brother, Guan Yu, says Ju Shou. Yuan Shao turns on Liu Bei. Your brother killed my best general, and you were in it! Take him out and cut off his head.",
-            "zh": "敗兵回報：一個赤面長鬚、使大刀的勇將，單騎入陣斬了顏良。沮授說，那必是劉備的義弟關羽。袁紹大怒，指著劉備：你弟弟殺我愛將，你必定同謀！刀斧手，推出去斬了！"
+            "en": "“A red face, a long beard and a huge blade,” say Yan Liang’s beaten men. “That is Liu Bei’s brother, Guan Yu,” says Ju Shou. Yuan Shao turns on Liu Bei: “Your brother killed my best general, and you were in it! Take him out and cut off his head.”",
+            "zh": "敗兵回報：「一個赤面長鬚、使大刀的勇將，單騎入陣斬了顏良。」沮授說：「那必是劉備的義弟關羽。」袁紹大怒，指著劉備：「你弟弟殺我愛將，你必定同謀！刀斧手，推出去斬了！」"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -5035,7 +5035,7 @@
           },
           "caption": {
             "en": "Liu Bei does not beg. “Many men look alike. Is every red face with a long beard Guan Yu?” he asks. Yuan Shao wavers, scolds Ju Shou for nearly killing a good man, and gives Liu Bei the seat beside him.",
-            "zh": "劉備面不改色：「天下同貌者不少，豈赤面長鬚之人，即為關某也？」袁紹本無主見，反過來責怪沮授：險些讓我錯殺好人！又請劉備回帳上座。"
+            "zh": "劉備面不改色：「天下同貌者不少，豈赤面長鬚之人，即為關某也？」袁紹本無主見，反過來責怪沮授：「險些讓我錯殺好人！」又請劉備回帳上座。"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -5130,8 +5130,8 @@
             "zh": "劉備望見關羽旗號"
           },
           "caption": {
-            "en": "A red-faced man again, the scouts shout. Liu Bei gallops forward to see. Far off, a banner races through the fighting, and it carries Guan Yu’s name. “So my brother really is with Cao Cao!” says Liu Bei, and quietly thanks heaven.",
-            "zh": "探馬急報：又是那個赤面長鬚的，斬了文醜！劉備縱馬上前，遠遠望見一面大旗往來如飛，上面正是漢壽亭侯關雲長七個大字。他暗暗謝天謝地：「原來吾弟果然在曹操處！」"
+            "en": "“A red-faced man again!” the scouts shout. Liu Bei gallops forward to see. Far off, a banner races through the fighting, and it carries Guan Yu’s name. “So my brother really is with Cao Cao!” says Liu Bei, and quietly thanks heaven.",
+            "zh": "探馬急報：「又是那個赤面長鬚的，斬了文醜！」劉備縱馬上前，遠遠望見一面大旗往來如飛，上面正是漢壽亭侯關雲長七個大字。他暗暗謝天謝地：「原來吾弟果然在曹操處！」"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -5266,10 +5266,10 @@
             "zh": "袁紹再斬劉備"
           },
           "caption": {
-            "en": "Now Wen Chou is dead as well, and this time everyone knows who did it. “How dare that big-eared traitor!” shouts Yuan Shao. Liu Bei has hardly got off his horse. Take him out and behead him!",
-            "zh": "連文醜也死了，而且這一次，人人都認得是關羽。袁紹破口大罵：「大耳賊焉敢如此！」劉備剛回到營中，還沒站穩，袁紹又喝令：推出去，斬了！"
+            "en": "Now Wen Chou is dead as well, and this time everyone knows who did it. “How dare that big-eared traitor!” shouts Yuan Shao. Liu Bei has hardly got off his horse. “Take him out and behead him!” orders Yuan Shao.",
+            "zh": "連文醜也死了，而且這一次，人人都認得是關羽。袁紹破口大罵：「大耳賊焉敢如此！」劉備剛回到營中，還沒站穩，袁紹又喝令：「推出去，斬了！」"
           },
-          "seconds": 13.5,
+          "seconds": 14.0,
           "eventIds": [
             "second-order"
           ],
@@ -5375,8 +5375,8 @@
             "zh": "劉備道破借刀計"
           },
           "caption": {
-            "en": "Let me speak, then kill me, says Liu Bei. Cao Cao has always feared me. He sent Guan Yu after your generals to make you angry. “He is borrowing your hand to kill me,” says Liu Bei. Yuan Shao waves the guards away.",
-            "zh": "劉備說：容我說完再死。曹操一向忌憚我，知道我在明公這裡，才特意讓關羽殺你二將，好激怒你。「此借公之手以殺劉備也！」袁紹恍然大悟，喝退左右。"
+            "en": "“Let me speak, then kill me,” says Liu Bei. “Cao Cao has always feared me. He sent Guan Yu after your generals to make you angry. He is borrowing your hand to kill me.” Yuan Shao waves the guards away.",
+            "zh": "劉備說：「容我說完再死。曹操一向忌憚我，知道我在明公這裡，才特意讓關羽殺你二將，好激怒你。此借公之手以殺劉備也！」袁紹恍然大悟，喝退左右。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -5462,8 +5462,8 @@
             "zh": "劉備致書關羽"
           },
           "caption": {
-            "en": "I can bring Guan Yu to your side, he promises. That night he writes. We swore to die together. Why have you left me? “If you want fame and riches, take my head and finish the job,” writes Liu Bei. A messenger slips away with the letter.",
-            "zh": "劉備許諾把關羽招來。當夜，他修下一封密信：當初桃園結盟，誓以同死，為何中途相違？「君必欲取功名，圖富貴，願獻備首級以成全功。」信使藏好書信，潛往曹營。"
+            "en": "“I can bring Guan Yu to your side,” Liu Bei promises. That night he writes: “We swore to die together. Why have you left me? If you want fame and riches, take my head and finish the job.” A messenger slips away with the letter.",
+            "zh": "劉備許諾把關羽招來。當夜，他修下一封密信：「當初桃園結盟，誓以同死，為何中途相違？君必欲取功名，圖富貴，願獻備首級以成全功。」信使藏好書信，潛往曹營。"
           },
           "seconds": 16.5,
           "eventIds": [
@@ -5581,8 +5581,8 @@
             "zh": "張遼趕上關羽"
           },
           "caption": {
-            "en": "Guan Yu cannot ride fast. He is guarding the carriage with Liu Bei’s wives. His friend Zhang Liao gallops up behind. Have you come to take me back? “Even if his iron riders come, I will fight to the death,” says Guan Yu.",
-            "zh": "赤兔馬日行千里，關羽卻要護送兩位嫂嫂的車仗，只能緩緩而行。好友張遼飛馬趕來。關羽橫刀問：是來追我回去嗎？「便是丞相鐵騎來，吾願決一死戰！」"
+            "en": "Guan Yu cannot ride fast. He is guarding the carriage with Liu Bei’s wives. His friend Zhang Liao gallops up behind. “Have you come to take me back?” asks Guan Yu. “Even if his iron riders come, I will fight to the death.”",
+            "zh": "赤兔馬日行千里，關羽卻要護送兩位嫂嫂的車仗，只能緩緩而行。好友張遼飛馬趕來。關羽橫刀問：「是來追我回去嗎？便是丞相鐵騎來，吾願決一死戰！」"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -5717,8 +5717,8 @@
             "zh": "曹操送行"
           },
           "caption": {
-            "en": "Cao Cao arrives with a few dozen riders, and none of them has a weapon. Why the hurry? he asks. He offers gold for the journey. Guan Yu, alone on the bridge with his blade across his saddle, will not take it.",
-            "zh": "曹操帶著數十騎趕到，人人手中都沒有兵器。雲長，走得這麼急？他命人捧上一盤黃金作路費。關羽橫刀立馬，獨自守在橋上，不肯收。"
+            "en": "Cao Cao arrives with a few dozen riders, and none of them has a weapon. “Why the hurry?” he asks. He offers gold for the journey. Guan Yu, alone on the bridge with his blade across his saddle, will not take it.",
+            "zh": "曹操帶著數十騎趕到，人人手中都沒有兵器。曹操問：「雲長，走得這麼急？」他命人捧上一盤黃金作路費。關羽橫刀立馬，獨自守在橋上，不肯收。"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -5860,7 +5860,7 @@
             "zh": "關羽刀尖挑袍"
           },
           "caption": {
-            "en": "Then take this robe, says Cao Cao. Guan Yu fears a trick and stays on his horse. He reaches down, lifts the robe on the tip of his blade and throws it over his shoulders. “Thank you for the robe. We will meet again,” says Guan Yu.",
+            "en": "“Then take this robe,” says Cao Cao. Guan Yu fears a trick and stays on his horse. He reaches down, lifts the robe on the tip of his blade and throws it over his shoulders. “Thank you for the robe. We will meet again,” says Guan Yu.",
             "zh": "曹操又命人捧上一領錦袍。關羽怕有變故，不敢下馬，伸出青龍刀，用刀尖挑起錦袍，披在身上，回頭謝道：「蒙丞相賜袍，異日更得相會。」"
           },
           "seconds": 16.5,
@@ -5986,8 +5986,8 @@
             "zh": "曹操縱關羽"
           },
           "caption": {
-            "en": "How rude! says Xu Chu, the captain of his guard. Let me seize him. “He was one rider, and we were dozens. How could he not be wary?” says Cao Cao. He goes home sighing. No one has thought to give Guan Yu a travel pass.",
-            "zh": "猛將許褚大怒：此人太無禮，何不拿下？曹操說：「彼一人一騎，吾數十餘人，安得不疑？」他一路嘆息而歸。只是誰也沒想到，關羽身上並沒有過關的文書。"
+            "en": "“How rude!” says Xu Chu, the captain of his guard. “Let me seize him.” “He was one rider, and we were dozens. How could he not be wary?” says Cao Cao. He goes home sighing. No one has thought to give Guan Yu a travel pass.",
+            "zh": "猛將許褚大怒：「此人太無禮，何不拿下？」曹操說：「彼一人一騎，吾數十餘人，安得不疑？」他一路嘆息而歸。只是誰也沒想到，關羽身上並沒有過關的文書。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -6294,8 +6294,8 @@
             "zh": "關羽斬孔秀"
           },
           "caption": {
-            "en": "Guan Yu sends the carriage back out of harm’s way and rides at him. One clash, and Kong Xiu is dead. The soldiers run. “I killed Kong Xiu because I had no choice,” Guan Yu calls after them. Tell Cao Cao so.",
-            "zh": "關羽讓車仗退後，縱馬提刀，直取孔秀。只一合，孔秀已死於馬下。士兵四散，關羽喊道：軍士休走！「吾殺孔秀，不得已也。」請你們轉告曹丞相。"
+            "en": "Guan Yu sends the carriage back out of harm’s way and rides at him. One clash, and Kong Xiu is dead. The soldiers run. “I killed Kong Xiu because I had no choice,” Guan Yu calls after them. “Tell Cao Cao so.”",
+            "zh": "關羽讓車仗退後，縱馬提刀，直取孔秀。只一合，孔秀已死於馬下。士兵四散，關羽喊道：「軍士休走！吾殺孔秀，不得已也。請你們轉告曹丞相。」"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -6449,7 +6449,7 @@
           },
           "caption": {
             "en": "The news runs ahead of him to Luoyang. Its governor, Han Fu, has a thousand men, and he is still afraid. “We cannot beat him by force. We need a trap,” says Han Fu. His officer Meng Tan offers to be the bait.",
-            "zh": "消息先一步傳到洛陽。太守韓福手下有一千人馬，仍然心驚：連顏良、文醜都死在他刀下。「今不可力敵，只須設計擒之。」牙將孟坦自告奮勇，願去誘敵。"
+            "zh": "消息先一步傳到洛陽。太守韓福手下有一千人馬，仍然心驚，說：「連顏良、文醜都死在他刀下。今不可力敵，只須設計擒之。」牙將孟坦自告奮勇，願去誘敵。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -6901,7 +6901,7 @@
           },
           "caption": {
             "en": "Guan Yu understands. “Do you mean me well, or ill?” he asks Bian Xi. Then he sees the axes. Bian Xi runs through the temple and hurls an iron ball on a chain. Guan Yu knocks it aside and cuts him in two.",
-            "zh": "關羽會意，入席便問：卞君請我，「是好意？還是歹意？」話未說完，已望見壁衣中的刀斧手。卞喜繞廊而逃，暗擲流星鎚。關羽一刀隔開，趕上前去，把他劈為兩段。"
+            "zh": "關羽會意，入席便問：「卞君請我，是好意？還是歹意？」話未說完，已望見壁衣中的刀斧手。卞喜繞廊而逃，暗擲流星鎚。關羽一刀隔開，趕上前去，把他劈為兩段。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -7387,8 +7387,8 @@
             "zh": "秦琪守渡口"
           },
           "caption": {
-            "en": "The last barrier is the Yellow River. Young Qin Qi, one of Xiahou Dun’s officers, holds the ferry. “Even with wings, you could not fly across!” says Qin Qi. Do you think you are better than Yan Liang? asks Guan Yu.",
-            "zh": "最後一關，黃河渡口。守將秦琪是夏侯惇的部下，年少氣盛：「你便插翅，也飛不過去！」關羽問他：你比顏良、文醜如何？"
+            "en": "The last barrier is the Yellow River. Young Qin Qi, one of Xiahou Dun’s officers, holds the ferry. “Even with wings, you could not fly across!” says Qin Qi. “Do you think you are better than Yan Liang?” asks Guan Yu.",
+            "zh": "最後一關，黃河渡口。守將秦琪是夏侯惇的部下，年少氣盛：「你便插翅，也飛不過去！」關羽問他：「你比顏良、文醜如何？」"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -7672,8 +7672,8 @@
             "zh": "關羽馬上自嘆"
           },
           "caption": {
-            "en": "On the far bank he looks back. “I never wanted to kill my way here,” says Guan Yu. When Cao Cao hears of it, he will think I repaid his kindness with blood.",
-            "zh": "過了黃河，關羽在馬上長嘆：「吾非欲沿途殺人，奈事不得已也。」曹公知道了，必定以為我是忘恩負義之人。"
+            "en": "On the far bank he looks back. “I never wanted to kill my way here,” says Guan Yu. “When Cao Cao hears of it, he will think I repaid his kindness with blood.”",
+            "zh": "過了黃河，關羽在馬上長嘆：「吾非欲沿途殺人，奈事不得已也。曹公知道了，必定以為我是忘恩負義之人。」"
           },
           "seconds": 11.5,
           "eventIds": [
@@ -7797,8 +7797,8 @@
             "zh": "孫乾報信"
           },
           "caption": {
-            "en": "A rider comes from the north: Sun Qian, one of Liu Bei’s men. Stop! he says. Yuan Shao has tried twice to behead Liu Bei. He has slipped away to Runan, in the south, behind Cao Cao’s back.",
-            "zh": "北面一騎飛來，是劉備的幕僚孫乾。他說：不要再往北走！袁紹兩次要殺主公，主公已脫身南下，到汝南去了。關羽拚死渡過黃河，卻要掉頭回去。"
+            "en": "A rider comes from the north: Sun Qian, one of Liu Bei’s men. “Stop!” he says. “Yuan Shao has tried twice to behead Liu Bei. He has slipped away to Runan, in the south, behind Cao Cao’s back.”",
+            "zh": "北面一騎飛來，是劉備的幕僚孫乾。他說：「不要再往北走！袁紹兩次要殺主公，主公已脫身南下，到汝南去了。」關羽拚死渡過黃河，卻要掉頭回去。"
           },
           "seconds": 13.5,
           "eventIds": [
@@ -7913,10 +7913,10 @@
             "zh": "張遼傳令放行"
           },
           "caption": {
-            "en": "South of the river, Xiahou Dun is waiting for him. You killed my officer! They fight ten rounds. Then Zhang Liao gallops in with orders from Cao Cao: open every gate, and let Guan Yu go where he likes. The orders are six dead men too late.",
-            "zh": "剛回到南岸，夏侯惇便帶兵追來：你殺了我的部將！兩人交馬，戰不十合，張遼飛馬趕到，高舉曹操的手令：各處關隘，一律放行。可惜，這道命令晚了六條人命。"
+            "en": "South of the river, Xiahou Dun is waiting for him. “You killed my officer!” he shouts. They fight ten rounds. Then Zhang Liao gallops in with orders from Cao Cao: “Open every gate, and let Guan Yu go where he likes.” The orders are six dead men too late.",
+            "zh": "剛回到南岸，夏侯惇便帶兵追來：「你殺了我的部將！」兩人交馬，戰不十合，張遼飛馬趕到，高舉曹操的手令：「各處關隘，一律放行。」可惜，這道命令晚了六條人命。"
           },
-          "seconds": 16.5,
+          "seconds": 17.0,
           "eventIds": [
             "xiahou-dun-stops"
           ],
@@ -8244,7 +8244,7 @@
             "zh": "張飛挺矛刺關羽"
           },
           "caption": {
-            "en": "A walled town, Gucheng. A man called Zhang Fei threw out the magistrate and took it, say the locals. He is alive! Guan Yu hands Zhou Cang his blade and rides to meet him. Zhang Fei gallops out, roaring, and stabs at him.",
+            "en": "A walled town, Gucheng. “A man called Zhang Fei threw out the magistrate and took it,” say the locals. He is alive! Guan Yu hands Zhou Cang his blade and rides to meet him. Zhang Fei gallops out, roaring, and stabs at him.",
             "zh": "前方一座山城，名叫古城。當地人說，有個叫張飛的將軍趕走縣官，占了此城。關羽大喜，把刀交給周倉，拍馬相迎。張飛卻圓睜環眼，吼聲如雷，挺矛便刺！"
           },
           "seconds": 15.5,
@@ -8403,8 +8403,8 @@
             "zh": "張飛怒斥關羽"
           },
           "caption": {
-            "en": "Have you forgotten our oath in the peach garden? asks Guan Yu. “You deserted our brother, went over to Cao Cao and took his titles!” shouts Zhang Fei. Liu Bei’s wives call out from the carriage. He will not listen.",
-            "zh": "關羽急閃：賢弟，難道忘了桃園結義？張飛大喝：「你背了兄長，降了曹操，封侯賜爵！」兩位嫂嫂掀開車簾，連聲解釋。他一句也聽不進去。"
+            "en": "“Have you forgotten our oath in the peach garden?” asks Guan Yu. “You deserted our brother, went over to Cao Cao and took his titles!” shouts Zhang Fei. Liu Bei’s wives call out from the carriage. He will not listen.",
+            "zh": "關羽急閃：「賢弟，難道忘了桃園結義？」張飛大喝：「你背了兄長，降了曹操，封侯賜爵！」兩位嫂嫂掀開車簾，連聲解釋。他一句也聽不進去。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -8516,8 +8516,8 @@
             "zh": "張飛三通鼓"
           },
           "caption": {
-            "en": "Dust rises behind them. Cao Cao’s soldiers! There is your proof, says Zhang Fei. It is Cai Yang, whose nephew Qin Qi died at the ferry. I will kill him to show you my heart, says Guan Yu. “Before I finish three rolls of the drum, bring me his head!” says Zhang Fei.",
-            "zh": "忽然塵土大起，曹軍殺到！張飛更怒：你還敢說不是來捉我？來將正是蔡陽，要為外甥秦琪報仇。關羽說：我斬了他，以表真心。張飛說：「我這裏三通鼓罷，便要你斬來將！」"
+            "en": "Dust rises behind them. Cao Cao’s soldiers! “There is your proof,” says Zhang Fei. It is Cai Yang, whose nephew Qin Qi died at the ferry. “I will kill him to show you my heart,” says Guan Yu. “Before I finish three rolls of the drum, bring me his head!” says Zhang Fei.",
+            "zh": "忽然塵土大起，曹軍殺到！張飛更怒：「你還敢說不是來捉我？」來將正是蔡陽，要為外甥秦琪報仇。關羽說：「我斬了他，以表真心。」張飛說：「我這裏三通鼓罷，便要你斬來將！」"
           },
           "seconds": 18.5,
           "eventIds": [
@@ -9232,8 +9232,8 @@
             "zh": "劉備脫身之計"
           },
           "caption": {
-            "en": "Send me to Liu Biao in the south, Liu Bei tells Yuan Shao. I will win him over. And Guan Yu? says Yuan Shao. I want him dead. “Yan Liang and Wen Chou were two deer. Guan Yu is a tiger,” says Liu Bei. Yuan Shao laughs and lets him go.",
-            "zh": "劉備對袁紹說：讓我去荊州，說服劉表一同攻曹。袁紹又說要殺關羽，為二將報仇。劉備笑道：「顏良、文醜比之二鹿耳，雲長乃一虎也。」失二鹿而得一虎，有何可恨？袁紹大笑，放他去了。"
+            "en": "“Send me to Liu Biao in the south,” Liu Bei tells Yuan Shao. “I will win him over.” “And Guan Yu?” says Yuan Shao. “I want him dead.” “Yan Liang and Wen Chou were two deer. Guan Yu is a tiger,” says Liu Bei. Yuan Shao laughs and lets him go.",
+            "zh": "劉備對袁紹說：「讓我去荊州，說服劉表一同攻曹。」袁紹又說要殺關羽，為二將報仇。劉備笑道：「顏良、文醜比之二鹿耳，雲長乃一虎也。失二鹿而得一虎，有何可恨？」袁紹大笑，放他去了。"
           },
           "seconds": 18.0,
           "eventIds": [
@@ -10013,8 +10013,8 @@
             "zh": "袁紹夜聞哭聲"
           },
           "caption": {
-            "en": "North of the river, Yuan Shao lies awake. In the dark, his soldiers are crying for their dead. “If he had listened to Tian Feng, this would never have happened,” they say. How can I ever face him? says Yuan Shao.",
-            "zh": "敗退途中，袁紹夜宿荒山，聽見遠處哭聲一片。士兵們哭兄哭弟，捶胸而嘆：「若聽田豐之言，我等怎遭此禍！」袁紹悔恨不已：回去之後，我有何面目見他？"
+            "en": "North of the river, Yuan Shao lies awake. In the dark, his soldiers are crying for their dead. “If he had listened to Tian Feng, this would never have happened,” they say. “How can I ever face him?” says Yuan Shao.",
+            "zh": "敗退途中，袁紹夜宿荒山，聽見遠處哭聲一片。士兵們哭兄哭弟，捶胸而嘆：「若聽田豐之言，我等怎遭此禍！」袁紹悔恨不已：「回去之後，我有何面目見他？」"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -10132,8 +10132,8 @@
             "zh": "逢紀進讒言"
           },
           "caption": {
-            "en": "His adviser Feng Ji hates Tian Feng. In his cell, says Feng Ji, he clapped his hands and laughed when he heard you had lost. “How dare that bookworm laugh at me!” says Yuan Shao. He sends a man ahead to Ye with a sword.",
-            "zh": "謀士逢紀一向忌恨田豐，趁機說：田豐在獄中聽說主公兵敗，拍手大笑，說早就料到了。袁紹大怒：「豎儒怎敢笑我！」當即派使者帶著寶劍，先趕往鄴城。"
+            "en": "His adviser Feng Ji hates Tian Feng. “In his cell,” says Feng Ji, “he clapped his hands and laughed when he heard you had lost.” “How dare that bookworm laugh at me!” says Yuan Shao. He sends a man ahead to Ye with a sword.",
+            "zh": "謀士逢紀一向忌恨田豐，趁機說：「田豐在獄中聽說主公兵敗，拍手大笑，說早就料到了。」袁紹大怒：「豎儒怎敢笑我！」當即派使者帶著寶劍，先趕往鄴城。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -10262,8 +10262,8 @@
             "zh": "田豐自知必死"
           },
           "caption": {
-            "en": "Good news, says the jailer in Ye. He lost, just as you said. Now he will honor you! “If he had won, he might have spared me. He lost, and he is ashamed. I will not live,” says Tian Feng.",
-            "zh": "鄴城獄中，獄吏向田豐道喜：主公果然大敗而歸，您必定要受重用了！田豐一笑：「若勝而喜，猶能赦我；今戰敗則羞，吾不望生矣。」"
+            "en": "“Good news,” says the jailer in Ye. “He lost, just as you said. Now he will honor you!” “If he had won, he might have spared me. He lost, and he is ashamed. I will not live,” says Tian Feng.",
+            "zh": "鄴城獄中，獄吏向田豐道喜：「主公果然大敗而歸，您必定要受重用了！」田豐一笑：「若勝而喜，猶能赦我；今戰敗則羞，吾不望生矣。」"
           },
           "seconds": 14.0,
           "eventIds": [
@@ -10971,8 +10971,8 @@
             "zh": "程昱獻計"
           },
           "caption": {
-            "en": "Retreat to the river, says Cao Cao’s adviser Cheng Yu, and let him chase you. With water behind them, your men will have to fight. On his way home, hide ten forces, five on each side of the road.",
-            "zh": "謀士程昱獻上十面埋伏之計。大軍退到河邊，引袁紹來追。我軍背後是水，沒有退路，必定拚死一戰。再在歸途兩側各伏五隊人馬，等他敗退時截殺。"
+            "en": "“Retreat to the river,” says Cao Cao’s adviser Cheng Yu, “and let him chase you. With water behind them, your men will have to fight. On his way home, hide ten forces, five on each side of the road.”",
+            "zh": "謀士程昱獻上十面埋伏之計：「大軍退到河邊，引袁紹來追。我軍背後是水，沒有退路，必定拚死一戰。再在歸途兩側各伏五隊人馬，等他敗退時截殺。」"
           },
           "seconds": 13.5,
           "eventIds": [
@@ -11670,8 +11670,8 @@
             "zh": "劉夫人立袁尚"
           },
           "caption": {
-            "en": "Ye, summer, 202. Yuan Shao is dying and cannot speak. Shall it be Yuan Shang? asks his wife, Lady Liu. Yuan Shang is the youngest, and her own son. Yuan Shao nods. His adviser Shen Pei writes it down, and Yuan Shao dies.",
-            "zh": "建安七年夏，鄴城。袁紹病危，已不能言語。妻子劉夫人問：可否立袁尚為後嗣？袁尚是幼子，也是她的親生兒子。袁紹點了點頭。謀士審配當場寫下遺囑，袁紹隨即吐血而死。"
+            "en": "Ye, summer, 202. Yuan Shao is dying and cannot speak. “Shall it be Yuan Shang?” asks his wife, Lady Liu. Yuan Shang is the youngest, and her own son. Yuan Shao nods. His adviser Shen Pei writes it down, and Yuan Shao dies.",
+            "zh": "建安七年夏，鄴城。袁紹病危，已不能言語。妻子劉夫人問：「可否立袁尚為後嗣？」袁尚是幼子，也是她的親生兒子。袁紹點了點頭。謀士審配當場寫下遺囑，袁紹隨即吐血而死。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -12152,7 +12152,7 @@
           },
           "caption": {
             "en": "Everyone wants to storm Ye. “Press them, and they will help each other. Leave them, and they will fight each other,” says Guo Jia, Cao Cao’s young adviser. Cao Cao pretends to go after Liu Biao in the south, and marches away.",
-            "zh": "眾將都要一鼓作氣攻下鄴城，年輕的謀士郭嘉卻說：「急之則相救，緩之則相爭。」不如假裝南征劉表，等他們兄弟生變。曹操依計退兵。"
+            "zh": "眾將都要一鼓作氣攻下鄴城，年輕的謀士郭嘉卻說：「急之則相救，緩之則相爭。不如假裝南征劉表，等他們兄弟生變。」曹操依計退兵。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -12281,8 +12281,8 @@
             "zh": "王修諫袁譚"
           },
           "caption": {
-            "en": "The moment Cao Cao is gone, Yuan Tan plans to invite his brother to dinner and murder him. “Brothers are your left hand and your right,” says his officer Wang Xiu. Would you cut one off before a fight? Yuan Tan throws him out.",
-            "zh": "曹操一走，袁譚就想請弟弟赴宴，席間殺掉他。部下王修苦勸：「兄弟者，左右手也。」將要與人搏鬥，卻先砍斷自己的右手，還說我必勝，行嗎？袁譚怒而斥退了他。"
+            "en": "The moment Cao Cao is gone, Yuan Tan plans to invite his brother to dinner and murder him. “Brothers are your left hand and your right,” says his officer Wang Xiu. “Would you cut one off before a fight?” Yuan Tan throws him out.",
+            "zh": "曹操一走，袁譚就想請弟弟赴宴，席間殺掉他。部下王修苦勸：「兄弟者，左右手也。將要與人搏鬥，卻先砍斷自己的右手，還說『我必勝』，行嗎？」袁譚怒而斥退了他。"
           },
           "seconds": 15.5,
           "eventIds": [
@@ -12379,8 +12379,8 @@
             "zh": "袁尚大敗袁譚"
           },
           "caption": {
-            "en": "You poisoned Father and stole his place, shouts Yuan Tan. The two brothers fight each other, sword to sword, outside their father’s city. Yuan Tan loses and flees east to Pingyuan. Yuan Shang comes after him.",
-            "zh": "袁譚在陣前大罵：你藥死父親，篡奪爵位，如今又來殺兄！兄弟二人在父親的城下親自交鋒。袁譚大敗，向東逃往平原。袁尚緊追不捨。"
+            "en": "“You poisoned Father and stole his place!” shouts Yuan Tan. The two brothers fight each other, sword to sword, outside their father’s city. Yuan Tan loses and flees east to Pingyuan. Yuan Shang comes after him.",
+            "zh": "袁譚在陣前大罵：「你藥死父親，篡奪爵位，如今又來殺兄！」兄弟二人在父親的城下親自交鋒。袁譚大敗，向東逃往平原。袁尚緊追不捨。"
           },
           "seconds": 14.5,
           "eventIds": [
@@ -12575,8 +12575,8 @@
             "zh": "袁譚向曹操求救"
           },
           "caption": {
-            "en": "Trapped and running out of food, Yuan Tan sends an envoy, Xin Pi, to the man who ruined his father. Save me from my brother. Cao Cao, waiting in the south just as Guo Jia advised, turns his army round.",
-            "zh": "袁譚困守平原，糧食將盡，竟派使者辛毗去向殺父仇人求救：請丞相救我，擊退我弟弟。曹操正在南邊等著這一天，郭嘉全料中了。他掉轉大軍，再度北上。"
+            "en": "Trapped and running out of food, Yuan Tan sends an envoy, Xin Pi, to the man who ruined his father: “Save me from my brother.” Cao Cao, waiting in the south just as Guo Jia advised, turns his army round.",
+            "zh": "袁譚困守平原，糧食將盡，竟派使者辛毗去向殺父仇人求救：「請丞相救我，擊退我弟弟。」曹操正在南邊等著這一天，郭嘉全料中了。他掉轉大軍，再度北上。"
           },
           "seconds": 14.0,
           "eventIds": [
@@ -13309,8 +13309,8 @@
             "zh": "恨少！恨少！"
           },
           "caption": {
-            "en": "Xu Huang takes Shen Pei alive. Yesterday one of his arrows had pierced Cao Cao’s helmet. Why did you shoot so many at me? asks Cao Cao. “Too few! Too few!” says Shen Pei. Cao Cao admires him, and asks him to serve.",
-            "zh": "徐晃生擒審配。前一天，城上的箭射穿了曹操的頭盔。曹操問：昨日我到城下，箭怎麼那麼多？審配答：「恨少！恨少！」曹操敬他忠烈，勸他歸降。"
+            "en": "Xu Huang takes Shen Pei alive. Yesterday one of his arrows had pierced Cao Cao’s helmet. “Why did you shoot so many at me?” asks Cao Cao. “Too few! Too few!” says Shen Pei. Cao Cao admires him, and asks him to serve.",
+            "zh": "徐晃生擒審配。前一天，城上的箭射穿了曹操的頭盔。曹操問：「昨日我到城下，箭怎麼那麼多？」審配答：「恨少！恨少！」曹操敬他忠烈，勸他歸降。"
           },
           "seconds": 15.0,
           "eventIds": [
@@ -13435,8 +13435,8 @@
             "zh": "審配北面就義"
           },
           "caption": {
-            "en": "No, says Shen Pei. I lived for the Yuans and I will die for them. The executioner turns his face to the south. “My lord is in the north. Do not make me die facing south!” shouts Shen Pei. He kneels toward Yuan Shang, and holds out his neck.",
-            "zh": "不降！審配說：生為袁氏臣，死為袁氏鬼。臨刑時，他喝斥劊子手：「吾主在北，不可使我面南而死！」說罷向北跪下，引頸就刃。曹操命人把他葬在城北。"
+            "en": "“No,” says Shen Pei. “I lived for the Yuans and I will die for them.” The executioner turns his face to the south. “My lord is in the north. Do not make me die facing south!” shouts Shen Pei. He kneels toward Yuan Shang, and holds out his neck.",
+            "zh": "「不降！」審配說：「生為袁氏臣，死為袁氏鬼。」臨刑時，他喝斥劊子手：「吾主在北，不可使我面南而死！」說罷向北跪下，引頸就刃。曹操命人把他葬在城北。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -13779,8 +13779,8 @@
             "zh": "陳琳獲赦"
           },
           "caption": {
-            "en": "Soldiers drag in Chen Lin, who wrote Yuan Shao’s attack on Cao Cao. Why insult my father and grandfather? asks Cao Cao. “The arrow was on the string. It had to fly,” says Chen Lin. Cao Cao likes a good writer. He lets him live.",
-            "zh": "士兵押來陳琳，當年為袁紹寫檄文、罵遍曹家三代的就是他。曹操問：罵我也就罷了，何必辱及我父祖？陳琳答：「箭在弦上，不得不發耳。」曹操愛其才，赦免了他。"
+            "en": "Soldiers drag in Chen Lin, who wrote Yuan Shao’s attack on Cao Cao. “Why insult my father and grandfather?” asks Cao Cao. “The arrow was on the string. It had to fly,” says Chen Lin. Cao Cao likes a good writer. He lets him live.",
+            "zh": "士兵押來陳琳，當年為袁紹寫檄文、罵遍曹家三代的就是他。曹操問：「罵我也就罷了，何必辱及我父祖？」陳琳答：「箭在弦上，不得不發耳。」曹操愛其才，赦免了他。"
           },
           "seconds": 16.0,
           "eventIds": [
@@ -13890,8 +13890,8 @@
             "zh": "曹操哭袁紹"
           },
           "caption": {
-            "en": "Then Cao Cao goes to Yuan Shao’s grave and weeps. They were friends once. If we fail, what ground will you hold? Yuan Shao had asked him. “I will use the wisest and strongest men in the world. With them, any place will do,” Cao Cao answered.",
-            "zh": "曹操親往袁紹墓前祭奠，再拜痛哭。兩人本是少年故交。當年起兵時袁紹曾問：若事不成，你打算據守何方？曹操答：「吾任天下之智力，以道御之，無所不可。」"
+            "en": "Then Cao Cao goes to Yuan Shao’s grave and weeps. They were friends once. “If we fail, what ground will you hold?” Yuan Shao had asked him. “I will use the wisest and strongest men in the world. With them, any place will do,” Cao Cao answered.",
+            "zh": "曹操親往袁紹墓前祭奠，再拜痛哭。兩人本是少年故交。當年起兵時袁紹曾問：「若事不成，你打算據守何方？」曹操答：「吾任天下之智力，以道御之，無所不可。」"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -14000,8 +14000,8 @@
             "zh": "許褚斬許攸"
           },
           "caption": {
-            "en": "Xu You meets Xu Chu at the east gate and says it again: none of you would be here without me. We bled for this city, says Xu Chu. “You are only brutes. Who cares about you?” says Xu You. Xu Chu draws his sword and takes his head.",
-            "zh": "許攸在東門遇見許褚，又說：你們沒有我，能出入此門嗎？許褚怒道：我們千生萬死，才奪得城池！許攸罵道：「汝等皆匹夫耳，何足道哉！」許褚大怒，拔劍砍下了他的頭。"
+            "en": "Xu You meets Xu Chu at the east gate and says it again: “None of you would be here without me.” “We bled for this city,” says Xu Chu. “You are only brutes. Who cares about you?” says Xu You. Xu Chu draws his sword and takes his head.",
+            "zh": "許攸在東門遇見許褚，又說：「你們沒有我，能出入此門嗎？」許褚怒道：「我們千生萬死，才奪得城池！」許攸罵道：「汝等皆匹夫耳，何足道哉！」許褚大怒，拔劍砍下了他的頭。"
           },
           "seconds": 17.0,
           "eventIds": [
@@ -14187,8 +14187,8 @@
             "zh": "曹操厚葬許攸"
           },
           "caption": {
-            "en": "He was only joking with me. Why did you kill him? says Cao Cao. He scolds Xu Chu and gives Xu You a fine funeral. Four years ago, he ran out barefoot to welcome this man. No one is punished.",
-            "zh": "曹操責備許褚：子遠是我舊交，不過說笑罷了，何必殺他？下令厚葬許攸。四年前官渡危急之時，他曾光著腳跑出來迎接這個人。如今許攸死了，卻沒有人因此受罰。"
+            "en": "“He was only joking with me. Why did you kill him?” says Cao Cao. He scolds Xu Chu and gives Xu You a fine funeral. Four years ago, he ran out barefoot to welcome this man. No one is punished.",
+            "zh": "曹操責備許褚：「子遠是我舊交，不過說笑罷了，何必殺他？」下令厚葬許攸。四年前官渡危急之時，他曾光著腳跑出來迎接這個人。如今許攸死了，卻沒有人因此受罰。"
           },
           "seconds": 14.0,
           "eventIds": [
@@ -14599,8 +14599,8 @@
             "zh": "郭嘉勸遠征"
           },
           "caption": {
-            "en": "By 207, Cao Cao wants to follow them. If we march beyond the wall, Liu Bei will talk Liu Biao into taking Xuchang, say his officers. “Liu Biao is a man who sits and talks,” says Guo Jia. He is afraid of Liu Bei, and will not use him. Go.",
-            "zh": "建安十二年，曹操打算出塞追擊。眾將擔心：大軍遠征，劉備必會勸劉表偷襲許都。郭嘉說：「劉表坐談之客耳。」他自知駕馭不了劉備，不敢重用。丞相儘管去，不必擔憂。"
+            "en": "By 207, Cao Cao wants to follow them. “If we march beyond the wall, Liu Bei will talk Liu Biao into taking Xuchang,” say his officers. “Liu Biao is a man who sits and talks,” says Guo Jia. “He is afraid of Liu Bei, and will not use him. Go.”",
+            "zh": "建安十二年，曹操打算出塞追擊。眾將擔心：「大軍遠征，劉備必會勸劉表偷襲許都。」郭嘉說：「劉表坐談之客耳。他自知駕馭不了劉備，不敢重用。丞相儘管去，不必擔憂。」"
           },
           "seconds": 17.5,
           "eventIds": [
@@ -14669,8 +14669,8 @@
             "zh": "兵貴神速"
           },
           "caption": {
-            "en": "The desert is all sand and wind, and Guo Jia falls ill in his cart. Cao Cao weeps to see him, and wants to turn back. “In war, speed is everything,” says Guo Jia. Leave the wagons. Leave me. Ride.",
-            "zh": "塞外黃沙漠漠，狂風四起。郭嘉水土不服，病臥車中。曹操流淚，想要退兵。郭嘉說：「兵貴神速。」丟下輜重，輕騎兼程，攻其不備。他自己留在易州養病。"
+            "en": "The desert is all sand and wind, and Guo Jia falls ill in his cart. Cao Cao weeps to see him, and wants to turn back. “In war, speed is everything,” says Guo Jia. “Leave the wagons. Leave me. Ride.”",
+            "zh": "塞外黃沙漠漠，狂風四起。郭嘉水土不服，病臥車中。曹操流淚，想要退兵。郭嘉說：「兵貴神速。丟下輜重，輕騎兼程，攻其不備。」他自己留在易州養病。"
           },
           "seconds": 14.0,
           "eventIds": [
@@ -14984,8 +14984,8 @@
             "zh": "張遼白狼山破敵"
           },
           "caption": {
-            "en": "On White Wolf Mountain, Cao Cao walks straight into tens of thousands of Wuhuan horsemen. Most of his men have no armor on. He looks down: the enemy are in no order. He hands Zhang Liao his own flag. Now!",
-            "zh": "白狼山上，曹操猝然撞上數萬烏桓騎兵。輜重還在後面，披甲的士兵很少，左右都怕了。曹操登高一望，見敵陣不整，便把自己的令旗交給張遼：就是現在！"
+            "en": "On White Wolf Mountain, Cao Cao walks straight into tens of thousands of Wuhuan horsemen. Most of his men have no armor on. He looks down: the enemy are in no order. He hands Zhang Liao his own flag: “Now!”",
+            "zh": "白狼山上，曹操猝然撞上數萬烏桓騎兵。輜重還在後面，披甲的士兵很少，左右都怕了。曹操登高一望，見敵陣不整，便把自己的令旗交給張遼：「就是現在！」"
           },
           "seconds": 14.0,
           "eventIds": [
@@ -15432,10 +15432,10 @@
             "zh": "曹操哭郭嘉"
           },
           "caption": {
-            "en": "Cao Cao comes back to Yi. Guo Jia has been dead for days. He was thirty-eight. “Guo Jia is dead. Heaven has destroyed me!” All of you are my age, he tells his officers. He was the young one. I meant to leave everything to him.",
-            "zh": "曹操回到易州，郭嘉已死數日，年僅三十八歲。曹操大哭：「奉孝死，乃天喪吾也！」他對眾人說：諸君都與我同輩，唯有奉孝最年輕，我本想把後事託付給他啊。"
+            "en": "Cao Cao comes back to Yi. Guo Jia has been dead for days. He was thirty-eight. “Guo Jia is dead. Heaven has destroyed me!” cries Cao Cao. “All of you are my age,” he tells his officers. “He was the young one. I meant to leave everything to him.”",
+            "zh": "曹操回到易州，郭嘉已死數日，年僅三十八歲。曹操大哭：「奉孝死，乃天喪吾也！」他對眾人說：「諸君都與我同輩，唯有奉孝最年輕，我本想把後事託付給他啊。」"
           },
-          "seconds": 16.0,
+          "seconds": 16.5,
           "eventIds": [
             "guo-jia-dies"
           ],
@@ -15553,8 +15553,8 @@
             "zh": "公孫康斬二袁"
           },
           "caption": {
-            "en": "Do not chase the brothers, says Guo Jia’s last letter. Leave them to Gongsun Kang. In Liaodong, Yuan Shang is cold and asks for a mat. “Your two heads are about to travel a thousand miles. What do they need with a mat?” says Gongsun Kang.",
-            "zh": "郭嘉留下一封遺書：切勿追擊，公孫康自會動手。遼東天寒，袁尚入座，請求鋪個席子。公孫康瞪眼道：「汝二人之頭，將行萬里！何席之有？」刀斧手一擁而出。"
+            "en": "“Do not chase the brothers,” says Guo Jia’s last letter. “Leave them to Gongsun Kang.” In Liaodong, Yuan Shang is cold and asks for a mat. “Your two heads are about to travel a thousand miles. What do they need with a mat?” says Gongsun Kang.",
+            "zh": "郭嘉留下一封遺書：「切勿追擊，公孫康自會動手。」遼東天寒，袁尚入座，請求鋪個席子。公孫康瞪眼道：「汝二人之頭，將行萬里！何席之有？」刀斧手一擁而出。"
           },
           "seconds": 16.5,
           "eventIds": [

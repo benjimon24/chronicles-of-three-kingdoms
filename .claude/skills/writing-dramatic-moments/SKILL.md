@@ -117,7 +117,21 @@ Fans wait for these lines. Put one in every moment that has one, and build the s
 - The English is our own translation: short, speakable, and true to the meaning.
 - Say who speaks and to whom. Popular sayings and the novel's own verse count as famous lines too, such as 人中呂布，馬中赤兔. Give them the speaker `saying` or `narrator`, and put them in both languages.
 - When the novel and the records word a line differently, use the novel's and give the other in the note.
-- If a moment truly has no quotable line, set `noQuoteReason`. Reported speech ("Ju Shou tells him to wait") is fine there. Quotation marks are only for lines in `quotes`.
+- If a moment truly has no quotable line, set `noQuoteReason`.
+
+## Quotation marks
+
+Without marks, dialogue reads like narration, and viewers can't tell who is talking. Put marks around **every** direct word a person speaks, shouts, thinks, writes or orders, in both languages: “…” in English, 「…」 in Chinese. This covers our own paraphrased dialogue as well as famous lines.
+
+| Unmarked | Marked |
+|---|---|
+| I made you my guest, and this is my thanks? shouts Cao Cao. | “I made you my guest, and this is my thanks?” shouts Cao Cao. |
+| 曹操罵道：我待你為上賓，你為何忘恩負義？ | 曹操罵道：「我待你為上賓，你為何忘恩負義？」 |
+| “I have no luck, and you all pay for it,” says Liu Bei. Go and find a better lord. | “I have no luck, and you all pay for it,” says Liu Bei. “Go and find a better lord.” |
+
+- Reported speech stays plain: "Ju Shou tells him to wait", 沮授勸他緩進.
+- Give every marked line a clear speaker, even a crowd: “Do not let Liu Bei escape!” shout Cao Cao's men. Two people never share one pair of marks.
+- Set `quoteId` only for a line in `quotes`, which must match its source word for word. Our own dialogue has marks and no `quoteId`. The same person can say both in one pair of marks, so avoid a second tag such as "he adds" or 又說.
 
 ## Pictures for iconic moments
 
@@ -155,7 +169,8 @@ The full version is in [example-dossier.json](../researching-a-campaign/example-
 - Does every quote name its speaker, every agent their master, and every custom its meaning?
 - Does every heroic deed get its own shots: the odds, the deed and the proof?
 - Does each moment turn on a choice, and does its cost appear on screen?
-- Is every line in quotation marks in `quotes`, with its source checked?
+- Is every direct word in quotation marks, in both languages, with a clear speaker?
+- Does every famous line have a `quoteId`, with its source checked?
 - Does every scene from the novel, and every dramatized kill, have a note?
 
 Next: `plotting-army-movements`.

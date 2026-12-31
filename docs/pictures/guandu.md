@@ -8,7 +8,7 @@ Make the reference cards first. Each prompt below is complete: attach the files 
 
 Save as `public/assets/guandu/guandu-br-3.png`, then set `ready:true` for `guandu-br-3` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Then take this robe, says Cao Cao. Guan Yu fears a trick and stays on his horse. He reaches down, lifts the robe on the tip of his blade and throws it over his shoulders. “Thank you for the robe. We will meet again,” says Guan Yu.
+Fills the screen under this caption: “Then take this robe,” says Cao Cao. Guan Yu fears a trick and stays on his horse. He reaches down, lifts the robe on the tip of his blade and throws it over his shoulders. “Thank you for the robe. We will meet again,” says Guan Yu.
 
 Attach, in this order:
 
@@ -68,7 +68,7 @@ Accept it only if:
 
 Save as `public/assets/guandu/guandu-gc-5.png`, then set `ready:true` for `guandu-gc-5` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Have you forgotten our oath in the peach garden? asks Guan Yu. “You deserted our brother, went over to Cao Cao and took his titles!” shouts Zhang Fei. Liu Bei’s wives call out from the carriage. He will not listen.
+Fills the screen under this caption: “Have you forgotten our oath in the peach garden?” asks Guan Yu. “You deserted our brother, went over to Cao Cao and took his titles!” shouts Zhang Fei. Liu Bei’s wives call out from the carriage. He will not listen.
 
 Attach, in this order:
 

@@ -8,7 +8,7 @@ Make the reference cards first. Each prompt below is complete: attach the files 
 
 Save as `public/assets/fall-of-lu-bu/ha.png`, then set `ready:true` for `lb-ha` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: His men grab his arm. His adviser Guo Jia finds a rule in an old book: the law does not touch the highest. Cao Cao cuts off his hair instead: “My hair, for now, in place of my head.”
+Fills the screen under this caption: His men grab his arm. His adviser Guo Jia finds a rule in an old book: “The law does not touch the highest.” Cao Cao cuts off his hair instead: “My hair, for now, in place of my head.”
 
 Attach, in this order:
 
@@ -230,7 +230,7 @@ Accept it only if:
 
 Save as `public/assets/fall-of-lu-bu/tc.png`, then set `ready:true` for `lb-tc` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: At dawn one rider comes up the hill and throws away his sword. Have you come to fight me? asks Guan Yu. “You saved my life once. How could I not save yours?” says Zhang Liao.
+Fills the screen under this caption: At dawn one rider comes up the hill and throws away his sword. “Have you come to fight me?” asks Guan Yu. “You saved my life once. How could I not save yours?” says Zhang Liao.
 
 Attach, in this order:
 

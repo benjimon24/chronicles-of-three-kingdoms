@@ -64,7 +64,7 @@ Accept it only if:
 
 Save as `public/assets/sleeping-dragon/sn.png`, then set `ready:true` for `sd-sn` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: Liu Bei breathes on the frozen brush and leaves a letter: I have the will, and not the wisdom. I will come again. Outside, an old man rides over the bridge on a donkey, singing of the snow. Liu Bei jumps down and bows. It is Zhuge Liang’s father-in-law.
+Fills the screen under this caption: Liu Bei breathes on the frozen brush and leaves a letter: “I have the will, and not the wisdom. I will come again.” Outside, an old man rides over the bridge on a donkey, singing of the snow. Liu Bei jumps down and bows. It is Zhuge Liang’s father-in-law.
 
 Attach, in this order:
 
@@ -126,7 +126,7 @@ Accept it only if:
 
 Save as `public/assets/sleeping-dragon/lz.png`, then set `ready:true` for `sd-lz` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: This time Zhuge Liang is at home, and asleep. Do not wake him, says Liu Bei, and stands at the foot of the steps. An hour passes. He is pretending! roars Zhang Fei. I’ll set fire to the back of the house, and see if he gets up! Guan Yu holds him.
+Fills the screen under this caption: This time Zhuge Liang is at home, and asleep. “Do not wake him,” says Liu Bei, and stands at the foot of the steps. An hour passes. “He is pretending!” roars Zhang Fei. “I’ll set fire to the back of the house, and see if he gets up!” Guan Yu holds him.
 
 Attach, in this order:
 
@@ -191,7 +191,7 @@ Accept it only if:
 
 Save as `public/assets/sleeping-dragon/rd.png`, then set `ready:true` for `sd-rd` in `src/data/paintings.ts`.
 
-Fills the screen under this caption: “A tiger! I want him alive,” says Cao Cao. Riders carry the order everywhere: no arrows. So they come at him with spears. He cuts down two great banners, takes three lances, and leaves more than fifty officers dead behind him.
+Fills the screen under this caption: “A tiger! I want him alive,” says Cao Cao. Riders carry the order everywhere: “No arrows.” So they come at him with spears. He cuts down two great banners, takes three lances, and leaves more than fifty officers dead behind him.
 
 Attach, in this order:
 
