@@ -3,7 +3,7 @@ import {duelFrame,isSliced} from '../data/duels';
 import {useChinese} from '../data/reader';
 import {duelEnd} from '../engine/film';
 import type {Playback} from '../engine/usePlayback';
-import {Portrait,hasPortrait} from './Library';
+import {Portrait} from './Portrait';
 
 /** The victor and the beaten commander flash in from each side when the blow lands. */
 export function DuelPanel({playback}:{playback:Playback}) {
@@ -38,7 +38,7 @@ export function DuelPanel({playback}:{playback:Playback}) {
   const index=film.shots.indexOf(shot);
   const side=(name:string,won:boolean)=>{
     const f=film.figure(name,index);
-    const face=hasPortrait(name)?<Portrait name={name}/>:<span className="duel-seal" lang="zh-Hant">{f.zh}</span>;
+    const face=<Portrait name={name} role={f.role} fallback="general"/>;
     return <figure className={won?'duel-winner':'duel-loser'} data-side={f.side}>
       {!won&&isSliced(duel)?<>
         <div className="duel-half duel-upper">{face}</div><div className="duel-half duel-lower">{face}</div>

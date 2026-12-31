@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import test from 'node:test';
 import {films} from '../engine/films';
-import {pictureOf,scenePaintings,sectionPaintings,srcOf} from './paintings';
+import {panoramas,pictureOf,scenePaintings,sectionPaintings,srcOf} from './paintings';
 import {stories,storyScenes} from './storyScenes';
 import {files} from '../../docs/pictures/build';
 import {people,type Person,type PersonId} from '../../docs/pictures/cast';
@@ -21,7 +21,7 @@ test('every picture has a prompt, and the prompts are up to date',()=>{
   for(const id of Object.keys(sectionPaintings))assert.ok(id in storyScenes,'no section '+id);
   assert.deepEqual(Object.keys(scenes).sort(),[...Object.keys(sectionPaintings),...Object.keys(scenePaintings)].sort());
   for(const [path,text] of Object.entries(files()))
-    assert.equal(readFileSync(path,'utf8'),text,path+' is out of date: run npx tsx docs/pictures/build.ts');
+    assert.equal(readFileSync(path,'utf8').replaceAll('\r\n','\n'),text,path+' is out of date: run npx tsx docs/pictures/build.ts');
 });
 
 test('everyone painted more than once has a reference card, and their weapon is described',()=>{
@@ -63,7 +63,8 @@ test('a picture marked ready exists, has a natural shape and is shown',()=>{
     assert.equal(png.toString('ascii',1,4),'PNG',id);
     const [width,height]=[png.readUInt32BE(16),png.readUInt32BE(20)];
     assert.ok(width>=1200,id+' is too small');
-    assert.ok(width/height>1.45&&width/height<1.85,id+' must be landscape 16:9 or 3:2, as generated. Do not resize it');
+    if (panoramas.has(srcOf(id))) assert.equal(width,3*height,id+' must retain its original panorama');
+    else assert.ok(width/height>1.45&&width/height<1.85,id+' must be landscape 16:9 or 3:2, as generated. Do not resize it');
     const shown=films.flatMap(f=>f.shots).some(s=>[s.moment.illustration?.src,s.art?.src].includes(srcOf(id)));
     assert.ok(shown,id+' is never shown');
     for(const s of films.flatMap(f=>f.shots))if(s.art)assert.equal(s.talk,undefined,s.step.label+': the picture would hide the caption');

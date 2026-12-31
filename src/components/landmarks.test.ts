@@ -11,9 +11,10 @@ test('Guandu landmarks keep their symbols',()=>{
 
 test('an army shows its leader’s face, his name seal, or an emblem when it has no named leader',()=>{
   const icon=(en:string,zh:string)=>renderArmyIcon({leader:leaderOf({en,zh}),kind:'infantry',color:'#2361B2',borderColor:'#60A5FA',status:'marching'});
-  assert.match(icon('Cao Cao','曹操'),/army-portrait.*commanders\.png/);
+  assert.match(icon('Cao Cao','曹操'),/army-portrait.*cao-cao\.png/);
   assert.equal(icon('Liu Bei, Guan Yu & Zhang Fei','劉備、關羽、張飛'),icon('Liu Bei','劉備'));
-  assert.match(icon('Taishi Ci','太史慈'),/army-seal.*太史慈/);
+  assert.match(icon('Taishi Ci','太史慈'),/army-portrait.*taishi-ci/);
+  assert.match(icon('Unpainted Officer','某將'),/army-seal.*某將/);
   for(const [en,zh] of [['Yellow Turbans','黃巾軍'],['Cheng Yu’s riders','程昱騎兵'],['Relief cavalry','援騎'],['The people of Xu','徐州百姓'],['Wei Retreat','曹軍殘部']])
     assert.match(icon(en,zh),/<svg/,en);
   // A retreating army's frame turns dark, so a yellow banner's dark lettering has to turn light.

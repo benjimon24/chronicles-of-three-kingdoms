@@ -20,7 +20,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -32,7 +32,7 @@ SCENE
 A wide, fast stream below the western wall of Xiangyang, 207 CE. Cold afternoon light and white spray.
 
 MAIN PEOPLE: exactly 1
-1. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears a leaf-green robe with a pale gold cloud pattern over a cream underrobe, and his hair in a topknot held by a small gold hairpiece with a pin. In this picture: at center on Dilu, about forty-six, bent low over its neck, both hands clutching the mane, his soaked robe streaming behind him.
+1. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears a leaf-green robe with a pale gold cloud pattern over a cream underrobe, and his hair in a topknot held by a small gold hairpiece with a pin. In this picture: at center on Dilu, about forty-six, leaning forward from the hips over the saddle with bent elbows, both hands clutching the mane, his soaked robe trailing behind him.
 
 EVERYONE ELSE
 On the far bank, small, a dozen riders with bows have pulled up and stare. They are behind him.
@@ -42,10 +42,13 @@ WEAPONS AND OBJECTS
 - The horse has burst out of the water in one great leap, all four hooves in the air, water pouring from its legs. No wings and no bridge.
 
 COMPOSITION
-Medium-wide from the near bank. The horse leaps from left to right across the middle of the picture, toward the bank at the right. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide from the near bank. The horse leaps from left to right across the middle of the picture, toward the bank at the right. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The horse is dark gray, with white spots on the forehead.
 Four legs, correctly jointed.
 The riders are behind him, on the bank he has left.
@@ -78,9 +81,9 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 3: Guan Yu’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 4: Zhang Fei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 3: Guan Yu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 4: Zhang Fei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -95,7 +98,7 @@ MAIN PEOPLE: exactly 4
 1. The old man, Zhuge Liang’s father-in-law: about sixty-five, rosy-cheeked and cheerful, with a white beard. Wears a warm padded hood and a thick fox-fur coat. In this picture: at the right, riding a small gray donkey over a little wooden bridge toward us, singing, one hand lifted.
 2. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears his green robe under a snow-covered brown cloak and hood. In this picture: at left of center, on foot, about forty-six, bowing deeply to the old man with his hands clasped in front of him.
 3. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears dark-green robe and headwrap under a heavy cloak. In this picture: at the far left behind Liu Bei, holding the reins of two horses, patient.
-4. Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears a heavy black fur-edged cloak and a black headwrap. In this picture: beside Guan Yu, hugging himself against the cold, scowling.
+4. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears a heavy black fur-edged cloak and a black headwrap. In this picture: beside Guan Yu, hugging himself against the cold, scowling.
 
 EVERYONE ELSE
 One boy in a blue-gray coat walks behind the donkey carrying a bottle gourd of wine.
@@ -104,10 +107,13 @@ WEAPONS AND OBJECTS
 - No weapons. Snow falls in large flakes. The old man’s face is not Zhuge Liang’s: he is old.
 
 COMPOSITION
-Medium-wide. The bridge is at right of center, and Liu Bei and the old man face each other across the middle. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide. The bridge is at right of center, and Liu Bei and the old man face each other across the middle. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The old man rides a donkey, not a horse.
 One boy, with one gourd.
 Liu Bei is on foot and bowing.
@@ -141,10 +147,10 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhuge Liang’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 4: Zhang Fei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 5: Guan Yu’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Zhuge Liang’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 4: Zhang Fei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 5: Guan Yu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -158,7 +164,7 @@ A simple thatched farmhouse with its whole front open, on a hill among pines and
 MAIN PEOPLE: exactly 4
 1. Zhuge Liang: very tall and slender, twenty-seven years old, with a smooth, pale, fine-boned face, calm, bright eyes, a thin black mustache and a small, soft chin beard. No gray hair. Wears his ivory robe, hair in a loose topknot, no headcloth. In this picture: inside at center right, asleep, lying on his back on a low couch with his eyes closed, one hand on his chest.
 2. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears a leaf-green robe with a pale gold cloud pattern over a cream underrobe, and his hair in a topknot held by a small gold hairpiece with a pin. In this picture: at center, outside, about forty-seven, standing perfectly still at the foot of three wooden steps, hands folded in his sleeves, looking up at the sleeper.
-3. Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at the far left by the gate, furious, pointing at the house, mouth open.
+3. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at the far left by the gate, furious, pointing at the house, mouth open.
 4. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a dark-green cloth headwrap whose ends hang behind him, and a dark-green robe with a gold pattern worn over bronze scale armor. In this picture: beside Zhang Fei, holding his arm back with both hands.
 
 EVERYONE ELSE
@@ -169,10 +175,10 @@ WEAPONS AND OBJECTS
 - The feather fan lies beside the sleeper. A few rolled bamboo scrolls on a low shelf. No other weapons.
 
 COMPOSITION
-Medium-wide, side on. From left to right: the two angry brothers, Liu Bei alone in open space, the sleeper raised slightly above him in soft light. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. From left to right: the two angry brothers, Liu Bei alone in open space, the sleeper raised slightly above him in soft light. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Zhuge Liang is asleep, on his back.
 He is young, with black hair.
 Liu Bei stands, and does not kneel.
@@ -204,8 +210,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhao Yun’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Zhao Yun’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -228,10 +234,13 @@ WEAPONS AND OBJECTS
 - One straight sword stays in its sheath on his back. No arrows are flying. No blood and no bodies.
 
 COMPOSITION
-Medium shot from slightly below. The baby’s face, Zhao Yun’s face and the spear point are all sharp and clear. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot from slightly below. The baby’s face, Zhao Yun’s face and the spear point are all sharp and clear. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 One spear, straight, with its point at the front end only.
 The baby is asleep, inside the armor, held by the cloth and not by a hand.
 Zhao Yun has no beard.
@@ -262,7 +271,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhang Fei’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 2: Zhang Fei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -274,20 +283,23 @@ SCENE
 A plain wooden bridge over a narrow river near Changban, autumn 208 CE. Yellow dust and a gray sky.
 
 MAIN PEOPLE: exactly 1
-1. Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at center on a black horse in the middle of the bridge, about forty, facing us, roaring, eyes round. Both hands hold the serpent spear level across the saddle in front of him.
+1. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at center on a black horse in the middle of the bridge, about forty, facing us, roaring, eyes round. Both hands hold the serpent spear level across the saddle in front of him.
 
 EVERYONE ELSE
 In the foreground, seen from behind at both lower sides, the first riders of a huge army in dark blue shy back: horses rear, two men cover their ears. Nobody stands with Zhang Fei.
 
 WEAPONS AND OBJECTS
-- Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in ONE sharp point. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has no fork, and has no snake’s head.
+- Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in two short diverging sharp tips like a forked tongue. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has a shallow fork only at the tip, and has no snake’s head.
 - Behind him, beyond the bridge, a great cloud of dust rises from a wood. The bridge is flat planks on wooden posts with a low rail, not a stone arch.
 
 COMPOSITION
-From among the front riders, looking straight at him along the bridge. He is alone and large in the center. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+From among the front riders, looking straight at him along the bridge. Center the entire horse and rider together. Keep ample space between stirrups and deck. Frame the nearer blue riders naturally at the edges. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 One man alone on the bridge.
 The whole spear is visible: a straight pole and one wavy blade.
 The bridge is wood and unbroken.

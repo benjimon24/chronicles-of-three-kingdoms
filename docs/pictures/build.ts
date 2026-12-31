@@ -17,14 +17,14 @@ const note='<!-- Written by docs/pictures/build.ts. Change cast.ts or scenes.ts 
 
 const style='semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime';
 const period='China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns';
-const body='Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs';
+const body='Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs';
 
 function prompt(s:Scene){
   const attached=[
     {file:refs+`style-${s.light}.png`,use:'the painting style only. Do not copy its people, objects or layout'},
     ...s.people.flatMap(({who})=>{
       const {card,face,name,weapon}=cast[who],file=card?cardOf(who):face,armed=weapon&&s.weapons?.includes(weapon);
-      return file?[{file,use:name+'’s '+(!card?'face':armed?'face, build and weapon':'face and build')+'. Paint exactly this person'+(armed?' and this weapon':'')
+      return file?[{file,use:name+'’s '+(!card?'face':armed?'face and weapon':'face')+'. Paint exactly this person'+(armed?' and this weapon':'')
         +'. Take the clothes from the text below'+(card&&weapon&&!armed?', and leave out the weapon on the card':'')}]:[];
     }),
     ...s.horses?.includes('redHare')?[{file:cardOf('red-hare'),use:'the horse Red Hare'}]:[],
@@ -42,7 +42,9 @@ function prompt(s:Scene){
     }).join('\n')]:[],
     `EVERYONE ELSE\n${s.others}`,
     ...objects.length?['WEAPONS AND OBJECTS\n'+objects.map(o=>'- '+o).join('\n')]:[],
-    `COMPOSITION\n${s.view} Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.`,
+    `COMPOSITION\n${s.view} Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.`,
+    ...(/horse|saddle|rider|mounted|gallop|steed|rides |Red Hare|Dilu/i.test([s.place,s.view,s.others,s.things,...s.people.map(p=>p.does)].join(' '))?
+      ['SCALE\nEstablish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.'] : []),
     `MUST BE RIGHT\n${body}.\n${s.check.map(c=>c+'.').join('\n')}\nNo writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.`,
   ].join('\n\n');
   return {attached,text};

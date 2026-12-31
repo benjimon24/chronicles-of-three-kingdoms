@@ -32,7 +32,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Guan Yu (13 pictures)
@@ -67,7 +67,7 @@ WEAPON
 Guan Yu’s Green Dragon Crescent Blade: ONE long straight wooden pole, a little taller than he is, with ONE large steel blade at the top end only. The blade is broad, single-edged and curved like a crescent moon, about a quarter of the whole length. The outer curve is the sharp edge. The back edge has one small pointed spur. A bronze dragon’s head joins blade to pole, with a short red tassel below it. The bottom end is a small plain metal cap. It is not an axe, a spear, a scythe or a double-ended weapon.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Liu Bei (12 pictures)
@@ -102,7 +102,7 @@ WEAPON
 Liu Bei’s twin swords: TWO identical straight, slim, double-edged swords, one in each hand, each as long as his arm, with small plain bronze guards.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Lu Bu (11 pictures)
@@ -132,10 +132,10 @@ Plain tan parchment background. Three parts side by side, with clear space betwe
 3. Right: the same weapon alone, drawn large and complete from end to end, straight and flat, so every part can be seen.
 
 WEAPON
-Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Beside it, on ONE side only, sits ONE small crescent-moon blade, joined to the pole by two short bars, its curved sharp edge facing outward. A short tassel hangs below. It is not an axe or a trident, and the crescent is not on both sides.
+Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Two symmetrical crescent blades flank this central spike, one on each side, joined by two short crossbars with open gaps. Silver concave cutting edges face outward. Grip the pole at the midpoint, leaving the butt clearly visible behind the hand.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Zhang Fei (9 pictures)
@@ -158,7 +158,7 @@ STYLE
 Semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
 
 WHO
-Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck.
+Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck.
 
 LAYOUT
 Plain tan parchment background. Three parts side by side, with clear space between them:
@@ -167,10 +167,10 @@ Plain tan parchment background. Three parts side by side, with clear space betwe
 3. Right: the same weapon alone, drawn large and complete from end to end, straight and flat, so every part can be seen.
 
 WEAPON
-Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in ONE sharp point. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has no fork, and has no snake’s head.
+Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in two short diverging sharp tips like a forked tongue. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has a shallow fork only at the tip, and has no snake’s head.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Dong Zhuo (8 pictures)
@@ -199,7 +199,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Dian Wei (4 pictures)
@@ -220,7 +220,7 @@ STYLE
 Semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
 
 WHO
-Dian Wei: a giant, a head taller than other men, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow.
+Dian Wei: a tall, muscular adult, half a head taller than the soldiers around him, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow.
 
 LAYOUT
 Plain tan parchment background. Three parts side by side, with clear space between them:
@@ -232,7 +232,7 @@ WEAPON
 Dian Wei’s pair of heavy iron halberds: TWO identical one-handed weapons, each as tall as his chest. Each is a straight iron-bound shaft with a spear point at the top and ONE straight blade sticking out sideways at a right angle just below it. They are not axes, hammers or swords.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Zhuge Liang (3 pictures)
@@ -267,7 +267,7 @@ WEAPON
 Zhuge Liang’s fan: ONE hand fan of overlapping white crane feathers, spread in a rounded shape like a leaf, with a short handle. It does not fold.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Diaochan (3 pictures)
@@ -296,7 +296,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Chen Gong (3 pictures)
@@ -325,7 +325,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Wang Yun (2 pictures)
@@ -354,7 +354,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Yuan Shao (2 pictures)
@@ -385,7 +385,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Taishi Ci (2 pictures)
@@ -414,7 +414,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Liu Bian (2 pictures)
@@ -443,7 +443,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Zhao Yun (1 pictures)
@@ -478,7 +478,7 @@ WEAPON
 Zhao Yun’s spear: ONE long straight pale wooden pole, about one and a half times his height, with ONE leaf-shaped steel point at the front end only and a short white horsehair tassel below it. No side blades.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Xu Chu (1 pictures)
@@ -499,7 +499,7 @@ STYLE
 Semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
 
 WHO
-Xu Chu: a giant, immensely wide, with a plain round face, a thick waist, heavy arms and only short black stubble on his jaw. Wears rough undyed brown cloth with a simple iron breastplate.
+Xu Chu: a tall, powerfully built adult of natural proportions, with a plain round face, a thick waist, heavy arms and only short black stubble on his jaw. Wears rough undyed brown cloth with a simple iron breastplate.
 
 LAYOUT
 Plain tan parchment background. Two parts side by side, with clear space between them:
@@ -507,7 +507,7 @@ Plain tan parchment background. Two parts side by side, with clear space between
 2. Right: the same person standing, whole body from head to feet, front view turned slightly, hands relaxed.
 
 MUST BE RIGHT
-The face is the same in both views. Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
 ```
 
 ## Red Hare (7 pictures)

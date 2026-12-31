@@ -1,3 +1,4 @@
+import {portraitFor} from './portraitRoster';
 // Painted faces come as sheets of equal cells, read left to right, then top to bottom.
 // Anyone not listed here gets a name seal instead of a face.
 export type PortraitSheet={src:string;columns:number;rows:number;names:readonly string[];
@@ -11,10 +12,9 @@ const all:readonly PortraitSheet[]=[
     'Xu Huang','Chunyu Qiong','Xu You','Cao Hong',
     'Zhang He','Gao Lan','Xun Yu','Guo Jia']},
   // One face each. Prompts: docs/pictures/1-portraits.md.
-  {src:'/assets/portraits/zhao-yun.png',columns:1,rows:1,names:['Zhao Yun'],ready:false},
-  {src:'/assets/portraits/zhang-fei.png',columns:1,rows:1,names:['Zhang Fei'],ready:false},
-  {src:'/assets/portraits/zhuge-liang.png',columns:1,rows:1,names:['Zhuge Liang'],ready:false},
-  // The Dong Zhuo sheet goes here once it is painted: see docs/portraits-dong-zhuo.md.
+  {src:'/assets/portraits/zhao-yun.png',columns:1,rows:1,names:['Zhao Yun'],ready:true},
+  {src:'/assets/portraits/zhang-fei.png',columns:1,rows:1,names:['Zhang Fei'],ready:true},
+  {src:'/assets/portraits/zhuge-liang.png',columns:1,rows:1,names:['Zhuge Liang'],ready:true},
 ];
 export const waitingPortraits=all.filter(s=>s.ready===false);
 export const portraitSheets=all.filter(s=>s.ready!==false);
@@ -22,6 +22,8 @@ export const portraitSheets=all.filter(s=>s.ready!==false);
 const along=(cell:number,cells:number)=>cells>1?cell*100/(cells-1)+'%':'0%';
 
 export function portraitStyle(name:string,sheets=portraitSheets) {
+  const file=sheets===portraitSheets && portraitFor(name);
+  if(file)return {backgroundImage:"url('"+file+"')",backgroundSize:"cover",backgroundPosition:"center"};
   const sheet=sheets.find(s=>s.names.includes(name));
   if(!sheet)return;
   const i=sheet.names.indexOf(name),{columns,rows}=sheet;

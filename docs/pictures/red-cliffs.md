@@ -39,10 +39,10 @@ WEAPONS AND OBJECTS
 - One low black lacquer desk. One front corner has been sliced clean off and is falling to the floor. A few bamboo scrolls slide with it. Only one sword is drawn.
 
 COMPOSITION
-Medium-wide from the front. Sun Quan is high at the center with his court on both sides. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide from the front. Sun Quan is high at the center with his court on both sides. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 One corner of the desk is cut off, and the rest is whole.
 One drawn sword, with one straight blade.
 His beard is dark reddish-purple and his eyes are blue-green.
@@ -73,7 +73,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhuge Liang’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 2: Zhuge Liang’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -96,10 +96,10 @@ WEAPONS AND OBJECTS
 - A long wooden riverboat with one low cabin. Upright bundles of yellow straw stand in rows along both sides in front of dark-blue cloth screens. The straw on the far side is thick with hundreds of arrows, all stuck in from the same direction, their feathers outward. A few more fly in from the fog. Two wine cups.
 
 COMPOSITION
-Medium shot from beside the boat, looking into the open cabin, with the row of arrow-filled straw bundles just behind the two men. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot from beside the boat, looking into the open cabin, with the row of arrow-filled straw bundles just behind the two men. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 All the arrows come from the same side, with the feathered ends outward.
 No arrow has hit a person.
 He pours, and Lu Su is afraid.
@@ -130,7 +130,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -151,10 +151,10 @@ WEAPONS AND OBJECTS
 - The lance: ONE long straight dark pole with ONE narrow double-edged steel point at one end only. A few black crows fly across the sky toward the left. The sail is furled.
 
 COMPOSITION
-Medium-wide, side on, from just outside the bow. Cao Cao stands dark against the bright moonlit water, with his face lit by a deck lantern. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on, from just outside the bow. Cao Cao stands dark against the bright moonlit water, with his face lit by a deck lantern. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The moon is a true, full circle.
 The lance is one straight line behind and in front of his arm.
 He looks in his early fifties, with a little gray in the same small pointed beard.
@@ -185,7 +185,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhuge Liang’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Zhuge Liang’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -206,10 +206,10 @@ WEAPONS AND OBJECTS
 - A square altar of packed red earth in three tiers, each smaller than the one below. On top, one bronze incense burner and one bowl of water on a stand. The flags are plain blue, white, red and black, all blank, and all stream the same way, to the left. The incense smoke and his hair blow the same way.
 
 COMPOSITION
-Medium-wide from slightly below, the three tiers clearly visible and his figure alone against the sky. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide from slightly below, the three tiers clearly visible and his figure alone against the sky. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Three tiers.
 Bare feet and loose hair, with no fan.
 Flags, smoke, hair and torch flames all blow to the left.
@@ -256,10 +256,10 @@ WEAPONS AND OBJECTS
 - Six small boats with full sails, all burning, stacked with blazing reeds, drive from left to right into a long wall of huge wooden warships. The warships stand side by side, joined by iron chains and planks, and three have caught fire. Each fire boat has one plain dark-green flag at the bow. Flames, smoke, sails and flags all blow to the right.
 
 COMPOSITION
-Very wide, from low over the water. The first fire boat strikes the wall of ships at the center of the picture. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Very wide, from low over the water. The first fire boat strikes the wall of ships at the center of the picture. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Everything blows to the right, toward the big ships.
 The small boats burn and ram. The big ships are chained and trapped.
 Chinese river ships with flat decks and ribbed sails, not European ships.
@@ -292,8 +292,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Guan Yu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 Image 4: the horse Red Hare.
 
 STYLE
@@ -317,10 +317,13 @@ WEAPONS AND OBJECTS
 - Red Hare: a huge, powerful horse, one even glowing charcoal-red from head to tail, mane and tail included, with no white or black patches.
 
 COMPOSITION
-Medium-wide, side on. The open gap in the road is at the center, between the two men. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. The open gap in the road is at the center, between the two men. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Guan Yu is turning away, and is not attacking.
 The crescent blade points down and is complete.
 Cao Cao’s men are wet, burned and beaten.

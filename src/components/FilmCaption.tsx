@@ -3,12 +3,13 @@ import type {Playback} from '../engine/usePlayback';
 import type {Film,Shot} from '../engine/film';
 import type {Figure} from '../data/filmCast';
 import {translated,useChinese} from '../data/reader';
-import {Portrait,hasPortrait} from './Library';
+import {Portrait} from './Portrait';
+
+const groups=new Set(['Lü Boshe’s household','The rebels','The people of Xu']);
 
 function Face({figure}:{figure:Figure}) {
-  // No portrait has been drawn for this person, so show a name seal instead of a stand-in face.
-  return hasPortrait(figure.name)?<Portrait name={figure.name}/>
-    :<span className="figure-seal" data-long={figure.zh.length>3?'very':figure.zh.length>2||undefined} aria-hidden="true" lang="zh-Hant">{figure.zh}</span>;
+  if(!groups.has(figure.name))return <Portrait name={figure.name} role={figure.role}/>;
+  return <span className="figure-seal" data-long={figure.zh.length>3?'very':figure.zh.length>2||undefined} aria-hidden="true" lang="zh-Hant">{figure.zh}</span>;
 }
 
 function Speaker({figure,zh}:{figure:Figure;zh:boolean}) {

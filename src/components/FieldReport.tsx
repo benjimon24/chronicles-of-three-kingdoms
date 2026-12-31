@@ -1,6 +1,6 @@
 import {ids,plan} from '../data/guanduPlan';
 import {postZh,summaryZh,detailZh} from '../data/fieldZh';
-import {Portrait} from './Library';
+import {Portrait,hasPortrait} from './Library';
 import {contextZh,fieldChanges,translated,citations,useChinese} from '../data/reader';
 import {guanduScenes} from '../data/guanduScenes';
 import {guandu} from '../engine/guanduFilm';
@@ -116,7 +116,7 @@ export function FieldReport({world,order,request,onOpen,onClose,onFocus}:{
             {bySide(side).sort((a,b)=>Number(b.id===request.unit)-Number(a.id===request.unit)).map(a=>{
               const path=world.activeRoutes.find(r=>r.id===a.routeId);
               return <button key={a.id} aria-pressed={request.unit===a.id} onClick={()=>onFocus(a.id)}>
-                {a.commanderLabel.en.split(' & ').map(name=><Portrait key={name} name={name}/>)}
+                {a.commanderLabel.en.split(/, | & | \/ /).filter(hasPortrait).map(name=><Portrait key={name} name={name} role={a.name.en} fallback="general"/>)}
                 <strong>{zh?a.commanderLabel.zh:a.commanderLabel.en} <small>{zh?'定位':'Locate'} ↗</small></strong>
                 <span>{zh?a.name.zh:a.name.en} · {zh?detailZh[a.status]:a.status}</span>
                 <span>{path && (zh?path.label.zh:path.label.en)+' → '}{zh?postZh[a.post!]:a.post}{a.strengthLabel && ' · '+(zh?detailZh[a.strengthLabel]:a.strengthLabel)}</span>

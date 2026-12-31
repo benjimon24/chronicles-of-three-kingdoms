@@ -22,8 +22,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Guan Yu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 Image 4: the horse Red Hare.
 
 STYLE
@@ -40,7 +40,7 @@ MAIN PEOPLE: exactly 2
 2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: at the right on a gray horse at the end of the bridge, about forty-five, both hands on the reins, watching with sad admiration.
 
 EVERYONE ELSE
-One officer on foot stands just below the blade, his empty hands still raised from offering the robe. The giant Xu Chu, round-faced, scowls on a horse beside Cao Cao. Three more officers sit on their horses behind. None of them carries a weapon.
+One officer on foot stands just below the blade, his empty hands still raised from offering the robe. Xu Chu, round-faced, scowls on a horse beside Cao Cao. Three more officers sit on their horses behind. None of them carries a weapon.
 
 WEAPONS AND OBJECTS
 - Guan Yu’s Green Dragon Crescent Blade: ONE long straight wooden pole, a little taller than he is, with ONE large steel blade at the top end only. The blade is broad, single-edged and curved like a crescent moon, about a quarter of the whole length. The outer curve is the sharp edge. The back edge has one small pointed spur. A bronze dragon’s head joins blade to pole, with a short red tassel below it. The bottom end is a small plain metal cap. It is not an axe, a spear, a scythe or a double-ended weapon.
@@ -48,10 +48,13 @@ WEAPONS AND OBJECTS
 - Far down the road at the left, one small covered carriage rolls away.
 
 COMPOSITION
-Medium-wide, side on. The robe on the blade is at the center of the picture. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. The robe on the blade is at the center of the picture. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The robe hangs on the blade end of the pole.
 Guan Yu stays on his horse.
 Cao Cao’s men are unarmed.
@@ -82,8 +85,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Zhang Fei’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Guan Yu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 2: Zhang Fei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
 Image 4: the horse Red Hare.
 
 STYLE
@@ -96,22 +99,25 @@ SCENE
 Dry ground outside the gate of a small, old walled town, 200 CE. Harsh sun.
 
 MAIN PEOPLE: exactly 2
-1. Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at the right on a black horse, about thirty-five, eyes round with fury, both hands thrusting the serpent spear toward Guan Yu’s chest.
+1. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at the right on a black horse, about thirty-five, eyes round with fury, both hands thrusting the serpent spear toward Guan Yu’s chest.
 2. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a dark-green cloth headwrap whose ends hang behind him, and a dark-green robe with a gold pattern worn over bronze scale armor. In this picture: at left of center on Red Hare, about forty, leaning back, both empty hands raised and open, hurt and pleading.
 
 EVERYONE ELSE
 Two women in plain gray and pale-blue dresses lean out of a covered carriage at the far left and call out. One dark-faced man on foot beside Red Hare holds Guan Yu’s crescent blade upright.
 
 WEAPONS AND OBJECTS
-- Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in ONE sharp point. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has no fork, and has no snake’s head.
+- Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in two short diverging sharp tips like a forked tongue. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has a shallow fork only at the tip, and has no snake’s head.
 - Guan Yu’s Green Dragon Crescent Blade: ONE long straight wooden pole, a little taller than he is, with ONE large steel blade at the top end only. The blade is broad, single-edged and curved like a crescent moon, about a quarter of the whole length. The outer curve is the sharp edge. The back edge has one small pointed spur. A bronze dragon’s head joins blade to pole, with a short red tassel below it. The bottom end is a small plain metal cap. It is not an axe, a spear, a scythe or a double-ended weapon.
 - Red Hare: a huge, powerful horse, one even glowing charcoal-red from head to tail, mane and tail included, with no white or black patches.
 
 COMPOSITION
-Medium-wide, side on. The wavy spear point stops an arm’s length short of Guan Yu, at the center. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. The wavy spear point stops an arm’s length short of Guan Yu, at the center. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Guan Yu’s hands are empty, and the man on foot has his blade.
 The spear has not touched him.
 Two women in the carriage.
@@ -144,8 +150,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Guan Yu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 Image 4: the horse Red Hare.
 
 STYLE
@@ -170,10 +176,13 @@ WEAPONS AND OBJECTS
 - The crescent blade leans on the fence at the left. Red Hare grazes behind Guan Yu.
 
 COMPOSITION
-Medium close shot, side on. The joined hands are at the center, both faces turned to each other. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium close shot, side on. The joined hands are at the center, both faces turned to each other. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Exactly four hands, joined.
 Guan Yu is clearly taller.
 The blade leans on the fence, complete.

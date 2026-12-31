@@ -1,8 +1,8 @@
 # Paint the pictures
 
-**Status:** open. It needs an agent or person who can generate images.
+All 57 story paintings are connected across eight chapters. The 17 reference cards and the three portrait references below are available. See [characters still using fallbacks](pictures/missing-portraits.txt) for the remaining portrait work.
 
-There are 57 story pictures and three portraits to paint. Every prompt is written out in full, ready to paste. Work in this order, because each step feeds the next:
+For revisions, follow this order.
 
 1. **[Three portraits](pictures/1-portraits.md):** Zhao Yun, Zhang Fei and Zhuge Liang.
 2. **[Reference cards](pictures/2-reference-cards.md):** one sheet for each main person, with face, whole figure and weapon.
@@ -11,6 +11,12 @@ There are 57 story pictures and three portraits to paint. Every prompt is writte
 The moving effects on the map, such as fire, dust and arrows, have [their own list](effects.md).
 
 You need only the cards of the people in the picture you are painting. A good first set is Zhang Fei, Zhao Yun, Zhuge Liang, Liu Bei, Guan Yu and Cao Cao: with those you can paint all five pictures in The Sleeping Dragon.
+
+## Check scale before accepting a painting
+
+Compare mounted scenes with the [Changban bridge](../public/assets/sleeping-dragon/br.png) and the [duel at sunset](../public/assets/cao-cao-revenge/xc.png). Check the original PNG at full size. The rider sits over the saddle with one leg on each side. Side views usually hide the far boot. Check that the horse has enough leg below the stirrups and that nearby riders share the same scale. Leave space for captions by stepping back. Never compress the figures to fit.
+
+The twelve earlier panoramas listed in `panoramas` in [paintings.ts](../src/data/paintings.ts) keep their original 3:1 framing. Remove an entry from that set when replacing its file with a new landscape painting.
 
 ## How to paint one
 

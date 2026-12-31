@@ -21,8 +21,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Dian Wei’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Dian Wei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -34,7 +34,7 @@ SCENE
 An army camp in a violent dust storm, 192 CE. Tents strain and dust flies from left to right.
 
 MAIN PEOPLE: exactly 2
-1. Dian Wei: a giant, a head taller than other men, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at center, feet planted wide, his right hand alone gripping a thick wooden flagpole and holding it upright. His left hand is a fist at his side. He is calm.
+1. Dian Wei: a tall, muscular adult, half a head taller than the soldiers around him, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at center, feet planted wide, his right hand alone gripping a thick wooden flagpole and holding it upright. His left hand is a fist at his side. He is calm.
 2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: at the right, about thirty-seven, leaning into the wind, one hand holding his cap, delighted.
 
 EVERYONE ELSE
@@ -45,10 +45,10 @@ WEAPONS AND OBJECTS
 - One huge plain blue flag streams from the pole, blank. The two halberds stand upright in the earth beside Dian Wei.
 
 COMPOSITION
-From slightly below. The vertical pole and Dian Wei are the center of the picture. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+From slightly below. The vertical pole and Dian Wei are the center of the picture. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Only one of his hands is on the pole.
 Two halberds, stuck in the ground, not in his hands.
 The flag, smoke and hair all blow the same way.
@@ -77,7 +77,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -98,10 +98,10 @@ WEAPONS AND OBJECTS
 - A broken bowl on the floor. No weapons drawn.
 
 COMPOSITION
-Medium shot, low, near the floor. Cao Cao’s face is turned to us. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot, low, near the floor. Cao Cao’s face is turned to us. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Cao Cao’s face is fully visible.
 No blood.
 Floor mats, no chairs.
@@ -130,7 +130,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -151,10 +151,13 @@ WEAPONS AND OBJECTS
 - Dozens of plain white banners, completely blank. No bodies.
 
 COMPOSITION
-Wide. Cao Cao is high at the center, and the family is large at the left, looking back in fear. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Wide. Cao Cao is high at the center, and the family is large at the left, looking back in fear. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 White clothes, white bands, white banners.
 No writing on the banners.
 No bodies or blood.
@@ -183,7 +186,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Taishi Ci’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Taishi Ci’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -205,10 +208,13 @@ WEAPONS AND OBJECTS
 - One long plain spear lies across his saddle. One short halberd is strapped to his back. A quiver at his hip.
 
 COMPOSITION
-Medium-wide from the side. The horse gallops to the right while he shoots to the left. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide from the side. The horse gallops to the right while he shoots to the left. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 One arrow, lying on the bow and pointing away from him.
 The string is behind the arrow and is pulled to a sharp angle at his fingers.
 Two arms only.
@@ -238,8 +244,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Dian Wei’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Dian Wei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -251,7 +257,7 @@ SCENE
 A battlefield at dawn, 194 CE. Gray and gold light and falling arrows.
 
 MAIN PEOPLE: exactly 2
-1. Dian Wei: a giant, a head taller than other men, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at center, on foot, walking toward us, unhurried. His right arm is drawn back to throw one short halberd. His left arm hugs a bundle of about ten more against his chest.
+1. Dian Wei: a tall, muscular adult, half a head taller than the soldiers around him, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at center, on foot, walking toward us, unhurried. His right arm is drawn back to throw one short halberd. His left arm hugs a bundle of about ten more against his chest.
 2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: small, behind him at the left, on a horse, about thirty-nine, watching anxiously.
 
 EVERYONE ELSE
@@ -262,10 +268,13 @@ WEAPONS AND OBJECTS
 - His two great halberds stand upright in the earth behind him. The ones he throws are small: each is as long as his forearm, with a point and one side blade. Arrows fall in long slanting lines, and none has hit him.
 
 COMPOSITION
-Medium shot, from slightly below. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot, from slightly below. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The two big halberds are in the ground, and the small ones are in his arms.
 No arrow sticks in anyone.
 He is on foot.
@@ -296,8 +305,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
-Image 3: Lu Bu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+Image 3: Lu Bu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
 Image 4: the horse Red Hare.
 
 STYLE
@@ -317,14 +326,17 @@ EVERYONE ELSE
 Nobody else near. Running figures far down the street.
 
 WEAPONS AND OBJECTS
-- Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Beside it, on ONE side only, sits ONE small crescent-moon blade, joined to the pole by two short bars, its curved sharp edge facing outward. A short tassel hangs below. It is not an axe or a trident, and the crescent is not on both sides.
+- Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Two symmetrical crescent blades flank this central spike, one on each side, joined by two short crossbars with open gaps. Silver concave cutting edges face outward. Grip the pole at the midpoint, leaving the butt clearly visible behind the hand.
 - Red Hare: a huge, powerful horse, one even glowing charcoal-red from head to tail, mane and tail included, with no white or black patches.
 
 COMPOSITION
-Medium shot, side on. The long line of the halberd joins the two men. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot, side on. The long line of the halberd joins the two men. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Cao Cao hides behind his hand, not his sleeve.
 The pole touches the helmet, not the blade.
 Two horses, and only Lu Bu’s is red.
@@ -353,7 +365,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -375,10 +387,10 @@ WEAPONS AND OBJECTS
 - One square bronze seal on a folded cloth at the edge of the bed, with no readable writing.
 
 COMPOSITION
-Medium close shot at the height of the bed, both faces in the lamplight. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium close shot at the height of the bed, both faces in the lamplight. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Tao Qian points to his own chest.
 Three hands are joined: his left and both of Liu Bei’s.
 No writing on the seal.
@@ -409,9 +421,9 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Dian Wei’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
-Image 3: Xu Chu’s face and build. Paint exactly this person. Take the clothes from the text below.
-Image 4: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Dian Wei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Xu Chu’s face. Paint exactly this person. Take the clothes from the text below.
+Image 4: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -423,8 +435,8 @@ SCENE
 A marshy field at sunset, 196 CE. A low red sun and tall reeds.
 
 MAIN PEOPLE: exactly 3
-1. Dian Wei: a giant, a head taller than other men, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at the left on a black horse, one iron halberd raised in his right hand, the other held low in his left.
-2. Xu Chu: a giant, immensely wide, with a plain round face, a thick waist, heavy arms and only short black stubble on his jaw. Wears rough undyed brown cloth with a simple iron breastplate. In this picture: at the right on a brown horse, both hands swinging one huge, broad, single-edged sword.
+1. Dian Wei: a tall, muscular adult, half a head taller than the soldiers around him, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at the left on a black horse, one iron halberd raised in his right hand, the other held low in his left.
+2. Xu Chu: a tall, powerfully built adult of natural proportions, with a plain round face, a thick waist, heavy arms and only short black stubble on his jaw. Wears rough undyed brown cloth with a simple iron breastplate. In this picture: at the right on a brown horse, both hands swinging one huge, broad, single-edged sword.
 3. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: small, on a low rise behind them, about forty-one, on foot, watching with fascination.
 
 EVERYONE ELSE
@@ -435,10 +447,13 @@ WEAPONS AND OBJECTS
 - Both horses are exhausted, covered in foam, their front knees bending. Xu Chu’s sword has a short handle and one wide blade as long as his leg.
 
 COMPOSITION
-Medium-wide, side on. The two giants face each other across the center, with the sun between them. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. The two riders face each other across the center, with the sun between them. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Two halberds with Dian Wei, one sword with Xu Chu.
 Xu Chu has only stubble, and Dian Wei a wild beard.
 The sun is a true circle.

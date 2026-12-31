@@ -1,3 +1,4 @@
+import {Portrait} from './Portrait';
 import {introductions} from '../data/guanduStory';
 import {beatOf} from '../data/guanduPlan';
 import {filmOf} from '../engine/films';
@@ -940,6 +941,7 @@ export function ContextPanel({
                       </button>
 
                       <header className="space-y-1.5">
+                        <Portrait name={selectedCharacterState.character.name.en} role={selectedCharacterState.character.roleSummary} large/>
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <h3
@@ -1163,6 +1165,7 @@ export function ContextPanel({
                                     style={{ backgroundColor: fColor }}
                                     aria-hidden="true"
                                   />
+                                  <Portrait name={ch.name.en} role={ch.roleSummary}/>
                                   <span>{ch.name.en}</span>
                                   <span className="font-tc text-[11px] text-[#9B988F]">
                                     {ch.name.zh}

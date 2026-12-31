@@ -20,7 +20,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -41,10 +41,13 @@ WEAPONS AND OBJECTS
 - A wide flattened patch of wheat at his feet. The blade touches only the hair.
 
 COMPOSITION
-Medium shot, face and both hands clear. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot, face and both hands clear. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The sword cuts the hair, not the neck.
 His left hand holds the hair and his right the sword.
 Trampled wheat is visible.
@@ -92,10 +95,13 @@ WEAPONS AND OBJECTS
 - One arrow, held near its point so that his fist hides the tip. A spear hangs at his saddle. No blood, and nothing on the arrow.
 
 COMPOSITION
-Medium shot from slightly below, his face at the center of the upper half. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot from slightly below, his face at the center of the upper half. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 It is HIS left eye, which is on the right side of the picture when he faces us.
 The hand covers the eye completely.
 No eye, no blood, no wound.
@@ -128,11 +134,11 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Lu Bu’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 3: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
-Image 4: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 5: Guan Yu’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
-Image 6: Zhang Fei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Lu Bu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+Image 4: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 5: Guan Yu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 6: Zhang Fei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -148,16 +154,16 @@ MAIN PEOPLE: exactly 5
 2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: at center, seated on a low couch, about forty-four, chin on his hand, head turned to Liu Bei with a question.
 3. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears a leaf-green robe with a pale gold cloud pattern over a cream underrobe, and his hair in a topknot held by a small gold hairpiece with a pin. In this picture: at the right, seated beside Cao Cao on the same low couch, about thirty-eight, hands folded in his sleeves, looking calmly down at Lu Bu.
 4. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a dark-green cloth headwrap whose ends hang behind him, and a dark-green robe with a gold pattern worn over bronze scale armor. In this picture: standing behind Liu Bei, stern, arms folded, unarmed.
-5. Zhang Fei: huge in the chest and shoulders, with a thick neck, a broad dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: standing beside Guan Yu, glaring at Lu Bu, unarmed.
+5. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: standing beside Guan Yu, glaring at Lu Bu, unarmed.
 
 EVERYONE ELSE
 Two guards stand behind Lu Bu holding the ends of the ropes.
 
 COMPOSITION
-Medium-wide, side on. Lu Bu is low at the left, and the two seated men are higher at the right. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on. Lu Bu is low at the left, and the two seated men are higher at the right. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Lu Bu has no plumes and no crown here.
 Cao Cao and Liu Bei sit side by side.
 Five main people, and nobody holds a weapon except the guards’ sheathed swords.
@@ -187,8 +193,8 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Cao Cao’s face and build. Paint exactly this person. Take the clothes from the text below.
-Image 3: Liu Bei’s face and build. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+Image 3: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
 
 STYLE
 Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
@@ -210,10 +216,10 @@ WEAPONS AND OBJECTS
 - On the table: one dish of small round green plums, one steaming bronze wine pot, two cups. Exactly two chopsticks, in the air just below his hand.
 
 COMPOSITION
-Medium shot, side on, the table between them, storm sky filling the space behind. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium shot, side on, the table between them, storm sky filling the space behind. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 The plums are green.
 Two chopsticks, falling.
 Both sit on mats, not chairs.
@@ -243,7 +249,7 @@ Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people, objects or layout.
-Image 2: Guan Yu’s face, build and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 2: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
 Image 3: Zhang Liao’s face. Paint exactly this person. Take the clothes from the text below.
 
 STYLE
@@ -267,10 +273,13 @@ WEAPONS AND OBJECTS
 - Zhang Liao’s straight sword lies on the grass behind him. Guan Yu’s horse stands behind him: an ordinary brown horse, not Red Hare.
 
 COMPOSITION
-Medium-wide, side on, both men against the pale sky with open space between them. Keep every main face, hand and weapon out of the bottom quarter, because a caption covers it: only ground, water, floor or shadow belongs there. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+Medium-wide, side on, both men against the pale sky with open space between them. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
 
 MUST BE RIGHT
-Normal human proportions. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
 Zhang Liao’s hands are empty, and his sword is on the ground.
 Guan Yu’s horse is brown.
 The crescent blade is complete, from blade to foot.

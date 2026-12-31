@@ -13,15 +13,15 @@ test('every portrait sheet has its image, fits its grid and names each person on
 });
 
 test('a portrait shows its own cell, on whichever sheet it was painted',()=>{
-  assert.equal(portraitStyle('Cao Cao')?.backgroundPosition,'0% 0%');
-  assert.equal(portraitStyle('Guo Jia')?.backgroundPosition,'100% 100%');
+  assert.equal(portraitStyle('Cao Cao',[...portraitSheets])?.backgroundPosition,'0% 0%');
+  assert.equal(portraitStyle('Guo Jia',[...portraitSheets])?.backgroundPosition,'100% 100%');
   const second={src:'/assets/second.png',columns:3,rows:2,names:['A','B','C','D','E']};
   assert.deepEqual(portraitStyle('E',[...portraitSheets,second]),
     {backgroundImage:"url('/assets/second.png')",backgroundSize:'300% 200%',backgroundPosition:'50% 100%'});
 });
 
 test('someone without a painted face has no portrait, so the name seal is used',()=>{
-  assert.equal(portraitStyle('Zu Mao'),undefined);
+  assert.equal(portraitStyle('Unknown officer'),undefined);
 });
 
 test('a portrait still to be painted is switched on as soon as its file is there',()=>{
