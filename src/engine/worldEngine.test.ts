@@ -33,7 +33,6 @@ import {
   getArmyIconSvg,
   renderArmyIcon,
 } from '../components/armyIcons';
-import { glyphs } from '../components/iconGlyphs';
 
 test('default Guandu state resolves 200 CE territory & highlighted routes', () => {
   const state = resolveWorldState('ch04-guandu', 'guandu-m4');
@@ -280,8 +279,11 @@ test('non-belligerent territories are flagged for Guandu (Sun Ce & Liu Biao) whi
 
 test('leaderless bands show the kind of force, and a beaten army is marked',()=>{
   const icon=(kind:'infantry'|'cavalry',status:'marching'|'routed'='marching',facesLeft=false)=>renderArmyIcon({kind,status,facesLeft,color:'#1D4ED8',borderColor:'#60A5FA'});
-  assert.ok(icon('infantry').includes(glyphs.soldier));
-  assert.ok(icon('cavalry').includes(glyphs.horse));
+  for (const kind of ['infantry','cavalry','navy','garrison','supply'] as const) {
+    const banner = renderArmyIcon({kind,status:'marching',color:'#1D4ED8',borderColor:'#60A5FA'});
+    assert.ok(banner.includes('class="army-banner" data-kind="'+kind+'"'));
+    assert.ok(banner.includes('#F9DA91'));
+  }
   assert.ok(icon('cavalry','routed',true).includes('scale(-1 1)'),'defending cavalry faces left toward the clash');
   assert.ok(icon('infantry','routed').includes('army-crack'));
 

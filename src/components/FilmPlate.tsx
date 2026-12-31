@@ -1,4 +1,3 @@
-import {panoramas} from '../data/paintings';
 import {useEffect,useRef} from 'react';
 import type {Playback} from '../engine/usePlayback';
 import {dateText,useChinese} from '../data/reader';
@@ -26,7 +25,7 @@ export function FilmPlate({playback}:{playback:Playback}){
   if(!film||!shot||!(finished||shot.intro||shot.illustration))return null;
   const {moment}=shot;
   const art=shot.art??moment.illustration, word=zh?'zh':'en';
-  return <section className={'film-plate'+(finished?' end':'')} data-section={moment.id} data-panorama={art && !finished && panoramas.has(art.src) || undefined} ref={plate} key={finished?'end':moment.id}>
+  return <section className={'film-plate'+(finished?' end':'')} data-section={moment.id} ref={plate} key={finished?'end':moment.id}>
     {art&&<img src={art.src} alt={art.alt}/>}
     {!shot.illustration&&<div>
       <small>{finished?(zh?film.name.zh+' · 終':film.name.en+' · '+film.end.years):

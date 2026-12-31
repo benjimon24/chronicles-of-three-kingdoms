@@ -1,5 +1,5 @@
 import { siteSizes, counters } from './iconStandards';
-import { glyphs, INK, IVORY, OUTLINE, RIM, type Glyph } from './iconGlyphs';
+import { glyphs, IVORY, type Glyph } from './iconGlyphs';
 import type { LocationCategory } from '../types/atlas';
 
 const marks: Record<LocationCategory, Glyph> = {
@@ -8,12 +8,17 @@ const marks: Record<LocationCategory, Glyph> = {
 };
 export const PICTORIAL_LOCATION_CATEGORIES = Object.keys(marks) as LocationCategory[];
 
-const frame = 'M8 2H16L22 8V16L16 22H8L2 16V8Z';
-/** The mark sits inside the rim at this share of the frame. */
-const inset = 0.7;
+// Both the map sprite and legend use the draft's 40-unit seal and a centered 24-unit glyph.
+const outer = 'M13 2H27L38 13V27L27 38H13L2 27V13Z';
+const rim = 'M13 3H27L37 13V27L27 37H13L3 27V13Z';
+const field = '#201916';
+const outline = '#180F09';
+const outerWidth = 3.6;
+const rimWidth = 2.5;
+const markOffset = 8;
 // The rim always shows who holds the place. A ferry or an old battlefield belongs to no one.
 const rimColor = (category: LocationCategory, accent: string) =>
-  category === 'crossing' || category === 'battlefield' ? '#CFC9B8' : accent;
+  category === 'crossing' || category === 'battlefield' ? '#CEC8B7' : accent;
 
 export function sitePixels(category: LocationCategory) {
   return siteSizes[category];
@@ -24,25 +29,27 @@ export function createLocationBadgeImageData(category: LocationCategory, accent:
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) return new ImageData(size, size);
-  ctx.scale(size / 24, size / 24);
+  ctx.scale(size / 40, size / 40);
   ctx.lineJoin = 'round';
-  const px = 24 / sitePixels(category);
-  const path = new Path2D(frame);
-  ctx.fillStyle = INK;
+  const path = new Path2D(outer);
+  ctx.fillStyle = field;
   ctx.fill(path);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = OUTLINE * px;
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = outerWidth;
   ctx.stroke(path);
   ctx.strokeStyle = rimColor(category, accent);
-  ctx.lineWidth = RIM * px;
-  ctx.stroke(path);
-  ctx.translate(12 * (1 - inset), 12 * (1 - inset));
-  ctx.scale(inset, inset);
+  ctx.lineWidth = rimWidth;
+  ctx.stroke(new Path2D(rim));
+  ctx.translate(markOffset, markOffset);
   ctx.fillStyle = IVORY;
-  ctx.fill(new Path2D(glyphs[marks[category]]));
+  ctx.fill(new Path2D(glyphs[marks[category]]), 'evenodd');
   return ctx.getImageData(0, 0, size, size);
 }
 
 export function getLocationLegendSvg(category: LocationCategory): string {
-  return `<svg width="${counters.legend}" height="${counters.legend}" viewBox="0 0 24 24" aria-hidden="true"><path d="${frame}" fill="${INK}" stroke="${rimColor(category, '#D9B57A')}" stroke-width="1.5" stroke-linejoin="round"/><path transform="translate(${12 * (1 - inset)} ${12 * (1 - inset)}) scale(${inset})" d="${glyphs[marks[category]]}" fill="${IVORY}"/></svg>`;
+  return `<svg width="${counters.legend}" height="${counters.legend}" viewBox="0 0 40 40" aria-hidden="true" stroke-linejoin="round">
+    <path d="${outer}" fill="${field}" stroke="${outline}" stroke-width="${outerWidth}"/>
+    <path d="${rim}" fill="none" stroke="${rimColor(category, '#E3B970')}" stroke-width="${rimWidth}"/>
+    <path transform="translate(${markOffset} ${markOffset})" d="${glyphs[marks[category]]}" fill="${IVORY}" fill-rule="evenodd"/>
+  </svg>`;
 }

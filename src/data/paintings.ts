@@ -85,7 +85,7 @@ export const scenePaintings:Record<string,Painting>={
 };
 const folders:Record<string,string>={yt:'yellow-turbans',dz:'dong-zhuo',cc:'cao-cao-revenge',et:'emperor-and-tigers',lb:'fall-of-lu-bu',sd:'sleeping-dragon',rc:'red-cliffs'};
 export const srcOf=(id:string)=>id.startsWith('guandu-')?'/assets/guandu/'+id+'.png':'/assets/'+folders[id.slice(0,2)]+'/'+id.slice(3)+'.png';
-// These paintings predate the landscape prompts. Keep the entire mounted group in frame.
+// The original panoramas have a native 3:1 aspect ratio.
 export const panoramas=new Set([
   'yt-ri','yt-pg','dz-kn','dz-ww','dz-hl','dz-bl','dz-dc','dz-kd','cc-mh','cc-bh','cc-pw','cc-pb',
 ].map(srcOf));

@@ -52,14 +52,17 @@ const places:Record<LocationCategory,[string,string]>={
   capital:['Capital','都城'],city:['Town','城邑'],fort:['Fortress','堡壘'],camp:['Army camp','軍營'],
   depot:['Grain store','糧倉'],crossing:['Ferry','渡口'],pass:['Mountain pass','關隘'],battlefield:['Battle site','戰場'],
 };
-const sample=(status:'marching'|'routed')=>renderArmyIcon({kind:'infantry',color:'#2361B2',borderColor:'#60A5FA',status,size:22});
+const sample=(kind:'infantry'|'cavalry'|'navy',status:'marching'|'routed'='marching')=>
+  renderArmyIcon({kind,color:'#2361B2',borderColor:'#60A5FA',status,size:22});
 /** `only` limits the list to the places in view. */
 export function SymbolKey({only,emperor=true}:{only?:LocationCategory[];emperor?:boolean}) {
   const zh=useChinese();
   const row=(svg:string,label:string)=><li key={label}><span dangerouslySetInnerHTML={{__html:svg}}/>{label}</li>;
   return <ul className="symbol-key" aria-label={zh?'符號':'Symbols'}>
-    {row(sample('marching'),zh?'軍隊':'Army')}
-    {row(sample('routed'),zh?'潰軍':'Beaten army')}
+    {row(sample('infantry'),zh?'步兵':'Infantry')}
+    {row(sample('cavalry'),zh?'騎兵':'Cavalry')}
+    {row(sample('navy'),zh?'水軍':'Navy')}
+    {row(sample('infantry','routed'),zh?'潰軍':'Beaten army')}
     {emperor&&row(renderEmperorSvg(22),zh?'天子':'Emperor')}
     {(Object.keys(places) as LocationCategory[]).filter(c=>!only||only.includes(c))
       .map(c=>row(getLocationLegendSvg(c),places[c][zh?1:0]))}

@@ -1,5 +1,7 @@
 # Paint the moving effects
 
+See [Map animations still to add](animations.md) for playback examples, scene IDs and acceptance checks.
+
 **Status:** open. It needs an agent or person who can generate images. The app does not use these files yet: once they are here, a developer has to connect them (see the end).
 
 The map already has moving fire, smoke, dust and more, but the app draws all of it from plain dots, circles and lines. These twelve pictures would replace the dots with painted shapes, and add four effects the story needs and does not have.

@@ -16,10 +16,14 @@ test('an army shows its leader’s face, his name seal, or an emblem when it has
   assert.match(icon('Taishi Ci','太史慈'),/army-portrait.*taishi-ci/);
   assert.match(icon('Unpainted Officer','某將'),/army-seal.*某將/);
   for(const [en,zh] of [['Yellow Turbans','黃巾軍'],['Cheng Yu’s riders','程昱騎兵'],['Relief cavalry','援騎'],['The people of Xu','徐州百姓'],['Wei Retreat','曹軍殘部']])
-    assert.match(icon(en,zh),/<svg/,en);
+    assert.match(icon(en,zh),/army-banner/,en);
   // A retreating army's frame turns dark, so a yellow banner's dark lettering has to turn light.
   const yellow=(status:'marching'|'retreating')=>renderArmyIcon({leader:{en:'Gongsun Zan',zh:'公孫瓚'},kind:'cavalry',color:'#F0C326',borderColor:'#FFE581',status}).match(/--ink:([^;"]+)/)![1];
   assert.notEqual(yellow('retreating'),yellow('marching'));
+  const mixed=renderArmyIcon({company:[{en:'Cao Cao',zh:'曹操'},{en:'Unpainted Officer',zh:'某將'}],
+    kind:'navy',color:'#2361B2',borderColor:'#60A5FA',status:'sailing'});
+  assert.match(mixed,/army-portrait.*cao-cao\.png.*army-seal.*某將/);
+  assert.doesNotMatch(mixed,/army-banner/);
   assert.deepEqual(leaderOf({en:'Cao Ren (Wei)',zh:'曹仁'}),{en:'Cao Ren',zh:'曹仁'});
   assert.deepEqual(leaderOf({en:'Lu Bu †',zh:'呂布'}),{en:'Lu Bu',zh:'呂布'});
 });
