@@ -1,4 +1,6 @@
 
+// Recreate the map and its ready state together when editing the style in Vite.
+// @refresh reset
 import {summaryZh} from '../data/fieldZh';
 import { FilmPlate } from './FilmPlate';
 import { CampaignMap } from './CampaignMap';
@@ -113,9 +115,11 @@ const MAP_CREDITS = [
 // Close-up ground detail fades in as the camera nears a fight.
 const terrainLayers = ['terrain-ground', 'terrain-dune', 'terrain-marsh', 'terrain-marsh-shore', 'terrain-stream', 'terrain-rampart-shade', 'terrain-rampart', 'terrain-works'];
 const closeUp = (opacity: number): maplibregl.ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 8.5, 0, 9.6, opacity];
-// Colors thin out up close so the ground shows through them.
-const thinning = (property: string): maplibregl.ExpressionSpecification =>
-  ['interpolate', ['linear'], ['zoom'], 8.2, ['get', property], 10, ['*', 0.5, ['get', property]]];
+// Satellite imagery needs a lighter wash than the illustrated land.
+const thinning = (property: string, satellite = false): maplibregl.ExpressionSpecification =>
+  satellite
+    ? ['interpolate', ['linear'], ['zoom'], 4, ['*', .23, ['get', property]], 7, ['*', .38, ['get', property]], 10, ['*', .5, ['get', property]]]
+    : ['interpolate', ['linear'], ['zoom'], 8.2, ['get', property], 10, ['*', .5, ['get', property]]];
 /** Features belong to a span of shots, so siege works appear only once they are built. */
 const during = (beat: number, ...kinds: string[]): maplibregl.FilterSpecification =>
   ['all', ['in', ['get', 'kind'], ['literal', kinds]], ['<=', ['get', 'from'], beat], ['>', ['get', 'to'], beat]];
@@ -182,6 +186,13 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
       historicalCanals: { type: 'geojson', data: smoothedCanals },
       lakes: { type: 'geojson', data: '/geo/east_asia_lakes.geojson' },
       flood: { type: 'geojson', tolerance: 0.08, data: { type: 'FeatureCollection', features: [] } },
+      blueMarble: {
+        type: 'raster',
+        tiles: ['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],
+        tileSize: 256,
+        maxzoom: 8,
+        attribution: '<a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noreferrer">Blue Marble: NASA Earth Observatory</a> via NASA GIBS',
+      },
       terrainDem: {
         type: 'raster-dem',
         tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -210,6 +221,20 @@ function buildHighResAtlasStyle(): maplibregl.StyleSpecification {
         type: 'fill',
         source: 'land',
         paint: { 'fill-color': '#907A5E' },
+      },
+      {
+        // GIBS stops at z8. Fade to local relief before modern river channels
+        // and oversized pixels compete with the historical battle overlays.
+        id: 'terrain-natural-color',
+        type: 'raster',
+        source: 'blueMarble',
+        layout: { visibility: 'none' },
+        maxzoom: 9,
+        paint: {
+          'raster-opacity': ['interpolate', ['linear'], ['zoom'], 6.8, 1, 8.2, .55, 9, 0],
+          'raster-brightness-min': .065,
+          'raster-saturation': .14,
+        },
       },
       {
         id: 'countries-context-border',
@@ -838,7 +863,7 @@ export function ThreeKingdomsMap({
 
     mapRef.current = map;
 
-    // The elevation tiles and CHGIS ask for these credits.
+    // MapLibre adds the imagery credit from the visible raster source.
     const credits = new maplibregl.AttributionControl({ compact: true, customAttribution: MAP_CREDITS });
     map.addControl(credits, 'bottom-right');
     // It opens by itself on every load. Start closed, one click away.
@@ -900,9 +925,9 @@ export function ThreeKingdomsMap({
     });
 
     map.on('error', (ev) => {
-      // Gracefully ignore transient remote DEM tile errors so offline/restricted networks keep rendering crisp vector atlas
+      // The vector atlas can render independently of the remote terrain tiles.
       const sourceId = (ev as { sourceId?: string }).sourceId;
-      if (sourceId === 'terrainDem') return;
+      if (sourceId === 'terrainDem' || sourceId === 'blueMarble') return;
       console.warn('MapLibre error:', ev.error?.message || ev);
     });
 
@@ -1380,8 +1405,27 @@ export function ThreeKingdomsMap({
     for (const id of ['terrain-rampart', 'terrain-rampart-shade']) map.setFilter(id, during(beat, 'rampart'));
     map.setFilter('terrain-dune', during(beat, 'dune'));
     // The painted ground carries its own relief, without the modern villages and river the plain has today.
-    map.setPaintProperty('terrain-hillshade', 'hillshade-exaggeration', ['interpolate', ['linear'], ['zoom'], 4, .48, 7, .82, ...(beat < 0 ? [9, .68] : [8.2, .74, 9.2, .1])] as maplibregl.ExpressionSpecification);
-  }, [mapReady, beat]);
+    const satellite = layers.satellite;
+    map.setPaintProperty('terrain-hillshade', 'hillshade-exaggeration', ['interpolate', ['linear'], ['zoom'], 4, satellite ? .24 : .48, 7, satellite ? .48 : .82, ...(beat < 0 ? [9, .68] : [8.2, satellite ? .64 : .74, 9.2, .1])] as maplibregl.ExpressionSpecification);
+  }, [mapReady, beat, layers.satellite]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const satellite = layers.satellite;
+    map.setLayoutProperty('terrain-natural-color', 'visibility', satellite ? 'visible' : 'none');
+    const sea = satellite ? '#06152C' : '#112C35';
+    map.setPaintProperty('ocean-bg', 'background-color', sea);
+    map.setPaintProperty('ocean-mask-cutout', 'fill-color', sea);
+    map.setPaintProperty('land-fill', 'fill-color', satellite ? '#776E4C' : '#907A5E');
+    map.setPaintProperty('territory-defined-border', 'line-color', satellite ? '#FFE680' : '#F2D28A');
+    const pigment = (key: string): maplibregl.ExpressionSpecification =>
+      satellite || layers.terrainAndRivers ? thinning(key, satellite) : ['get', key];
+    for (const id of ['territory-defined-fill', 'territory-uncertain-base']) {
+      map.setPaintProperty(id, 'fill-opacity', pigment('fillOpacity'));
+    }
+    map.setPaintProperty('territory-uncertain-hatch', 'fill-opacity', pigment('hatchOpacity'));
+  }, [mapReady, layers.satellite, layers.terrainAndRivers]);
 
   // Toggle independent MapLibre layer visibility
   useEffect(() => {

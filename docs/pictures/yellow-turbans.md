@@ -124,11 +124,120 @@ Accept it only if:
 
 ## The Yellow Turbans Rise
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/yellow-turbans/ri.png`.
+
+Shown on the section’s title card, and fills the screen under this caption: Zhang Jue calls himself General of Heaven. “The Han is near its end, and a great sage has come,” he tells the crowds.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `public/assets/portraits/zhang-jue.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Zhang Jue’s face. Paint exactly this person. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A bare hilltop at sunrise, 184 CE. The sky is orange. Smoke rises from one distant walled town. The mood is feverish hope.
+
+MAIN PEOPLE: exactly 1
+1. Zhang Jue: about fifty, gaunt, with burning eyes and long, loose gray hair and beard. Wears a yellow robe and a yellow headscarf. In this picture: stands on a flat rock left of center, seen from the front at a slight angle. His right hand lifts a plain wooden staff straight up. His left arm is spread toward the crowd. His mouth is open as he calls out.
+
+EVERYONE ELSE
+Hundreds of poor farmers, men and women, fill the slope below and to the right, faces lifted to him. Every one of them wears a yellow cloth tied around the head. They hold hoes, wooden clubs and a few simple spears.
+
+WEAPONS AND OBJECTS
+- Four or five plain yellow banners on poles, completely blank. The staff is an ordinary knobbed stick as tall as he is, with no blade.
+
+COMPOSITION
+Medium-wide, from just below the rock, so he stands above the crowd against the sky. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Everyone in the crowd wears yellow on the head, and nobody has soldier’s armor.
+The banners are blank.
+The staff has no blade.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] Everyone in the crowd wears yellow on the head, and nobody has soldier’s armor
+- [ ] The banners are blank
+- [ ] The staff has no blade
 
 ## Three Strangers Swear to Die Together
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/yellow-turbans/pg.png`.
+
+Shown on the section’s title card, and fills the screen under this caption: Next day the peach trees are in full bloom. The three offer a black ox and a white horse, light incense and kneel. / Liu Bei, Guan Yu and Zhang Fei swear as brothers: “We could not be born on the same day. Let us die on the same day.”
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-liu-bei.png`
+3. `docs/pictures/references/card-guan-yu.png`
+4. `docs/pictures/references/card-zhang-fei.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Liu Bei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 3: Guan Yu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+Image 4: Zhang Fei’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A peach orchard in full pink blossom on a clear spring morning, 184 CE. Petals drift down. Solemn and warm.
+
+MAIN PEOPLE: exactly 3
+1. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears a plain, worn, pale-green cloth robe with no pattern, and a simple cloth topknot tie. In this picture: kneels in the middle of the three, facing the altar, about twenty-three years old, palms pressed together, eyes raised.
+2. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a plain dark-green cloth robe and headwrap, with no armor. In this picture: kneels on Liu Bei’s right, at the left of the picture, about twenty-four, palms pressed together, eyes lowered.
+3. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears a dark-brown cloth robe with a black headwrap, and no armor. In this picture: kneels on Liu Bei’s left, at the right of the picture, about twenty, palms pressed together, tears in his round eyes.
+
+EVERYONE ELSE
+Nobody else. Behind the altar, small and calm, stand one black ox and one white horse, tied to a tree.
+
+WEAPONS AND OBJECTS
+- A low wooden altar with one bronze incense burner, a thin line of smoke, and three small wine cups. No weapons anywhere: theirs have not been made yet.
+
+COMPOSITION
+The three kneel side by side in a row, turned three-quarters toward us, the altar at the right edge of the group. All three faces are the same size and clearly visible. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. From the saddle to the top of the head, the rider is about two thirds as tall as the horse is at the shoulder. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Exactly three men, all kneeling, all with both palms together.
+Only Guan Yu has a red face and a long beard.
+No weapons and no armor.
+The ox is black and the horse is white.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] Exactly three men, all kneeling, all with both palms together
+- [ ] Only Guan Yu has a red face and a long beard
+- [ ] No weapons and no armor
+- [ ] The ox is black and the horse is white
 
 ## Huangfu Song Burns His Way Out
 

@@ -17,6 +17,7 @@ import { ContextPanel } from './components/ContextPanel';
 import { TimelineDock } from './components/TimelineDock';
 
 const INITIAL_LAYERS: LayerVisibility = {
+  satellite: false,
   terrainAndRivers: true,
   territories: true,
   showSecondaryTerritories: false,

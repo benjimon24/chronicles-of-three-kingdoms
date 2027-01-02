@@ -38,7 +38,8 @@ interface MapControlsOverlayProps {
 }
 
 const LAYER_ITEMS: { key: keyof LayerVisibility; label: string; desc: string }[] = [
-  { key: 'terrainAndRivers', label: 'Terrain & Rivers', desc: 'Elevation hillshade, 10m rivers & lakes' },
+  { key: 'terrainAndRivers', label: 'Terrain & Rivers', desc: 'Shaded relief, historical rivers and lakes' },
+  { key: 'satellite', label: 'Satellite Imagery', desc: 'Modern land cover at national and regional scales' },
   { key: 'territories', label: 'Faction Territories', desc: 'Solid defined & hatched uncertain zones' },
   { key: 'showSecondaryTerritories', label: 'Distant / Neutral Realms', desc: 'Show non-belligerent factions for context' },
   { key: 'armies', label: 'Armies & Forces', desc: 'Live unit positions, commanders & raids' },
@@ -51,7 +52,8 @@ const LAYER_ITEMS: { key: keyof LayerVisibility; label: string; desc: string }[]
 ];
 
 const layersZh: Record<keyof LayerVisibility,[string,string]> = {
- terrainAndRivers:['地形與河湖','地勢陰影、河流與湖泊'],
+ terrainAndRivers:['地形與河湖','地形陰影、歷史河道與湖泊'],
+ satellite:['衛星影像','在全國與區域地圖上顯示現代地表景觀'],
  territories:['勢力版圖','實色為控制區，斜線為爭議區'],
  showSecondaryTerritories:['其他勢力','顯示未參戰的勢力'],
  armies:['軍隊','部隊位置、將領與作戰狀態'],

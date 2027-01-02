@@ -295,7 +295,7 @@ Plain tan parchment background. Three parts side by side, with clear space betwe
 3. Right: the same pair of weapons alone, drawn large and complete from end to end, straight and flat, so every part can be seen.
 
 WEAPON
-Dian Wei’s pair of heavy iron halberds: TWO identical one-handed weapons, each as tall as his chest. Each is a straight iron-bound shaft with a spear point at the top and ONE straight blade sticking out sideways at a right angle just below it. They are not axes, hammers or swords.
+Dian Wei’s twin halberds: TWO matching one-handed weapons, each about an arm long. Each has a straight iron-bound shaft, a steel spear point, one broad silver crescent blade with a bronze dragon on its face, and a small hook opposite it. A red tassel hangs from the shaft fitting by the grip. See public/assets/cao-cao-revenge/pw.png for the approved design.
 
 MUST BE RIGHT
 The face is the same in both views. Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. The weapon is the same in both places. Its pole or blade is one unbroken line, and nothing is cut off by the edge. No writing, labels, arrows or borders. China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
@@ -459,18 +459,20 @@ Save as `docs/pictures/references/card-taishi-ci.png`.
 Attach, in this order:
 
 1. `docs/pictures/references/style-daylight.png`
+2. `public/assets/portraits/taishi-ci.png`
 
 ```text
 Paint one reference sheet of one person, for an artist who will paint them many times. Landscape, 3:2.
 
 ATTACHED IMAGES
 Image 1: the painting style only. Do not copy its people or objects.
+Image 2: Taishi Ci’s approved face. Keep exactly this face, hair and beard.
 
 STYLE
 Semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
 
 WHO
-Taishi Ci: about thirty, tall, with very long arms, an open, honest face and a fine, narrow black beard as long as a hand. Wears plain gray iron armor over a dark-teal robe, with a dark-teal headcloth.
+Taishi Ci: about thirty, tall and broad through the shoulders with long muscular arms, a square jaw, thick angled brows, an upswept mustache and a full short black beard. Wears gray iron scale armor with bronze cloud patterns over a dark-teal robe, a red scarf and a bronze-trimmed iron helmet with one thick red horsehair plume.
 
 LAYOUT
 Plain tan parchment background. Two parts side by side, with clear space between them:

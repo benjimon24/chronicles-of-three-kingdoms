@@ -308,6 +308,7 @@ export interface ChapterData {
 }
 
 export interface LayerVisibility {
+  satellite: boolean;
   terrainAndRivers: boolean;
   territories: boolean;
   showSecondaryTerritories: boolean;

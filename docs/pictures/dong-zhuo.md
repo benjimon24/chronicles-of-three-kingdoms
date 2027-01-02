@@ -191,7 +191,62 @@ Painted, but it needs a fix: see [Fix these pictures](fixes.md).
 
 ## Cao Cao’s Seven-Star Blade
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/kn.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-cao-cao.png`
+3. `docs/pictures/references/card-dong-zhuo.png`
+4. `docs/pictures/references/card-lu-bu.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+Image 3: Dong Zhuo’s face. Paint exactly this person. Take the clothes from the text below.
+Image 4: Lu Bu’s face. Paint exactly this person. Take the clothes from the text below, and leave out the weapon on the card.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A small private chamber in Dong Zhuo’s mansion, daylight through a lattice window.
+
+MAIN PEOPLE: exactly 3
+1. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: at left of center, down on both knees, about thirty-four, head bowed but eyes glancing up, sweat on his brow. He holds the short blade flat across both raised palms, as a gift.
+2. Dong Zhuo: of normal height with legs of normal length, enormously fat and heavy, in his fifties, with hanging jowls, small cruel eyes, a flat nose and a coarse black beard streaked with gray. Wears a deep-purple robe with a black fur collar, a wide gold belt, and a small gold cap. In this picture: at the right, sitting up on the edge of a wide low couch, leaning forward with narrowed eyes, right hand reaching for the blade.
+3. Lu Bu: very tall and athletic, about thirty, with a handsome, arrogant, sharp-jawed face, a cold stare and sharp rising brows. He is completely clean-shaven. Wears a small three-pronged purple-gold crown around his topknot with TWO very long brown-striped pheasant plumes that curve up and back, and a crimson flowered brocade robe over dark-gold armor with a beast’s face on each shoulder. In this picture: small in the open doorway behind them, looking in, both hands empty.
+
+EVERYONE ELSE
+Nobody else.
+
+WEAPONS AND OBJECTS
+- The seven-star blade: a short, straight, single-edged knife, only as long as a forearm, with seven small colored jewels set along its gold hilt. It is not a long sword. One round polished bronze mirror hangs on the back wall. The couch is a broad, low wooden platform with no back and no arms. The mirror is one plain round bronze disk, no wider than a man’s shoulders. The lattice window is at the left.
+
+COMPOSITION
+Medium shot, side on, with the blade at the exact center between the two men. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+The blade is short, and it lies flat on open palms: he is not attacking.
+Both of Cao Cao’s knees are on the floor.
+Same room, couch and mirror as the two other pictures of this scene.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] The blade is short, and it lies flat on open palms: he is not attacking
+- [ ] Both of Cao Cao’s knees are on the floor
+- [ ] Same room, couch and mirror as the two other pictures of this scene
 
 ## Cao Cao laughs while Wang Yun and the ministers weep at a banquet
 
@@ -550,7 +605,62 @@ Accept it only if:
 
 ## Guan Yu and the Warm Wine
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/ww.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-guan-yu.png`
+3. `docs/pictures/references/card-cao-cao.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+Inside the lords’ great command tent, 190 CE. Daylight pours in through the open flap. Drums have just stopped.
+
+MAIN PEOPLE: exactly 2
+1. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a plain dark-green robe and headwrap with a simple leather breastplate: he is a common archer. In this picture: at center, striding in from the bright entrance, about thirty, calm. His right hand holds the crescent blade upright, its foot near the ground. His left hand is empty and open.
+2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: at the right, about thirty-five, rising from his mat, smiling with delight, one hand held out toward the wine cup.
+
+EVERYONE ELSE
+Five or six lords in rich armor sit on mats on both sides and stare, stunned. Yuan Shao, long-bearded in gold armor, sits on the raised seat at the back.
+
+WEAPONS AND OBJECTS
+- Guan Yu’s Green Dragon Crescent Blade: ONE long straight wooden pole, a little taller than he is, with ONE large steel blade at the top end only. The blade is broad, single-edged and curved like a crescent moon, about a quarter of the whole length. The outer curve is the sharp edge. The back edge has one small pointed spur. A bronze dragon’s head joins blade to pole, with a short red tassel below it. The bottom end is a small plain metal cap. It is not an axe, a spear, a scythe or a double-ended weapon.
+- One small bronze cup on a low lacquer tray in the foreground, right of center, with clearly visible steam. No head and no blood.
+
+COMPOSITION
+Medium-wide from inside the tent, near the cup, looking toward the entrance. The cup and Guan Yu are both sharp and clear. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+The blade is at the top of the pole only, single and curved.
+The cup steams.
+No severed head.
+Guan Yu’s left hand is empty.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] The blade is at the top of the pole only, single and curved
+- [ ] The cup steams
+- [ ] No severed head
+- [ ] Guan Yu’s left hand is empty
 
 ## Cao Cao offers a steaming cup of wine to Guan Yu before the great lords. Guan Yu holds up his palm
 
@@ -613,11 +723,126 @@ Accept it only if:
 
 ## Three Brothers Fight Lu Bu
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/hl.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-lu-bu.png`
+3. `docs/pictures/references/card-zhang-fei.png`
+4. `docs/pictures/references/card-guan-yu.png`
+5. `docs/pictures/references/card-liu-bei.png`
+6. `docs/pictures/references/card-red-hare.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Lu Bu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Zhang Fei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 4: Guan Yu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 5: Liu Bei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 6: the horse Red Hare.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A dusty plain below the walls of a mountain pass, 190 CE. Two armies watch from far off.
+
+MAIN PEOPLE: exactly 4
+1. Lu Bu: very tall and athletic, about thirty, with a handsome, arrogant, sharp-jawed face, a cold stare and sharp rising brows. He is completely clean-shaven. Wears a small three-pronged purple-gold crown around his topknot with TWO very long brown-striped pheasant plumes that curve up and back, and a crimson flowered brocade robe over dark-gold armor with a beast’s face on each shoulder. In this picture: at center on Red Hare, twisting in the saddle, holding his one halberd across his body in both hands to block, teeth bared.
+2. Zhang Fei: tall and muscular with long limbs, natural shoulder width, a dark-tanned face, very round, wide-open eyes, heavy brows and a short, coarse black beard that bristles outward from his jaw and cheeks like a tiger’s whiskers. The beard is never long or combed. Wears blackened iron scale armor with a plain black cloth headwrap and a dark-green scarf at the neck. In this picture: at the right on a black horse, charging in, thrusting the serpent spear forward with both hands, roaring.
+3. Guan Yu: the tallest man present, broad and upright, with a deep date-red face, long narrow phoenix eyes, thick black brows and ONE very long, full, straight black beard that reaches the middle of his chest. Wears a dark-green cloth headwrap whose ends hang behind him, and a dark-green robe with a gold pattern worn over bronze scale armor. In this picture: at the left on a brown horse, swinging the crescent blade down from above his right shoulder with both hands.
+4. Liu Bei: medium height, with a smooth, fair, gentle oval face, calm eyes, noticeably long earlobes, a thin black mustache and a neat narrow chin beard as long as a thumb. His cheeks are bare. Wears light green-lacquered armor over his green robe. In this picture: behind Lu Bu, slightly smaller, on a tan horse with a yellow mane, about twenty-nine, one sword raised and one held low.
+
+EVERYONE ELSE
+Two lines of tiny soldiers and blank banners on the horizon.
+
+WEAPONS AND OBJECTS
+- Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Two symmetrical crescent blades flank this central spike, one on each side, joined by two short crossbars with open gaps. Silver concave cutting edges face outward. Grip the pole at the midpoint, leaving the butt clearly visible behind the hand.
+- Zhang Fei’s serpent spear: ONE very long straight black pole, twice his height, with ONE narrow steel blade at the front end only. The blade is as long as his forearm, sharp on both sides, and ripples left and right in four even waves like a moving snake, ending in two short diverging sharp tips like a forked tongue. A short red tassel hangs below the blade. The pole itself is perfectly straight. It is not a trident, has a shallow fork only at the tip, and has no snake’s head.
+- Guan Yu’s Green Dragon Crescent Blade: ONE long straight wooden pole, a little taller than he is, with ONE large steel blade at the top end only. The blade is broad, single-edged and curved like a crescent moon, about a quarter of the whole length. The outer curve is the sharp edge. The back edge has one small pointed spur. A bronze dragon’s head joins blade to pole, with a short red tassel below it. The bottom end is a small plain metal cap. It is not an axe, a spear, a scythe or a double-ended weapon.
+- Liu Bei’s twin swords: TWO identical straight, slim, double-edged swords, one in each hand, each as long as his arm, with small plain bronze guards.
+- Red Hare: a huge, powerful horse, one even glowing charcoal-red from head to tail, mane and tail included, with no white or black patches.
+
+COMPOSITION
+Wide enough for four whole horses. The three brothers form a triangle around Lu Bu, with clear space between the riders so that no weapons cross or merge. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. From the saddle to the top of the head, the rider is about two thirds as tall as the horse is at the shoulder. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Exactly four riders and four horses.
+Each man has his own weapon: halberd, wavy spear, crescent blade, two swords.
+Only Lu Bu’s horse is red.
+Every weapon is one straight, unbroken line from end to end.
+Exactly two plumes, on Lu Bu.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] Exactly four riders and four horses
+- [ ] Each man has his own weapon: halberd, wavy spear, crescent blade, two swords
+- [ ] Only Lu Bu’s horse is red
+- [ ] Every weapon is one straight, unbroken line from end to end
+- [ ] Exactly two plumes, on Lu Bu
 
 ## Dong Zhuo Burns Luoyang
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/bl.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-lamplight.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+Night outside the walls of Luoyang, 190 CE. The whole capital burns behind, orange against black. Grief.
+
+EVERYONE ELSE
+A long column of ordinary families walks from right to left on a road in the foreground: an old man who has stopped to look back, a mother carrying a child, a man pushing a one-wheeled barrow, a boy leading a grandmother. Three soldiers with spears drive them on. No bodies.
+
+WEAPONS AND OBJECTS
+- Palace halls with curved tile roofs, two of them collapsing in sparks. High earthen city walls with a gate tower.
+
+COMPOSITION
+Wide. The families are large and near across the middle, the burning city behind and above them. The old man’s lit face is at center. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+The old man’s face is clear.
+No bodies.
+No later pagodas or stone castles.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] The old man’s face is clear
+- [ ] No bodies
+- [ ] No later pagodas or stone castles
 
 ## Cao Hong Gives Up His Horse
 
@@ -732,7 +957,63 @@ Accept it only if:
 
 ## Diaochan Turns Father Against Son
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/dc.png`.
+
+Shown on the section’s title card, and fills the screen under this caption: They meet in secret at the Fengyi Pavilion. “I thought you the one hero of our age. But another man rules you!” she weeps.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-diaochan.png`
+3. `docs/pictures/references/card-lu-bu.png`
+4. `docs/pictures/references/card-dong-zhuo.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Diaochan’s face. Paint exactly this person. Take the clothes from the text below.
+Image 3: Lu Bu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 4: Dong Zhuo’s face. Paint exactly this person. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A small open wooden pavilion beside a lotus pond in a palace garden in Chang’an, 192 CE. Soft afternoon light.
+
+MAIN PEOPLE: exactly 3
+1. Diaochan: an adult woman in her twenties, graceful, with an oval face, a calm brow and sorrowful, intelligent eyes. Her black hair is pinned high with one simple gold ornament. Wears modest, high-collared, long-sleeved court robes in layers of pale rose and ivory. In this picture: at center, standing by the rail, turned away from Lu Bu, wiping her tears with one sleeve.
+2. Lu Bu: very tall and athletic, about thirty, with a handsome, arrogant, sharp-jawed face, a cold stare and sharp rising brows. He is completely clean-shaven. Wears a small three-pronged purple-gold crown around his topknot with TWO very long brown-striped pheasant plumes that curve up and back, and a crimson flowered brocade robe over dark-gold armor with a beast’s face on each shoulder. In this picture: at the left, one step behind her, right hand reaching for her hand, his face soft and pained.
+3. Dong Zhuo: of normal height with legs of normal length, enormously fat and heavy, in his fifties, with hanging jowls, small cruel eyes, a flat nose and a coarse black beard streaked with gray. Wears a deep-purple robe with a black fur collar, a wide gold belt, and a small gold cap. In this picture: very small, far behind at the right, just stepping through the garden gate.
+
+EVERYONE ELSE
+Nobody else.
+
+WEAPONS AND OBJECTS
+- Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Two symmetrical crescent blades flank this central spike, one on each side, joined by two short crossbars with open gaps. Silver concave cutting edges face outward. Grip the pole at the midpoint, leaving the butt clearly visible behind the hand.
+- The halberd leans against the rail at the left, and nobody is holding it.
+
+COMPOSITION
+Medium shot. The couple is large, and Dong Zhuo is a tiny but clear figure in the distance. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+The halberd leans on the rail and is complete from tip to foot.
+Diaochan is modestly dressed.
+Dong Zhuo is far away, and they have not seen him.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] The halberd leans on the rail and is complete from tip to foot
+- [ ] Diaochan is modestly dressed
+- [ ] Dong Zhuo is far away, and they have not seen him
 
 ## Old Wang Yun kneels before Diaochan in a moonlit garden
 
@@ -796,7 +1077,59 @@ Painted, but it needs a fix: see [Fix these pictures](fixes.md).
 
 ## Lu Bu Kills Dong Zhuo
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/dong-zhuo/kd.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-dong-zhuo.png`
+3. `docs/pictures/references/card-lu-bu.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Dong Zhuo’s face. Paint exactly this person. Take the clothes from the text below.
+Image 3: Lu Bu’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+The gate court of the palace in Chang’an, 192 CE. Hard morning light.
+
+MAIN PEOPLE: exactly 2
+1. Dong Zhuo: of normal height with legs of normal length, enormously fat and heavy, in his fifties, with hanging jowls, small cruel eyes, a flat nose and a coarse black beard streaked with gray. Wears a black court robe torn open at the chest, showing iron scale armor hidden beneath. In this picture: at the right, fallen on his back beside the wheel of his carriage, propped on his left elbow, right arm thrown up, terrified.
+2. Lu Bu: very tall and athletic, about thirty, with a handsome, arrogant, sharp-jawed face, a cold stare and sharp rising brows. He is completely clean-shaven. Wears a small three-pronged purple-gold crown around his topknot with TWO very long brown-striped pheasant plumes that curve up and back, and a crimson flowered brocade robe over dark-gold armor with a beast’s face on each shoulder. In this picture: at left of center, stepping out from behind the carriage, both hands on the halberd, its point level and two paces short of Dong Zhuo. Cold and certain.
+
+EVERYONE ELSE
+A half circle of palace guards with spears stands back, small. An empty two-wheeled carriage with a canopy stands behind them.
+
+WEAPONS AND OBJECTS
+- Lu Bu’s halberd: ONE long straight red-lacquered pole, taller than he is. At the top end only, a straight steel spear point continues the line of the pole. Two symmetrical crescent blades flank this central spike, one on each side, joined by two short crossbars with open gaps. Silver concave cutting edges face outward. Grip the pole at the midpoint, leaving the butt clearly visible behind the hand.
+
+COMPOSITION
+Medium-wide, side on. The straight line of the halberd points across the center of the picture. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+The halberd has not touched him.
+No blood.
+The halberd is one straight line, with both hands on the pole.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] The halberd has not touched him
+- [ ] No blood
+- [ ] The halberd is one straight line, with both hands on the pole
 
 ## Wang Yun Will Not Run
 

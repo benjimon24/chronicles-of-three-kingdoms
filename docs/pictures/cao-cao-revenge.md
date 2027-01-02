@@ -133,7 +133,60 @@ Accept it only if:
 
 ## Taishi Ci Rides Through an Army
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/cao-cao-revenge/bh.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-taishi-ci.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Taishi Ci’s face. Paint exactly this person. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+Open ground outside a walled city, 193 CE. Morning sun through dust.
+
+MAIN PEOPLE: exactly 1
+1. Taishi Ci: about thirty, tall and broad through the shoulders with long muscular arms, a square jaw, thick angled brows, an upswept mustache and a full short black beard. Wears gray iron scale armor with bronze cloud patterns over a dark-teal robe, a red scarf and a bronze-trimmed iron helmet with one thick red horsehair plume. In this picture: at center on a galloping chestnut horse, turned backward in the saddle, left arm straight holding the bow, right hand drawing the string back to his cheek, eyes on his target.
+
+EVERYONE ELSE
+A wide ring of rebel riders in yellow headscarves behind and to both sides, pulling their horses back in fear.
+
+WEAPONS AND OBJECTS
+- A Chinese recurve bow: short, with tips that curve forward, ONE string and ONE arrow.
+- One short halberd is strapped to his back. A quiver at his hip. Keep the saddle clear of spears.
+
+COMPOSITION
+Medium-wide from the side. The horse gallops to the right while he shoots to the left. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. From the saddle to the top of the head, the rider is about two thirds as tall as the horse is at the shoulder. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+One arrow, lying on the bow and pointing away from him.
+The string is behind the arrow and is pulled to a sharp angle at his fingers.
+Two arms only.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] One arrow, lying on the bow and pointing away from him
+- [ ] The string is behind the arrow and is pulled to a sharp angle at his fingers
+- [ ] Two arms only
 
 ## Liu Bei Comes to Save Xu
 
@@ -325,7 +378,63 @@ Accept it only if:
 
 ## Dian Wei Counts to Five
 
-Painted, but it needs a fix: see [Fix these pictures](fixes.md).
+Painted: `public/assets/cao-cao-revenge/pw.png`.
+
+Shown on the section’s title card, in the section bar and in the overview.
+
+Attach, in this order:
+
+1. `docs/pictures/references/style-daylight.png`
+2. `docs/pictures/references/card-dian-wei.png`
+3. `docs/pictures/references/card-cao-cao.png`
+
+```text
+Paint one picture. Landscape, 16:9. Compose it for that shape from the start. Do not stretch, squash, pad or resize it afterward.
+
+ATTACHED IMAGES
+Image 1: the painting style only. Do not copy its people, objects or layout.
+Image 2: Dian Wei’s face and weapon. Paint exactly this person and this weapon. Take the clothes from the text below.
+Image 3: Cao Cao’s face. Paint exactly this person. Take the clothes from the text below.
+
+STYLE
+Match image 1: semi-realistic Chinese ink-and-color painting on woven silk: firm dark ink outlines, flat areas of color with light shading, visible silk texture, a few strong colors, one clear light source. Not a photograph, not 3D, not anime.
+
+PERIOD
+China around the year 200, late Han dynasty. Cross-collared robes, scale armor, topknots, timber halls with gray tile roofs. People sit or kneel on floor mats or low couches. No chairs, no later Qing hairstyles, no Japanese armor, no guns.
+
+SCENE
+A battlefield at dawn, 194 CE. Gray and gold light and falling arrows.
+
+MAIN PEOPLE: exactly 2
+1. Dian Wei: a tall, muscular adult, half a head taller than the soldiers around him, with a rough square face, small fierce eyes, wild black hair tied back and a thick, untrimmed black beard. Wears plain dark-brown leather armor over rough gray cloth, arms bare to the elbow. In this picture: at center facing the riders on the right, both feet planted wide, knees deeply bent. He holds one halberd in each hand, one at shoulder height and the other at his waist, both pointing toward the riders.
+2. Cao Cao: rather short and lean, with a long, sharp-boned face, narrow piercing eyes, slanting black brows, a thin black mustache that turns up at the ends and a small pointed black chin beard. His cheeks are bare. Wears a dark navy-blue silk robe with a fine bronze cloud pattern at the collar, and his hair in a topknot under a small dark-blue and gold cap held by a long gold pin. In this picture: small, behind him at the left, on a horse, about thirty-nine, watching anxiously.
+
+EVERYONE ELSE
+Four or five enemy riders charge at Dian Wei from the right, only a few steps away.
+
+WEAPONS AND OBJECTS
+- Dian Wei’s twin halberds: TWO matching one-handed weapons, each about an arm long. Each has a straight iron-bound shaft, a steel spear point, one broad silver crescent blade with a bronze dragon on its face, and a small hook opposite it. A red tassel hangs from the shaft fitting by the grip. See public/assets/cao-cao-revenge/pw.png for the approved design.
+- Both crescent blades face down, hooks up, spear points to the right. Arrows fall in long slanting lines, and none has hit him.
+
+COMPOSITION
+Medium shot, from slightly below. Use the landscape and negative space to fill the width. Step back to fit the group. Allow legs and foreground to continue into the lower quarter under the caption. Keep faces and action clear above it. Leave a little empty space above the heads. No main figure or weapon tip is cut off by the edge. Keep the faces and the action inside the middle 70% of the width, because a phone shows only that part.
+
+SCALE
+Establish a full-sized adult horse first, with a deep chest and long jointed legs. Seat the rider astride the saddle, one leg per side. In profile the far boot is normally hidden. A standing horse reaches a standing adult’s shoulder at the withers. From the saddle to the top of the head, the rider is about two thirds as tall as the horse is at the shoulder. The rider’s boots hang near the belly, leaving long legs visible beneath. Apply the same scale to foreground and distant riders.
+
+MUST BE RIGHT
+Life drawing proportions. Standing adults measure about seven and a half heads tall. Preserve differences in build while keeping limbs long, heads in scale and shoulders natural under armor. A heavy or powerful man is wide, not short: his legs are still half his height. Every person has two arms, two hands with five fingers each, and two legs. Every horse has four legs.
+Exactly two halberds, one in each hand, both blades down.
+No arrow sticks in anyone.
+Both feet planted wide on the ground.
+No writing, seals, signatures, borders or watermarks anywhere. No blood or wounds.
+```
+
+Accept it only if:
+
+- [ ] Exactly two halberds, one in each hand, both blades down
+- [ ] No arrow sticks in anyone
+- [ ] Both feet planted wide on the ground
 
 ## Puyang Burns Around Cao Cao
 
@@ -480,7 +589,7 @@ EVERYONE ELSE
 A few of Cao Cao’s soldiers behind him.
 
 WEAPONS AND OBJECTS
-- Dian Wei’s pair of heavy iron halberds: TWO identical one-handed weapons, each as tall as his chest. Each is a straight iron-bound shaft with a spear point at the top and ONE straight blade sticking out sideways at a right angle just below it. They are not axes, hammers or swords.
+- Dian Wei’s twin halberds: TWO matching one-handed weapons, each about an arm long. Each has a straight iron-bound shaft, a steel spear point, one broad silver crescent blade with a bronze dragon on its face, and a small hook opposite it. A red tassel hangs from the shaft fitting by the grip. See public/assets/cao-cao-revenge/pw.png for the approved design.
 - Both horses are exhausted, covered in foam, their front knees bending. Xu Chu’s sword has a short handle and one wide blade as long as his leg.
 
 COMPOSITION
@@ -543,7 +652,7 @@ EVERYONE ELSE
 Behind the dike a whole army lies flat, hidden. Far off at the right, Lu Bu’s small riders set fire to a wood full of empty flags.
 
 WEAPONS AND OBJECTS
-- Dian Wei’s pair of heavy iron halberds: TWO identical one-handed weapons, each as tall as his chest. Each is a straight iron-bound shaft with a spear point at the top and ONE straight blade sticking out sideways at a right angle just below it. They are not axes, hammers or swords.
+- Dian Wei’s twin halberds: TWO matching one-handed weapons, each about an arm long. Each has a straight iron-bound shaft, a steel spear point, one broad silver crescent blade with a bronze dragon on its face, and a small hook opposite it. A red tassel hangs from the shaft fitting by the grip. See public/assets/cao-cao-revenge/pw.png for the approved design.
 - The flags in the wood are plain blue, with nobody under them. Smoke rises from the trees.
 
 COMPOSITION

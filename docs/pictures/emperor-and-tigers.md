@@ -572,7 +572,7 @@ A bare hillside under gathering storm clouds, 195 CE. Wind in the dry grass.
 
 MAIN PEOPLE: exactly 2
 1. Sun Ce: in his early twenties, very handsome and bright-eyed. He is completely clean-shaven. Wears silver armor over a torn red robe. In this picture: at the left, on his feet, hair loose, grinning with effort. His right hand stabs down with the short halberd. His left hand grips Taishi Ci’s collar.
-2. Taishi Ci: about thirty, tall, with very long arms, an open, honest face and a fine, narrow black beard as long as a hand. Wears plain gray iron armor over a dark-teal robe, with a dark-teal headcloth. In this picture: at the right, on his feet, leaning back, grinning too. Both hands hold up Sun Ce’s silver helmet like a shield, to stop the halberd.
+2. Taishi Ci: about thirty, tall and broad through the shoulders with long muscular arms, a square jaw, thick angled brows, an upswept mustache and a full short black beard. Wears gray iron scale armor with bronze cloud patterns over a dark-teal robe, a red scarf and a bronze-trimmed iron helmet with one thick red horsehair plume. In this picture: at the right, on his feet, leaning back, grinning too. Both hands hold up Sun Ce’s silver helmet like a shield, to stop the halberd.
 
 EVERYONE ELSE
 Nobody else. Two loose horses run far behind.
@@ -631,7 +631,7 @@ The gate of an army camp at noon, 195 CE. Hard, bright sunlight and very short s
 
 MAIN PEOPLE: exactly 2
 1. Sun Ce: in his early twenties, very handsome and bright-eyed. He is completely clean-shaven. Wears silver armor over a torn red robe. In this picture: stands at left of center, about twenty, one hand shading his eyes, breaking into a wide smile as he looks down the road.
-2. Taishi Ci: about thirty, tall, with very long arms, an open, honest face and a fine, narrow black beard as long as a hand. Wears plain gray iron armor over a dark-teal robe, with a dark-teal headcloth. In this picture: rides toward the camp at the right, still some way off, one arm raised in greeting.
+2. Taishi Ci: about thirty, tall and broad through the shoulders with long muscular arms, a square jaw, thick angled brows, an upswept mustache and a full short black beard. Wears gray iron scale armor with bronze cloud patterns over a dark-teal robe, a red scarf and a bronze-trimmed iron helmet with one thick red horsehair plume. In this picture: rides toward the camp at the right, still some way off, one arm raised in greeting.
 
 EVERYONE ELSE
 Behind Taishi Ci, a long column of a thousand men comes out of the dust. Beside Sun Ce, five doubtful officers stare, one of them pointing at the pole.

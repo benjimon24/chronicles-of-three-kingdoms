@@ -12,17 +12,7 @@ const wide='The picture was a 3:1 strip, so the app had to cut off its sides';
 
 export const fixes:Record<string,Fix>={
   // Wrong shape: the old strips, twice as wide as the screen
-  'yt-ri':{wrong:[wide]},
-  'yt-pg':{wrong:[wide,'Zhang Fei was almost as wide as he was tall','Guan Yu wore armor, and all three were cut off by the altar and the ground']},
-  'dz-kn':{wrong:[wide,'Dong Zhuo sat in an armchair','The room did not match the two other pictures of this scene']},
-  'dz-ww':{wrong:[wide,'The crescent blade was as long as Guan Yu himself and had a second dragon’s head at the bottom end','Guan Yu’s beard hung to his knees','Cao Cao lounged in an armchair and the other lords were missing']},
-  'dz-hl':{wrong:[wide,'Lu Bu’s horse was twice as big as the other three']},
-  'dz-bl':{wrong:[wide]},
-  'dz-dc':{wrong:[wide,'It was night, and both of them were sitting on the floor']},
-  'dz-kd':{wrong:[wide,'It was night, and Dong Zhuo’s legs were too short for his body']},
   'cc-mh':{wrong:[wide,'Dian Wei was twice the size of the men around him','His halberds looked like axes']},
-  'cc-bh':{wrong:[wide,'The horse was stretched to twice its natural length','The bow was as tall as a man, and the rebels had no legs']},
-  'cc-pw':{wrong:[wide,'The small halberds looked like axes']},
   'cc-pb':{wrong:[wide,'The halberd was longer than the horse, and Cao Cao hid behind his sleeve instead of his hand']},
   'guandu-m1':{wrong:[wide,'It showed ferries on a river, and not the siege'],alt:'Yan Liang sits on his horse and points at the small walled town of Baima, which his army surrounds.'},
   'guandu-m2':{wrong:[wide,'The two men fought in a river. The battle was on a dry plain'],alt:'Guan Yu charges alone on Red Hare at Yan Liang while the enemy ranks split before him.'},

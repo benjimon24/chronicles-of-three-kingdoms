@@ -18,6 +18,14 @@ Compare mounted scenes with the [Changban bridge](../public/assets/sleeping-drag
 
 Look at the whole body as well. A standing adult is about seven and a half heads tall, and the legs are half of that. Heavy men such as Dong Zhuo and Zhang Fei often come back squashed: they should be wide, not short.
 
+### Check the rider and horse together
+
+Use [Taishi Ci at Beihai](../public/assets/cao-cao-revenge/bh.png) for a mounted archer in motion. Look at the silhouette first. The rider’s weight belongs in the saddle just behind the withers. His hips follow the horse even when his shoulders turn to shoot backward. Check the clearance below his boot, trace each leg through its joints to the hoof, and make sure the horse has room to gather its legs under its body. A powerful rider still needs a full-sized mount.
+
+When the pair looks wrong, draw both together from a fresh composition using the approved face and style. Pull the camera back to fit the whole stride. Resizing the rider and horse separately can leave a tiny rider on a long back or a large rider on short legs.
+
+Trace each weapon from grip to tip. Check the direction of the cutting edge against the stance, leave the blade clear of tassels, and check that gear does not pass through the saddle or the rider’s thigh.
+
 ## Keep people in view on a phone
 
 A phone shows only the middle of a wide picture. The prompts keep faces and action inside the middle 70% of the width, and the app shrinks a picture until that part fits. If someone important stands farther out, set `keep` for that picture in [paintings.ts](../src/data/paintings.ts): the left and right edge of what must stay visible, as fractions of the width. `strip` does the same for the old 3:1 strips and goes away with them.
